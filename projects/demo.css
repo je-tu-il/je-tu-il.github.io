@@ -78,3 +78,24 @@
 .demo-item { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; padding: .6rem; border-top: 1px solid var(--rule); }
 .demo-item > strong { margin-right: auto; }
 .demo-graphic-card { display: grid; place-items: center; width: min(100%, 16rem); min-height: 12rem; text-align: center; padding: 1rem; border: .7rem solid; background: var(--paper); font: 700 2.3rem Cormorant Garamond, Georgia, serif; }
+
+/* Composants visuels fidèles pour les démos d'applications */
+.app-shell { border: 2px solid var(--ink); background: var(--paper); padding: .9rem; display: grid; gap: .75rem; }
+.app-topbar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--rule); font: 700 .8rem 'DM Mono', monospace; }
+.app-badge { display: inline-block; padding: .15rem .45rem; border: 1px solid var(--ink-color); font: 700 .72rem 'DM Mono', monospace; background: var(--sheet); }
+.app-badge.on { background: var(--ink-color); color: #fff; }
+.app-screen { background: #141816; color: #e8f5e9; padding: .9rem; border: 2px solid #2d3732; font-family: 'DM Mono', monospace; display: grid; gap: .5rem; }
+.app-screen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; }
+.app-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; max-width: 18rem; }
+.app-cell-2048 { aspect-ratio: 1; display: grid; place-items: center; font: 700 1.15rem 'DM Mono', monospace; border: 1px solid var(--rule); background: var(--sheet); }
+.app-cell-2048[data-v="0"] { opacity: .45; }
+.app-grid-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .5rem; }
+.app-tile { padding: .6rem; border: 1px solid var(--rule); background: var(--sheet); text-align: left; cursor: pointer; display: grid; gap: .25rem; font: .8rem 'DM Mono', monospace; }
+.app-tile.active { border: 2px solid var(--ink-color); background: color-mix(in srgb, var(--ink-color) 14%, var(--sheet)); }
+.app-led-row { display: flex; gap: .8rem; flex-wrap: wrap; }
+.app-led { display: flex; align-items: center; gap: .45rem; padding: .5rem .75rem; border: 1px solid var(--rule); background: var(--sheet); font: 700 .8rem 'DM Mono', monospace; }
+.app-led-dot { width: 12px; height: 12px; border-radius: 50%; background: #555; border: 1px solid #222; }
+.app-led.on .app-led-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+.app-meter { height: 12px; background: var(--sheet); border: 1px solid var(--rule); overflow: hidden; }
+.app-meter-bar { height: 100%; background: var(--ink-color); transition: width .2s ease; }
+.app-keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 4.5rem)); gap: .35rem; }
