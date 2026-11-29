@@ -4,6 +4,12 @@
   const portfolio = new URL('https://je-tu-il.github.io/index.html#catalogue');
   const script = document.currentScript;
   const bundled = script && new URL(script.src).pathname.endsWith('/assets/portfolio-back.js');
+  if (!window.PORTFOLIO_THEME && script) {
+    const themeScript = document.createElement('script');
+    themeScript.src = new URL('portfolio-theme.js', script.src).href;
+    themeScript.defer = true;
+    document.head.append(themeScript);
+  }
   const destination = bundled ? new URL('../index.html#catalogue', script.src) : portfolio;
   const scope = bundled ? window.location.pathname.match(/\/projects\/[^/]+/)?.[0] : '';
   const key = 'je-tu-il:portfolio-entry' + (scope || '');
