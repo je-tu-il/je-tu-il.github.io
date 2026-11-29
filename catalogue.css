@@ -159,3 +159,42 @@ footer { border-top: 1px solid var(--ink); }
   .project-list { grid-template-columns: minmax(0, 1fr); }
   .project { min-height: 0; }
 }
+
+/* Thèmes globaux du portfolio (Atelier par défaut, Halloween, Noël, Nuit) */
+:root[data-theme="halloween"] {
+  --paper: #1a1412;
+  --sheet: #251c18;
+  --ink: #f6eadc;
+  --muted: #c9a88e;
+  --rule: #4e3629;
+  --ink-color: #e86a17;
+}
+:root[data-theme="noel"] {
+  --paper: #f3f7f4;
+  --sheet: #ffffff;
+  --ink: #16291e;
+  --muted: #4b6656;
+  --rule: #c8dcd0;
+  --ink-color: #b22222;
+}
+:root[data-theme="nuit"] {
+  --paper: #0f1216;
+  --sheet: #181d24;
+  --ink: #e8edf2;
+  --muted: #9aa7b8;
+  --rule: #2d3744;
+  --ink-color: #6ea8fe;
+}
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font: .78rem 'DM Mono', monospace;
+}
+.theme-switcher select {
+  font: inherit;
+  padding: .2rem .4rem;
+  border: 1px solid var(--rule, #ccc);
+  background: var(--sheet, #fff);
+  color: var(--ink, #111);
+}
