@@ -1,0 +1,1297 @@
+﻿<!DOCTYPE html>
+<html lang="fr" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f6f5ef">
+    <title>AURA — Votre bien-être, à votre rythme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        aura: {
+                            bg: '#f6f5ef',
+                            card: '#ffffff',
+                            cardHover: '#e8eee3',
+                            border: '#dce3d8',
+                            borderLight: '#adbca9',
+                            gold: '#315c46',
+                            goldLight: '#6c8965',
+                            emerald: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+<link rel="stylesheet" href="fonts/fonts.css">
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f6f5ef;
+            color: #f1f5f9;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+        .font-luxury { font-family: 'Cormorant Garamond', Georgia, serif; }
+        .tap-card {
+            background: #ffffff;
+            border: 1px solid #dce3d8;
+            transition: all 0.15s ease;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .tap-card:hover {
+            border-color: #adbca9;
+            background: #eef2e9;
+        }
+        .tap-card.selected {
+            border-color: #315c46 !important;
+            background: rgba(197, 168, 128, 0.12) !important;
+        }
+        .tap-card.selected .check-box {
+            background-color: #315c46 !important;
+            border-color: #315c46 !important;
+            color: #f6f5ef !important;
+        }
+        .wave-bar {
+            animation: soundWave 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes soundWave {
+            0% { height: 4px; }
+            100% { height: 18px; }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #f6f5ef; }
+        ::-webkit-scrollbar-thumb { background: #dce3d8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #315c46; }
+    </style>
+    <link rel="stylesheet" href="aura.css">
+</head>
+<body class="bg-[#f6f5ef] text-slate-100 flex flex-col justify-between">
+
+<header class="site-header"><a class="brand" href="#" aria-label="AURA, accueil"><span>✳</span> aura.<small>NUTRITION<br>& ÉQUILIBRE</small></a><nav aria-label="Navigation principale"><a href="#view-chat-hero">Mon accompagnement</a><a href="#view-quiz-section">Mon bilan</a><a href="#view-catalog-section">Les compléments ↗</a></nav><button id="btnVoiceToggle" onclick="toggleVoice()" aria-pressed="false" class="voice-toggle"><span id="voiceIcon">◌</span> <span id="voiceLabel">Lecture audio désactivée</span></button></header>    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-5 flex flex-col gap-8">
+
+<section class="welcome" aria-labelledby="welcome-title"><div><p class="eyebrow">UN PEU PLUS À L’ÉCOUTE DE VOUS</p><h1 id="welcome-title">Votre équilibre.<br><em>Votre rythme.</em></h1><p class="welcome-description">Sommeil, énergie, digestion… Prenez le temps de comprendre vos besoins et de construire une routine qui vous ressemble.</p><div class="welcome-actions"><a class="primary-link" href="#view-chat-hero">Trouver mon équilibre ↗</a><a class="secondary-link" href="#view-quiz-section">Je préfère le questionnaire →</a></div><p class="welcome-note">✧ Un échange simple. Des besoins mieux compris.</p></div><div class="botanical" aria-hidden="true"><div class="botanical-orbit"></div><svg viewBox="0 0 320 330" fill="none"><path d="M154 309C138 242 192 163 166 36M151 264C104 247 77 206 68 160M160 223C206 199 235 155 242 98M163 149C120 125 104 87 107 49" stroke="currentColor" stroke-width="2"/><path d="M167 100C128 67 141 29 163 14C187 40 192 72 167 100ZM158 177C112 171 88 139 93 108C133 113 160 137 158 177ZM151 248C104 244 65 209 64 177C110 177 144 205 151 248ZM176 202C177 153 212 122 243 117C244 159 217 192 176 202ZM164 283C176 239 208 217 243 219C236 257 208 281 164 283Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.5"/></svg><span class="botanical-caption">PRENDRE SOIN DE SOI, SIMPLEMENT.</span><span class="botanical-label">L’équilibre commence<br>par l’écoute.</span></div></section><div class="journey-label"><span>01 / VOTRE POINT DE DÉPART</span><span>Faisons connaissance</span></div>        <!-- ================================================================= -->
+        <!-- 1. MODE DISCUSSION EN VEDETTE : CONSULTATION CLINIQUE DR. VANCE -->
+        <!-- ================================================================= -->
+        <section id="view-chat-hero" class="flex flex-col rounded-2xl bg-[#ffffff] border border-[#dce3d8] overflow-hidden shadow-2xl">
+            
+            <!-- Chat Header -->
+            <div class="p-4 border-b border-[#dce3d8] flex items-center justify-between bg-[#eef2e9]/60">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#dce3d8] to-[#315c46]/30 border border-[#315c46]/50 flex items-center justify-center font-luxury text-lg font-bold text-white">
+                            V
+                        </div>
+                        <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-[#ffffff]"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-luxury text-xl font-bold text-white">Assistant AURA</h2>
+                            <span class="text-[10px] font-mono text-[#315c46] bg-[#f6f5ef] px-1.5 py-0.5 rounded border border-[#dce3d8]">Assistant IA</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 font-light">Un échange pour mieux comprendre vos besoins</p>
+                    </div>
+                </div>
+
+                <!-- Animated Sound Wave (when speaking) -->
+                <div id="voiceWave" class="hidden items-center gap-1 h-5 px-2.5 py-1 rounded bg-[#f6f5ef] border border-[#315c46]/40">
+                    <span class="wave-bar w-1 bg-[#315c46] rounded-full" style="animation-delay: 0s;"></span>
+                    <span class="wave-bar w-1 bg-[#315c46] rounded-full" style="animation-delay: 0.2s;"></span>
+                    <span class="wave-bar w-1 bg-[#315c46] rounded-full" style="animation-delay: 0.4s;"></span>
+                    <span class="wave-bar w-1 bg-[#315c46] rounded-full" style="animation-delay: 0.1s;"></span>
+                    <span class="text-[10px] font-mono text-[#315c46] ml-1">Assistant AURA parle...</span>
+                </div>
+            </div>
+
+<div id="chatMessages" class="chat-stream" role="log" aria-live="polite" aria-label="Conversation avec AURA"><div class="chat-welcome"><span class="eyebrow">BIENVENUE DANS VOTRE ESPACE</span><h3>Comment vous sentez-vous<br>en ce moment ?</h3><p>Je suis l’assistant AURA. Parlez-moi de ce que vous aimeriez améliorer, ou choisissez vos priorités ci-dessous.</p><div id="initQuestionBox"><div id="initOptionsList" class="priority-grid"><button type="button" aria-pressed="false" onclick="toggleBoxChoice(this, '')" class="tap-card priority-chip"><i class="check-box"></i><span>☾ Mieux dormir</span></button><button type="button" aria-pressed="false" onclick="toggleBoxChoice(this, '')" class="tap-card priority-chip"><i class="check-box"></i><span>↗ Retrouver de l’énergie</span></button><button type="button" aria-pressed="false" onclick="toggleBoxChoice(this, '')" class="tap-card priority-chip"><i class="check-box"></i><span>≈ Apaiser mon stress</span></button><button type="button" aria-pressed="false" onclick="toggleBoxChoice(this, '')" class="tap-card priority-chip"><i class="check-box"></i><span>❋ Faciliter ma digestion</span></button><button type="button" aria-pressed="false" onclick="toggleBoxChoice(this, '')" class="tap-card priority-chip"><i class="check-box"></i><span>↻ Mieux récupérer</span></button></div><button onclick="submitInitChoices(this)" class="priority-submit">Commençons par mes priorités →</button><p id="priorityHint" class="helper-text" role="status">Choisissez plusieurs priorités, ou écrivez directement.</p></div></div></div>            <!-- Suggested Dynamic Followups -->
+            <div id="dynamicFollowups" class="px-4 py-2 bg-[#f6f5ef]/70 border-t border-[#dce3d8] flex flex-wrap gap-1.5 empty:hidden text-left"></div>
+
+            <!-- Bannière de Dictée Vocale en Direct (Haute Visibilité & Contraste) -->
+            <div id="liveVoiceBanner" class="hidden mx-3 mb-2 p-3.5 rounded-xl bg-[#eef2e9] border-2 border-[#315c46] shadow-2xl flex items-center justify-between gap-3 text-left">
+                <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                    <span class="w-3 h-3 rounded-full bg-red-500 animate-ping shrink-0"></span>
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[10px] font-mono text-[#315c46] uppercase tracking-wider block font-bold">Enregistrement vocal</span>
+                        <p id="liveTranscriptText" class="text-sm font-semibold text-white leading-snug break-words">Je vous écoute… Terminez pour relire votre message.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="cancelVoiceRecording()" class="voice-cancel">Annuler</button>
+                <button type="button" onclick="stopAndSendVoice()" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#315c46] hover:bg-[#244936] text-black font-bold text-xs uppercase tracking-wider cursor-pointer shadow">
+                    Terminer la dictée
+                </button>
+            </div>
+
+            <!-- Input Bar (Text + Voice Speech Recognition) -->
+            <div class="p-3 border-t border-[#dce3d8] bg-[#ffffff]">
+                <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-2">
+                    
+                    <!-- Microphone Speech-to-Text Button -->
+                    <button type="button" id="btnMic" onclick="toggleSpeechRecognition()" aria-label="Dicter un message" aria-pressed="false" title="Dicter un message" class="w-10 h-10 rounded-xl bg-[#eef2e9] border border-[#dce3d8] text-slate-300 hover:text-white hover:border-[#315c46] active:scale-95 flex items-center justify-center transition-all cursor-pointer">
+                        <span id="micIcon" class="text-base">🎙️</span>
+                    </button>
+
+                    <!-- Text input -->
+                    <input aria-label="Votre message à AURA" type="text" id="chatInput" placeholder="Parlez-moi de votre quotidien…" 
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#f6f5ef] border border-[#dce3d8] text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-[#315c46] transition-colors">
+
+                    <!-- Send Button -->
+                    <button type="submit" id="btnChatSend" class="px-4 py-2.5 rounded-xl bg-[#315c46] hover:bg-[#244936] text-black font-bold text-xs uppercase tracking-wider active:scale-95 transition-all cursor-pointer">
+                        Envoyer
+                    </button>
+                </form>
+                <p class="composer-note">Le micro sert à dicter. Relisez avant d’envoyer. Cet assistant IA ne remplace pas un professionnel de santé.</p><div id="micStatus" class="hidden text-[10px] font-mono text-emerald-400 mt-1.5 text-left">
+                    ● Enregistrement vocal actif... Parlez à l’assistant AURA
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. MODE QUIZ & DIAGNOSTIC ÉCRIT (PLACÉ EN BAS AVEC MULTI-SÉLECTION) -->
+        <!-- ================================================================= -->
+        <section id="view-quiz-section" class="flex flex-col rounded-2xl bg-[#ffffff] border border-[#dce3d8] p-5 shadow-xl text-left">
+            
+            <div class="flex items-center justify-between border-b border-[#dce3d8] pb-3 mb-4">
+                <div>
+                    <span class="text-[10px] font-mono text-[#315c46] uppercase tracking-wider block mb-0.5">02 / MIEUX VOUS CONNAÎTRE</span>
+                    <h2 class="font-luxury text-2xl text-white font-normal">Votre bilan, pas à pas</h2>
+                </div>
+                <span id="quizStepCounter" class="text-[11px] font-mono text-slate-400 px-2 py-0.5 rounded bg-[#f6f5ef] border border-[#dce3d8]">
+                    Question 1 / 8
+                </span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-1.5 bg-[#f6f5ef] rounded-full overflow-hidden mb-5">
+                <div id="quizProgressBar" class="h-full bg-gradient-to-r from-[#315c46] to-[#6c8965] transition-all duration-300" style="width: 12.5%;"></div>
+            </div>
+
+            <!-- Question Box -->
+            <div id="quizCard" class="flex flex-col">
+                <div class="flex items-baseline justify-between mb-1">
+                    <h3 id="quizTitle" class="font-luxury text-2xl text-white font-normal">
+                        Vos priorités de santé
+                    </h3>
+                    <span class="text-[11px] font-mono text-emerald-400 font-medium">✓ Choix multiples autorisés</span>
+                </div>
+                <p id="quizSubtitle" class="text-xs text-slate-400 mb-4 font-light">
+                    Sélectionnez une ou plusieurs options qui correspondent à votre état actuel.
+                </p>
+
+                <!-- Container des Options Multi-Sélection -->
+                <div id="quizOptionsContainer" class="flex flex-col gap-2 mb-5"></div>
+
+                <!-- Footer Navigation Quiz -->
+                <div class="flex items-center justify-between pt-2 border-t border-[#dce3d8]">
+                    <button id="btnQuizPrev" onclick="prevQuizStep()" class="text-xs text-slate-400 hover:text-white py-1.5 px-3 rounded bg-[#f6f5ef] border border-[#dce3d8] disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer">
+                        ← Précédent
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <span id="selectedCountBadge" class="text-[11px] font-mono text-[#315c46]">0 sélectionné</span>
+                        <button id="btnQuizNext" onclick="nextQuizStep()" class="text-xs font-bold uppercase tracking-wider py-2 px-4 rounded-xl bg-[#315c46] hover:bg-[#244936] text-black active:scale-95 transition-all cursor-pointer">
+                            Valider & Suivant →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes & Antécédents Personnels (Étape finale du quiz) -->
+            <div id="quizNotesCard" class="hidden flex flex-col">
+                <h3 class="font-luxury text-2xl text-white font-normal mb-1">Précisions Libres & Antécédents</h3>
+                <p class="text-xs text-slate-400 mb-4 font-light">
+                    Ajoutez vos particularités (consommation de café, horaires décalés, intolérances, sport intensif) pour que l'IA ajuste les dosages.
+                </p>
+
+                <!-- Chips d'ajouts rapides -->
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                    <button type="button" onclick="appendNote('3 cafés par jour')" class="text-[11px] px-2 py-1 rounded bg-[#f6f5ef] border border-[#dce3d8] text-slate-300 hover:border-[#315c46]">
+                        + 3 cafés par jour
+                    </button>
+                    <button type="button" onclick="appendNote('Crampes nocturnes aux mollets')" class="text-[11px] px-2 py-1 rounded bg-[#f6f5ef] border border-[#dce3d8] text-slate-300 hover:border-[#315c46]">
+                        + Crampes la nuit
+                    </button>
+                    <button type="button" onclick="appendNote('Sensibilité au gluten / lactose')" class="text-[11px] px-2 py-1 rounded bg-[#f6f5ef] border border-[#dce3d8] text-slate-300 hover:border-[#315c46]">
+                        + Intolérance digestive
+                    </button>
+                    <button type="button" onclick="appendNote('Entraînement sportif en soirée')" class="text-[11px] px-2 py-1 rounded bg-[#f6f5ef] border border-[#dce3d8] text-slate-300 hover:border-[#315c46]">
+                        + Sport le soir
+                    </button>
+                </div>
+
+                <textarea id="quizFreeNotes" rows="3" placeholder="Ex: Je bois du café à jeun, digestion lourde après dîner, réveil à 4h..." class="w-full p-3 rounded-xl bg-[#f6f5ef] border border-[#dce3d8] text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-[#315c46] mb-4"></textarea>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button onclick="generatePrescriptionProtocol(this)" class="py-3 px-4 rounded-xl bg-[#315c46] hover:bg-[#244936] text-black font-bold text-xs uppercase tracking-wider text-center active:scale-95 transition-all cursor-pointer">
+                        Découvrir mes recommandations
+                    </button>
+                    <button onclick="syncQuizToChat()" class="py-3 px-4 rounded-xl bg-[#eef2e9] hover:bg-[#e2ebde] border border-[#315c46]/50 text-[#315c46] font-semibold text-xs text-center active:scale-95 transition-all cursor-pointer">
+                        Transmettre à la Consultation Assistant AURA ↑
+                    </button>
+                </div>
+            </div>
+
+            <!-- Résultat Complet de Prescription (Généré par analyse) -->
+            <div id="quizPrescriptionResult" class="hidden flex flex-col mt-6 pt-5 border-t border-[#dce3d8]">
+                <div class="flex items-start justify-between mb-3">
+                    <div>
+                        <span class="text-[10px] font-mono text-[#315c46] uppercase tracking-wider block mb-0.5">Prescription Formulée</span>
+                        <h3 id="rxTitle" class="font-luxury text-2xl text-white font-normal leading-tight">Protocole Clinique Sur-Mesure</h3>
+                        <span id="rxArchetype" class="inline-block mt-1 text-[11px] font-mono text-slate-300 bg-[#f6f5ef] border border-[#dce3d8] px-2 py-0.5 rounded"></span>
+                    </div>
+                    <div class="text-right">
+                        <span id="rxPackPrice" class="text-2xl font-bold text-white block">-- €</span>
+                        <span class="text-[10px] text-emerald-400 font-mono">Pack Synergie -18%</span>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-[#f6f5ef] border border-[#dce3d8] mb-3">
+                    <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block mb-1">Diagnostic Physiologique</span>
+                    <p id="rxDiagnosis" class="text-xs text-slate-300 leading-relaxed font-light"></p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-[#f6f5ef] border border-[#315c46]/30 mb-4">
+                    <span class="text-[10px] font-mono text-[#315c46] uppercase tracking-wider block mb-1">Prise en compte de vos critères</span>
+                    <p id="rxPrecision" class="text-xs text-slate-200 leading-relaxed font-light"></p>
+                </div>
+
+                <!-- Liste des actifs prescrits -->
+                <div id="rxActivesList" class="flex flex-col gap-2 mb-4"></div>
+
+                <div class="p-3 rounded-xl bg-[#f6f5ef] border border-[#dce3d8] mb-4">
+                    <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block mb-1">Conseil d'Assimilation & Routine</span>
+                    <p id="rxRoutine" class="text-xs text-slate-300 font-light"></p>
+                </div>
+
+                <button onclick="orderPrescription()" class="w-full py-3.5 rounded-xl bg-[#315c46] hover:bg-[#244936] text-black font-bold text-xs uppercase tracking-wider text-center active:scale-98 transition-all cursor-pointer">
+                    Réserver mon pack complet 30 jours
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. ARBRE THÉRAPEUTIQUE & CATALOGUE EXHAUSTIF DES COMPLÉMENTS -->
+        <!-- ================================================================= -->
+        <section id="view-catalog-section" class="flex flex-col rounded-2xl bg-[#ffffff] border border-[#dce3d8] p-5 shadow-xl text-left">
+            
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#dce3d8] pb-3 mb-4 gap-2">
+                <div>
+                    <span class="text-[10px] font-mono text-[#315c46] uppercase tracking-wider block mb-0.5">03 / COMPRENDRE AVANT DE CHOISIR</span>
+                    <h2 class="font-luxury text-2xl text-white font-normal">Explorez les compléments</h2>
+                </div>
+                <div class="relative">
+                    <input aria-label="Rechercher dans le catalogue" type="text" id="catalogSearchInput" oninput="filterCatalog()" placeholder="Rechercher un actif, besoin..." 
+                        class="px-3 py-1.5 text-xs rounded-lg bg-[#f6f5ef] border border-[#dce3d8] text-white placeholder:text-slate-500 focus:outline-none focus:border-[#315c46] w-full sm:w-52">
+                </div>
+            </div>
+
+            <!-- Categories Tree Navigation Chips -->
+            <div class="mb-4">
+                <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block mb-2">À chaque besoin, son exploration</span>
+                <div id="categoryChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL FICHE PRODUIT DÉTAILLÉE -->
+    <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#ffffff] border border-[#dce3d8] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 text-left relative shadow-2xl">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg w-8 h-8 rounded-full bg-[#f6f5ef] border border-[#dce3d8] flex items-center justify-center cursor-pointer">
+                ✕
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER SOBRE -->
+    <footer class="w-full border-t border-[#dce3d8] py-6 px-4 text-center text-xs text-slate-500 bg-[#f6f5ef] mt-8">
+        <div class="max-w-2xl mx-auto flex flex-col items-center gap-2">
+            <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#315c46]"></span>
+                <span class="font-luxury font-bold text-slate-300 tracking-wider">AURA NUTRACEUTICS</span>
+                <span class="text-slate-600">|</span>
+                <span>Laboratoire de Précision Cellulaire</span>
+            </div>
+            <p class="text-[11px] text-slate-500 max-w-md">
+                Actifs brevetés Albion®, KSM-66®, Epax®, Kaneka™, Peptan®, Quali-C®, ExceptionHYAL®. Les compléments alimentaires s'inscrivent dans le cadre d'un mode de vie sain.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. DATA QUESTIONNAIRE (MULTI-SELECT PAR DÉFAUT)
+        const QUESTIONS = [
+            {
+                id: 'goal',
+                title: 'Vos priorités majeures',
+                sub: 'Quels axes souhaitez-vous réguler ? (Plusieurs choix possibles)',
+                options: [
+                    { id: 'sleep', label: '🌙 Sommeil profond & Réparateur' },
+                    { id: 'energy', label: '⚡ Énergie & Clarté cognitive stable' },
+                    { id: 'stress', label: '⚖️ Sérénité & Résilience au stress' },
+                    { id: 'gut', label: '🌱 Confort digestif & Microbiote' },
+                    { id: 'sport', label: '🏃 Performance musculaire & Récupération' },
+                    { id: 'longevity', label: '🛡️ Immunité, Os & Longévité cellulaire' },
+                    { id: 'beauty', label: '✨ Beauté Peau, Cheveux & Élastine' },
+                    { id: 'detox', label: '🧪 Détox hépatique & Équilibre métabolique' }
+                ]
+            },
+            {
+                id: 'profile',
+                title: 'Votre profil biologique',
+                sub: 'Pour calibrer les besoins métaboliques.',
+                options: [
+                    { id: 'm_20_35', label: 'Homme (18–35 ans)' },
+                    { id: 'f_20_35', label: 'Femme (18–35 ans)' },
+                    { id: 'm_36_50', label: 'Homme (36–50 ans)' },
+                    { id: 'f_36_50', label: 'Femme (36–50 ans)' },
+                    { id: 'senior', label: '50 ans et plus' }
+                ]
+            },
+            {
+                id: 'sleep_quality',
+                title: 'Votre qualité de sommeil',
+                sub: 'Quels troubles observez-vous ? (Sélection multiple)',
+                options: [
+                    { id: 'wake_4am', label: 'Réveils en pleine nuit (vers 3h–5h)' },
+                    { id: 'fall_asleep', label: 'Difficulté à trouver le sommeil (> 30 min)' },
+                    { id: 'light_sleep', label: 'Sommeil agité ou haché' },
+                    { id: 'night_sweats', label: 'Sensation de chaleur ou sudation nocturne' },
+                    { id: 'good_sleep', label: 'Sommeil globalement réparateur' }
+                ]
+            },
+            {
+                id: 'energy_dip',
+                title: 'Vos baisses d\'énergie',
+                sub: 'À quels moments ressentez-vous une baisse de vitalité ?',
+                options: [
+                    { id: 'afternoon_crash', label: 'Coup de barre violent vers 14h–16h' },
+                    { id: 'morning_fog', label: 'Réveil difficile & brouillard matinal persistant' },
+                    { id: 'chronic_fatigue', label: 'Fatigue permanente dès le milieu de semaine' },
+                    { id: 'steady_energy', label: 'Énergie stable tout au long de la journée' }
+                ]
+            },
+            {
+                id: 'stress_symptoms',
+                title: 'Vos manifestations de stress',
+                sub: 'Comment votre corps réagit-il à la tension ? (Multi-choix)',
+                options: [
+                    { id: 'mental_rumination', label: 'Pensées incessantes et cerveau en ébullition le soir' },
+                    { id: 'jaw_tension', label: 'Tensions musculaires (nuque, épaules, mâchoire serrée)' },
+                    { id: 'palpitations', label: 'Oppression thoracique ou palpitations passagères' },
+                    { id: 'irritability', label: 'Irritabilité ou baisse de patience' },
+                    { id: 'calm', label: 'Bonne résistance au stress' }
+                ]
+            },
+            {
+                id: 'digestive_health',
+                title: 'Votre confort digestif',
+                sub: 'Avez-vous des sensibilités digestives ? (Multi-choix)',
+                options: [
+                    { id: 'bloating', label: 'Ballonnements & ventre gonflé après les repas' },
+                    { id: 'slow_transit', label: 'Transit ralenti ou paresseux' },
+                    { id: 'acid_reflux', label: 'Sensibilité gastrique ou remontées acides' },
+                    { id: 'food_intolerance', label: 'Sensibilité au gluten ou produits laitiers' },
+                    { id: 'good_gut', label: 'Digestion facile et sans gêne' }
+                ]
+            },
+            {
+                id: 'physical_activity',
+                title: 'Votre activité physique & rythme',
+                sub: 'Quel est votre niveau de sollicitation musculaire ?',
+                options: [
+                    { id: 'intense_training', label: 'Intensive (4 séances ou plus / semaine)' },
+                    { id: 'regular_fitness', label: 'Régulière (2 à 3 séances de sport)' },
+                    { id: 'cramps_effort', label: 'Sujet aux crampes musculaires ou courbatures tenaces' },
+                    { id: 'sedentary', label: 'Travail assis / majoritairement sur écran' }
+                ]
+            },
+            {
+                id: 'lifestyle_habits',
+                title: 'Vos habitudes & consommations',
+                sub: 'Cochez tout ce qui s\'applique à votre quotidien :',
+                options: [
+                    { id: 'heavy_coffee', label: 'Consommation régulière de café (2 tasses ou plus)' },
+                    { id: 'coffee_fasting', label: 'Café bu à jeun le matin' },
+                    { id: 'screen_night', label: 'Exposition aux écrans tard le soir' },
+                    { id: 'vegetarian', label: 'Alimentation végétarienne ou végane' },
+                    { id: 'travel_shifts', label: 'Horaires décalés ou déplacements fréquents' }
+                ]
+            }
+        ];
+
+        // State global
+        let quizStep = 0;
+        let quizAnswers = {}; // { question_id: [option_ids] }
+        let chatHistory = [];
+        let catalogData = { categories_tree: [], products: [] };
+        let activeCategoryFilter = null;
+        let voiceEnabled = false;
+        let isSpeaking = false;
+        let recognition = null;
+        let isRecognizing = false;
+
+        // =================================================================
+        // AUDIO & SYNTHÈSE VOCALE HUMAINE (WEB SPEECH API)
+        // =================================================================
+        function getBestFrenchVoice() {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices();
+            // Priorité aux voix Neural / Naturelles françaises
+            const frVoices = voices.filter(v => v.lang.startsWith('fr'));
+            if (!frVoices.length) return null;
+
+            // Préférence pour les voix naturelles
+            const preferred = frVoices.find(v => 
+                v.name.includes('Natural') || 
+                v.name.includes('Google') || 
+                v.name.includes('Henri') || 
+                v.name.includes('Denise') || 
+                v.name.includes('Thomas') ||
+                v.name.includes('Audrey')
+            );
+            return preferred || frVoices[0];
+        }
+
+        function speakText(text, explicit = false) {
+            if ((!voiceEnabled && !explicit) || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel(); // Annuler lecture en cours
+
+            // Nettoyage rapide du texte pour la voix (enlever puces markdown, json, balises)
+            const cleanText = text
+                .replace(/\[PRODUIT:[^\]]+\]/g, '')
+                .replace(/[*_#`]/g, '')
+                .replace(/https?:\/\/\S+/g, '')
+                .trim();
+
+            if (!cleanText) return;
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            const voice = getBestFrenchVoice();
+            if (voice) utterance.voice = voice;
+            utterance.lang = 'fr-FR';
+            utterance.rate = 1.02; // Débit naturel
+            utterance.pitch = 0.98; // Tonalité clinique rassurante
+
+            const wave = document.getElementById('voiceWave');
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                if (wave) wave.classList.remove('hidden'), wave.classList.add('flex');
+            };
+            utterance.onend = utterance.onerror = () => {
+                isSpeaking = false;
+                if (wave) wave.classList.remove('flex'), wave.classList.add('hidden');
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleVoice() {
+            voiceEnabled = !voiceEnabled;
+            if (!voiceEnabled && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.getElementById('voiceIcon').textContent = voiceEnabled ? '◉' : '◌'; document.getElementById('btnVoiceToggle').setAttribute('aria-pressed', String(voiceEnabled));
+            document.getElementById('voiceLabel').textContent = voiceEnabled ? 'Lecture audio activée' : 'Lecture audio désactivée';
+        }
+
+        // =================================================================
+        // ENREGISTREUR VOCAL UNIVERSEL SMARTPHONE AVEC BANNIÈRE HAUTE VISIBILITÉ
+        // =================================================================
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let mediaStream = null;
+        let isRecordingAudio = false;
+        let accumulatedTranscript = '';
+
+        function toggleBoxChoice(el, label) {
+            try { if (navigator.vibrate) navigator.vibrate(8); } catch(e) {}
+            el.classList.toggle('selected'); el.setAttribute('aria-pressed', String(el.classList.contains('selected')));
+            const chk = el.querySelector('.check-box');
+            if (el.classList.contains('selected')) {
+                chk.textContent = '✓';
+            } else {
+                chk.textContent = '';
+            }
+        }
+
+        function submitInitChoices(btn) {
+            const list = document.getElementById('initOptionsList');
+            const selected = Array.from(list.querySelectorAll('.tap-card.selected')).map(el => el.querySelector('span').textContent.trim());
+            if (!selected.length) {
+                document.getElementById('priorityHint').textContent = 'Choisissez une priorité ou écrivez votre message ci-dessous.';
+                return;
+            }
+            btn.disabled = true;
+            document.getElementById('initQuestionBox').classList.add('opacity-70', 'pointer-events-none');
+            const msg = `Mes priorités de santé : ${selected.join(', ')}`;
+            appendUserMessage(msg);
+            sendToDrVance(msg);
+        }
+
+        function toggleDynamicBox(el) {
+            try { if (navigator.vibrate) navigator.vibrate(8); } catch(e) {}
+            el.classList.toggle('selected'); el.setAttribute('aria-pressed', String(el.classList.contains('selected')));
+            const chk = el.querySelector('.check-box');
+            if (el.classList.contains('selected')) {
+                chk.textContent = '✓';
+            } else {
+                chk.textContent = '';
+            }
+        }
+
+        function submitDynamicQuestion(qId, title) {
+            const box = document.getElementById(qId);
+            if (!box) return;
+            const selected = Array.from(box.querySelectorAll('.tap-card.selected')).map(el => el.getAttribute('data-label'));
+            if (!selected.length) {
+                alert("Veuillez cocher au moins une case pour répondre !");
+                return;
+            }
+            box.classList.add('opacity-70', 'pointer-events-none');
+            const msg = `Pour ${title || 'mes symptômes'} : ${selected.join(', ')}`;
+            appendUserMessage(msg);
+            sendToDrVance(msg);
+        }
+
+        async function toggleSpeechRecognition() {
+            if (isRecordingAudio) {
+                stopAndSendVoice();
+                return;
+            }
+            await startVoiceRecording();
+        }
+
+        async function startVoiceRecording() {
+            if (voiceBusy) return;
+            if (window.isSecureContext === false) { voiceStatus('Sur téléphone, ouvrez le lien HTTPS fourni par le lanceur Accès distant zrok. Le micro est bloqué sur une adresse IP en HTTP.'); return; }
+            if (document.getElementById('chatInput').value.trim()) { voiceStatus('Envoyez votre brouillon ou effacez-le avant de dicter.'); return; }
+            voiceBusy = true;
+            voiceStatus('Autorisez l’accès au microphone dans votre navigateur…');
+            window.speechSynthesis?.cancel();
+            const btnMic = document.getElementById('btnMic');
+            const micIcon = document.getElementById('micIcon');
+            const banner = document.getElementById('liveVoiceBanner');
+            const bannerText = document.getElementById('liveTranscriptText');
+
+            // 1. Déclenchement de la permission micro via getUserMedia
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    voiceStatus("Le micro n’est pas disponible ici. Utilisez HTTPS ou écrivez votre message."); voiceBusy = false;
+                    return;
+                }
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+                });
+            } catch (err) {
+                console.error("Accès microphone refusé :", err);
+                voiceStatus("Accès au micro indisponible. Autorisez-le dans votre navigateur, ou écrivez votre message."); voiceBusy = false;
+                return;
+            }
+
+            voiceBusy = false;
+            document.getElementById('chatInput').value = '';
+            btnMic.setAttribute('aria-pressed', 'true');
+            btnMic.setAttribute('aria-label', 'Terminer la dictée');
+            isRecordingAudio = true;
+            accumulatedTranscript = '';
+            audioChunks = [];
+
+            // UI état actif
+            micIcon.textContent = '⏹️';
+            btnMic.classList.add('bg-red-500/20', 'border-red-500', 'animate-pulse');
+            banner.classList.remove('hidden');
+            bannerText.textContent = "Je vous écoute… Terminez pour relire votre message.";
+
+            // 2. Initialisation de MediaRecorder pour sauvegarde audio
+            try {
+                let options = undefined;
+                if (typeof MediaRecorder !== 'undefined') {
+                    if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) options = { mimeType: 'audio/webm;codecs=opus' };
+                    else if (MediaRecorder.isTypeSupported('audio/mp4')) options = { mimeType: 'audio/mp4' };
+                    else if (MediaRecorder.isTypeSupported('audio/webm')) options = { mimeType: 'audio/webm' };
+                }
+
+                mediaRecorder = new MediaRecorder(mediaStream, options);
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) audioChunks.push(e.data);
+                };
+                mediaRecorder.start(250);
+            } catch (e) {
+                mediaRecorder = null;
+                console.error("MediaRecorder erreur :", e);
+            }
+
+            // 3. Reconnaissance vocale continue Web Speech API (avec auto-restart pour éviter les coupures !)
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognition && !mediaRecorder) {
+                try {
+                    recognition = new SpeechRecognition();
+                    recognition.lang = 'fr-FR';
+                    recognition.continuous = true;
+                    recognition.interimResults = true;
+
+                    recognition.onresult = (e) => {
+                        let interim = '';
+                        for (let i = e.resultIndex; i < e.results.length; ++i) {
+                            if (e.results[i].isFinal) {
+                                accumulatedTranscript += ' ' + e.results[i][0].transcript;
+                            } else {
+                                interim += e.results[i][0].transcript;
+                            }
+                        }
+                        const currentText = (accumulatedTranscript + ' ' + interim).trim();
+                        if (currentText) {
+                            bannerText.textContent = `"${currentText}"`;
+                            document.getElementById('chatInput').value = currentText;
+                        }
+                    };
+
+                    recognition.onend = () => {
+                        // Auto-restart tant que l'utilisateur n'a pas appuyé sur stop !
+                        if (isRecordingAudio) {
+                            try { recognition.start(); } catch(err) {}
+                        }
+                    };
+
+                    recognition.onerror = () => { if (isRecordingAudio) stopAndSendVoice(); };
+
+                    recognition.start();
+                } catch(e) {}
+            }
+            if (!mediaRecorder && !recognition) {
+                voiceStatus('La dictée n’est pas prise en charge par ce navigateur. Essayez Safari ou Chrome.');
+                cancelVoiceRecording(); voiceStatus('La dictée n’est pas prise en charge par ce navigateur. Essayez Safari ou Chrome.'); return;
+            }
+            voiceTimer = setTimeout(() => { if (isRecordingAudio) stopAndSendVoice(); }, 60000);
+            voiceStatus('Enregistrement en cours · 60 secondes maximum. Appuyez sur Terminer pour transcrire.');
+        }
+
+        let voiceTimer = null;
+        function cancelVoiceRecording() {
+            if (voiceBusy) return;
+            clearTimeout(voiceTimer);
+            isRecordingAudio = false;
+            if (recognition) { recognition.onend = null; recognition.abort(); recognition = null; }
+            if (mediaRecorder?.state === 'recording') mediaRecorder.stop();
+            mediaStream?.getTracks().forEach(track => track.stop()); mediaStream = null;
+            mediaRecorder = null; audioChunks = [];
+            document.getElementById('chatInput').value = '';
+            document.getElementById('liveVoiceBanner').classList.add('hidden');
+            const btn = document.getElementById('btnMic');
+            btn.classList.remove('bg-red-500/20','border-red-500','animate-pulse');
+            btn.setAttribute('aria-pressed','false'); btn.setAttribute('aria-label','Dicter un message');
+            document.getElementById('micIcon').textContent = '🎙️';
+            voiceStatus('Dictée annulée.');
+        }
+        window.addEventListener('pagehide', () => { if (isRecordingAudio) cancelVoiceRecording(); });
+        let voiceBusy = false;
+        function voiceStatus(message) {
+            const status = document.getElementById('micStatus');
+            status.classList.remove('hidden');
+            status.setAttribute('role', 'status');
+            status.textContent = message;
+        }
+        async function stopAndSendVoice() {
+            if (!isRecordingAudio || voiceBusy) return;
+            clearTimeout(voiceTimer);
+            voiceBusy = true;
+            isRecordingAudio = false;
+            const btn = document.getElementById('btnMic');
+            btn.disabled = true;
+            try {
+                if (recognition) { recognition.onend = null; try { recognition.stop(); } catch (_) {} }
+                const recorder = mediaRecorder;
+                if (recorder && recorder.state === 'recording') {
+                    await new Promise(resolve => { recorder.addEventListener('stop', resolve, {once:true}); recorder.stop(); });
+                }
+                mediaStream?.getTracks().forEach(track => track.stop()); mediaStream = null;
+                const input = document.getElementById('chatInput');
+                if (!input.value.trim() && audioChunks.length) {
+                    voiceStatus('Transcription en cours…');
+                    const blob = new Blob(audioChunks, {type: recorder?.mimeType || 'audio/webm'});
+                    const encoded = await new Promise((resolve, reject) => {
+                        const reader = new FileReader(); reader.onload = () => resolve(reader.result.split(',')[1]);
+                        reader.onerror = reject; reader.readAsDataURL(blob);
+                    });
+                    const response = await fetch('/api/transcribe', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({audio:encoded,mime_type:blob.type}), signal:AbortSignal.timeout(45000)});
+                    if (!response.ok) throw new Error('transcription');
+                    const data = await response.json(); input.value = (data.text || '').trim();
+                }
+                voiceStatus(input.value.trim() ? 'Votre dictée est prête. Relisez-la, puis cliquez sur Envoyer.' : 'Aucune parole détectée. Réessayez ou écrivez votre message.');
+                input.focus();
+            } catch (error) { voiceStatus('La dictée n’a pas abouti. Vous pouvez écrire votre message ou réessayer.'); }
+            finally {
+                mediaStream?.getTracks().forEach(track => track.stop()); mediaStream = null;
+                mediaRecorder = null; recognition = null; voiceBusy = false; btn.disabled = false;
+                btn.setAttribute('aria-pressed', 'false');
+                btn.setAttribute('aria-label', 'Dicter un message');
+                document.getElementById('micIcon').textContent = '🎙️';
+                btn.classList.remove('bg-red-500/20','border-red-500','animate-pulse');
+                document.getElementById('liveVoiceBanner').classList.add('hidden');
+            }
+        }
+
+        // =================================================================
+        // 2. GESTION DU CHAT & CONSULTATION DR. VANCE
+        // =================================================================
+        async function handleChatSubmit(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('chatInput');
+            if (isRecordingAudio || voiceBusy || document.getElementById('btnChatSend').disabled) return;
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            input.value = '';
+            appendUserMessage(msg);
+            await sendToDrVance(msg);
+        }
+
+        function appendUserMessage(msg) {
+            chatHistory.push({ role: 'user', content: msg });
+            const box = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'flex flex-col items-end gap-1 self-end max-w-[85%]';
+            div.innerHTML = `
+                <span class="text-[10px] font-mono text-slate-400">Vous</span>
+                <div class="p-3 rounded-2xl rounded-tr-none bg-[#315c46] text-black font-medium text-xs leading-relaxed shadow-md">
+                    ${escapeHtml(msg)}
+                </div>
+            `;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function sendToDrVance(msg) {
+            const box = document.getElementById('chatMessages');
+            const btn = document.getElementById('btnChatSend');
+            btn.disabled = true;
+
+            const typing = document.createElement('div');
+            typing.id = 'typingIndicator';
+            typing.className = 'flex items-center gap-2 text-xs text-slate-400 italic py-2';
+            typing.innerHTML = `<span class="w-3 h-3 rounded-full border-2 border-[#315c46] border-t-transparent animate-spin"></span> Assistant AURA analyse vos besoins...`;
+            box.appendChild(typing);
+            box.scrollTop = box.scrollHeight;
+
+            const freeNotes = document.getElementById('quizFreeNotes')?.value || '';
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: msg,
+                        history: chatHistory,
+                        answers: quizAnswers,
+                        notes: freeNotes
+                    })
+                });
+                const data = await res.json();
+                typing.remove();
+                appendDoctorMessage(data.reply, data.recommended_products, data.suggested_followups, data.question);
+            } catch (err) {
+                console.error(err);
+                typing.remove();
+                appendDoctorMessage(
+                    "La connexion à l’assistant est momentanément indisponible. Réessayez dans un instant ; vous pouvez aussi poursuivre avec le questionnaire.",
+                    [],
+                    [],
+                    null
+                );
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function appendDoctorMessage(reply, prods = [], followups = [], question = null) {
+            chatHistory.push({ role: 'assistant', content: reply });
+            const box = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'flex flex-col items-start gap-1 max-w-[94%]';
+
+            // HTML de la question interactive avec cases à cocher si présente
+            let questionHtml = '';
+            if (question && question.options && question.options.length > 0) {
+                const qId = 'q_' + Math.random().toString(36).substr(2, 9);
+                questionHtml = `
+                    <div id="${qId}" class="mt-3 p-3.5 rounded-xl bg-[#f6f5ef] border border-[#315c46]/50 w-full text-left">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="text-[10px] font-mono text-[#315c46] uppercase tracking-wider font-bold">Question de l’assistant AURA :</span>
+                            <span class="text-[9px] font-mono text-emerald-400 bg-[#ffffff] px-1.5 py-0.5 rounded border border-[#dce3d8]">Choix multiples</span>
+                        </div>
+                        <h4 class="text-xs font-bold text-white mb-0.5">${escapeHtml(question.title || 'Précisions nécessaires')}</h4>
+                        <p class="text-[11px] text-slate-400 font-light mb-2.5">${escapeHtml(question.subtitle || 'Cochez une ou plusieurs cases :')}</p>
+                        
+                        <div class="flex flex-col gap-1.5 mb-3 options-container">
+                            ${question.options.map(opt => `
+                                <div onclick="toggleDynamicBox(this)" data-label="${escapeHtml(opt.label)}" class="tap-card p-2.5 rounded-lg flex items-center gap-2.5 cursor-pointer">
+                                    <div class="check-box w-4 h-4 rounded border border-[#adbca9] bg-[#f6f5ef] flex items-center justify-center text-[10px] font-bold text-[#f6f5ef]"></div>
+                                    <span class="text-xs text-white">${escapeHtml(opt.label)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <button onclick="submitDynamicQuestion('${qId}', '${escapeHtml(question.title || '')}')" class="w-full py-2.5 rounded-lg bg-[#315c46] hover:bg-[#244936] text-black font-bold text-xs uppercase tracking-wider cursor-pointer transition-all">
+                            Valider mes réponses →
+                        </button>
+                    </div>
+                `;
+            }
+
+            // HTML des cartes produits intégrées
+            let prodsHtml = '';
+            if (prods && prods.length > 0) {
+                prodsHtml = `
+                    <div class="mt-2.5 flex flex-col gap-2 w-full">
+                        <span class="text-[10px] font-mono text-[#315c46] uppercase tracking-wider block">Actifs recommandés pour vous :</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${prods.map(p => `
+                                <div class="p-2.5 rounded-xl bg-[#f6f5ef] border border-[#dce3d8] flex flex-col justify-between hover:border-[#315c46] transition-colors">
+                                    <div>
+                                        <div class="flex items-start justify-between gap-1 mb-1">
+                                            <span class="text-[11px] font-bold text-white line-clamp-1">${escapeHtml(p.name)}</span>
+                                            <span class="text-[10px] font-mono text-[#315c46] whitespace-nowrap">${p.price_eur} €</span>
+                                        </div>
+                                        <p class="text-[10px] text-slate-400 font-light line-clamp-2">${escapeHtml(p.utilities?.[0] || '')}</p>
+                                    </div>
+                                    <div class="mt-2 flex items-center justify-between pt-1 border-t border-[#dce3d8]">
+                                        <span class="text-[9px] font-mono text-slate-500">${escapeHtml(p.timing || '')}</span>
+                                        <button onclick="openProductModal('${p.id}')" class="text-[10px] font-mono text-[#315c46] hover:underline cursor-pointer">
+                                            Fiche →
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            div.innerHTML = `
+                <div class="flex items-center gap-2 mb-0.5">
+                    <span class="text-[11px] font-bold text-white font-luxury">Assistant AURA</span>
+                    <span class="text-[9px] font-mono text-emerald-400">Assistant nutrition</span>
+                </div>
+                <div class="p-3.5 rounded-2xl rounded-tl-none bg-[#f3f5ee] border border-[#dce3d8] text-xs text-slate-200 leading-relaxed shadow-sm w-full">
+                    ${escapeHtml(reply)}
+                    ${questionHtml}
+                    ${prodsHtml}
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                    <button onclick="speakText(this.getAttribute('data-text'), true)" data-text="${escapeHtml(reply)}" class="text-[10px] font-mono text-[#315c46] hover:underline flex items-center gap-1 cursor-pointer">
+                        <span>🔊 Écouter Assistant AURA</span>
+                    </button>
+                </div>
+            `;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+
+            renderDynamicFollowups(followups);
+            speakText(reply);
+        }
+
+        function renderDynamicFollowups(followups) {
+            const container = document.getElementById('dynamicFollowups');
+            container.innerHTML = '';
+            if (!followups || !followups.length) return;
+
+            followups.forEach(f => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'text-[11px] px-2.5 py-1 rounded bg-[#eef2e9] border border-[#dce3d8] text-slate-300 hover:border-[#315c46] hover:text-white transition-all active:scale-95';
+                btn.textContent = f;
+                btn.onclick = () => {
+                    document.getElementById('chatInput').value = f;
+                    handleChatSubmit();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function startDiscussion(theme) {
+            let prompt = "Bonjour Assistant AURA, j'aimerais qu'on aborde mes besoins.";
+            if (theme === 'coup_de_barre') prompt = "J'ai un coup de fatigue violent après 14h tous les jours et je consomme du café. Que me conseillez-vous ?";
+            if (theme === 'sommeil_reveils') prompt = "Je me réveille en sursaut chaque nuit vers 3h-4h du matin et je n'arrive plus à me rendormir.";
+            if (theme === 'stress_charge') prompt = "Je suis sous stress professionnel intense avec une forte charge mentale et des tensions physiques.";
+            if (theme === 'ballonnements') prompt = "J'ai le ventre gonflé et des ballonnements douloureux dès la fin des repas.";
+            if (theme === 'sport_crampes') prompt = "Je fais du sport régulièrement mais j'ai des crampes musculaires et une récupération très lente.";
+
+            document.getElementById('chatInput').value = prompt;
+            handleChatSubmit();
+        }
+
+        function syncQuizToChat() {
+            const answeredKeys = Object.keys(quizAnswers);
+            if (!answeredKeys.length) {
+                alert("Remplissez d'abord quelques questions dans le questionnaire ci-dessous pour les transmettre à l’assistant AURA !");
+                return;
+            }
+            let summary = "Assistant AURA, voici mes réponses au questionnaire :\n";
+            answeredKeys.forEach(k => {
+                const q = QUESTIONS.find(item => item.id === k);
+                if (q) {
+                    const selLabels = quizAnswers[k].map(optId => {
+                        const opt = q.options.find(o => o.id === optId);
+                        return opt ? opt.label : optId;
+                    });
+                    summary += `- ${q.title} : ${selLabels.join(', ')}\n`;
+                }
+            });
+            const notes = document.getElementById('quizFreeNotes')?.value;
+            if (notes) summary += `Notes complémentaires : "${notes}"\n`;
+            summary += "Pouvez-vous analyser ces critères et me recommander la synergie idéale ?";
+
+            document.getElementById('chatInput').value = summary;
+            handleChatSubmit();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =================================================================
+        // 3. GESTION DU QUESTIONNAIRE ÉCRIT (MULTI-SÉLECTION)
+        // =================================================================
+        function renderQuizQuestion() {
+            const q = QUESTIONS[quizStep];
+            document.getElementById('quizStepCounter').textContent = `Question ${quizStep + 1} / ${QUESTIONS.length}`;
+            document.getElementById('quizProgressBar').style.width = `${((quizStep + 1) / QUESTIONS.length) * 100}%`;
+            document.getElementById('quizTitle').textContent = q.title;
+            document.getElementById('quizSubtitle').textContent = q.sub;
+            document.getElementById('btnQuizPrev').disabled = (quizStep === 0);
+
+            // Init tableau de réponses pour cette question si inexistant
+            if (!quizAnswers[q.id]) quizAnswers[q.id] = [];
+
+            const container = document.getElementById('quizOptionsContainer');
+            container.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const isSelected = quizAnswers[q.id].includes(opt.id);
+                const card = document.createElement('div');
+                card.className = `tap-card p-3.5 rounded-xl cursor-pointer flex items-center justify-between text-left ${isSelected ? 'selected' : ''}`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="check-box w-5 h-5 rounded-md border border-[#adbca9] bg-[#f6f5ef] flex items-center justify-center text-xs font-bold transition-colors">
+                            ${isSelected ? '✓' : ''}
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium text-white">${opt.label}</span>
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-500">Option</span>
+                `;
+
+                card.onclick = () => {
+                    try { if (navigator.vibrate) navigator.vibrate(8); } catch(e) {}
+                    if (quizAnswers[q.id].includes(opt.id)) {
+                        quizAnswers[q.id] = quizAnswers[q.id].filter(id => id !== opt.id);
+                        card.classList.remove('selected');
+                        card.querySelector('.check-box').textContent = '';
+                    } else {
+                        quizAnswers[q.id].push(opt.id);
+                        card.classList.add('selected');
+                        card.querySelector('.check-box').textContent = '✓';
+                    }
+                    updateSelectedBadge();
+                };
+                container.appendChild(card);
+            });
+
+            updateSelectedBadge();
+        }
+
+        function updateSelectedBadge() {
+            const q = QUESTIONS[quizStep];
+            const count = (quizAnswers[q.id] || []).length;
+            document.getElementById('selectedCountBadge').textContent = `${count} sélectionné${count > 1 ? 's' : ''}`;
+        }
+
+        function nextQuizStep() {
+            if (quizStep < QUESTIONS.length - 1) {
+                quizStep++;
+                renderQuizQuestion();
+            } else {
+                // Afficher l'écran des notes et finalisation
+                document.getElementById('quizCard').classList.add('hidden');
+                document.getElementById('quizNotesCard').classList.remove('hidden');
+                document.getElementById('quizStepCounter').textContent = 'Finalisation & Notes';
+            }
+        }
+
+        function prevQuizStep() {
+            if (quizStep > 0) {
+                quizStep--;
+                renderQuizQuestion();
+            }
+        }
+
+        function appendNote(txt) {
+            const input = document.getElementById('quizFreeNotes');
+            if (input.value.trim().length > 0) {
+                input.value += `, ${txt}`;
+            } else {
+                input.value = txt;
+            }
+            input.focus();
+        }
+
+        async function generatePrescriptionProtocol(btn) {
+            const freeNotes = document.getElementById('quizFreeNotes').value.trim();
+
+            btn.disabled = true;
+            btn.textContent = "Calcul de votre formulation...";
+
+            try {
+                const res = await fetch('/api/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        answers: quizAnswers,
+                        notes: freeNotes
+                    })
+                });
+                const data = await res.json();
+                renderPrescriptionResults(data);
+            } catch (err) {
+                console.error(err);
+                alert("Erreur lors du calcul. Vérifiez votre connexion.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Générer ma Prescription Complète";
+            }
+        }
+
+        function renderPrescriptionResults(data) {
+            const resCard = document.getElementById('quizPrescriptionResult');
+            resCard.classList.remove('hidden');
+
+            document.getElementById('rxTitle').textContent = data.formula_title || "Protocole Sur-Mesure AURA";
+            document.getElementById('rxArchetype').textContent = data.archetype || "Profil Personnalisé";
+            document.getElementById('rxPackPrice').textContent = `${data.pack_discount_price_eur || data.total_price_eur || 49} €`;
+            document.getElementById('rxDiagnosis').textContent = data.diagnosis || "";
+            document.getElementById('rxPrecision').textContent = data.precision_impact || "Formule adaptée selon vos précisions.";
+            document.getElementById('rxRoutine').textContent = data.routine_advice || "Prenez vos gélules matin et soir avec un grand verre d'eau.";
+
+            const list = document.getElementById('rxActivesList');
+            list.innerHTML = (data.actives || []).map(a => `
+                <div class="p-3 rounded-xl bg-[#f6f5ef] border border-[#dce3d8] flex items-center justify-between text-left">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-white">${escapeHtml(a.name)}</span>
+                            <span class="text-[9px] font-mono text-[#315c46] px-1.5 py-0.5 rounded bg-[#ffffff] border border-[#dce3d8]">
+                                ${escapeHtml(a.timing)}
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 font-light mt-0.5">${escapeHtml(a.reason)} (${escapeHtml(a.dosage)})</p>
+                    </div>
+                    <span class="text-xs font-mono text-white font-bold ml-2 whitespace-nowrap">${a.price_eur ? a.price_eur + ' €' : ''}</span>
+                </div>
+            `).join('');
+
+            resCard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function orderPrescription() {
+            alert("✓ Votre pack Synergie AURA 30 jours est validé ! Vos compléments sont assemblés et expédiés sous 24h.");
+        }
+
+        // =================================================================
+        // 4. ARBRE THÉRAPEUTIQUE & CATALOGUE EXHAUSTIF
+        // =================================================================
+        async function loadCatalog() {
+            try {
+                const res = await fetch('/api/catalog');
+                catalogData = await res.json();
+                renderCategoryChips();
+                renderProductsGrid();
+            } catch (err) {
+                console.error("Erreur chargement catalogue:", err);
+            }
+        }
+
+        function renderCategoryChips() {
+            const container = document.getElementById('categoryChips');
+            container.innerHTML = `
+                <button onclick="setCategoryFilter(null)" class="text-[11px] px-2.5 py-1 rounded-full border transition-all cursor-pointer ${activeCategoryFilter === null ? 'bg-[#315c46] text-black font-bold border-[#315c46]' : 'bg-[#f6f5ef] text-slate-300 border-[#dce3d8] hover:border-[#315c46]'}">
+                    Tous (${catalogData.products.length})
+                </button>
+            `;
+
+            (catalogData.categories_tree || []).forEach(cat => {
+                const isActive = activeCategoryFilter === cat.id;
+                const btn = document.createElement('button');
+                btn.className = `text-[11px] px-2.5 py-1 rounded-full border transition-all cursor-pointer ${isActive ? 'bg-[#315c46] text-black font-bold border-[#315c46]' : 'bg-[#f6f5ef] text-slate-300 border-[#dce3d8] hover:border-[#315c46]'}`;
+                btn.textContent = `${cat.icon} ${cat.name}`;
+                btn.onclick = () => setCategoryFilter(cat.id);
+                container.appendChild(btn);
+            });
+        }
+
+        function setCategoryFilter(catId) {
+            activeCategoryFilter = catId;
+            renderCategoryChips();
+            renderProductsGrid();
+        }
+
+        function filterCatalog() {
+            renderProductsGrid();
+        }
+
+        function renderProductsGrid() {
+            const grid = document.getElementById('productsGrid');
+            const search = document.getElementById('catalogSearchInput')?.value.toLowerCase() || '';
+
+            let prods = catalogData.products || [];
+
+            if (activeCategoryFilter) {
+                prods = prods.filter(p => p.category_id === activeCategoryFilter);
+            }
+
+            if (search) {
+                prods = prods.filter(p => 
+                    p.name.toLowerCase().includes(search) || 
+                    (p.utilities && p.utilities.some(u => u.toLowerCase().includes(search))) ||
+                    (p.indications && p.indications.some(i => i.toLowerCase().includes(search))) ||
+                    (p.components && p.components.some(c => c.name.toLowerCase().includes(search)))
+                );
+            }
+
+            if (!prods.length) {
+                grid.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-slate-500">Aucun produit ne correspond à cette recherche.</div>`;
+                return;
+            }
+
+            grid.innerHTML = prods.map(p => `
+                <div class="p-3.5 rounded-xl bg-[#f6f5ef] border border-[#dce3d8] hover:border-[#315c46]/60 transition-all flex flex-col justify-between text-left group">
+                    <div>
+                        <div class="flex items-start justify-between gap-1 mb-1.5">
+                            <span class="text-[10px] font-mono text-[#315c46] uppercase tracking-wider">${escapeHtml(p.brand || 'AURA')}</span>
+                            <span class="text-xs font-mono font-bold text-white bg-[#ffffff] px-2 py-0.5 rounded border border-[#dce3d8]">${p.price_eur} €</span>
+                        </div>
+                        <h4 class="text-xs font-bold text-white group-hover:text-[#315c46] transition-colors leading-snug mb-1">
+                            ${escapeHtml(p.name)}
+                        </h4>
+                        <p class="text-[11px] text-slate-400 font-light line-clamp-2 mb-2">
+                            ${escapeHtml(p.utilities?.[0] || p.description || '')}
+                        </p>
+                    </div>
+
+                    <div class="pt-2 border-t border-[#dce3d8] flex items-center justify-between">
+                        <span class="text-[10px] font-mono text-slate-500">${escapeHtml(p.servings || '')}</span>
+                        <button onclick="openProductModal('${p.id}')" class="text-[11px] font-mono text-[#315c46] hover:underline flex items-center gap-1 cursor-pointer">
+                            Fiche détaillée →
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProductModal(pid) {
+            const p = (catalogData.products || []).find(item => item.id === pid);
+            if (!p) return;
+
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="text-[10px] font-mono text-[#315c46] uppercase tracking-wider">${escapeHtml(p.brand || 'AURA')}</span>
+                    <span class="text-slate-600">•</span>
+                    <span class="text-[10px] font-mono text-slate-400">${escapeHtml((p.tree_path || []).join(' → '))}</span>
+                </div>
+                <h3 class="font-luxury text-2xl text-white font-normal mb-1">${escapeHtml(p.name)}</h3>
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-xl font-bold text-white">${p.price_eur} €</span>
+                    <span class="text-xs text-slate-400 font-mono">Format : ${escapeHtml(p.format || '')} (${escapeHtml(p.servings || '')})</span>
+                </div>
+
+                <!-- Composants -->
+                <div class="mb-3.5">
+                    <span class="text-[11px] font-mono text-[#315c46] uppercase tracking-wider block mb-1.5">Composants & Dosages Actifs :</span>
+                    <div class="flex flex-col gap-1.5">
+                        ${(p.components || []).map(c => `
+                            <div class="p-2 rounded-lg bg-[#f6f5ef] border border-[#dce3d8] text-xs">
+                                <div class="flex justify-between font-medium text-white">
+                                    <span>${escapeHtml(c.name)}</span>
+                                    <span class="font-mono text-[#315c46]">${escapeHtml(c.dosage)}</span>
+                                </div>
+                                <span class="text-[10px] text-slate-400 block">${escapeHtml(c.form || '')}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Utilités cliniques -->
+                <div class="mb-3.5">
+                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block mb-1">Bénéfices & Utilités :</span>
+                    <ul class="list-disc list-inside text-xs text-slate-300 space-y-1 font-light">
+                        ${(p.utilities || []).map(u => `<li>${escapeHtml(u)}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <!-- Timing & Conseils -->
+                <div class="p-2.5 rounded-xl bg-[#f6f5ef] border border-[#dce3d8] mb-4 text-xs text-slate-300">
+                    <span class="text-[10px] font-mono text-[#315c46] uppercase tracking-wider block mb-0.5">Moment de prise recommandé :</span>
+                    ${escapeHtml(p.timing || 'Au repas')}
+                </div>
+
+                <!-- Bouton Poser une question à Assistant AURA sur ce produit -->
+                <button onclick="askAboutProduct('${escapeHtml(p.name)}')" class="w-full py-2.5 rounded-xl bg-[#315c46] hover:bg-[#244936] text-black font-bold text-xs uppercase tracking-wider cursor-pointer">
+                    Demander l'avis de l’assistant AURA sur ce produit
+                </button>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function askAboutProduct(pname) {
+            closeProductModal();
+            const q = `Pouvez-vous m'expliquer précisément les effets du ${pname} et comment l'associer à mon profil ?`;
+            document.getElementById('chatInput').value = q;
+            handleChatSubmit();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function escapeHtml(t) {
+            if (!t) return '';
+            const d = document.createElement('div');
+            d.textContent = t;
+            return d.innerHTML;
+        }
+
+        // Démarrage initial
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuizQuestion();
+            loadCatalog();
+            // Charger les voix du navigateur
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = () => {
+                    getBestFrenchVoice();
+                };
+            }
+        });
+    </script>
+  <script src="../../assets/portfolio-back.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1249 @@
+{
+  "version": "2.0.0",
+  "categories_tree": [
+    {
+      "id": "sommeil_circadien",
+      "name": "Sommeil & Rythme Circadien",
+      "icon": "🌙",
+      "description": "Régulation du cycle veille-sommeil, apaisement de l'axe nerveux et réveils nocturnes.",
+      "subcategories": [
+        {
+          "id": "endormissement",
+          "name": "Endormissement & Mélatonine"
+        },
+        {
+          "id": "sommeil_profond",
+          "name": "Sommeil Profond & GABA"
+        },
+        {
+          "id": "reveils_nocturnes",
+          "name": "Réveils Nocturnes & Cortisol"
+        }
+      ]
+    },
+    {
+      "id": "stress_adaptogenes",
+      "name": "Gestion du Stress & Surrénales",
+      "icon": "⚖️",
+      "description": "Plantes adaptogènes, régulation du cortisol salivaire et épuisement nerveux.",
+      "subcategories": [
+        {
+          "id": "stress_chronique",
+          "name": "Stress Chronique & Anxiété"
+        },
+        {
+          "id": "charge_mentale",
+          "name": "Charge Mentale & Tensions du Soir"
+        },
+        {
+          "id": "epuisement_surrenalien",
+          "name": "Épuisement Nerveux & Burnout"
+        }
+      ]
+    },
+    {
+      "id": "energie_mitochondrie",
+      "name": "Énergie Cellulaire & Métabolisme",
+      "icon": "⚡",
+      "description": "Production d'ATP, soutien mitochondrial, baisse de forme et coups de pompe.",
+      "subcategories": [
+        {
+          "id": "atp_mitochondrie",
+          "name": "ATP & Chaîne Respiratoire"
+        },
+        {
+          "id": "fatigue_chronique",
+          "name": "Fatigue Chronique & Anémie"
+        },
+        {
+          "id": "vitalite_matinale",
+          "name": "Éveil Matinal & Clarté"
+        }
+      ]
+    },
+    {
+      "id": "microbiote_digestion",
+      "name": "Microbiote, Digestion & Barrière",
+      "icon": "🌱",
+      "description": "Perméabilité intestinale, ballonnements, enzymes digestives et équilibre bactérien.",
+      "subcategories": [
+        {
+          "id": "permeabilite",
+          "name": "Perméabilité & Jonctions Serrées"
+        },
+        {
+          "id": "microbiote",
+          "name": "Flore Bactérienne & Synbiotiques"
+        },
+        {
+          "id": "confort_gastrique",
+          "name": "Enzymes & Acidité Gastrique"
+        }
+      ]
+    },
+    {
+      "id": "cerveau_nootropiques",
+      "name": "Focus, Mémoire & Nootropiques",
+      "icon": "🧠",
+      "description": "Clarté cognitive, neuro-protection, synthèse d'acétylcholine et mémorisation.",
+      "subcategories": [
+        {
+          "id": "concentration",
+          "name": "Focus & Concentration"
+        },
+        {
+          "id": "neuroprotection",
+          "name": "Neuro-genèse & Oméga-3"
+        },
+        {
+          "id": "memoire",
+          "name": "Mémoire & Vitesse de Traitement"
+        }
+      ]
+    },
+    {
+      "id": "articulations_mobilite",
+      "name": "Articulations, Cartilage & Tendons",
+      "icon": "🦴",
+      "description": "Souplesse articulaire, collagène hydrolysé, anti-inflammatoires naturels.",
+      "subcategories": [
+        {
+          "id": "collagene",
+          "name": "Collagène & Matrice Extracellulaire"
+        },
+        {
+          "id": "inflammation_articulaire",
+          "name": "Inflammation & Douleurs"
+        },
+        {
+          "id": "tendons",
+          "name": "Tendons, Ligaments & Silicium"
+        }
+      ]
+    },
+    {
+      "id": "immunite_defense",
+      "name": "Immunité & Défense Cellulaire",
+      "icon": "🛡️",
+      "description": "Renforcement des défenses naturelles, vitamines synergiques et immunomodulateurs.",
+      "subcategories": [
+        {
+          "id": "vitamines_essentielles",
+          "name": "Vitamines D3/K2 & Minéraux Chélatés"
+        },
+        {
+          "id": "immunomodulation",
+          "name": "Champignons Médicinaux & Bêta-glucanes"
+        },
+        {
+          "id": "antiviral_naturel",
+          "name": "Bioflavonoïdes & Protection Saisonnière"
+        }
+      ]
+    },
+    {
+      "id": "beaute_peau_cheveux",
+      "name": "Peau, Cheveux & Éclat Cellulaire",
+      "icon": "✨",
+      "description": "Hydratation profonde, synthèse d'élastine, kératine pure et antioxydants rares.",
+      "subcategories": [
+        {
+          "id": "anti_age",
+          "name": "Élasticité Peau & Acide Hyaluronique"
+        },
+        {
+          "id": "cheveux_ongles",
+          "name": "Kératine Soluble, Biotine & Cuir Chevelu"
+        },
+        {
+          "id": "antioxydant_eclat",
+          "name": "Astaxanthine & Protection UV Interne"
+        }
+      ]
+    },
+    {
+      "id": "sport_recuperation",
+      "name": "Performance Sportive & Électrolytes",
+      "icon": "🏃",
+      "description": "Optimisation de l'effort, réhydratation cellulaire et prévention des crampes.",
+      "subcategories": [
+        {
+          "id": "recuperation_musculaire",
+          "name": "Réparation Musculaire & Lactate"
+        },
+        {
+          "id": "electrolytes",
+          "name": "Hydratation Cellulaire & Minéraux"
+        },
+        {
+          "id": "endurance",
+          "name": "Oxygénation Tissulaire & VO2"
+        }
+      ]
+    },
+    {
+      "id": "detox_hepatique",
+      "name": "Détoxification & Équilibre Métabolique",
+      "icon": "🧪",
+      "description": "Soutien des phases I & II hépatiques, élimination des toxines et régulation glycémique.",
+      "subcategories": [
+        {
+          "id": "foie_bile",
+          "name": "Protection Hépatique & Silymarine"
+        },
+        {
+          "id": "glutathion",
+          "name": "Précurseurs de Glutathion (NAC)"
+        },
+        {
+          "id": "glycemie",
+          "name": "Sensibilité à l'Insuline & Métabolisme"
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "magnesium-albion",
+      "name": "Bisglycinate de Magnésium Chélaté Albion® (TRAACS®)",
+      "brand": "AURA Micronutrition",
+      "category_id": "sommeil_circadien",
+      "subcategory_id": "sommeil_profond",
+      "tree_path": [
+        "Sommeil & Rythme Circadien",
+        "Sommeil Profond & GABA",
+        "Chélation Albion"
+      ],
+      "price_eur": 22.9,
+      "format": "Gélules végétales DRcaps® (gastro-résistantes)",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Bisglycinate de Magnésium chélaté Albion® TRAACS®",
+          "dosage": "300 mg de magnésium élément",
+          "form": "100% chélaté neutre sans oxyde tamponné"
+        },
+        {
+          "name": "Vitamine B6 bioactive (Pyridoxal-5-Phosphate P5P)",
+          "dosage": "2 mg",
+          "form": "Coenzyme directe"
+        }
+      ],
+      "utilities": [
+        "Activation des récepteurs GABA cérébraux pour la relaxation neuromusculaire",
+        "Élimination des crampes nocturnes et des spasmes de la paupière",
+        "Zéro effet laxatif ou inconfort digestif grâce à la chélation deux molécules de glycine"
+      ],
+      "indications": [
+        "Insomnie",
+        "Réveils nocturnes",
+        "Crampes",
+        "Anxiété",
+        "Consommation élevée de café",
+        "Sport régulier"
+      ],
+      "contraindications": [
+        "Insuffisance rénale sévère sans avis médical"
+      ],
+      "timing": "Soir au coucher (2 gélules) avec un grand verre d'eau",
+      "synergies": [
+        "ashwagandha-ksm66",
+        "melatonine-chrono",
+        "theanine-suntheanine"
+      ],
+      "description": "Magnésium de référence mondiale à biodisponibilité maximale (>80%). Ne provoque aucun effet osmotique intestinal."
+    },
+    {
+      "id": "ashwagandha-ksm66",
+      "name": "Ashwagandha KSM-66® Bio Spectre Complet (5% Withanolides)",
+      "brand": "AURA Adaptogènes",
+      "category_id": "stress_adaptogenes",
+      "subcategory_id": "stress_chronique",
+      "tree_path": [
+        "Gestion du Stress & Surrénales",
+        "Stress Chronique & Anxiété",
+        "Extrait Racinaire KSM-66"
+      ],
+      "price_eur": 26.5,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Extrait racinaire pur d'Ashwagandha KSM-66® Bio",
+          "dosage": "600 mg",
+          "form": "Titré à 5% de withanolides par HPLC, extraction sans solvant"
+        }
+      ],
+      "utilities": [
+        "Baisse clinique prouvée de 27.9% du cortisol salivaire",
+        "Atténuation de l'anxiété anticipatoire et de la charge mentale",
+        "Maintien de la vitalité physique et soutien de la production de testostérone"
+      ],
+      "indications": [
+        "Stress professionnel",
+        "Rumination mentale",
+        "Fatigue surrénalienne",
+        "Tension permanente"
+      ],
+      "contraindications": [
+        "Grossesse",
+        "Troubles de la thyroïde non stabilisés"
+      ],
+      "timing": "Matin ou Midi au cours d'un repas (2 gélules)",
+      "synergies": [
+        "magnesium-albion",
+        "rhodiola-steppes",
+        "omega3-epax"
+      ],
+      "description": "L'adaptogène le plus étudié au monde. Régule l'axe hypothalamo-hypophyso-surrénalien (HPA)."
+    },
+    {
+      "id": "melatonine-chrono",
+      "name": "Mélatonine Chrono-Libération Micro-Encapsulée",
+      "brand": "AURA Circadien",
+      "category_id": "sommeil_circadien",
+      "subcategory_id": "endormissement",
+      "tree_path": [
+        "Sommeil & Rythme Circadien",
+        "Endormissement & Mélatonine",
+        "Libération Biphasique"
+      ],
+      "price_eur": 18.9,
+      "format": "Gélules à libération prolongée",
+      "servings": "60 gélules (60 jours)",
+      "components": [
+        {
+          "name": "Mélatonine à libération immédiate (phase 1)",
+          "dosage": "0.9 mg",
+          "form": "Purete >99.8%"
+        },
+        {
+          "name": "Mélatonine micro-encapsulée à libération continue sur 6h (phase 2)",
+          "dosage": "1.0 mg",
+          "form": "Micro-sphères lipidiques naturelles"
+        }
+      ],
+      "utilities": [
+        "Réduction du temps d'endormissement dès la première prise",
+        "Maintien d'un sommeil continu sans réveil précoce à 3h-4h",
+        "Zéro somnolence matinale ni phénomène d'accoutumance"
+      ],
+      "indications": [
+        "Endormissement difficile (>30 min)",
+        "Décalage horaire (jet-lag)",
+        "Travail en horaires postés"
+      ],
+      "contraindications": [
+        "Maladies auto-immunes sans avis médical"
+      ],
+      "timing": "30 minutes avant le coucher (1 gélule)",
+      "synergies": [
+        "magnesium-albion",
+        "theanine-suntheanine"
+      ],
+      "description": "Formule biphasique unique : agit immédiatement pour l'endormissement puis diffuse pendant 6h pour prévenir les micro-réveils."
+    },
+    {
+      "id": "theanine-suntheanine",
+      "name": "L-Théanine Pure Suntheanine® Bio-Fermentée",
+      "brand": "AURA Nootropics",
+      "category_id": "sommeil_circadien",
+      "subcategory_id": "reveils_nocturnes",
+      "tree_path": [
+        "Sommeil & Rythme Circadien",
+        "Réveils Nocturnes & Cortisol",
+        "Suntheanine Brevetée"
+      ],
+      "price_eur": 24.0,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "L-Théanine pure Suntheanine® isomère L exclusif",
+          "dosage": "200 mg",
+          "form": "Procédé enzymatique breveté 100% isomère L actif"
+        }
+      ],
+      "utilities": [
+        "Stimulation naturelle de l'onde cérébrale Alpha (état de calme alerte sans somnolence)",
+        "Modulation de la dopamine et du glutamate pour couper les pensées obsédantes",
+        "Amélioration de la qualité perçue du sommeil profond"
+      ],
+      "indications": [
+        "Cerveau en ébullition le soir",
+        "Pensées en boucle",
+        "Sensibilité à la caféine"
+      ],
+      "contraindications": [
+        "Aucune connue aux doses recommandées"
+      ],
+      "timing": "Soir 1h avant le coucher ou en journée lors d'un pic de stress (1 à 2 gélules)",
+      "synergies": [
+        "magnesium-albion",
+        "melatonine-chrono"
+      ],
+      "description": "L-isomère pur Suntheanine certifié sans D-théanine inactive. Apaise le mental sans engourdir."
+    },
+    {
+      "id": "omega3-epax",
+      "name": "Oméga-3 Sauvage Epax® Ultra Pur (TG Réestérifiés 800 EPA / 400 DHA)",
+      "brand": "AURA Lipides Purs",
+      "category_id": "cerveau_nootropiques",
+      "subcategory_id": "neuroprotection",
+      "tree_path": [
+        "Focus, Mémoire & Nootropiques",
+        "Neuro-genèse & Oméga-3",
+        "Triglycérides Sauvages Epax"
+      ],
+      "price_eur": 29.9,
+      "format": "Capsules marines étanches",
+      "servings": "60 capsules (30 jours)",
+      "components": [
+        {
+          "name": "Huile de petits poissons sauvages Epax® (anchois, sardines certifiés Friend of the Sea)",
+          "dosage": "2000 mg d'huile",
+          "form": "Triglycérides natifs (TG) hautement assimilables"
+        },
+        {
+          "name": "Acide Eicosapentaénoïque (EPA)",
+          "dosage": "800 mg",
+          "form": "Forme TG"
+        },
+        {
+          "name": "Acide Docosahexaénoïque (DHA)",
+          "dosage": "400 mg",
+          "form": "Forme TG"
+        },
+        {
+          "name": "TotOx d'oxydation garanti",
+          "dosage": "< 5",
+          "form": "Stabilisation brevetée XO® aux tocophérols et romarin"
+        }
+      ],
+      "utilities": [
+        "Fluidification des membranes neuronales et transmission synaptique",
+        "Résolution des micro-inflammations tissulaires et articulaires",
+        "Soutien de la santé cardiovasculaire et de la tension artérielle"
+      ],
+      "indications": [
+        "Brouillard cérébral",
+        "Yeux secs / écrans",
+        "Inflammation chronique",
+        "Cholestérol"
+      ],
+      "contraindications": [
+        "Traitement anticoagulant lourd (consulter son médecin)"
+      ],
+      "timing": "Matin au cours du petit-déjeuner ou déjeuner (2 capsules)",
+      "synergies": [
+        "coq10-kaneka",
+        "curcumine-bcm95",
+        "vitamined3-k2"
+      ],
+      "description": "Indice TotOx exceptionnel inférieur à 5 garantissant zéro goût de poisson et zéro oxydation nocive."
+    },
+    {
+      "id": "coq10-kaneka",
+      "name": "Coenzyme Q10 Kaneka Ubiquinol™ Bio-Actif (100 mg)",
+      "brand": "AURA Cellulaire",
+      "category_id": "energie_mitochondrie",
+      "subcategory_id": "atp_mitochondrie",
+      "tree_path": [
+        "Énergie Cellulaire & Métabolisme",
+        "ATP & Chaîne Respiratoire",
+        "Ubiquinol Kaneka"
+      ],
+      "price_eur": 38.0,
+      "format": "Capsules molles oléagineuses",
+      "servings": "30 capsules (30 jours)",
+      "components": [
+        {
+          "name": "Ubiquinol Kaneka™ (forme réduite active de CoQ10)",
+          "dosage": "100 mg",
+          "form": "Fermentation naturelle de levure, suspension huile d'olive vierge bio"
+        },
+        {
+          "name": "Vitamine E naturelle (D-alpha tocophérol)",
+          "dosage": "12 mg (100% AR)",
+          "form": "Protecteur antioxydant"
+        }
+      ],
+      "utilities": [
+        "Recharge immédiate des complexes enzymatiques I, II et III de la mitochondrie",
+        "Puissant antioxydant lipophile protégeant le myocarde et les neurones",
+        "Forme directement utilisable par l'organisme sans nécessiter de conversion enzymatique"
+      ],
+      "indications": [
+        "Fatigue inexpliquée après 35 ans",
+        "Traitement par statines",
+        "Récupération sportive lente"
+      ],
+      "contraindications": [
+        "Aucune contre-indication majeure"
+      ],
+      "timing": "Matin au petit-déjeuner gras (1 capsule)",
+      "synergies": [
+        "omega3-epax",
+        "pqq-pyrrolo",
+        "vitamine-c-quali"
+      ],
+      "description": "L'Ubiquinol est la forme pré-activée du CoQ10, 8 fois mieux assimilée que l'ubiquinone classique."
+    },
+    {
+      "id": "synbiotiques-50m",
+      "name": "Synbiotiques 50 Milliards UFC (10 Souches Gastro-Résistantes + Prébiotiques)",
+      "brand": "AURA Microbiote",
+      "category_id": "microbiote_digestion",
+      "subcategory_id": "microbiote",
+      "tree_path": [
+        "Microbiote, Digestion & Barrière",
+        "Flore Bactérienne & Synbiotiques",
+        "Gélules Entériques"
+      ],
+      "price_eur": 32.5,
+      "format": "Gélules entériques gastro-résistantes DRcaps®",
+      "servings": "30 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Mélange de 10 souches vivantes documentées (Lactobacillus, Bifidobacterium)",
+          "dosage": "50 Milliards d'UFC garantis à péremption",
+          "form": "Lyophilisation cryo-protectrice"
+        },
+        {
+          "name": "Fructo-Oligosaccharides (FOS) et Gomme d'Acacia bio",
+          "dosage": "150 mg",
+          "form": "Prébiotiques sélectifs non fermentescibles"
+        }
+      ],
+      "utilities": [
+        "Restauration de la diversité microbienne après stress ou antibiotiques",
+        "Diminution rapide des ballonnements, gaz et fermentations douloureuses",
+        "Renforcement de l'axe intestin-cerveau (production de sérotonine)"
+      ],
+      "indications": [
+        "Ballonnements post-prandiaux",
+        "Transit irrégulier",
+        "Intolérances alimentaires",
+        "Déficit immunitaire"
+      ],
+      "contraindications": [
+        "Pancréatite aiguë"
+      ],
+      "timing": "Matin à jeun avec un verre d'eau tempérée (1 gélule)",
+      "synergies": [
+        "glutamine-kyowa",
+        "digezyme-complex"
+      ],
+      "description": "Souches certifiées résistantes à l'acidité gastrique et aux sels biliaires pour une colonisation colique garantie."
+    },
+    {
+      "id": "glutamine-kyowa",
+      "name": "L-Glutamine Végétale Fermentée Pure Kyowa Quality®",
+      "brand": "AURA Barrière Intestinale",
+      "category_id": "microbiote_digestion",
+      "subcategory_id": "permeabilite",
+      "tree_path": [
+        "Microbiote, Digestion & Barrière",
+        "Perméabilité & Jonctions Serrées",
+        "Kyowa Fermentation"
+      ],
+      "price_eur": 25.0,
+      "format": "Poudre micronisée ultra-soluble (goût neutre)",
+      "servings": "Pot de 300g (60 portions de 5g)",
+      "components": [
+        {
+          "name": "L-Glutamine pure issue de fermentation végétale Kyowa Quality®",
+          "dosage": "5000 mg par dose",
+          "form": "Poudre micronisée 200 mesh sans additif ni édulcorant"
+        }
+      ],
+      "utilities": [
+        "Source énergétique primaire des entérocytes (cellules de la paroi intestinale)",
+        "Resserrement des jonctions serrées (occludine, claudine) contre le leaky gut (hyperperméabilité)",
+        "Protection de la muqueuse intestinale contre l'inflammation liée au gluten et aux toxines"
+      ],
+      "indications": [
+        "Syndrome de l'intestin perméable",
+        "Troubles digestifs chroniques",
+        "Récupération sportive intense"
+      ],
+      "contraindications": [
+        "Maladies hépatiques décompensées"
+      ],
+      "timing": "Matin à jeun dans de l'eau tiède (1 cuillère doseuse de 5g)",
+      "synergies": [
+        "synbiotiques-50m",
+        "digezyme-complex",
+        "zinc-traacs"
+      ],
+      "description": "Qualité pharmaceutique Kyowa garantie sans dérivés animaux ni solvants de synthèse."
+    },
+    {
+      "id": "digezyme-complex",
+      "name": "Complexe Multi-Enzymatique Digestif DigeZyme®",
+      "brand": "AURA Digestion",
+      "category_id": "microbiote_digestion",
+      "subcategory_id": "confort_gastrique",
+      "tree_path": [
+        "Microbiote, Digestion & Barrière",
+        "Enzymes & Acidité Gastrique",
+        "DigeZyme Multi-Spectre"
+      ],
+      "price_eur": 21.0,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (60 repas)",
+      "components": [
+        {
+          "name": "Amylase, Protéase, Lactase, Lipase, Cellulase DigeZyme®",
+          "dosage": "150 mg (enzymes à large spectre actif pH 3 à 8)",
+          "form": "Origine fongique non animale"
+        },
+        {
+          "name": "Extrait de Gingembre bio titré en gingérols",
+          "dosage": "100 mg",
+          "form": "Accélérateur de vidange gastrique"
+        }
+      ],
+      "utilities": [
+        "Dégradation accélérée des protéines complexes, graisses cuites et glucides lourds",
+        "Élimination de la somnolence et de la lourdeur d'après-repas",
+        "Digestion optimisée du lactose grâce à l'enzyme lactase active"
+      ],
+      "indications": [
+        "Lourdeurs post-repas",
+        "Intolérance au lactose",
+        "Reflux gastrique fonctionnel"
+      ],
+      "contraindications": [
+        "Ulcère gastroduodénal évolutif"
+      ],
+      "timing": "Au tout début des repas principaux (1 gélule)",
+      "synergies": [
+        "synbiotiques-50m",
+        "glutamine-kyowa"
+      ],
+      "description": "5 enzymes digestives essentielles résistant au suc gastrique pour libérer la digestion immédiatement."
+    },
+    {
+      "id": "rhodiola-steppes",
+      "name": "Rhodiola Rosea des Steppes (3% Rosavines, 1% Salidroside)",
+      "brand": "AURA Adaptogènes",
+      "category_id": "stress_adaptogenes",
+      "subcategory_id": "charge_mentale",
+      "tree_path": [
+        "Gestion du Stress & Surrénales",
+        "Charge Mentale & Tensions du Soir",
+        "Extrait Racine Sauvage"
+      ],
+      "price_eur": 27.5,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Extrait racinaire de Rhodiola Rosea sauvage",
+          "dosage": "400 mg",
+          "form": "Double standardisation 3% rosavines / 1% salidroside par HPLC"
+        }
+      ],
+      "utilities": [
+        "Empêche le coup de barre de 14h en modulant la dégradation de la sérotonine et dopamine",
+        "Augmentation de l'endurance mentale lors des sessions de travail intellectuel intense",
+        "Effet tonique non excitant (ne provoque aucune tachycardie)"
+      ],
+      "indications": [
+        "Baisse de motivation",
+        "Burnout intellectuel",
+        "Fatigue nerveuse de fin de semaine"
+      ],
+      "contraindications": [
+        "Trouble bipolaire",
+        "Prise conjointe d'antidépresseurs ISRS sans suivi"
+      ],
+      "timing": "Matin au petit-déjeuner (1 à 2 gélules)",
+      "synergies": [
+        "ashwagandha-ksm66",
+        "citicoline-cognizin",
+        "coq10-kaneka"
+      ],
+      "description": "L'adaptogène vivifiant de Sibérie pour soutenir la résistance cognitive sous stress aigu."
+    },
+    {
+      "id": "citicoline-cognizin",
+      "name": "Citicoline Cognizin® (CDP-Choline Bio-Disponible)",
+      "brand": "AURA Nootropics",
+      "category_id": "cerveau_nootropiques",
+      "subcategory_id": "concentration",
+      "tree_path": [
+        "Focus, Mémoire & Nootropiques",
+        "Focus & Concentration",
+        "Cognizin Kyowa"
+      ],
+      "price_eur": 36.0,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Citicoline Cognizin® ultra pure",
+          "dosage": "500 mg",
+          "form": "Précurseur direct d'acétylcholine et de phosphatidylcholine"
+        }
+      ],
+      "utilities": [
+        "Augmentation de 26% de l'ATP cérébral et de 35% de la synthèse membranaire",
+        "Amélioration nette de la vitesse de traitement de l'information et de l'attention soutenue",
+        "Protection des membranes mitochondriales des cellules nerveuses"
+      ],
+      "indications": [
+        "Travail sur écran prolongé",
+        "Difficultés de concentration",
+        "Pertes de mémoire bénignes"
+      ],
+      "contraindications": [
+        "Aucune toxicité rapportée aux dosages recommandés"
+      ],
+      "timing": "Matin au petit-déjeuner (2 gélules)",
+      "synergies": [
+        "lions-mane-organic",
+        "omega3-epax",
+        "rhodiola-steppes"
+      ],
+      "description": "La référence mondiale en nootropiques purs testée en études cliniques en double aveugle."
+    },
+    {
+      "id": "lions-mane-organic",
+      "name": "Lion's Mane Bio (Hericium Erinaceus 30% Polysaccharides & Héricénones)",
+      "brand": "AURA Myco-Thérapie",
+      "category_id": "cerveau_nootropiques",
+      "subcategory_id": "memoire",
+      "tree_path": [
+        "Focus, Mémoire & Nootropiques",
+        "Mémoire & Vitesse de Traitement",
+        "Champignon Nootropique"
+      ],
+      "price_eur": 29.0,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Extrait concentré de carpophore d'Hericium erinaceus Bio 10:1",
+          "dosage": "800 mg",
+          "form": "Titré à 30% de bêta-D-glucanes et héricénones actives"
+        }
+      ],
+      "utilities": [
+        "Stimulation de la synthèse du facteur de croissance nerveuse (NGF - Nerve Growth Factor)",
+        "Amélioration de la plasticité neuronale et de l'apprentissage",
+        "Action réparatrice sur la myéline et protection contre le déclin cognitif"
+      ],
+      "indications": [
+        "Mémoire floue",
+        "Récupération neurologique",
+        "Besoin d'apprentissage accéléré"
+      ],
+      "contraindications": [
+        "Allergie connue aux champignons"
+      ],
+      "timing": "Matin ou Midi avec un repas (2 gélules)",
+      "synergies": [
+        "citicoline-cognizin",
+        "omega3-epax"
+      ],
+      "description": "Champignon médicinal adaptogène réputé pour sa capacité prouvée à stimuler la neuro-genèse."
+    },
+    {
+      "id": "collagene-peptan",
+      "name": "Peptides de Collagène Marin Peptan® 2000 Da + Élastine & Vitamine C",
+      "brand": "AURA Tissus & Mobilité",
+      "category_id": "articulations_mobilite",
+      "subcategory_id": "collagene",
+      "tree_path": [
+        "Articulations, Cartilage & Tendons",
+        "Collagène & Matrice Extracellulaire",
+        "Hydrolysat Peptan"
+      ],
+      "price_eur": 34.9,
+      "format": "Poudre neutre micro-granulée",
+      "servings": "Pot de 300g (30 doses de 10g)",
+      "components": [
+        {
+          "name": "Peptides de collagène marin hydrolysé Peptan® Type 1 & 2",
+          "dosage": "10 000 mg (10g)",
+          "form": "Bas poids moléculaire 2000 Daltons pour assimilation >90%"
+        },
+        {
+          "name": "Vitamine C Quali®-C pure",
+          "dosage": "80 mg (100% AR)",
+          "form": "Cofacteur obligatoire de l'hydroxylation du collagène"
+        }
+      ],
+      "utilities": [
+        "Stimulation directe des fibroblastes et chondrocytes pour régénérer le cartilage",
+        "Diminution de 32% des raideurs articulaires chez les sportifs et seniors",
+        "Densification de la matrice dermique et amélioration de l'hydratation de la peau"
+      ],
+      "indications": [
+        "Douleurs aux genoux/épaules",
+        "Tendinopathies à répétition",
+        "Relâchement cutané"
+      ],
+      "contraindications": [
+        "Allergie au poisson"
+      ],
+      "timing": "Le soir au coucher ou après l'entraînement dissous dans une boisson (10g)",
+      "synergies": [
+        "curcumine-bcm95",
+        "vitamined3-k2",
+        "acide-hyaluronique"
+      ],
+      "description": "Collagène pur issu de pêche durable certifiée MSC. Ne contient aucun résidu de métaux lourds."
+    },
+    {
+      "id": "curcumine-bcm95",
+      "name": "Curcumine Optimisée Curcugreen® (BCM-95®) avec Huiles Essentielles de Curcuma",
+      "brand": "AURA Phyto-Inflammation",
+      "category_id": "articulations_mobilite",
+      "subcategory_id": "inflammation_articulaire",
+      "tree_path": [
+        "Articulations, Cartilage & Tendons",
+        "Inflammation & Douleurs",
+        "Curcugreen BCM-95"
+      ],
+      "price_eur": 29.5,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Complexe Curcugreen® BCM-95® (95% curcuminoïdes totaux + turmérones)",
+          "dosage": "500 mg",
+          "form": "Biodisponibilité x7 sans pipérine irritante"
+        }
+      ],
+      "utilities": [
+        "Inhibition puissante des cytokines pro-inflammatoires (TNF-alpha, IL-6, NF-kB)",
+        "Soulagement rapide des douleurs articulaires et musculaires sans léser l'estomac",
+        "100% naturel sans adjonction de poivre noir agressif pour la barrière intestinale"
+      ],
+      "indications": [
+        "Inflammation articulaire",
+        "Tendinites",
+        "Courbatures tenaces",
+        "Mal de dos"
+      ],
+      "contraindications": [
+        "Obstruction des voies biliaires",
+        "Traitement par anticoagulants oraux antivitamine K"
+      ],
+      "timing": "Matin et Soir au milieu des repas (2 gélules par jour)",
+      "synergies": [
+        "collagene-peptan",
+        "omega3-epax"
+      ],
+      "description": "La seule curcumine associée à ses huiles essentielles naturelles garantissant 8 heures de présence sanguine active."
+    },
+    {
+      "id": "vitamined3-k2",
+      "name": "Vitamine D3 Végétale 2000 UI + K2 MenaQ7® (MK-7 Tout-Trans)",
+      "brand": "AURA Immunité & Os",
+      "category_id": "immunite_defense",
+      "subcategory_id": "vitamines_essentielles",
+      "tree_path": [
+        "Immunité & Défense Cellulaire",
+        "Vitamines D3/K2 & Minéraux Chélatés",
+        "Gouttes Huile d'Olive"
+      ],
+      "price_eur": 19.9,
+      "format": "Flacon compte-gouttes 20ml (environ 600 gouttes)",
+      "servings": "200 à 300 jours d'utilisation",
+      "components": [
+        {
+          "name": "Vitamine D3 végétale issue de lichen boréal sauvage",
+          "dosage": "2000 UI par dose (2 gouttes)",
+          "form": "Cholécalciférol naturel"
+        },
+        {
+          "name": "Vitamine K2 naturelle MenaQ7®",
+          "dosage": "75 µg",
+          "form": "Ménaquinone-7 forme tout-trans issue de fermentation de pois chiche"
+        },
+        {
+          "name": "Support huile d'olive vierge extra bio première pression à froid",
+          "dosage": "Base lipidique pure",
+          "form": "Assimilation immédiate"
+        }
+      ],
+      "utilities": [
+        "Activation des lymphocytes T et macrophages pour la défense immunitaire",
+        "Fixation sélective du calcium dans les os et les dents",
+        "Empêche la calcification délétère des artères coronaires grâce à l'activation de l'ostéocalcine par la K2"
+      ],
+      "indications": [
+        "Faible exposition solaire",
+        "Hiver",
+        "Ostéoporose",
+        "Infections respiratoires récurrentes"
+      ],
+      "contraindications": [
+        "Traitement anticoagulant antivitamine K (consulter son médecin)"
+      ],
+      "timing": "Matin au cours du petit-déjeuner (2 gouttes pures ou sur un aliment)",
+      "synergies": [
+        "zinc-traacs",
+        "magnesium-albion",
+        "collagene-peptan"
+      ],
+      "description": "Le duo indispensable santé osseuse et immunitaire, formulé dans une base d'huile d'olive protectrice."
+    },
+    {
+      "id": "zinc-traacs",
+      "name": "Zinc Bisglycinate Chélaté TRAACS® (15 mg Pur Élément)",
+      "brand": "AURA Immunité & Peau",
+      "category_id": "immunite_defense",
+      "subcategory_id": "vitamines_essentielles",
+      "tree_path": [
+        "Immunité & Défense Cellulaire",
+        "Vitamines D3/K2 & Minéraux Chélatés",
+        "TRAACS Chélation"
+      ],
+      "price_eur": 15.9,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (60 jours)",
+      "components": [
+        {
+          "name": "Bisglycinate de Zinc chélaté TRAACS® Albion Laboratories",
+          "dosage": "15 mg de Zinc élémentaire (150% AR)",
+          "form": "Chélation 1:2 stable"
+        },
+        {
+          "name": "Vitamine B2 (Riboflavine)",
+          "dosage": "1.4 mg (100% AR)",
+          "form": "Cofacteur de transport"
+        }
+      ],
+      "utilities": [
+        "Cofacteur de plus de 300 réactions enzymatiques de réparation cellulaire",
+        "Régulation de la production de sébum et cicatrisation de la peau acnéique",
+        "Maintien du taux normal de testostérone et de la fertilité masculine"
+      ],
+      "indications": [
+        "Acné / peau grasse",
+        "Perte de cheveux",
+        "Rhumes fréquents",
+        "Cicatrisation lente"
+      ],
+      "contraindications": [
+        "Prendre à distance de 2h du fer ou des antibiotiques quinolones"
+      ],
+      "timing": "Matin ou Midi au milieu d'un repas (1 gélule tous les jours ou un jour sur deux)",
+      "synergies": [
+        "vitamined3-k2",
+        "vitamine-c-quali"
+      ],
+      "description": "Forme chélatée Albion ne provoquant aucune nausée gastrique contrairement au sulfate ou gluconate de zinc."
+    },
+    {
+      "id": "vitamine-c-quali",
+      "name": "Vitamine C Liposomale Pure Quali®-C Européenne (1000 mg)",
+      "brand": "AURA Antioxydants",
+      "category_id": "immunite_defense",
+      "subcategory_id": "vitamines_essentielles",
+      "tree_path": [
+        "Immunité & Défense Cellulaire",
+        "Vitamines D3/K2 & Minéraux Chélatés",
+        "Quali-C Liposome"
+      ],
+      "price_eur": 23.5,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Acide L-ascorbique pur Quali®-C fabriqué en Écosse",
+          "dosage": "1000 mg",
+          "form": "Pureté >99.9%, sans OGM"
+        },
+        {
+          "name": "Complexe phospholipidique de tournesol non OGM",
+          "dosage": "200 mg",
+          "form": "Micro-sphères liposomales"
+        }
+      ],
+      "utilities": [
+        "Biodisponibilité sanguine quadruplée par rapport à l'acide ascorbique classique",
+        "Non acide pour l'estomac et sans effet laxatif sur le côlon",
+        "Puissant réducteur du stress oxydatif cellulaire et stimulant de synthèse du collagène"
+      ],
+      "indications": [
+        "Coup de fatigue hivernal",
+        "Fumeurs",
+        "Sport d'endurance",
+        "Teint terne"
+      ],
+      "contraindications": [
+        "Hémochromatose (excès de fer)"
+      ],
+      "timing": "Matin au petit-déjeuner (2 gélules)",
+      "synergies": [
+        "zinc-traacs",
+        "collagene-peptan",
+        "coq10-kaneka"
+      ],
+      "description": "La seule vitamine C synthétisée en Europe selon les normes environnementales les plus strictes."
+    },
+    {
+      "id": "acide-hyaluronique",
+      "name": "Acide Hyaluronique Pur ExceptionHYAL® Star (Multi-Poids Moléculaire)",
+      "brand": "AURA Dermo-Nutrition",
+      "category_id": "beaute_peau_cheveux",
+      "subcategory_id": "anti_age",
+      "tree_path": [
+        "Peau, Cheveux & Éclat Cellulaire",
+        "Élasticité Peau & Acide Hyaluronique",
+        "Spectre Moléculaire Complet"
+      ],
+      "price_eur": 31.0,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Acide Hyaluronique ExceptionHYAL® Star biotechnologique",
+          "dosage": "200 mg",
+          "form": "Spectre moléculaire complet (bas, moyen et haut poids) breveté"
+        },
+        {
+          "name": "Extrait de grenade titré en acide ellagique",
+          "dosage": "100 mg",
+          "form": "Protection contre la dégradation de l'élastine"
+        }
+      ],
+      "utilities": [
+        "Hydratation profonde des tissus cutanés de l'intérieur (+24% d'élasticité mesurée)",
+        "Diminution visible de la profondeur des ridules d'expression",
+        "Lubrification de la membrane synoviale articulaire"
+      ],
+      "indications": [
+        "Peau déshydratée",
+        "Teint froissé",
+        "Sécheresse oculaire",
+        "Craquements articulaires"
+      ],
+      "contraindications": [
+        "Femme enceinte ou allaitante par précaution"
+      ],
+      "timing": "Matin au petit-déjeuner avec un grand verre d'eau (2 gélules)",
+      "synergies": [
+        "collagene-peptan",
+        "vitamine-c-quali",
+        "zinc-traacs"
+      ],
+      "description": "Biotechnologie italienne reproduisant le spectre naturel d'acide hyaluronique pour cibler simultanément peau et articulations."
+    },
+    {
+      "id": "electrolytes-pro",
+      "name": "Électrolytes Purs & Minéraux Ioniques (Sodium, Potassium, Magnésium, Zinc)",
+      "brand": "AURA Performance",
+      "category_id": "sport_recuperation",
+      "subcategory_id": "electrolytes",
+      "tree_path": [
+        "Performance Sportive & Électrolytes",
+        "Hydratation Cellulaire & Minéraux",
+        "Sticks Zéro Sucre"
+      ],
+      "price_eur": 24.9,
+      "format": "Sticks de poudre soluble sans sucre (arôme naturel citron vert)",
+      "servings": "30 sticks nomades",
+      "components": [
+        {
+          "name": "Chlorure de Sodium raffiné naturel",
+          "dosage": "500 mg de sodium",
+          "form": "Maintien de la volémie"
+        },
+        {
+          "name": "Citrate de Potassium pur",
+          "dosage": "300 mg de potassium",
+          "form": "Équilibre osmotique intracellulaire"
+        },
+        {
+          "name": "Malate de Magnésium",
+          "dosage": "120 mg de magnésium",
+          "form": "Élimination des crampes et acide lactique"
+        },
+        {
+          "name": "Zinc Bisglycinate",
+          "dosage": "5 mg",
+          "form": "Soutien enzymatique"
+        },
+        {
+          "name": "Extrait de stévia rebaudiana bio",
+          "dosage": "20 mg",
+          "form": "Édulcorant végétal 0 calorie"
+        }
+      ],
+      "utilities": [
+        "Hydratation cellulaire 3 fois plus rapide que l'eau pure lors d'un effort ou en cas de chaleur",
+        "Suppression immédiate du brouillard cérébral lié à la déshydratation minérale",
+        "Prévention totale des crampes musculaires à l'effort et la nuit"
+      ],
+      "indications": [
+        "Séance de sport intense (>1h)",
+        "Régime cétogène (keto flu)",
+        "Chaleur estivale",
+        "Lendemain de soirée festive"
+      ],
+      "contraindications": [
+        "Insuffisance rénale sévère ou régime strictement sans sel"
+      ],
+      "timing": "Pendant l'entraînement ou le matin au réveil dans 500ml à 750ml d'eau fraîche",
+      "synergies": [
+        "magnesium-albion",
+        "coq10-kaneka"
+      ],
+      "description": "Formule isotonique sans aucun sucre ajouté, arômes artificiels ou colorants chimiques."
+    },
+    {
+      "id": "chardon-marie-siliphos",
+      "name": "Phytosome de Chardon-Marie Siliphos® (Silymarine Phospholipidée)",
+      "brand": "AURA Détox",
+      "category_id": "detox_hepatique",
+      "subcategory_id": "foie_bile",
+      "tree_path": [
+        "Détoxification & Équilibre Métabolique",
+        "Protection Hépatique & Silymarine",
+        "Complexe Phytosomal"
+      ],
+      "price_eur": 28.0,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Siliphos® (Extrait de Chardon-Marie standardisé en silybine complexé à des phospholipides de soja)",
+          "dosage": "320 mg",
+          "form": "Assimilation x5 par rapport à l'extrait sec standard"
+        },
+        {
+          "name": "Extrait d'Artichaut bio titré en cynarine",
+          "dosage": "150 mg",
+          "form": "Stimulation de la sécrétion biliaire"
+        }
+      ],
+      "utilities": [
+        "Protection des membranes des hépatocytes contre les radicaux libres et l'alcool",
+        "Accélération de la régénération cellulaire du foie",
+        "Facilite l'évacuation de la bile et diminue les nausées ou migraines digestives"
+      ],
+      "indications": [
+        "Excès alimentaires",
+        "Consommation d'alcool",
+        "Teint brouillé",
+        "Médication au long cours"
+      ],
+      "contraindications": [
+        "Occlusion biliaire"
+      ],
+      "timing": "Midi et Soir avant les repas (2 gélules par jour)",
+      "synergies": [
+        "nac-glutathion",
+        "digezyme-complex"
+      ],
+      "description": "Technologie Phytosome brevetée surmontant la très faible solubilité naturelle de la silymarine."
+    },
+    {
+      "id": "nac-glutathion",
+      "name": "N-Acétyl-Cystéine (NAC) 600 mg Pure Fermentée",
+      "brand": "AURA Détox",
+      "category_id": "detox_hepatique",
+      "subcategory_id": "glutathion",
+      "tree_path": [
+        "Détoxification & Équilibre Métabolique",
+        "Précurseurs de Glutathion (NAC)",
+        "Fermentation Pure"
+      ],
+      "price_eur": 19.5,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (60 jours)",
+      "components": [
+        {
+          "name": "N-Acétyl-L-Cystéine pure issue de fermentation végétale",
+          "dosage": "600 mg",
+          "form": "Qualité pharmaceutique sans odeur souffrée excessive"
+        },
+        {
+          "name": "Sélénium sous forme L-Sélénométhionine",
+          "dosage": "55 µg (100% AR)",
+          "form": "Cofacteur de la glutathion peroxydase"
+        }
+      ],
+      "utilities": [
+        "Précurseur limitant direct du Glutathion, le 'maître antioxydant' de l'organisme",
+        "Fluidification des sécrétions bronchiques et protection pulmonaire",
+        "Détoxification des polluants métaboliques et du paracétamol"
+      ],
+      "indications": [
+        "Exposition aux polluants",
+        "Fumeurs",
+        "Surcharge hépatique",
+        "Encombrement des voies respiratoires"
+      ],
+      "contraindications": [
+        "Ulcère gastroduodénal actif"
+      ],
+      "timing": "Matin à jeun ou entre deux repas (1 gélule par jour)",
+      "synergies": [
+        "chardon-marie-siliphos",
+        "vitamine-c-quali"
+      ],
+      "description": "La molécule clé pour stimuler sa propre production endogène de glutathion sans passer par des perfusions."
+    },
+    {
+      "id": "berberine-chrome",
+      "name": "Berbérine HCl Pure 97% + Picolinate de Chrome & Cannelle Ceylan",
+      "brand": "AURA Métabolisme",
+      "category_id": "detox_hepatique",
+      "subcategory_id": "glycemie",
+      "tree_path": [
+        "Détoxification & Équilibre Métabolique",
+        "Sensibilité à l'Insuline & Métabolisme",
+        "Berbéris Aristata"
+      ],
+      "price_eur": 27.0,
+      "format": "Gélules végétales",
+      "servings": "60 gélules (30 jours)",
+      "components": [
+        {
+          "name": "Extrait pur d'écorce de Berberis aristata titré à 97% de berbérine HCl",
+          "dosage": "500 mg",
+          "form": "Extrait purifié sans alcaloïdes toxiques"
+        },
+        {
+          "name": "Picolinate de Chrome hautement assimilable",
+          "dosage": "100 µg (250% AR)",
+          "form": "Régulation du métabolisme glucidique"
+        },
+        {
+          "name": "Extrait concentré de Cannelle de Ceylan bio 4:1",
+          "dosage": "100 mg",
+          "form": "Soutien de la sensibilité insulinique"
+        }
+      ],
+      "utilities": [
+        "Activation de la voie métabolique AMPK (interrupteur métabolique cellulaire)",
+        "Stabilisation des pics de glycémie post-repas et disparition des fringales de sucre de 16h",
+        "Amélioration du profil lipidique (triglycérides sanguins)"
+      ],
+      "indications": [
+        "Fringales d'après-midi",
+        "Prise de poids abdominale",
+        "Prédiabète",
+        "Somnolence après féculents"
+      ],
+      "contraindications": [
+        "Grossesse et allaitement",
+        "Hypoglycémie sévère sans contrôle glycémique"
+      ],
+      "timing": "15 minutes avant le déjeuner et le dîner (1 gélule 2x par jour)",
+      "synergies": [
+        "omega3-epax",
+        "synbiotiques-50m"
+      ],
+      "description": "L'un des rares actifs naturels dont l'impact sur la régulation de l'insuline est documenté par des dizaines d'essais cliniques."
+    }
+  ]
+}

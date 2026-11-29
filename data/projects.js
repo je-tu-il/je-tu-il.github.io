@@ -7,7 +7,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Entreprise, 3D & E-commerce",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/aura-nutraceutics/index.html",
     "githubUrl": "https://github.com/je-tu-il/AuraNutri",
     "techStack": [
       "HTML5",
@@ -839,7 +839,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Extensions, Securite & Scripts",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/rea-climatisation/index.html",
     "githubUrl": "https://github.com/je-tu-il/REA",
     "techStack": [
       "Python 3.11+",
@@ -1184,7 +1184,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Extensions, Securite & Scripts",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/steam-manifest-tool/index.html",
     "githubUrl": "https://github.com/je-tu-il/Steam",
     "techStack": [
       "C# / .NET / Python",
@@ -1784,7 +1784,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Applications Desktop",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/torrent-studio/index.html",
     "githubUrl": "https://github.com/je-tu-il/Torrent-Studio",
     "techStack": [
       "Python 3.12",
@@ -2416,7 +2416,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Entreprise, 3D & E-commerce",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/agenttube-studio/index.html",
     "githubUrl": "https://github.com/je-tu-il/AgentTube_Studio",
     "techStack": [
       "Python 3.11",
@@ -2453,7 +2453,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Entreprise, 3D & E-commerce",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/instagrowth-agentskill/index.html",
     "githubUrl": "https://github.com/je-tu-il/InstaGrowth_AgentSkill",
     "techStack": [
       "Python 3.11",
@@ -2490,7 +2490,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Entreprise, 3D & E-commerce",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/maplead-prospector/index.html",
     "githubUrl": "https://github.com/je-tu-il/MapLead_Prospector",
     "techStack": [
       "Python 3.11",
@@ -2527,7 +2527,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Entreprise, 3D & E-commerce",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/memepod-automator/index.html",
     "githubUrl": "https://github.com/je-tu-il/MemePOD_Automator",
     "techStack": [
       "Python 3.11",
@@ -2712,7 +2712,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Entreprise, 3D & E-commerce",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/acoustickey-spy/index.html",
     "githubUrl": "https://github.com/je-tu-il/AcousticKey_Spy",
     "techStack": [
       "Python 3.11",
@@ -2786,7 +2786,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Entreprise, 3D & E-commerce",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/nutritiktok-extractor/index.html",
     "githubUrl": "https://github.com/je-tu-il/NutriTikTok_Extractor",
     "techStack": [
       "Python 3.11",
@@ -2823,7 +2823,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Entreprise, 3D & E-commerce",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/restovision-ai/index.html",
     "githubUrl": "https://github.com/je-tu-il/RestoVision_AI",
     "techStack": [
       "Python 3.11",
@@ -2860,7 +2860,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Hardware, IoT & Calcs",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/rayban-voicenod/index.html",
     "githubUrl": "https://github.com/je-tu-il/RayBan_VoiceNod",
     "techStack": [
       "Python 3.11",
@@ -2897,7 +2897,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Hardware, IoT & Calcs",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/smarttv-crackerui/index.html",
     "githubUrl": "https://github.com/je-tu-il/SmartTV_CrackerUI",
     "techStack": [
       "Python 3.11",
@@ -2971,7 +2971,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Applications Desktop",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/synctrain-offlinemusic/index.html",
     "githubUrl": "https://github.com/je-tu-il/SyncTrain_OfflineMusic",
     "techStack": [
       "Python 3.11",
@@ -3008,7 +3008,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Hardware, IoT & Calcs",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/fruitytag-findmy/index.html",
     "githubUrl": "https://github.com/je-tu-il/FruityTag_FindMy",
     "techStack": [
       "Nordic nRF52840",
@@ -3101,7 +3101,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Architecture fullstack TypeScript (Node.js/Express + React 19). Moteur d'optimisation de panier exécutable côté client ou via worker threads pour absorber de forts volumes de catalogues promotionnels sans latence.",
     "folder": "03_WEB_ET_JEUX",
-    "pro_score": 83.0,
+    "pro_score": 83,
     "downloadUrl": "https://github.com/je-tu-il/Bonplan/archive/refs/heads/main.zip"
   },
   {
@@ -3130,7 +3130,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Site statique à haute performance hébergeable sur GitHub Pages, Cloudflare Pages ou Vercel sans coût d'infrastructure serveur. Temps de chargement inférieur à 1 seconde.",
     "folder": "03_WEB_ET_JEUX",
-    "pro_score": 88.0,
+    "pro_score": 88,
     "downloadUrl": "https://github.com/je-tu-il/Champibad-Website/archive/refs/heads/main.zip"
   },
   {
@@ -3158,7 +3158,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Scalabilité infinie : application zéro-serveur distribuable comme simple page web statique sur GitHub Pages ou exécutable localement en un clic.",
     "folder": "03_WEB_ET_JEUX",
-    "pro_score": 80.0,
+    "pro_score": 80,
     "downloadUrl": "https://github.com/je-tu-il/LostCall/archive/refs/heads/main.zip"
   },
   {
@@ -3188,7 +3188,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Le pipeline d'inférence peut être déporté sur un mini-serveur local (Raspberry Pi 5 ou laptop) ou conteneurisé sur un GPU distant pour traiter les frames vidéo en temps réel à 30 FPS.",
     "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 85.0,
+    "pro_score": 85,
     "downloadUrl": "https://github.com/je-tu-il/MetaChess/archive/refs/heads/main.zip"
   },
   {
@@ -3217,7 +3217,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Fonctions serverless Node.js sans état avec en-têtes Cache-Control agressifs (stale-while-revalidate), capables d'absorber des dizaines de milliers de requêtes matinales simultanées pour un coût d'infrastructure nul.",
     "folder": "02_APPLICATIONS_MOBILES",
-    "pro_score": 86.0,
+    "pro_score": 86,
     "downloadUrl": "https://github.com/je-tu-il/NoTime/archive/refs/heads/main.zip"
   },
   {
@@ -3228,7 +3228,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Applications Desktop",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/minemesh/index.html",
     "githubUrl": "https://github.com/je-tu-il/OfflineMinecraftServ",
     "techStack": [
       "TypeScript",
@@ -3246,7 +3246,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Topologie maillée hybride : trafic de données lourd circonscrit au réseau local, relais de signalement léger en WebSockets. Peut gérer des dizaines de serveurs LAN simultanés sans congestion.",
     "folder": "01_APPLICATIONS_DESKTOP",
-    "pro_score": 90.0,
+    "pro_score": 90,
     "downloadUrl": "https://github.com/je-tu-il/OfflineMinecraftServ/archive/refs/heads/main.zip"
   },
   {
@@ -3275,7 +3275,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Script local haute vitesse traitant plusieurs milliers de fichiers en quelques secondes grâce à des filtres d'exclusion stricts (ignorant target, node_modules, .git).",
     "folder": "07_PORTFOLIO_ET_DOCS",
-    "pro_score": 78.0,
+    "pro_score": 78,
     "downloadUrl": "https://github.com/je-tu-il/Allobsi/archive/refs/heads/main.zip"
   },
   {
@@ -3305,7 +3305,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Hautes contraintes mémoire et thermique inhérentes à la console Switch (4 Go de RAM partagée). Nécessite des optimisations agressives de multithreading et de gestion de cache mémoire.",
     "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 68.0,
+    "pro_score": 68,
     "downloadUrl": "https://github.com/je-tu-il/SwitchHorizon/archive/refs/heads/main.zip"
   },
   {
@@ -3335,7 +3335,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Scripts d'analyse statique parallélisables avec Ghidra, IDA Pro ou Rizin pour analyser automatiquement les binaires de dyld_shared_cache.",
     "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 76.0,
+    "pro_score": 76,
     "downloadUrl": "https://github.com/je-tu-il/Jailbreak/archive/refs/heads/main.zip"
   },
   {
@@ -3364,7 +3364,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Moteur d'analyse textuelle ultra-léger en Python ou JavaScript sans dépendance lourde de deep learning, capable d'analyser des documents de 10 000 mots en moins de 50 millisecondes.",
     "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 82.0,
+    "pro_score": 82,
     "downloadUrl": "https://github.com/je-tu-il/NoGpt/archive/refs/heads/main.zip"
   },
   {
@@ -3393,7 +3393,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Outil système Windows local léger (<20 Ko), aucune infrastructure serveur requise.",
     "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 84.0,
+    "pro_score": 84,
     "downloadUrl": "https://github.com/je-tu-il/DnsJumper/archive/refs/heads/main.zip"
   },
   {
@@ -3421,7 +3421,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Hébergeable gratuitement sur GitHub Pages ou Cloudflare Pages ; extension multijoueur WebRTC/PeerJS possible.",
     "folder": "03_WEB_ET_JEUX",
-    "pro_score": 82.0,
+    "pro_score": 82,
     "downloadUrl": "https://github.com/je-tu-il/Lucky-Construccheune/archive/refs/heads/main.zip"
   },
   {
@@ -3449,7 +3449,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Micro-outil statique universel publiable sur GitHub Pages ou convertible en plugin communautaire Obsidian.",
     "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 81.0,
+    "pro_score": 81,
     "downloadUrl": "https://github.com/je-tu-il/IndexCite/archive/refs/heads/main.zip"
   },
   {
@@ -3460,7 +3460,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Hardware, IoT & Calcs",
     "status": "GitHub Repo",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/tiweb/index.html",
     "githubUrl": "https://github.com/je-tu-il/TiWeb",
     "techStack": [
       "WebUSB API",
@@ -3478,7 +3478,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Déployable en HTTPS sur GitHub Pages (WebUSB fonctionne directement en HTTPS sans serveur backend).",
     "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 76.0,
+    "pro_score": 76,
     "downloadUrl": "https://github.com/je-tu-il/TiWeb/archive/refs/heads/main.zip"
   },
   {
@@ -3505,7 +3505,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Script embarqué dans une image boot.wim WinPE standard.",
     "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 71.0,
+    "pro_score": 71,
     "downloadUrl": "https://github.com/je-tu-il/WinPE_SAM_Bypass/archive/refs/heads/main.zip"
   },
   {
@@ -3532,7 +3532,7 @@ window.PROJECTS_DATA = [
     ],
     "highlights": "Base de connaissances prête pour indexation RAG locale privée (Obsidian / MaintAI).",
     "folder": "07_PORTFOLIO_ET_DOCS",
-    "pro_score": 70.0,
+    "pro_score": 70,
     "downloadUrl": "https://github.com/je-tu-il/Me2/archive/refs/heads/main.zip"
   },
   {
@@ -3572,7 +3572,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Applications Bureau",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/antigravity-offline-studio/index.html",
     "githubUrl": "https://github.com/je-tu-il/Antigravity_Offline_Studio",
     "techStack": [
       "Python",
@@ -3743,7 +3743,7 @@ window.PROJECTS_DATA = [
     "categoryLabel": "Applications Web & Jeux",
     "status": "Production",
     "isRunnable": false,
-    "runnableUrl": "",
+    "runnableUrl": "projects/gambleserveur/index.html",
     "githubUrl": "https://github.com/je-tu-il/GambleServeur",
     "techStack": [
       "Minecraft Forge",
