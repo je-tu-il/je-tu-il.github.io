@@ -16,15 +16,15 @@
   <link rel="stylesheet" href="assets/fonts/cormorant-garamond.css" />
   <style>
     :root {
-      --bg: #f3f2ee;
+      --bg: #eef2f9;
       --surface: rgba(255, 255, 255, 0.84);
       --surface-solid: #ffffff;
       --border: rgba(20, 22, 26, 0.1);
       --text: #14161a;
-      --muted: #666b75;
-      --accent: #1d4ed8;
-      --accent-soft: rgba(29, 78, 216, 0.08);
-      --shadow: 0 12px 32px rgba(15, 18, 24, 0.08);
+      --muted: #5c6473;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.09);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
       --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -58,7 +58,16 @@
       outline: none;
     }
 
-    /* Page d'accueil éditoriale + portail zoom sur le "e" */
+    /* Page d'accueil éditoriale + portail zoom dans le "e" */
+    .hero-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 24;
+      background: radial-gradient(circle at 50% 48%, rgba(238, 242, 255, 0.88) 0%, rgba(226, 234, 252, 0.94) 55%, rgba(243, 232, 255, 0.95) 100%);
+      pointer-events: none;
+      will-change: opacity;
+    }
+
     .hero-intro {
       position: fixed;
       inset: 0;
@@ -68,7 +77,7 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: radial-gradient(circle at 50% 45%, rgba(252, 251, 248, 0.96) 0%, rgba(240, 238, 232, 0.92) 100%);
+      background: transparent;
       will-change: transform, opacity;
       pointer-events: auto;
     }
@@ -686,6 +695,7 @@
 <body>
   <div id="canvas-container" aria-label="Portfolio spatial 3D des dépôts"></div>
 
+  <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
   <section class="hero-intro" id="hero-intro" aria-label="Accueil">
     <div class="hero-kicker" id="hero-kicker">Creative Technologist · Dépôts & Expérimentations</div>
     <h1 class="hero-title">
@@ -732,8 +742,8 @@
 
     <div class="control-group">
       <select id="layout-mode" class="quick-select" aria-label="Mode d'organisation 3D">
+        <option value="helix" selected>Hélice</option>
         <option value="constellation">Constellation</option>
-        <option value="helix">Hélice</option>
         <option value="archipelago">Archipel</option>
         <option value="ribbon">Ruban</option>
       </select>
@@ -1044,16 +1054,16 @@
       }
     }
 
-    computeLayoutTargets('constellation', true);
+    computeLayoutTargets('helix', true);
 
     // -------------------------------------------------------------------------
-    // 3. SCÈNE THREE.JS, ATLAS DE JAQUETTES (1 DRAW CALL)
+    // 3. SCÈNE THREE.JS, FOND SUBTILEMENT COLORÉ & ATLAS DE JAQUETTES (1 DRAW CALL)
     // -------------------------------------------------------------------------
     const container = document.getElementById('canvas-container');
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf3f2ee);
-    scene.fog = new THREE.Fog(0xf3f2ee, 26, Math.max(95, TOTAL_DEPTH * 0.9));
+    scene.background = new THREE.Color(0xeef2f9);
+    scene.fog = new THREE.Fog(0xeef2f9, 26, Math.max(95, TOTAL_DEPTH * 0.9));
 
     const camera = new THREE.PerspectiveCamera(
       52,
@@ -1069,38 +1079,50 @@
     renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
 
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d5cd, 1.35);
+    const hemiLight = new THREE.HemisphereLight(0xf8faff, 0xd8dff0, 1.35);
     scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
     keyLight.position.set(14, 22, 18);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xeef2ff, 0.55);
+    const rimLight = new THREE.DirectionalLight(0xc7d2fe, 0.7);
     rimLight.position.set(-16, -10, -24);
     scene.add(rimLight);
 
     const gridSize = Math.max(180, TOTAL_DEPTH + 60);
-    const gridHelper = new THREE.GridHelper(gridSize, Math.round(gridSize / 4), 0xd4d2ca, 0xe4e2da);
+    const gridHelper = new THREE.GridHelper(gridSize, Math.round(gridSize / 4), 0xc7d2e8, 0xdbe3f3);
     gridHelper.position.set(0, -12.5, -TOTAL_DEPTH * 0.5);
     scene.add(gridHelper);
 
-    // Fond subtil (poussière lumineuse légère qui ne vole pas la vedette aux jaquettes)
-    const particleCount = 260;
+    // Fond coloré subtil (particules pastel légères qui donnent de la profondeur sans voler la vedette)
+    const particleCount = 320;
     const particlePositions = new Float32Array(particleCount * 3);
+    const particleColors = new Float32Array(particleCount * 3);
+    const bgPalette = [
+      new THREE.Color('#60a5fa'),
+      new THREE.Color('#a78bfa'),
+      new THREE.Color('#34d399'),
+      new THREE.Color('#f472b6')
+    ];
     const bgRng = createRng(20261201);
     for (let p = 0; p < particleCount; p++) {
-      particlePositions[p * 3 + 0] = (bgRng() - 0.5) * 58;
-      particlePositions[p * 3 + 1] = (bgRng() - 0.5) * 34;
-      particlePositions[p * 3 + 2] = 20 - bgRng() * (TOTAL_DEPTH + 44);
+      particlePositions[p * 3 + 0] = (bgRng() - 0.5) * 62;
+      particlePositions[p * 3 + 1] = (bgRng() - 0.5) * 36;
+      particlePositions[p * 3 + 2] = 28 - bgRng() * (TOTAL_DEPTH + 52);
+      const col = bgPalette[p % bgPalette.length];
+      particleColors[p * 3 + 0] = col.r;
+      particleColors[p * 3 + 1] = col.g;
+      particleColors[p * 3 + 2] = col.b;
     }
     const particleGeo = new THREE.BufferGeometry();
     particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+    particleGeo.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
     const particleMat = new THREE.PointsMaterial({
-      color: 0x8f949e,
-      size: 0.14,
+      size: 0.18,
+      vertexColors: true,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.48,
       sizeAttenuation: true,
       depthWrite: false
     });
@@ -1166,6 +1188,21 @@
         const dw = loadedImg.width * scale;
         const dh = loadedImg.height * scale;
         ctx.drawImage(loadedImg, x + (tileW - dw) * 0.5, y + (tileH - dh) * 0.5, dw, dh);
+
+        // Bandeau titre compact en bas (laisse l'image nette au-dessus)
+        const barH = Math.round(tileH * 0.24);
+        ctx.fillStyle = 'rgba(14, 16, 22, 0.8)';
+        ctx.fillRect(x, y + tileH - barH, tileW, barH);
+
+        ctx.fillStyle = accent;
+        ctx.fillRect(x, y + tileH - barH, tileW, 2);
+
+        const titleSize = Math.max(11, Math.round(tileH * 0.082));
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `600 ${titleSize}px -apple-system, BlinkMacSystemFont, "Inter", sans-serif`;
+        const shortTitle = wrapTextLines(repo.title, tileW - pad * 2, 1)[0] || repo.title;
+        ctx.fillText(shortTitle, x + pad, y + tileH - Math.round(barH * 0.36));
+
         ctx.strokeStyle = 'rgba(20, 22, 26, 0.14)';
         ctx.lineWidth = 1;
         ctx.strokeRect(x + 0.5, y + 0.5, tileW - 1, tileH - 1);
@@ -1406,6 +1443,55 @@
       }
     ];
 
+    function drawContactLogo(g, kind, cx, cy, size, accent) {
+      g.save();
+      g.strokeStyle = '#ffffff';
+      g.fillStyle = '#ffffff';
+      g.lineWidth = 5;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+
+      if (kind === 'email') {
+        const w = size * 1.15;
+        const h = size * 0.8;
+        g.strokeRect(cx - w / 2, cy - h / 2, w, h);
+        g.beginPath();
+        g.moveTo(cx - w / 2, cy - h / 2);
+        g.lineTo(cx, cy + 4);
+        g.lineTo(cx + w / 2, cy - h / 2);
+        g.stroke();
+      } else if (kind === 'phone') {
+        g.beginPath();
+        g.roundRect(cx - size * 0.34, cy - size * 0.52, size * 0.68, size * 1.04, 10);
+        g.stroke();
+        g.beginPath();
+        g.arc(cx, cy + size * 0.32, 3.5, 0, Math.PI * 2);
+        g.fill();
+      } else if (kind === 'linkedin') {
+        g.fillStyle = accent;
+        g.beginPath();
+        g.roundRect(cx - size * 0.52, cy - size * 0.52, size * 1.04, size * 1.04, 12);
+        g.fill();
+        g.fillStyle = '#ffffff';
+        g.font = `800 ${Math.round(size * 0.62)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('in', cx, cy + 2);
+      } else if (kind === 'instagram') {
+        const r = size * 0.52;
+        g.beginPath();
+        g.roundRect(cx - r, cy - r, r * 2, r * 2, 16);
+        g.stroke();
+        g.beginPath();
+        g.arc(cx, cy, size * 0.24, 0, Math.PI * 2);
+        g.stroke();
+        g.beginPath();
+        g.arc(cx + size * 0.3, cy - size * 0.3, 4, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.restore();
+    }
+
     function createContactCardTexture(contact) {
       const c = document.createElement('canvas');
       c.width = 512;
@@ -1418,17 +1504,24 @@
       g.fillStyle = contact.accent;
       g.fillRect(0, 0, c.width, 10);
 
+      // Logo vectoriel cliquable bien visible
+      const kind = contact.label === 'Email' ? 'email'
+        : contact.label === 'Téléphone' ? 'phone'
+        : contact.label === 'LinkedIn' ? 'linkedin'
+        : 'instagram';
+      drawContactLogo(g, kind, 74, 96, 56, contact.accent);
+
       g.fillStyle = 'rgba(255,255,255,0.6)';
-      g.font = '600 22px ui-monospace, SFMono-Regular, monospace';
-      g.fillText('CONTACT DIRECT', 34, 62);
+      g.font = '600 18px ui-monospace, SFMono-Regular, monospace';
+      g.fillText('CONTACT DIRECT', 132, 72);
 
       g.fillStyle = '#ffffff';
-      g.font = '700 44px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
-      g.fillText(contact.label, 34, 145);
+      g.font = '700 40px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+      g.fillText(contact.label, 132, 122);
 
       g.fillStyle = 'rgba(255,255,255,0.88)';
       g.font = '500 22px ui-monospace, SFMono-Regular, monospace';
-      g.fillText(contact.value, 34, 210, 444);
+      g.fillText(contact.value, 34, 214, 444);
 
       g.fillStyle = contact.accent;
       g.font = '600 20px -apple-system, BlinkMacSystemFont, sans-serif';
@@ -1646,6 +1739,7 @@
     const panelResumeBtn = document.getElementById('panel-resume');
 
     const INTRO_END = 0.12;
+    const heroBackdropEl = document.getElementById('hero-backdrop');
     const heroIntroEl = document.getElementById('hero-intro');
     const heroPortalEEl = document.getElementById('hero-portal-e');
     const heroEnterBtn = document.getElementById('hero-enter-btn');
@@ -1653,12 +1747,18 @@
     const scrollTrackEl = document.querySelector('.scroll-track');
 
     function updateHeroOrigin() {
+      const prevTransform = heroIntroEl.style.transform;
+      heroIntroEl.style.transform = 'scale(1)';
       const rect = heroPortalEEl.getBoundingClientRect();
       const ox = rect.left + rect.width * 0.52;
-      const oy = rect.top + rect.height * 0.54;
+      const oy = rect.top + rect.height * 0.55;
       heroIntroEl.style.transformOrigin = `${ox}px ${oy}px`;
+      heroIntroEl.style.transform = prevTransform;
     }
     updateHeroOrigin();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateHeroOrigin);
+    }
 
     heroEnterBtn.addEventListener('click', () => {
       state.targetScroll = Math.max(state.targetScroll, INTRO_END + 0.03);
@@ -1995,17 +2095,24 @@
 
       scrollThumbEl.style.transform = `translateY(${state.currentScroll * 354}%)`;
 
-      // Zoom progressif dans le "e" minuscule de Jules REYMOND (0 -> INTRO_END)
+      // Zoom immersif dans le "e" minuscule de Jules REYMOND (0 -> INTRO_END)
       const introProgress = THREE.MathUtils.clamp(state.currentScroll / INTRO_END, 0, 1);
-      if (introProgress < 1) {
-        const heroScale = Math.pow(46, Math.pow(introProgress, 1.35));
-        const heroOpacity = 1 - THREE.MathUtils.smoothstep(introProgress, 0.72, 1.0);
+      const backdropOpacity = 1 - THREE.MathUtils.smoothstep(introProgress, 0.15, 0.82);
+      heroBackdropEl.style.opacity = backdropOpacity.toFixed(3);
+      heroBackdropEl.style.visibility = backdropOpacity > 0.01 ? 'visible' : 'hidden';
+
+      if (introProgress < 0.995) {
+        const eased = Math.pow(introProgress, 1.45);
+        const heroScale = 1 + eased * 68;
+        const heroOpacity = 1 - THREE.MathUtils.smoothstep(introProgress, 0.68, 0.995);
+        heroIntroEl.style.visibility = 'visible';
         heroIntroEl.style.transform = `scale(${heroScale.toFixed(3)})`;
         heroIntroEl.style.opacity = heroOpacity.toFixed(3);
-        heroIntroEl.style.display = 'flex';
-        heroIntroEl.classList.toggle('passed', introProgress > 0.65);
+        heroIntroEl.classList.toggle('passed', introProgress > 0.45);
       } else {
-        heroIntroEl.style.display = 'none';
+        heroIntroEl.style.visibility = 'hidden';
+        heroIntroEl.style.opacity = '0';
+        heroIntroEl.style.transform = 'scale(1)';
         heroIntroEl.classList.add('passed');
       }
 
@@ -2024,10 +2131,13 @@
         const lookT = Math.min(1, curveT + 0.065);
         const lookPt = cameraCurve.getPointAt(lookT);
 
+        // Pendant le zoom dans le "e", la caméra avance depuis z+22 jusque dans l'hélice
+        const entryZOffset = (1 - THREE.MathUtils.smoothstep(introProgress, 0, 1)) * 22;
+
         desiredCamPos.set(
           pt.x + state.smoothPointerX * 0.9,
           pt.y - state.smoothPointerY * 0.6,
-          pt.z
+          pt.z + entryZOffset
         );
         desiredLookAt.set(
           lookPt.x + state.smoothPointerX * 0.35,
