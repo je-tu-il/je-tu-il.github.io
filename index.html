@@ -96,9 +96,61 @@
     .hero-frame {
       position: absolute;
       inset: 22px;
-      border: 1px solid rgba(20, 22, 26, 0.09);
+      border: 1px solid rgba(20, 22, 26, 0.1);
       border-radius: 18px;
       pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-rings {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(72vw, 560px);
+      height: min(72vw, 560px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px dashed rgba(37, 99, 235, 0.22);
+      pointer-events: none;
+    }
+
+    .hero-rings::before,
+    .hero-rings::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-rings::before {
+      inset: 14%;
+      border: 1px solid rgba(124, 58, 237, 0.16);
+    }
+
+    .hero-rings::after {
+      inset: 30%;
+      border: 1px solid rgba(20, 22, 26, 0.08);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.07) 0%, transparent 72%);
+    }
+
+    .hero-disciplines {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 520px;
+    }
+
+    .hero-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: #363d4a;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(20, 22, 26, 0.08);
+      padding: 5px 10px;
+      border-radius: 999px;
     }
 
     .hero-corner {
@@ -808,6 +860,7 @@
   <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
   <section class="hero-intro" id="hero-intro" aria-label="Accueil">
     <div class="hero-frame" aria-hidden="true">
+      <div class="hero-rings"></div>
       <span class="hero-corner tl">Je-tu-il</span>
       <span class="hero-corner tr">Index Spatial</span>
       <span class="hero-corner bl">Paris · FR</span>
@@ -818,6 +871,12 @@
       <span class="hero-title-sub">Portfolio de</span>
       Jul<span class="hero-portal-e" id="hero-portal-e">e</span>s <span class="hero-name-last">REYMOND</span>
     </h1>
+    <div class="hero-disciplines" aria-hidden="true">
+      <span class="hero-pill">iOS &amp; Mobile</span>
+      <span class="hero-pill">Web &amp; 3D</span>
+      <span class="hero-pill">Cybersécurité</span>
+      <span class="hero-pill">Hardware &amp; IoT</span>
+    </div>
     <button class="hero-enter-btn" id="hero-enter-btn" type="button">
       Entrer dans le catalogue ↓
     </button>
@@ -1033,12 +1092,13 @@
     );
 
     // -------------------------------------------------------------------------
-    // 2. DISPOSITIONS SPATIALES ADAPTATIVES (TUNNEL LONG & LISIBLE)
+    // 2. DISPOSITIONS SPATIALES ADAPTATIVES (TUNNEL LONG SUR MOBILE, COURT SUR PC)
     // -------------------------------------------------------------------------
     const N = REPOS.length;
-    const TOTAL_DEPTH = Math.max(96, N * 2.15);
+    const isMobileScreen = window.innerWidth < 780;
+    const TOTAL_DEPTH = isMobileScreen ? Math.max(96, N * 2.15) : Math.max(54, N * 1.02);
     const MIN_CLEARANCE = 4.2;
-    const CORRIDOR_RADIUS = 3.7;
+    const CORRIDOR_RADIUS = isMobileScreen ? 3.7 : 4.2;
 
     const catOrder = new Map(CATEGORIES.map((c, i) => [c, i]));
     const sortedIndices = [...REPOS.keys()].sort((a, b) => {
@@ -1051,11 +1111,11 @@
         sortedIndices.forEach((repoIdx, orderPos) => {
           const repo = REPOS[repoIdx];
           const t = N > 1 ? orderPos / (N - 1) : 0.5;
-          const turns = Math.max(6, N / 12);
+          const turns = isMobileScreen ? Math.max(6, N / 12) : Math.max(4, N / 18);
           const angle = t * Math.PI * 2 * turns;
-          const radius = 4.05 + (orderPos % 2) * 1.25;
-          repo.targetPosition.x = Math.cos(angle) * radius * 1.08;
-          repo.targetPosition.y = Math.sin(angle) * radius * 0.68;
+          const radius = isMobileScreen ? (4.05 + (orderPos % 2) * 1.25) : (5.4 + (orderPos % 2) * 2.0);
+          repo.targetPosition.x = Math.cos(angle) * radius * (isMobileScreen ? 1.08 : 1.15);
+          repo.targetPosition.y = Math.sin(angle) * radius * (isMobileScreen ? 0.68 : 0.72);
           repo.targetPosition.z = -t * TOTAL_DEPTH;
           repo.targetRotation.x = 0;
           repo.targetRotation.y = -Math.cos(angle) * 0.24;
@@ -1171,7 +1231,7 @@
     const container = document.getElementById('canvas-container');
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xe6e9fa, 18, 62);
+    scene.fog = new THREE.Fog(0xe6e9fa, isMobileScreen ? 18 : 26, isMobileScreen ? 62 : 95);
 
     const isPortraitViewport = () => window.innerWidth / window.innerHeight < 0.85;
     const camera = new THREE.PerspectiveCamera(
