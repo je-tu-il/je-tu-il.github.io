@@ -680,14 +680,14 @@
     </div>
   </aside>
 
-  <!-- Source de données dynamique du portfolio (facile à étendre avec un nouveau dépôt) -->
+  <!-- Source de données dynamique du portfolio -->
   <script src="data/projects.js?v=20261201"></script>
 
   <script type="module">
     import * as THREE from 'three';
 
     // -------------------------------------------------------------------------
-    // 1. CHARGEMENT DYNAMIQUE DES DÉPÔTS & ADAPTATION AUTOMATIQUE
+    // 1. CHARGEMENT DYNAMIQUE DES DÉPÔTS
     // -------------------------------------------------------------------------
     async function loadRepositories() {
       if (Array.isArray(window.PROJECTS_DATA) && window.PROJECTS_DATA.length > 0) {
@@ -712,6 +712,11 @@
       '#dc2626', '#0284c7', '#4f46e5', '#059669'
     ];
 
+    const KNOWN_APP_ICONS = new Set([
+      'bestcam', 'champibad', 'fingerpick', 'hidecam', 'jetuil',
+      'nousdeux', 'offgrid', 'passapp', 'stacklaunch', 'synctrain'
+    ]);
+
     function normalizeCategory(raw) {
       const label = (raw.categoryLabel || raw.category || 'Autres').trim();
       return CATEGORY_ALIASES[label] || label;
@@ -727,7 +732,16 @@
       }
     }
 
-    // PRNG déterministe (Mulberry32) pour une disposition organique stable
+    function resolveJacketUrl(item, repoSlug) {
+      if (item.jacket) return item.jacket;
+      if (item.coverImage) return item.coverImage;
+      const slugName = (repoSlug.split('/').pop() || '').toLowerCase();
+      if (KNOWN_APP_ICONS.has(slugName)) {
+        return `assets/app-icons/${slugName}.png`;
+      }
+      return '';
+    }
+
     function createRng(seed) {
       let a = seed >>> 0;
       return function () {
@@ -750,7 +764,6 @@
 
     const rawRepos = await loadRepositories();
 
-    // Construction dynamique du catalogue : chaque case = 1 dépôt
     const REPOS = rawRepos.map((item, idx) => {
       const group = normalizeCategory(item);
       const repoSlug = extractRepoSlug(item.githubUrl, item.id || `repo-${idx + 1}`);
@@ -766,17 +779,20 @@
         techStack: Array.isArray(item.techStack) ? item.techStack : [],
         githubUrl: item.githubUrl || 'https://github.com/je-tu-il',
         runnableUrl: item.isRunnable && item.runnableUrl ? item.runnableUrl : '',
+        jacketUrl: resolveJacketUrl(item, repoSlug),
         repoSlug,
         position: { x: 0, y: 0, z: 0 },
         rotation: { x: 0, y: 0, z: 0 }
       };
     });
 
-    // Catégories et statuts extraits dynamiquement (s'adapte à tout nouveau dépôt)
     const CATEGORIES = [...new Set(REPOS.map((r) => r.group))];
     const STATUSES = [...new Set(REPOS.map((r) => r.status))];
+    const GROUP_HEX_MAP = new Map(
+      CATEGORIES.map((cat, idx) => [cat, PALETTE[idx % PALETTE.length]])
+    );
     const GROUP_COLOR_MAP = new Map(
-      CATEGORIES.map((cat, idx) => [cat, new THREE.Color(PALETTE[idx % PALETTE.length])])
+      CATEGORIES.map((cat) => [cat, new THREE.Color(GROUP_HEX_MAP.get(cat))])
     );
 
     // -------------------------------------------------------------------------
@@ -787,7 +803,6 @@
     const MIN_CLEARANCE = 3.55;
     const CORRIDOR_RADIUS = 3.9;
 
-    // Placement initial en constellation organique le long de Z (regroupement lâche par catégorie)
     const catOrder = new Map(CATEGORIES.map((c, i) => [c, i]));
     const sortedIndices = [...REPOS.keys()].sort((a, b) => {
       const diff = catOrder.get(REPOS[a].group) - catOrder.get(REPOS[b].group);
@@ -812,7 +827,6 @@
       repo.rotation.z = (rng() - 0.5) * 0.12;
     });
 
-    // Relaxation légère pour éviter tout chevauchement tout en gardant le couloir central libre
     for (let iter = 0; iter < 6; iter++) {
       for (let i = 0; i < N; i++) {
         const a = REPOS[i].position;
@@ -836,7 +850,6 @@
             b.z -= nz * push;
           }
         }
-        // Maintenir le couloir central dégagé pour la caméra
         const rXY = Math.hypot(a.x, a.y);
         if (rXY < CORRIDOR_RADIUS) {
           const scale = CORRIDOR_RADIUS / Math.max(0.01, rXY);
@@ -847,7 +860,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 3. SCÈNE THREE.JS & INSTANCEDMESH (1 SEUL DRAW CALL)
+    // 3. SCÈNE THREE.JS, ATLAS DE JAQUETTES (1 DRAW CALL)
     // -------------------------------------------------------------------------
     const container = document.getElementById('canvas-container');
 
@@ -885,12 +898,231 @@
     gridHelper.position.set(0, -12.5, -TOTAL_DEPTH * 0.5);
     scene.add(gridHelper);
 
+    // Génération dynamique de l'atlas de jaquettes
+    const maxTexSize = Math.min(4096, renderer.capabilities.maxTextureSize || 4096);
+    const atlasCols = Math.max(1, Math.ceil(Math.sqrt(N * 1.35)));
+    const atlasRows = Math.max(1, Math.ceil(N / atlasCols));
+    const tileW = Math.min(288, Math.floor(maxTexSize / atlasCols));
+    const tileH = Math.min(188, Math.floor(maxTexSize / atlasRows));
+
+    const atlasCanvas = document.createElement('canvas');
+    atlasCanvas.width = atlasCols * tileW;
+    atlasCanvas.height = atlasRows * tileH;
+    const ctx = atlasCanvas.getContext('2d');
+
+    function wrapTextLines(text, maxWidth, maxLines) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width <= maxWidth) {
+          current = test;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+          if (lines.length >= maxLines) break;
+        }
+      }
+      if (current && lines.length < maxLines) lines.push(current);
+      if (lines.length === maxLines && words.length > 0) {
+        let last = lines[maxLines - 1];
+        while (ctx.measureText(`${last}…`).width > maxWidth && last.length > 3) {
+          last = last.slice(0, -1);
+        }
+        if (lines.join(' ').length < text.length) lines[maxLines - 1] = `${last}…`;
+      }
+      return lines;
+    }
+
+    function drawJacketTile(repo, col, row, loadedImg = null) {
+      const x = col * tileW;
+      const y = row * tileH;
+      const pad = Math.round(tileW * 0.065);
+      const accent = GROUP_HEX_MAP.get(repo.group) || '#2563eb';
+      const rng = createRng(hashString(repo.id));
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, tileW, tileH);
+      ctx.clip();
+
+      // Fond de jaquette neutre et graphique
+      ctx.fillStyle = '#fcfbf8';
+      ctx.fillRect(x, y, tileW, tileH);
+
+      // Motif géométrique discret en arrière-plan
+      ctx.fillStyle = `${accent}12`;
+      const cx = x + tileW * (0.68 + rng() * 0.2);
+      const cy = y + tileH * (0.35 + rng() * 0.3);
+      ctx.beginPath();
+      ctx.arc(cx, cy, tileH * (0.36 + rng() * 0.22), 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bande supérieure couleur catégorie
+      ctx.fillStyle = accent;
+      ctx.fillRect(x, y, tileW, Math.max(4, Math.round(tileH * 0.035)));
+
+      // Si une image (icône d'app ou jaquette personnalisée) est disponible
+      if (loadedImg) {
+        const isSquareIcon = Math.abs(loadedImg.width - loadedImg.height) < loadedImg.width * 0.15;
+        if (isSquareIcon) {
+          const iconSize = Math.round(tileH * 0.34);
+          const ix = x + tileW - pad - iconSize;
+          const iy = y + pad + 4;
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(ix, iy, iconSize, iconSize, Math.round(iconSize * 0.22));
+          ctx.clip();
+          ctx.drawImage(loadedImg, ix, iy, iconSize, iconSize);
+          ctx.restore();
+        } else {
+          // Jaquette pleine largeur avec léger voile lisible en bas
+          const scale = Math.max(tileW / loadedImg.width, tileH / loadedImg.height);
+          const dw = loadedImg.width * scale;
+          const dh = loadedImg.height * scale;
+          ctx.drawImage(loadedImg, x + (tileW - dw) * 0.5, y + (tileH - dh) * 0.5, dw, dh);
+
+          const grad = ctx.createLinearGradient(x, y + tileH * 0.25, x, y + tileH);
+          grad.addColorStop(0, 'rgba(15, 18, 24, 0.18)');
+          grad.addColorStop(1, 'rgba(15, 18, 24, 0.86)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(x, y, tileW, tileH);
+        }
+      }
+
+      const isFullCover = Boolean(
+        loadedImg && Math.abs(loadedImg.width - loadedImg.height) >= loadedImg.width * 0.15
+      );
+      const fgMain = isFullCover ? '#ffffff' : '#14161a';
+      const fgMuted = isFullCover ? 'rgba(255,255,255,0.74)' : '#666b75';
+
+      // Numéro & statut
+      ctx.fillStyle = fgMuted;
+      ctx.font = `600 ${Math.max(10, Math.round(tileH * 0.068))}px ui-monospace, SFMono-Regular, monospace`;
+      ctx.fillText(`#${String(repo.num).padStart(3, '0')} · ${repo.status.toUpperCase()}`, x + pad, y + pad + Math.round(tileH * 0.08));
+
+      // Titre du dépôt
+      const titleMaxW = tileW - pad * 2 - (loadedImg && !isFullCover ? Math.round(tileH * 0.38) : 0);
+      const titleFontSize = Math.max(13, Math.round(tileH * 0.105));
+      ctx.fillStyle = fgMain;
+      ctx.font = `700 ${titleFontSize}px -apple-system, BlinkMacSystemFont, "Inter", sans-serif`;
+      const lines = wrapTextLines(repo.title, Math.max(80, titleMaxW), 2);
+      const lineH = Math.round(titleFontSize * 1.2);
+      lines.forEach((line, li) => {
+        ctx.fillText(line, x + pad, y + pad + Math.round(tileH * 0.26) + li * lineH);
+      });
+
+      // Slug dépôt
+      ctx.fillStyle = isFullCover ? 'rgba(255,255,255,0.82)' : accent;
+      ctx.font = `500 ${Math.max(9, Math.round(tileH * 0.062))}px ui-monospace, SFMono-Regular, monospace`;
+      ctx.fillText(repo.repoSlug, x + pad, y + tileH - pad - Math.round(tileH * 0.14));
+
+      // Tags tech (2 max en bas)
+      const techs = repo.techStack.slice(0, 3).join(' · ');
+      if (techs) {
+        ctx.fillStyle = fgMuted;
+        ctx.font = `500 ${Math.max(9, Math.round(tileH * 0.058))}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        const techLine = wrapTextLines(techs, tileW - pad * 2, 1)[0] || '';
+        ctx.fillText(techLine, x + pad, y + tileH - pad);
+      }
+
+      // Liseré subtil
+      ctx.strokeStyle = 'rgba(20, 22, 26, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, tileW - 1, tileH - 1);
+
+      ctx.restore();
+    }
+
+    const uvRectArray = new Float32Array(Math.max(1, N) * 4);
+    const dimArray = new Float32Array(Math.max(1, N)).fill(1.0);
+
+    REPOS.forEach((repo, i) => {
+      const col = i % atlasCols;
+      const row = Math.floor(i / atlasCols);
+      drawJacketTile(repo, col, row, null);
+
+      const u0 = col / atlasCols;
+      const v0 = 1 - (row + 1) / atlasRows;
+      uvRectArray[i * 4 + 0] = u0;
+      uvRectArray[i * 4 + 1] = v0;
+      uvRectArray[i * 4 + 2] = 1 / atlasCols;
+      uvRectArray[i * 4 + 3] = 1 / atlasRows;
+    });
+
+    const atlasTexture = new THREE.CanvasTexture(atlasCanvas);
+    atlasTexture.colorSpace = THREE.SRGBColorSpace;
+    atlasTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    atlasTexture.minFilter = THREE.LinearMipmapLinearFilter;
+    atlasTexture.magFilter = THREE.LinearFilter;
+
+    // Chargement asynchrone des icônes / jaquettes existantes sans bloquer l'affichage
+    REPOS.forEach((repo, i) => {
+      if (!repo.jacketUrl) return;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        const col = i % atlasCols;
+        const row = Math.floor(i / atlasCols);
+        drawJacketTile(repo, col, row, img);
+        atlasTexture.needsUpdate = true;
+      };
+      img.src = repo.jacketUrl;
+    });
+
     const cardGeometry = new THREE.BoxGeometry(2.3, 1.5, 0.22);
+    const uvRectAttr = new THREE.InstancedBufferAttribute(uvRectArray, 4);
+    const dimAttr = new THREE.InstancedBufferAttribute(dimArray, 1);
+    dimAttr.setUsage(THREE.DynamicDrawUsage);
+    cardGeometry.setAttribute('aUvRect', uvRectAttr);
+    cardGeometry.setAttribute('aDim', dimAttr);
+
     const cardMaterial = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      roughness: 0.38,
-      metalness: 0.06
+      map: atlasTexture,
+      roughness: 0.42,
+      metalness: 0.04
     });
+
+    cardMaterial.onBeforeCompile = (shader) => {
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+          attribute vec4 aUvRect;
+          attribute float aDim;
+          varying vec4 vUvRect;
+          varying float vIsFront;
+          varying float vDim;`
+        )
+        .replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+          vUvRect = aUvRect;
+          vIsFront = normal.z;
+          vDim = aDim;`
+        );
+
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+          varying vec4 vUvRect;
+          varying float vIsFront;
+          varying float vDim;`
+        )
+        .replace(
+          '#include <map_fragment>',
+          `#ifdef USE_MAP
+            if (vIsFront > 0.5) {
+              vec2 atlasUv = vUvRect.xy + vMapUv * vUvRect.zw;
+              vec4 sampledDiffuseColor = texture2D( map, atlasUv );
+              diffuseColor.rgb = sampledDiffuseColor.rgb * vDim;
+            }
+          #endif`
+        );
+    };
 
     const instancedMesh = new THREE.InstancedMesh(cardGeometry, cardMaterial, Math.max(1, N));
     instancedMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -1024,7 +1256,6 @@
       }
     });
 
-    // Scroll spatial
     window.addEventListener(
       'wheel',
       (e) => {
@@ -1094,7 +1325,7 @@
       panelIdEl.textContent = `#${String(repo.num).padStart(3, '0')}`;
       panelStatusEl.textContent = repo.status;
       panelGroupEl.textContent = repo.group;
-      panelDotEl.style.background = GROUP_COLOR_MAP.get(repo.group).getStyle();
+      panelDotEl.style.background = GROUP_HEX_MAP.get(repo.group);
       panelTitleEl.textContent = repo.title;
       panelTaglineEl.textContent = repo.tagline;
       panelSummaryEl.textContent = repo.description;
@@ -1199,21 +1430,25 @@
         const isHovered = i === state.hoveredId;
 
         if (hasSearch && !okSearch) {
-          // Disparition progressive des éléments non correspondants lors de la saisie
           colorTmp.copy(mutedColor);
           targetScales[i] = 0;
+          dimArray[i] = 0.2;
         } else if (isSelected) {
           colorTmp.copy(baseColors[i]).lerp(hoverTint, 0.18);
           targetScales[i] = 1.18;
+          dimArray[i] = 1.05;
         } else if (isHovered && (!hasSelectFilter || okSelect)) {
           colorTmp.copy(baseColors[i]).lerp(hoverTint, 0.28);
           targetScales[i] = 1.12;
+          dimArray[i] = 1.06;
         } else if (hasSelectFilter && !okSelect) {
           colorTmp.copy(mutedColor);
           targetScales[i] = hasSearch ? 0 : 0.65;
+          dimArray[i] = 0.45;
         } else {
           colorTmp.copy(baseColors[i]);
           targetScales[i] = hasSearch || hasSelectFilter ? 1.08 : 1.0;
+          dimArray[i] = 1.0;
         }
 
         instancedMesh.setColorAt(i, colorTmp);
@@ -1221,6 +1456,7 @@
 
       if (N > 0) {
         instancedMesh.instanceColor.needsUpdate = true;
+        dimAttr.needsUpdate = true;
       }
 
       const anyActive = hasSearch || hasSelectFilter;
@@ -1325,7 +1561,6 @@
       }
     });
 
-    // Raccourci clavier Ctrl+F (ou Cmd+F) pour aller directement dans la recherche
     window.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
         e.preventDefault();
@@ -1409,7 +1644,6 @@
       camera.position.copy(state.currentCamPos);
       camera.lookAt(state.currentLookAt);
 
-      // Interpolation fluide des échelles (y compris disparition progressive à 0)
       let matrixDirty = false;
       for (let i = 0; i < N; i++) {
         const diff = targetScales[i] - currentScales[i];
