@@ -13,6 +13,7 @@
   <meta property="og:url" content="https://je-tu-il.github.io/" />
   <meta property="og:image" content="https://je-tu-il.github.io/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/fonts/cormorant-garamond.css" />
   <style>
     :root {
       --bg: #f3f2ee;
@@ -55,6 +56,100 @@
       width: 100%;
       height: 100%;
       outline: none;
+    }
+
+    /* Page d'accueil éditoriale + portail zoom sur le "e" */
+    .hero-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 45%, rgba(252, 251, 248, 0.96) 0%, rgba(240, 238, 232, 0.92) 100%);
+      will-change: transform, opacity;
+      pointer-events: auto;
+    }
+
+    .hero-intro.passed {
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .hero-title {
+      margin: 0;
+      text-align: center;
+      line-height: 0.96;
+      color: var(--text);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(44px, 7.5vw, 108px);
+      letter-spacing: -0.025em;
+      user-select: none;
+    }
+
+    .hero-title-sub {
+      display: block;
+      font-family: var(--font);
+      font-size: clamp(13px, 1.4vw, 17px);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-name-last {
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-portal-e {
+      display: inline-block;
+      position: relative;
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .hero-enter-btn {
+      margin-top: 34px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .hero-enter-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .quick-bar.intro-hidden,
+    .scroll-track.intro-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
 
     /* En-tête minimaliste */
@@ -591,6 +686,17 @@
 <body>
   <div id="canvas-container" aria-label="Portfolio spatial 3D des dépôts"></div>
 
+  <section class="hero-intro" id="hero-intro" aria-label="Accueil">
+    <div class="hero-kicker" id="hero-kicker">Creative Technologist · Dépôts & Expérimentations</div>
+    <h1 class="hero-title">
+      <span class="hero-title-sub">Portfolio de</span>
+      Jul<span class="hero-portal-e" id="hero-portal-e">e</span>s <span class="hero-name-last">REYMOND</span>
+    </h1>
+    <button class="hero-enter-btn" id="hero-enter-btn" type="button">
+      Défiler pour entrer ↓
+    </button>
+  </section>
+
   <header class="hud-header">
     <span class="hud-title">Je-tu-il · Dépôts</span>
     <span class="hud-meta" id="hud-count">Chargement…</span>
@@ -978,6 +1084,28 @@
     const gridHelper = new THREE.GridHelper(gridSize, Math.round(gridSize / 4), 0xd4d2ca, 0xe4e2da);
     gridHelper.position.set(0, -12.5, -TOTAL_DEPTH * 0.5);
     scene.add(gridHelper);
+
+    // Fond subtil (poussière lumineuse légère qui ne vole pas la vedette aux jaquettes)
+    const particleCount = 260;
+    const particlePositions = new Float32Array(particleCount * 3);
+    const bgRng = createRng(20261201);
+    for (let p = 0; p < particleCount; p++) {
+      particlePositions[p * 3 + 0] = (bgRng() - 0.5) * 58;
+      particlePositions[p * 3 + 1] = (bgRng() - 0.5) * 34;
+      particlePositions[p * 3 + 2] = 20 - bgRng() * (TOTAL_DEPTH + 44);
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0x8f949e,
+      size: 0.14,
+      transparent: true,
+      opacity: 0.35,
+      sizeAttenuation: true,
+      depthWrite: false
+    });
+    const ambientPoints = new THREE.Points(particleGeo, particleMat);
+    scene.add(ambientPoints);
 
     // Génération dynamique de l'atlas de jaquettes
     const maxTexSize = Math.min(4096, renderer.capabilities.maxTextureSize || 4096);
@@ -1515,8 +1643,28 @@
     const panelDemoEl = document.getElementById('panel-demo');
     const panelResumeBtn = document.getElementById('panel-resume');
 
+    const INTRO_END = 0.12;
+    const heroIntroEl = document.getElementById('hero-intro');
+    const heroPortalEEl = document.getElementById('hero-portal-e');
+    const heroEnterBtn = document.getElementById('hero-enter-btn');
+    const quickBarEl = document.querySelector('.quick-bar');
+    const scrollTrackEl = document.querySelector('.scroll-track');
+
+    function updateHeroOrigin() {
+      const rect = heroPortalEEl.getBoundingClientRect();
+      const ox = rect.left + rect.width * 0.52;
+      const oy = rect.top + rect.height * 0.54;
+      heroIntroEl.style.transformOrigin = `${ox}px ${oy}px`;
+    }
+    updateHeroOrigin();
+
+    heroEnterBtn.addEventListener('click', () => {
+      state.targetScroll = Math.max(state.targetScroll, INTRO_END + 0.03);
+    });
+
     function zToCurveT(z) {
-      return THREE.MathUtils.clamp((curveStartZ - z) / (curveStartZ - curveEndZ), 0, 1);
+      const curveT = THREE.MathUtils.clamp((curveStartZ - z) / (curveStartZ - curveEndZ), 0, 1);
+      return INTRO_END + curveT * (1 - INTRO_END);
     }
 
     function focusRepo(index) {
@@ -1791,6 +1939,9 @@
     window.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
         e.preventDefault();
+        if (state.targetScroll < INTRO_END) {
+          state.targetScroll = INTRO_END + 0.03;
+        }
         searchInputEl.focus();
         searchInputEl.select();
         return;
@@ -1817,6 +1968,7 @@
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
+      if (state.currentScroll < 0.02) updateHeroOrigin();
     });
 
     const clock = new THREE.Clock();
@@ -1841,9 +1993,33 @@
 
       scrollThumbEl.style.transform = `translateY(${state.currentScroll * 354}%)`;
 
+      // Zoom progressif dans le "e" minuscule de Jules REYMOND (0 -> INTRO_END)
+      const introProgress = THREE.MathUtils.clamp(state.currentScroll / INTRO_END, 0, 1);
+      if (introProgress < 1) {
+        const heroScale = Math.pow(46, Math.pow(introProgress, 1.35));
+        const heroOpacity = 1 - THREE.MathUtils.smoothstep(introProgress, 0.72, 1.0);
+        heroIntroEl.style.transform = `scale(${heroScale.toFixed(3)})`;
+        heroIntroEl.style.opacity = heroOpacity.toFixed(3);
+        heroIntroEl.style.display = 'flex';
+        heroIntroEl.classList.toggle('passed', introProgress > 0.65);
+      } else {
+        heroIntroEl.style.display = 'none';
+        heroIntroEl.classList.add('passed');
+      }
+
+      const inIntro = introProgress < 0.85;
+      quickBarEl.classList.toggle('intro-hidden', inIntro);
+      scrollTrackEl.classList.toggle('intro-hidden', inIntro);
+
+      const curveT = THREE.MathUtils.clamp(
+        (state.currentScroll - INTRO_END) / (1 - INTRO_END),
+        0,
+        1
+      );
+
       if (state.mode === 'scroll') {
-        const pt = cameraCurve.getPointAt(state.currentScroll);
-        const lookT = Math.min(1, state.currentScroll + 0.065);
+        const pt = cameraCurve.getPointAt(curveT);
+        const lookT = Math.min(1, curveT + 0.065);
         const lookPt = cameraCurve.getPointAt(lookT);
 
         desiredCamPos.set(
@@ -1858,8 +2034,8 @@
         );
 
         // En fin de parcours, cadrer proprement les 4 cartes Contact 3D
-        if (state.currentScroll > 0.92) {
-          const endBlend = THREE.MathUtils.smoothstep(state.currentScroll, 0.92, 1.0);
+        if (curveT > 0.92) {
+          const endBlend = THREE.MathUtils.smoothstep(curveT, 0.92, 1.0);
           desiredLookAt.lerp(new THREE.Vector3(0, 0, CONTACT_Z), endBlend);
         }
       } else {
