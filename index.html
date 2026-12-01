@@ -39,7 +39,14 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 38%, #ede9fe 70%, #fce7f3 100%);
+      background-color: #dce4f7;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 76%, rgba(236, 72, 153, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 55% 48%, rgba(56, 189, 248, 0.16) 0%, transparent 55%),
+        radial-gradient(rgba(55, 65, 115, 0.14) 1.1px, transparent 1.1px),
+        linear-gradient(135deg, #d7e3fc 0%, #e2dff9 48%, #f3dff3 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 100% 100%;
       color: var(--text);
       font-family: var(--font);
       -webkit-font-smoothing: antialiased;
@@ -713,7 +720,6 @@
   </header>
 
   <div class="hud-links">
-    <span class="hud-hint" id="hint-scroll">Défiler pour naviguer · Ctrl+F pour filtrer</span>
     <button class="hud-ext" id="jump-contacts" type="button" style="cursor:pointer; font-family:inherit; font-size:inherit;">Contacts ↓</button>
     <a class="hud-ext" href="https://github.com/je-tu-il" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
@@ -737,15 +743,6 @@
     <div class="control-group">
       <select id="status-filter" class="quick-select" aria-label="Filtrer par statut">
         <option value="">Tous statuts</option>
-      </select>
-    </div>
-
-    <div class="control-group">
-      <select id="layout-mode" class="quick-select" aria-label="Mode d'organisation 3D">
-        <option value="helix" selected>Hélice</option>
-        <option value="constellation">Constellation</option>
-        <option value="archipelago">Archipel</option>
-        <option value="ribbon">Ruban</option>
       </select>
     </div>
 
@@ -1646,6 +1643,8 @@
     // 5. RAYCASTING (SURVOL & CLIC)
     // -------------------------------------------------------------------------
     const raycaster = new THREE.Raycaster();
+    raycaster.near = 0.5;
+    raycaster.far = 42;
     const pointerNdc = new THREE.Vector2();
     let pointerDownPos = { x: 0, y: 0 };
 
@@ -1653,11 +1652,18 @@
     const tooltipTitleEl = document.getElementById('tooltip-title');
     const tooltipSubEl = document.getElementById('tooltip-sub');
     const scrollThumbEl = document.getElementById('scroll-thumb');
-    const hintScrollEl = document.getElementById('hint-scroll');
 
     let hoveredContact = null;
 
     function updateHover(clientX, clientY) {
+      if (state.currentScroll < INTRO_END * 0.7) {
+        hoveredContact = null;
+        state.hoveredId = -1;
+        renderer.domElement.style.cursor = 'default';
+        tooltipEl.classList.remove('visible');
+        return;
+      }
+
       pointerNdc.x = (clientX / window.innerWidth) * 2 - 1;
       pointerNdc.y = -(clientY / window.innerHeight) * 2 + 1;
 
@@ -1850,7 +1856,6 @@
 
       panelEl.classList.add('open');
       panelEl.setAttribute('aria-hidden', 'false');
-      hintScrollEl.style.opacity = '0';
 
       refreshInstanceAppearance();
     }
@@ -1860,7 +1865,6 @@
       state.selectedIndex = -1;
       panelEl.classList.remove('open');
       panelEl.setAttribute('aria-hidden', 'true');
-      hintScrollEl.style.opacity = '1';
       refreshInstanceAppearance();
     }
 
@@ -1871,7 +1875,6 @@
     // -------------------------------------------------------------------------
     const groupFilterEl = document.getElementById('group-filter');
     const statusFilterEl = document.getElementById('status-filter');
-    const layoutModeEl = document.getElementById('layout-mode');
     const jumpContactsBtn = document.getElementById('jump-contacts');
     const searchInputEl = document.getElementById('search-input');
     const searchResultsEl = document.getElementById('search-results');
@@ -1989,16 +1992,6 @@
       state.activeStatus = statusFilterEl.value;
       refreshInstanceAppearance();
       if (state.activeStatus) glideToMatchingZone();
-    });
-
-    layoutModeEl.addEventListener('change', () => {
-      computeLayoutTargets(layoutModeEl.value, false);
-      if (state.mode === 'focus' && state.selectedIndex !== -1) {
-        const p = REPOS[state.selectedIndex].targetPosition;
-        const lateralOffset = p.x >= 0 ? -1.4 : 1.4;
-        state.focusCamPos.set(p.x + lateralOffset, p.y + 0.35, p.z + 6.4);
-        state.focusLookAt.set(p.x + 0.65, p.y, p.z);
-      }
     });
 
     jumpContactsBtn.addEventListener('click', () => {
