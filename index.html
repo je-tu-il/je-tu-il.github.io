@@ -70,7 +70,11 @@
       position: fixed;
       inset: 0;
       z-index: 24;
-      background: radial-gradient(circle at 50% 48%, rgba(238, 242, 255, 0.88) 0%, rgba(226, 234, 252, 0.94) 55%, rgba(243, 232, 255, 0.95) 100%);
+      background-color: #dce4f7;
+      background-image:
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.72) 0%, rgba(224, 231, 255, 0.82) 38%, rgba(237, 233, 254, 0.92) 72%, rgba(249, 224, 240, 0.96) 100%),
+        radial-gradient(rgba(55, 65, 115, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
       pointer-events: none;
       will-change: opacity;
     }
@@ -89,6 +93,28 @@
       pointer-events: auto;
     }
 
+    .hero-frame {
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(20, 22, 26, 0.09);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .hero-corner {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-corner.tl { top: 16px; left: 20px; }
+    .hero-corner.tr { top: 16px; right: 20px; }
+    .hero-corner.bl { bottom: 16px; left: 20px; }
+    .hero-corner.br { bottom: 16px; right: 20px; }
+
     .hero-intro.passed {
       pointer-events: none;
     }
@@ -96,21 +122,25 @@
     .hero-kicker {
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 18px;
+      color: var(--accent);
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 22px;
       text-align: center;
     }
 
     .hero-title {
       margin: 0;
       text-align: center;
-      line-height: 0.96;
+      line-height: 0.94;
       color: var(--text);
       font-family: "Cormorant Garamond", Georgia, serif;
       font-weight: 500;
-      font-size: clamp(44px, 7.5vw, 108px);
+      font-size: clamp(48px, 8vw, 118px);
       letter-spacing: -0.025em;
       user-select: none;
     }
@@ -118,18 +148,18 @@
     .hero-title-sub {
       display: block;
       font-family: var(--font);
-      font-size: clamp(13px, 1.4vw, 17px);
+      font-size: clamp(12px, 1.25vw, 15px);
       font-weight: 500;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.32em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .hero-name-last {
       font-style: italic;
       font-weight: 600;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
     }
 
     .hero-portal-e {
@@ -140,24 +170,40 @@
       font-weight: 600;
     }
 
+    .hero-portal-e::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 1.08em;
+      height: 1.08em;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1.5px solid rgba(37, 99, 235, 0.35);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
     .hero-enter-btn {
-      margin-top: 34px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.9);
+      margin-top: 38px;
+      border: 1px solid rgba(20, 22, 26, 0.14);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--text);
       font-family: var(--mono);
-      font-size: 11.5px;
-      letter-spacing: 0.08em;
+      font-size: 11px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 10px 18px;
+      padding: 11px 22px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
     }
 
     .hero-enter-btn:hover {
       background: #ffffff;
-      transform: translateY(-1px);
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
     .quick-bar.intro-hidden,
@@ -704,13 +750,19 @@
 
   <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
   <section class="hero-intro" id="hero-intro" aria-label="Accueil">
-    <div class="hero-kicker" id="hero-kicker">Creative Technologist · Dépôts & Expérimentations</div>
+    <div class="hero-frame" aria-hidden="true">
+      <span class="hero-corner tl">Je-tu-il</span>
+      <span class="hero-corner tr">Index Spatial</span>
+      <span class="hero-corner bl">Paris · FR</span>
+      <span class="hero-corner br">Scroll ↓</span>
+    </div>
+    <div class="hero-kicker" id="hero-kicker">Creative Technologist · Software & 3D</div>
     <h1 class="hero-title">
       <span class="hero-title-sub">Portfolio de</span>
       Jul<span class="hero-portal-e" id="hero-portal-e">e</span>s <span class="hero-name-last">REYMOND</span>
     </h1>
     <button class="hero-enter-btn" id="hero-enter-btn" type="button">
-      Défiler pour entrer ↓
+      Entrer dans le catalogue ↓
     </button>
   </section>
 
@@ -2153,6 +2205,14 @@
       const inIntro = introProgress < 0.85;
       quickBarEl.classList.toggle('intro-hidden', inIntro);
       scrollTrackEl.classList.toggle('intro-hidden', inIntro);
+
+      // Nettoyer l'infobulle dès qu'on revient sur la couverture
+      if (state.currentScroll < INTRO_END * 0.7 && (state.hoveredId !== -1 || hoveredContact)) {
+        state.hoveredId = -1;
+        hoveredContact = null;
+        renderer.domElement.style.cursor = 'default';
+        tooltipEl.classList.remove('visible');
+      }
 
       const curveT = THREE.MathUtils.clamp(
         (state.currentScroll - INTRO_END) / (1 - INTRO_END),
