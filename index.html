@@ -39,7 +39,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--bg);
+      background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 38%, #ede9fe 70%, #fce7f3 100%);
       color: var(--text);
       font-family: var(--font);
       -webkit-font-smoothing: antialiased;
@@ -136,8 +136,7 @@
     .hero-enter-btn {
       margin-top: 34px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text);
       font-family: var(--mono);
       font-size: 11.5px;
@@ -1062,8 +1061,7 @@
     const container = document.getElementById('canvas-container');
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xeef2f9);
-    scene.fog = new THREE.Fog(0xeef2f9, 26, Math.max(95, TOTAL_DEPTH * 0.9));
+    scene.fog = new THREE.Fog(0xe6e9fa, 30, Math.max(105, TOTAL_DEPTH * 0.95));
 
     const camera = new THREE.PerspectiveCamera(
       52,
@@ -1072,7 +1070,8 @@
       Math.max(240, TOTAL_DEPTH + 90)
     );
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1295,11 +1294,20 @@
 
     const atlasTexture = new THREE.CanvasTexture(atlasCanvas);
     atlasTexture.colorSpace = THREE.SRGBColorSpace;
-    atlasTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    atlasTexture.minFilter = THREE.LinearMipmapLinearFilter;
+    atlasTexture.generateMipmaps = false;
+    atlasTexture.minFilter = THREE.LinearFilter;
     atlasTexture.magFilter = THREE.LinearFilter;
 
-    // Chargement asynchrone des icônes / jaquettes existantes sans bloquer l'affichage
+    // Regrouper les uploads GPU des jaquettes chargées pour éviter tout lag pendant le zoom
+    let atlasUploadTimer = null;
+    function scheduleAtlasUpload() {
+      if (atlasUploadTimer) return;
+      atlasUploadTimer = setTimeout(() => {
+        atlasUploadTimer = null;
+        atlasTexture.needsUpdate = true;
+      }, 180);
+    }
+
     REPOS.forEach((repo, i) => {
       if (!repo.jacketUrl) return;
       const img = new Image();
@@ -1308,7 +1316,7 @@
         const col = i % atlasCols;
         const row = Math.floor(i / atlasCols);
         drawJacketTile(repo, col, row, img);
-        atlasTexture.needsUpdate = true;
+        scheduleAtlasUpload();
       };
       img.src = repo.jacketUrl;
     });
@@ -1405,160 +1413,192 @@
     }
 
     // -------------------------------------------------------------------------
-    // 3b. CONTACTS 3D EN FIN DE PARCOURS (MAIL, TÉLÉPHONE, LINKEDIN, INSTAGRAM)
+    // 3b. LOGOS 3D CLIQUABLES EN FIN DE PARCOURS (MAIL, TÉLÉPHONE, LINKEDIN, INSTAGRAM)
     // -------------------------------------------------------------------------
     const CONTACT_Z = -TOTAL_DEPTH - 14;
     const CONTACTS = [
       {
+        kind: 'email',
         label: 'Email',
         value: 'jules.reymond050J9@gmail.com',
         href: 'mailto:jules.reymond050J9@gmail.com',
         accent: '#2563eb',
-        x: -4.35,
-        rotY: 0.18
+        x: -4.2,
+        rotY: 0.22
       },
       {
+        kind: 'phone',
         label: 'Téléphone',
         value: '06 32 11 82 74',
         href: 'tel:+33632118274',
         accent: '#0f766e',
-        x: -1.45,
-        rotY: 0.06
+        x: -1.4,
+        rotY: 0.07
       },
       {
+        kind: 'linkedin',
         label: 'LinkedIn',
         value: 'jules-reymond',
         href: 'https://www.linkedin.com/in/jules-reymond-392b00268/',
-        accent: '#0284c7',
-        x: 1.45,
-        rotY: -0.06
+        accent: '#0a66c2',
+        x: 1.4,
+        rotY: -0.07
       },
       {
+        kind: 'instagram',
         label: 'Instagram',
         value: '@jules.rmd36',
         href: 'https://www.instagram.com/jules.rmd36/',
-        accent: '#db2777',
-        x: 4.35,
-        rotY: -0.18
+        accent: '#e1306c',
+        x: 4.2,
+        rotY: -0.22
       }
     ];
 
-    function drawContactLogo(g, kind, cx, cy, size, accent) {
-      g.save();
-      g.strokeStyle = '#ffffff';
-      g.fillStyle = '#ffffff';
-      g.lineWidth = 5;
-      g.lineCap = 'round';
-      g.lineJoin = 'round';
-
-      if (kind === 'email') {
-        const w = size * 1.15;
-        const h = size * 0.8;
-        g.strokeRect(cx - w / 2, cy - h / 2, w, h);
-        g.beginPath();
-        g.moveTo(cx - w / 2, cy - h / 2);
-        g.lineTo(cx, cy + 4);
-        g.lineTo(cx + w / 2, cy - h / 2);
-        g.stroke();
-      } else if (kind === 'phone') {
-        g.beginPath();
-        g.roundRect(cx - size * 0.34, cy - size * 0.52, size * 0.68, size * 1.04, 10);
-        g.stroke();
-        g.beginPath();
-        g.arc(cx, cy + size * 0.32, 3.5, 0, Math.PI * 2);
-        g.fill();
-      } else if (kind === 'linkedin') {
-        g.fillStyle = accent;
-        g.beginPath();
-        g.roundRect(cx - size * 0.52, cy - size * 0.52, size * 1.04, size * 1.04, 12);
-        g.fill();
-        g.fillStyle = '#ffffff';
-        g.font = `800 ${Math.round(size * 0.62)}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        g.fillText('in', cx, cy + 2);
-      } else if (kind === 'instagram') {
-        const r = size * 0.52;
-        g.beginPath();
-        g.roundRect(cx - r, cy - r, r * 2, r * 2, 16);
-        g.stroke();
-        g.beginPath();
-        g.arc(cx, cy, size * 0.24, 0, Math.PI * 2);
-        g.stroke();
-        g.beginPath();
-        g.arc(cx + size * 0.3, cy - size * 0.3, 4, 0, Math.PI * 2);
-        g.fill();
-      }
-      g.restore();
+    function makeRoundedRectShape(w, h, r) {
+      const s = new THREE.Shape();
+      const x = -w / 2;
+      const y = -h / 2;
+      s.moveTo(x + r, y);
+      s.lineTo(x + w - r, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r);
+      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r);
+      s.quadraticCurveTo(x, y, x + r, y);
+      return s;
     }
 
-    function createContactCardTexture(contact) {
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 340;
-      const g = c.getContext('2d');
+    function create3DContactLogo(contact) {
+      const group = new THREE.Group();
+      const accentMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(contact.accent),
+        roughness: 0.28,
+        metalness: 0.18
+      });
+      const whiteMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.22,
+        metalness: 0.08
+      });
+      const darkMat = new THREE.MeshStandardMaterial({
+        color: 0x161922,
+        roughness: 0.35,
+        metalness: 0.2
+      });
 
-      g.fillStyle = '#14161a';
-      g.fillRect(0, 0, c.width, c.height);
+      if (contact.kind === 'email') {
+        // Enveloppe 3D biseautée + rabat V
+        const bodyGeo = new THREE.ExtrudeGeometry(makeRoundedRectShape(1.9, 1.32, 0.16), {
+          depth: 0.24, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3
+        });
+        bodyGeo.center();
+        group.add(new THREE.Mesh(bodyGeo, accentMat));
 
-      g.fillStyle = contact.accent;
-      g.fillRect(0, 0, c.width, 10);
+        const flapShape = new THREE.Shape();
+        flapShape.moveTo(-0.82, 0.5);
+        flapShape.lineTo(0, -0.08);
+        flapShape.lineTo(0.82, 0.5);
+        flapShape.lineTo(0.82, 0.36);
+        flapShape.lineTo(0, -0.22);
+        flapShape.lineTo(-0.82, 0.36);
+        flapShape.closePath();
+        const flapGeo = new THREE.ExtrudeGeometry(flapShape, { depth: 0.06, bevelEnabled: false });
+        const flap = new THREE.Mesh(flapGeo, whiteMat);
+        flap.position.z = 0.16;
+        group.add(flap);
+      } else if (contact.kind === 'phone') {
+        // Smartphone 3D biseauté
+        const phoneGeo = new THREE.ExtrudeGeometry(makeRoundedRectShape(1.06, 1.88, 0.18), {
+          depth: 0.18, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3
+        });
+        phoneGeo.center();
+        group.add(new THREE.Mesh(phoneGeo, accentMat));
 
-      // Logo vectoriel cliquable bien visible
-      const kind = contact.label === 'Email' ? 'email'
-        : contact.label === 'Téléphone' ? 'phone'
-        : contact.label === 'LinkedIn' ? 'linkedin'
-        : 'instagram';
-      drawContactLogo(g, kind, 74, 96, 56, contact.accent);
+        const screenGeo = new THREE.BoxGeometry(0.86, 1.48, 0.04);
+        const screen = new THREE.Mesh(screenGeo, darkMat);
+        screen.position.set(0, 0.04, 0.13);
+        group.add(screen);
 
-      g.fillStyle = 'rgba(255,255,255,0.6)';
-      g.font = '600 18px ui-monospace, SFMono-Regular, monospace';
-      g.fillText('CONTACT DIRECT', 132, 72);
+        const dot = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.04, 16), whiteMat);
+        dot.rotation.x = Math.PI / 2;
+        dot.position.set(0, -0.78, 0.14);
+        group.add(dot);
+      } else if (contact.kind === 'linkedin') {
+        // Badge 3D LinkedIn + "in" extrudé
+        const baseGeo = new THREE.ExtrudeGeometry(makeRoundedRectShape(1.66, 1.66, 0.28), {
+          depth: 0.24, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3
+        });
+        baseGeo.center();
+        group.add(new THREE.Mesh(baseGeo, accentMat));
 
-      g.fillStyle = '#ffffff';
-      g.font = '700 40px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
-      g.fillText(contact.label, 132, 122);
+        const iDot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 16), whiteMat);
+        iDot.rotation.x = Math.PI / 2;
+        iDot.position.set(-0.38, 0.36, 0.17);
+        group.add(iDot);
 
-      g.fillStyle = 'rgba(255,255,255,0.88)';
-      g.font = '500 22px ui-monospace, SFMono-Regular, monospace';
-      g.fillText(contact.value, 34, 214, 444);
+        const iStem = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.62, 0.08), whiteMat);
+        iStem.position.set(-0.38, -0.1, 0.17);
+        group.add(iStem);
 
-      g.fillStyle = contact.accent;
-      g.font = '600 20px -apple-system, BlinkMacSystemFont, sans-serif';
-      g.fillText('Cliquer pour ouvrir ↗', 34, 294);
+        const nLeft = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.62, 0.08), whiteMat);
+        nLeft.position.set(0.02, -0.1, 0.17);
+        group.add(nLeft);
 
-      g.strokeStyle = 'rgba(255,255,255,0.16)';
-      g.lineWidth = 2;
-      g.strokeRect(1, 1, c.width - 2, c.height - 2);
+        const nTop = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.18, 0.08), whiteMat);
+        nTop.position.set(0.24, 0.12, 0.17);
+        group.add(nTop);
 
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
+        const nRight = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.62, 0.08), whiteMat);
+        nRight.position.set(0.4, -0.1, 0.17);
+        group.add(nRight);
+      } else if (contact.kind === 'instagram') {
+        // Logo 3D Instagram : carré arrondi + objectif tore + flash
+        const baseGeo = new THREE.ExtrudeGeometry(makeRoundedRectShape(1.66, 1.66, 0.42), {
+          depth: 0.24, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3
+        });
+        baseGeo.center();
+        group.add(new THREE.Mesh(baseGeo, accentMat));
+
+        const outerRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.42, 0.075, 16, 36),
+          whiteMat
+        );
+        outerRing.position.set(0, 0, 0.18);
+        group.add(outerRing);
+
+        const flashDot = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 16), whiteMat);
+        flashDot.position.set(0.45, 0.45, 0.18);
+        group.add(flashDot);
+      }
+
+      // Hitbox invisible pour un survol/clic fluide sur tout le logo
+      const hitMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(2.1, 2.0, 0.6),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hitMesh.userData.contact = contact;
+      hitMesh.userData.logoGroup = group;
+      group.add(hitMesh);
+
+      group.position.set(contact.x, 0, CONTACT_Z);
+      group.rotation.y = contact.rotY;
+      group.userData.baseY = 0;
+      group.userData.baseRotY = contact.rotY;
+      return { group, hitMesh };
     }
 
     const contactGroup = new THREE.Group();
     const contactMeshes = [];
-    const contactGeo = new THREE.BoxGeometry(2.55, 1.7, 0.2);
+    const contactLogoGroups = [];
 
     CONTACTS.forEach((contact) => {
-      const frontMat = new THREE.MeshStandardMaterial({
-        map: createContactCardTexture(contact),
-        roughness: 0.35,
-        metalness: 0.08
-      });
-      const sideMat = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(contact.accent),
-        roughness: 0.4,
-        metalness: 0.1
-      });
-      const mesh = new THREE.Mesh(contactGeo, [
-        sideMat, sideMat, sideMat, sideMat, frontMat, sideMat
-      ]);
-      mesh.position.set(contact.x, 0, CONTACT_Z);
-      mesh.rotation.y = contact.rotY;
-      mesh.userData.contact = contact;
-      contactGroup.add(mesh);
-      contactMeshes.push(mesh);
+      const { group, hitMesh } = create3DContactLogo(contact);
+      contactGroup.add(group);
+      contactMeshes.push(hitMesh);
+      contactLogoGroups.push(group);
     });
     scene.add(contactGroup);
 
@@ -2102,17 +2142,17 @@
       heroBackdropEl.style.visibility = backdropOpacity > 0.01 ? 'visible' : 'hidden';
 
       if (introProgress < 0.995) {
-        const eased = Math.pow(introProgress, 1.45);
-        const heroScale = 1 + eased * 68;
-        const heroOpacity = 1 - THREE.MathUtils.smoothstep(introProgress, 0.68, 0.995);
+        const eased = Math.pow(introProgress, 1.35);
+        const heroScale = 1 + eased * 14;
+        const heroOpacity = 1 - THREE.MathUtils.smoothstep(introProgress, 0.55, 0.98);
         heroIntroEl.style.visibility = 'visible';
-        heroIntroEl.style.transform = `scale(${heroScale.toFixed(3)})`;
+        heroIntroEl.style.transform = `translate3d(0,0,0) scale(${heroScale.toFixed(3)})`;
         heroIntroEl.style.opacity = heroOpacity.toFixed(3);
         heroIntroEl.classList.toggle('passed', introProgress > 0.45);
       } else {
         heroIntroEl.style.visibility = 'hidden';
         heroIntroEl.style.opacity = '0';
-        heroIntroEl.style.transform = 'scale(1)';
+        heroIntroEl.style.transform = 'translate3d(0,0,0) scale(1)';
         heroIntroEl.classList.add('passed');
       }
 
@@ -2198,10 +2238,14 @@
         instancedMesh.instanceMatrix.needsUpdate = true;
       }
 
-      // Animation subtile au survol des cartes Contact 3D
-      contactMeshes.forEach((mesh) => {
-        const targetS = mesh === hoveredContact ? 1.07 : 1.0;
-        mesh.scale.lerp(new THREE.Vector3(targetS, targetS, targetS), scaleAlpha);
+      // Animation subtile au survol des logos Contact 3D
+      const tNow = clock.elapsedTime;
+      contactLogoGroups.forEach((group, idx) => {
+        const isHovered = hoveredContact && hoveredContact.userData.logoGroup === group;
+        const targetS = isHovered ? 1.16 : 1.0;
+        group.scale.lerp(new THREE.Vector3(targetS, targetS, targetS), scaleAlpha);
+        group.position.y = group.userData.baseY + Math.sin(tNow * 1.6 + idx * 1.1) * 0.08;
+        group.rotation.y = group.userData.baseRotY + (isHovered ? Math.sin(tNow * 3) * 0.08 : 0);
       });
 
       const activeIdx = state.selectedIndex !== -1 ? state.selectedIndex : state.hoveredId;
