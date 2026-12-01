@@ -34,7 +34,8 @@ window.PROJECTS_DATA = [
     "highlights": "100/100",
     "folder": "04_PROJETS_ENTREPRISE_ET_3D",
     "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/AuraNutri/archive/refs/heads/main.zip"
+    "downloadUrl": "https://github.com/je-tu-il/AuraNutri/archive/refs/heads/main.zip",
+    "jacket": "assets/jackets/aura-nutraceutics.jpg"
   },
   {
     "id": "facturefast-plateforme-facturation-2026",
@@ -64,7 +65,8 @@ window.PROJECTS_DATA = [
     "highlights": "98/100",
     "folder": "04_PROJETS_ENTREPRISE_ET_3D",
     "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/FactureFast/archive/refs/heads/main.zip"
+    "downloadUrl": "https://github.com/je-tu-il/FactureFast/archive/refs/heads/main.zip",
+    "jacket": "assets/jackets/facturefast.jpg"
   },
   {
     "id": "passapp-coffre-fort-d-centralis-local-first",
@@ -94,7 +96,8 @@ window.PROJECTS_DATA = [
     "highlights": "95/100",
     "folder": "02_APPLICATIONS_MOBILES",
     "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/PassApp/archive/refs/heads/main.zip"
+    "downloadUrl": "https://github.com/je-tu-il/PassApp/archive/refs/heads/main.zip",
+    "jacket": "assets/jackets/passapp.jpg"
   },
   {
     "id": "nousdeux-application-mobile-couple-intimit",
@@ -123,7 +126,8 @@ window.PROJECTS_DATA = [
     "highlights": "60/100",
     "folder": "02_APPLICATIONS_MOBILES",
     "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/NousDeux/archive/refs/heads/main.zip"
+    "downloadUrl": "https://github.com/je-tu-il/NousDeux/archive/refs/heads/main.zip",
+    "jacket": "assets/jackets/nousdeux.jpg"
   },
   {
     "id": "connexionbug-simulateur-de-fake-lag-mauvaise-connexion",
@@ -212,7 +216,8 @@ window.PROJECTS_DATA = [
     "highlights": "60/100",
     "folder": "02_APPLICATIONS_MOBILES",
     "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/BestCam/archive/refs/heads/main.zip"
+    "downloadUrl": "https://github.com/je-tu-il/BestCam/archive/refs/heads/main.zip",
+    "jacket": "assets/jackets/bestcam.jpg"
   },
   {
     "id": "securepdf-redactor-caviardage-anonymisation-locale",

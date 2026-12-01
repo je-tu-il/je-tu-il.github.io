@@ -598,6 +598,7 @@
 
   <div class="hud-links">
     <span class="hud-hint" id="hint-scroll">Défiler pour naviguer · Ctrl+F pour filtrer</span>
+    <button class="hud-ext" id="jump-contacts" type="button" style="cursor:pointer; font-family:inherit; font-size:inherit;">Contacts ↓</button>
     <a class="hud-ext" href="https://github.com/je-tu-il" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </div>
 
@@ -620,6 +621,15 @@
     <div class="control-group">
       <select id="status-filter" class="quick-select" aria-label="Filtrer par statut">
         <option value="">Tous statuts</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <select id="layout-mode" class="quick-select" aria-label="Mode d'organisation 3D">
+        <option value="constellation">Constellation</option>
+        <option value="helix">Hélice</option>
+        <option value="archipelago">Archipel</option>
+        <option value="ribbon">Ruban</option>
       </select>
     </div>
 
@@ -782,7 +792,9 @@
         jacketUrl: resolveJacketUrl(item, repoSlug),
         repoSlug,
         position: { x: 0, y: 0, z: 0 },
-        rotation: { x: 0, y: 0, z: 0 }
+        rotation: { x: 0, y: 0, z: 0 },
+        targetPosition: { x: 0, y: 0, z: 0 },
+        targetRotation: { x: 0, y: 0, z: 0 }
       };
     });
 
@@ -796,7 +808,7 @@
     );
 
     // -------------------------------------------------------------------------
-    // 2. DISPOSITION ORGANIQUE ("MOINS ORGANISÉ") & ADAPTATIVE AU NOMBRE DE DÉPÔTS
+    // 2. DISPOSITIONS SPATIALES ADAPTATIVES (4 MODES INTERACTIFS)
     // -------------------------------------------------------------------------
     const N = REPOS.length;
     const TOTAL_DEPTH = Math.max(48, N * 0.92);
@@ -809,55 +821,124 @@
       return diff !== 0 ? diff : a - b;
     });
 
-    sortedIndices.forEach((repoIdx, orderPos) => {
-      const repo = REPOS[repoIdx];
-      const rng = createRng(hashString(repo.id) ^ (orderPos + 1) * 2654435761);
+    function computeLayoutTargets(mode, immediate = false) {
+      if (mode === 'helix') {
+        sortedIndices.forEach((repoIdx, orderPos) => {
+          const repo = REPOS[repoIdx];
+          const t = N > 1 ? orderPos / (N - 1) : 0.5;
+          const turns = Math.max(4, N / 18);
+          const angle = t * Math.PI * 2 * turns;
+          const radius = 5.6 + (orderPos % 2) * 2.2;
+          repo.targetPosition.x = Math.cos(angle) * radius * 1.15;
+          repo.targetPosition.y = Math.sin(angle) * radius * 0.72;
+          repo.targetPosition.z = -t * TOTAL_DEPTH;
+          repo.targetRotation.x = 0;
+          repo.targetRotation.y = -Math.cos(angle) * 0.22;
+          repo.targetRotation.z = 0;
+        });
+      } else if (mode === 'archipelago') {
+        const numCats = Math.max(1, CATEGORIES.length);
+        const catCounts = new Map();
+        REPOS.forEach((r) => catCounts.set(r.group, (catCounts.get(r.group) || 0) + 1));
+        const catSeen = new Map();
 
-      const t = N > 1 ? orderPos / (N - 1) : 0.5;
-      const baseZ = -t * TOTAL_DEPTH + (rng() - 0.5) * 11.5;
-      const angle = orderPos * 2.3999632 + (rng() - 0.5) * 1.05;
-      const radius = CORRIDOR_RADIUS + 0.5 + Math.pow(rng(), 0.78) * 9.2;
+        sortedIndices.forEach((repoIdx) => {
+          const repo = REPOS[repoIdx];
+          const cIdx = catOrder.get(repo.group);
+          const idxInCat = catSeen.get(repo.group) || 0;
+          catSeen.set(repo.group, idxInCat + 1);
+          const totalInCat = catCounts.get(repo.group) || 1;
+          const rng = createRng(hashString(repo.id) ^ 0x9e3779b9);
 
-      repo.position.x = Math.cos(angle) * radius * 1.18;
-      repo.position.y = Math.sin(angle) * radius * 0.74 + (rng() - 0.5) * 1.4;
-      repo.position.z = baseZ;
+          const islandZ = -((cIdx + 0.5) / numCats) * TOTAL_DEPTH;
+          const islandSide = cIdx % 2 === 0 ? -1 : 1;
+          const islandCenterX = islandSide * 6.4;
+          const islandCenterY = ((cIdx % 3) - 1) * 1.9;
 
-      repo.rotation.x = (rng() - 0.5) * 0.16;
-      repo.rotation.y = (rng() - 0.5) * 0.28;
-      repo.rotation.z = (rng() - 0.5) * 0.12;
-    });
+          const localAngle = (idxInCat / totalInCat) * Math.PI * 2 + rng() * 0.7;
+          const localR = 1.4 + Math.sqrt((idxInCat + 0.5) / totalInCat) * 4.6;
 
-    for (let iter = 0; iter < 6; iter++) {
-      for (let i = 0; i < N; i++) {
-        const a = REPOS[i].position;
-        for (let j = i + 1; j < N; j++) {
-          const b = REPOS[j].position;
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dz = a.z - b.z;
-          const distSq = dx * dx + dy * dy + dz * dz;
-          if (distSq < MIN_CLEARANCE * MIN_CLEARANCE && distSq > 0.0001) {
-            const dist = Math.sqrt(distSq);
-            const push = (MIN_CLEARANCE - dist) * 0.45;
-            const nx = dx / dist;
-            const ny = dy / dist;
-            const nz = dz / dist;
-            a.x += nx * push;
-            a.y += ny * push;
-            a.z += nz * push;
-            b.x -= nx * push;
-            b.y -= ny * push;
-            b.z -= nz * push;
+          repo.targetPosition.x = islandCenterX + Math.cos(localAngle) * localR * 0.9;
+          repo.targetPosition.y = islandCenterY + Math.sin(localAngle) * localR * 0.7;
+          repo.targetPosition.z = islandZ + (rng() - 0.5) * 7.5;
+          repo.targetRotation.x = (rng() - 0.5) * 0.1;
+          repo.targetRotation.y = -islandSide * 0.18 + (rng() - 0.5) * 0.12;
+          repo.targetRotation.z = (rng() - 0.5) * 0.06;
+        });
+      } else if (mode === 'ribbon') {
+        sortedIndices.forEach((repoIdx, orderPos) => {
+          const repo = REPOS[repoIdx];
+          const t = N > 1 ? orderPos / (N - 1) : 0.5;
+          const side = orderPos % 2 === 0 ? -1 : 1;
+          const wave = Math.sin(t * Math.PI * 6);
+          repo.targetPosition.x = side * (4.6 + Math.abs(wave) * 3.4);
+          repo.targetPosition.y = Math.sin(t * Math.PI * 10 + side) * 3.8;
+          repo.targetPosition.z = -t * TOTAL_DEPTH;
+          repo.targetRotation.x = 0;
+          repo.targetRotation.y = -side * 0.24;
+          repo.targetRotation.z = wave * 0.05;
+        });
+      } else {
+        // 'constellation' : organique / désorganisé sans chevauchement
+        sortedIndices.forEach((repoIdx, orderPos) => {
+          const repo = REPOS[repoIdx];
+          const rng = createRng(hashString(repo.id) ^ (orderPos + 1) * 2654435761);
+          const t = N > 1 ? orderPos / (N - 1) : 0.5;
+          const baseZ = -t * TOTAL_DEPTH + (rng() - 0.5) * 11.5;
+          const angle = orderPos * 2.3999632 + (rng() - 0.5) * 1.05;
+          const radius = CORRIDOR_RADIUS + 0.5 + Math.pow(rng(), 0.78) * 9.2;
+
+          repo.targetPosition.x = Math.cos(angle) * radius * 1.18;
+          repo.targetPosition.y = Math.sin(angle) * radius * 0.74 + (rng() - 0.5) * 1.4;
+          repo.targetPosition.z = baseZ;
+          repo.targetRotation.x = (rng() - 0.5) * 0.16;
+          repo.targetRotation.y = (rng() - 0.5) * 0.28;
+          repo.targetRotation.z = (rng() - 0.5) * 0.12;
+        });
+      }
+
+      // Passe légère anti-chevauchement + dégagement du couloir central
+      for (let iter = 0; iter < 5; iter++) {
+        for (let i = 0; i < N; i++) {
+          const a = REPOS[i].targetPosition;
+          for (let j = i + 1; j < N; j++) {
+            const b = REPOS[j].targetPosition;
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dz = a.z - b.z;
+            const distSq = dx * dx + dy * dy + dz * dz;
+            if (distSq < MIN_CLEARANCE * MIN_CLEARANCE && distSq > 0.0001) {
+              const dist = Math.sqrt(distSq);
+              const push = (MIN_CLEARANCE - dist) * 0.45;
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const nz = dz / dist;
+              a.x += nx * push;
+              a.y += ny * push;
+              a.z += nz * push;
+              b.x -= nx * push;
+              b.y -= ny * push;
+              b.z -= nz * push;
+            }
+          }
+          const rXY = Math.hypot(a.x, a.y);
+          if (rXY < CORRIDOR_RADIUS) {
+            const scale = CORRIDOR_RADIUS / Math.max(0.01, rXY);
+            a.x *= scale;
+            a.y *= scale;
           }
         }
-        const rXY = Math.hypot(a.x, a.y);
-        if (rXY < CORRIDOR_RADIUS) {
-          const scale = CORRIDOR_RADIUS / Math.max(0.01, rXY);
-          a.x *= scale;
-          a.y *= scale;
-        }
+      }
+
+      if (immediate) {
+        REPOS.forEach((repo) => {
+          repo.position = { ...repo.targetPosition };
+          repo.rotation = { ...repo.targetRotation };
+        });
       }
     }
+
+    computeLayoutTargets('constellation', true);
 
     // -------------------------------------------------------------------------
     // 3. SCÈNE THREE.JS, ATLAS DE JAQUETTES (1 DRAW CALL)
@@ -1157,10 +1238,112 @@
     }
 
     // -------------------------------------------------------------------------
+    // 3b. CONTACTS 3D EN FIN DE PARCOURS (MAIL, TÉLÉPHONE, LINKEDIN, INSTAGRAM)
+    // -------------------------------------------------------------------------
+    const CONTACT_Z = -TOTAL_DEPTH - 14;
+    const CONTACTS = [
+      {
+        label: 'Email',
+        value: 'jules.reymond050J9@gmail.com',
+        href: 'mailto:jules.reymond050J9@gmail.com',
+        accent: '#2563eb',
+        x: -4.35,
+        rotY: 0.18
+      },
+      {
+        label: 'Téléphone',
+        value: '06 32 11 82 74',
+        href: 'tel:+33632118274',
+        accent: '#0f766e',
+        x: -1.45,
+        rotY: 0.06
+      },
+      {
+        label: 'LinkedIn',
+        value: 'jules-reymond',
+        href: 'https://www.linkedin.com/in/jules-reymond-392b00268/',
+        accent: '#0284c7',
+        x: 1.45,
+        rotY: -0.06
+      },
+      {
+        label: 'Instagram',
+        value: '@jules.rmd36',
+        href: 'https://www.instagram.com/jules.rmd36/',
+        accent: '#db2777',
+        x: 4.35,
+        rotY: -0.18
+      }
+    ];
+
+    function createContactCardTexture(contact) {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 340;
+      const g = c.getContext('2d');
+
+      g.fillStyle = '#14161a';
+      g.fillRect(0, 0, c.width, c.height);
+
+      g.fillStyle = contact.accent;
+      g.fillRect(0, 0, c.width, 10);
+
+      g.fillStyle = 'rgba(255,255,255,0.6)';
+      g.font = '600 22px ui-monospace, SFMono-Regular, monospace';
+      g.fillText('CONTACT DIRECT', 34, 62);
+
+      g.fillStyle = '#ffffff';
+      g.font = '700 44px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+      g.fillText(contact.label, 34, 145);
+
+      g.fillStyle = 'rgba(255,255,255,0.88)';
+      g.font = '500 22px ui-monospace, SFMono-Regular, monospace';
+      g.fillText(contact.value, 34, 210, 444);
+
+      g.fillStyle = contact.accent;
+      g.font = '600 20px -apple-system, BlinkMacSystemFont, sans-serif';
+      g.fillText('Cliquer pour ouvrir ↗', 34, 294);
+
+      g.strokeStyle = 'rgba(255,255,255,0.16)';
+      g.lineWidth = 2;
+      g.strokeRect(1, 1, c.width - 2, c.height - 2);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const contactGroup = new THREE.Group();
+    const contactMeshes = [];
+    const contactGeo = new THREE.BoxGeometry(2.55, 1.7, 0.2);
+
+    CONTACTS.forEach((contact) => {
+      const frontMat = new THREE.MeshStandardMaterial({
+        map: createContactCardTexture(contact),
+        roughness: 0.35,
+        metalness: 0.08
+      });
+      const sideMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(contact.accent),
+        roughness: 0.4,
+        metalness: 0.1
+      });
+      const mesh = new THREE.Mesh(contactGeo, [
+        sideMat, sideMat, sideMat, sideMat, frontMat, sideMat
+      ]);
+      mesh.position.set(contact.x, 0, CONTACT_Z);
+      mesh.rotation.y = contact.rotY;
+      mesh.userData.contact = contact;
+      contactGroup.add(mesh);
+      contactMeshes.push(mesh);
+    });
+    scene.add(contactGroup);
+
+    // -------------------------------------------------------------------------
     // 4. TRAJECTOIRE DYNAMIQUE (CatmullRomCurve3)
     // -------------------------------------------------------------------------
     const curveStartZ = 16;
-    const curveEndZ = -TOTAL_DEPTH - 6;
+    const curveEndZ = CONTACT_Z + 8.5;
     const curveSegments = Math.max(6, Math.ceil((curveStartZ - curveEndZ) / 18));
     const pathPoints = [];
     for (let s = 0; s <= curveSegments; s++) {
@@ -1208,11 +1391,29 @@
     const scrollThumbEl = document.getElementById('scroll-thumb');
     const hintScrollEl = document.getElementById('hint-scroll');
 
+    let hoveredContact = null;
+
     function updateHover(clientX, clientY) {
       pointerNdc.x = (clientX / window.innerWidth) * 2 - 1;
       pointerNdc.y = -(clientY / window.innerHeight) * 2 + 1;
 
       raycaster.setFromCamera(pointerNdc, camera);
+
+      const contactHits = raycaster.intersectObjects(contactMeshes, false);
+      if (contactHits.length > 0) {
+        hoveredContact = contactHits[0].object;
+        state.hoveredId = -1;
+        const c = hoveredContact.userData.contact;
+        renderer.domElement.style.cursor = 'pointer';
+        tooltipTitleEl.textContent = c.label;
+        tooltipSubEl.textContent = `${c.value} · Cliquer pour ouvrir`;
+        tooltipEl.style.left = `${clientX}px`;
+        tooltipEl.style.top = `${clientY}px`;
+        tooltipEl.classList.add('visible');
+        return;
+      }
+      hoveredContact = null;
+
       const hits = raycaster.intersectObject(instancedMesh, false);
       const validHit = hits.find(
         (h) => h.instanceId !== undefined && currentScales[h.instanceId] > 0.12
@@ -1251,6 +1452,15 @@
       if (moved > 6) return;
 
       updateHover(e.clientX, e.clientY);
+      if (hoveredContact) {
+        const c = hoveredContact.userData.contact;
+        if (c.href.startsWith('http')) {
+          window.open(c.href, '_blank', 'noopener,noreferrer');
+        } else {
+          window.location.href = c.href;
+        }
+        return;
+      }
       if (state.hoveredId !== -1) {
         focusRepo(state.hoveredId);
       }
@@ -1370,6 +1580,8 @@
     // -------------------------------------------------------------------------
     const groupFilterEl = document.getElementById('group-filter');
     const statusFilterEl = document.getElementById('status-filter');
+    const layoutModeEl = document.getElementById('layout-mode');
+    const jumpContactsBtn = document.getElementById('jump-contacts');
     const searchInputEl = document.getElementById('search-input');
     const searchResultsEl = document.getElementById('search-results');
     const resetFilterBtn = document.getElementById('reset-filter');
@@ -1486,6 +1698,21 @@
       state.activeStatus = statusFilterEl.value;
       refreshInstanceAppearance();
       if (state.activeStatus) glideToMatchingZone();
+    });
+
+    layoutModeEl.addEventListener('change', () => {
+      computeLayoutTargets(layoutModeEl.value, false);
+      if (state.mode === 'focus' && state.selectedIndex !== -1) {
+        const p = REPOS[state.selectedIndex].targetPosition;
+        const lateralOffset = p.x >= 0 ? -1.4 : 1.4;
+        state.focusCamPos.set(p.x + lateralOffset, p.y + 0.35, p.z + 6.4);
+        state.focusLookAt.set(p.x + 0.65, p.y, p.z);
+      }
+    });
+
+    jumpContactsBtn.addEventListener('click', () => {
+      if (state.mode === 'focus') resumeNavigation();
+      state.targetScroll = 1;
     });
 
     function resetAllFilters() {
@@ -1629,6 +1856,12 @@
           lookPt.y - state.smoothPointerY * 0.25,
           lookPt.z - 4
         );
+
+        // En fin de parcours, cadrer proprement les 4 cartes Contact 3D
+        if (state.currentScroll > 0.92) {
+          const endBlend = THREE.MathUtils.smoothstep(state.currentScroll, 0.92, 1.0);
+          desiredLookAt.lerp(new THREE.Vector3(0, 0, CONTACT_Z), endBlend);
+        }
       } else {
         desiredCamPos.set(
           state.focusCamPos.x + state.smoothPointerX * 0.25,
@@ -1644,12 +1877,27 @@
       camera.position.copy(state.currentCamPos);
       camera.lookAt(state.currentLookAt);
 
+      const moveAlpha = Math.min(1, dt * 7);
+      const scaleAlpha = Math.min(1, dt * 11);
       let matrixDirty = false;
+
       for (let i = 0; i < N; i++) {
-        const diff = targetScales[i] - currentScales[i];
-        if (Math.abs(diff) > 0.001) {
-          currentScales[i] += diff * Math.min(1, dt * 11);
-          const repo = REPOS[i];
+        const repo = REPOS[i];
+        const scaleDiff = targetScales[i] - currentScales[i];
+        const posDiff =
+          Math.abs(repo.targetPosition.x - repo.position.x) +
+          Math.abs(repo.targetPosition.y - repo.position.y) +
+          Math.abs(repo.targetPosition.z - repo.position.z);
+
+        if (Math.abs(scaleDiff) > 0.001 || posDiff > 0.002) {
+          currentScales[i] += scaleDiff * scaleAlpha;
+          repo.position.x += (repo.targetPosition.x - repo.position.x) * moveAlpha;
+          repo.position.y += (repo.targetPosition.y - repo.position.y) * moveAlpha;
+          repo.position.z += (repo.targetPosition.z - repo.position.z) * moveAlpha;
+          repo.rotation.x += (repo.targetRotation.x - repo.rotation.x) * moveAlpha;
+          repo.rotation.y += (repo.targetRotation.y - repo.rotation.y) * moveAlpha;
+          repo.rotation.z += (repo.targetRotation.z - repo.rotation.z) * moveAlpha;
+
           dummy.position.set(repo.position.x, repo.position.y, repo.position.z);
           dummy.rotation.set(repo.rotation.x, repo.rotation.y, repo.rotation.z);
           dummy.scale.setScalar(Math.max(0.0001, currentScales[i]));
@@ -1661,6 +1909,12 @@
       if (matrixDirty) {
         instancedMesh.instanceMatrix.needsUpdate = true;
       }
+
+      // Animation subtile au survol des cartes Contact 3D
+      contactMeshes.forEach((mesh) => {
+        const targetS = mesh === hoveredContact ? 1.07 : 1.0;
+        mesh.scale.lerp(new THREE.Vector3(targetS, targetS, targetS), scaleAlpha);
+      });
 
       const activeIdx = state.selectedIndex !== -1 ? state.selectedIndex : state.hoveredId;
       if (activeIdx !== -1 && currentScales[activeIdx] > 0.12) {
