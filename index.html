@@ -72,11 +72,11 @@
       z-index: 24;
       background-color: #dce4f7;
       background-image:
-        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.72) 0%, rgba(224, 231, 255, 0.82) 38%, rgba(237, 233, 254, 0.92) 72%, rgba(249, 224, 240, 0.96) 100%),
+        radial-gradient(circle at 50% 48%, #f8faff 0%, #dde6fc 42%, #e9e2fc 75%, #f5ddf0 100%),
         radial-gradient(rgba(55, 65, 115, 0.14) 1px, transparent 1px);
       background-size: 100% 100%, 24px 24px;
       pointer-events: none;
-      will-change: opacity;
+      will-change: opacity, -webkit-mask-image, mask-image;
     }
 
     .hero-intro {
@@ -213,16 +213,25 @@
       transition: opacity 0.3s ease;
     }
 
-    /* En-tête minimaliste */
-    .hud-header {
+    /* Barre supérieure unifiée (évite tout chevauchement) */
+    .hud-topbar {
       position: fixed;
-      top: 18px;
-      left: 20px;
-      z-index: 10;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 15;
       display: flex;
-      align-items: baseline;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
       pointer-events: none;
+    }
+
+    .hud-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
     }
 
     .hud-title {
@@ -231,40 +240,35 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--text);
+      white-space: nowrap;
     }
 
     .hud-meta {
       font-family: var(--mono);
       font-size: 11px;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     .hud-links {
-      position: fixed;
-      top: 16px;
-      right: 20px;
-      z-index: 15;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 8px;
       font-size: 12px;
-    }
-
-    .hud-hint {
-      color: var(--muted);
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      pointer-events: auto;
+      flex-shrink: 0;
     }
 
     .hud-ext {
       color: var(--text);
       text-decoration: none;
       font-weight: 500;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
       backdrop-filter: blur(10px);
+      white-space: nowrap;
       transition: background 0.15s ease;
     }
 
@@ -272,87 +276,104 @@
       background: var(--surface-solid);
     }
 
-    /* Barre d'accès rapide discrète */
+    /* Barre d'accès rapide alignée sur une seule ligne */
     .quick-bar {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
       display: flex;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: 6px;
+      padding: 6px 8px;
       background: var(--surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 14px;
       box-shadow: var(--shadow);
-      max-width: calc(100vw - 32px);
+      max-width: calc(100vw - 24px);
     }
 
     .control-group {
       position: relative;
       display: flex;
       align-items: center;
+      min-width: 0;
     }
 
     .quick-select,
     .quick-input {
       appearance: none;
       border: 1px solid transparent;
-      background: rgba(20, 22, 26, 0.045);
+      background: rgba(20, 22, 26, 0.05);
       color: var(--text);
       font-family: var(--font);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: 8px;
       outline: none;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, width 0.22s ease;
     }
 
     .quick-select {
-      padding-right: 26px;
+      padding-right: 24px;
       cursor: pointer;
-      max-width: 190px;
+      max-width: 170px;
       text-overflow: ellipsis;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666b75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 8px center;
+      background-position: right 7px center;
+    }
+
+    .search-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: rgba(20, 22, 26, 0.05);
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .search-toggle:hover {
+      background: rgba(20, 22, 26, 0.1);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .quick-input {
-      width: 240px;
-      padding-left: 30px;
-      padding-right: 52px;
+      width: 0;
+      padding-left: 0;
+      padding-right: 0;
+      opacity: 0;
+      pointer-events: none;
+      border-width: 0;
+    }
+
+    .search-wrap.open .quick-input {
+      width: 190px;
+      padding-left: 10px;
+      padding-right: 10px;
+      opacity: 1;
+      pointer-events: auto;
+      border-width: 1px;
     }
 
     .quick-input::placeholder {
       color: var(--muted);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 10px;
-      width: 14px;
-      height: 14px;
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .kbd-shortcut {
-      position: absolute;
-      right: 8px;
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 2px 5px;
-      pointer-events: none;
     }
 
     .quick-select:hover,
@@ -721,18 +742,54 @@
     }
 
     @media (max-width: 780px) {
+      .hero-frame {
+        inset: 12px;
+      }
+      .hero-title {
+        font-size: clamp(38px, 12vw, 72px);
+      }
+      .hud-topbar {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+      }
+      .hud-title {
+        font-size: 11.5px;
+      }
+      .hud-meta {
+        font-size: 10.5px;
+      }
+      .hud-ext {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
       .quick-bar {
-        flex-wrap: wrap;
-        justify-content: center;
         bottom: 12px;
+        gap: 5px;
+        padding: 5px 6px;
       }
-      .quick-input {
-        width: 185px;
+      .quick-select {
+        max-width: 118px;
+        font-size: 11.5px;
+        padding: 6px 20px 6px 8px;
       }
-      .divider,
-      .hud-hint,
-      .kbd-shortcut {
+      .search-wrap.open .quick-input {
+        width: 130px;
+      }
+      .divider {
         display: none;
+      }
+      .scroll-track {
+        left: 10px;
+        height: 84px;
+      }
+      .project-panel {
+        top: 56px;
+        right: 12px;
+        left: 12px;
+        bottom: 66px;
+        width: auto;
+        padding: 18px;
       }
     }
   </style>
@@ -766,14 +823,16 @@
     </button>
   </section>
 
-  <header class="hud-header">
-    <span class="hud-title">Je-tu-il · Dépôts</span>
-    <span class="hud-meta" id="hud-count">Chargement…</span>
-  </header>
+  <div class="hud-topbar">
+    <header class="hud-header">
+      <span class="hud-title">Je-tu-il</span>
+      <span class="hud-meta" id="hud-count">Chargement…</span>
+    </header>
 
-  <div class="hud-links">
-    <button class="hud-ext" id="jump-contacts" type="button" style="cursor:pointer; font-family:inherit; font-size:inherit;">Contacts ↓</button>
-    <a class="hud-ext" href="https://github.com/je-tu-il" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <div class="hud-links">
+      <button class="hud-ext" id="jump-contacts" type="button" style="cursor:pointer; font-family:inherit; font-size:inherit;">Contacts ↓</button>
+      <a class="hud-ext" href="https://github.com/je-tu-il" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
   </div>
 
   <div class="scroll-track" aria-hidden="true">
@@ -800,20 +859,21 @@
 
     <div class="divider"></div>
 
-    <div class="control-group">
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-      </svg>
+    <div class="control-group search-wrap" id="search-wrap">
+      <button id="search-toggle" class="search-toggle" type="button" aria-label="Ouvrir la recherche (Ctrl+F)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
       <input
         id="search-input"
         class="quick-input"
         type="search"
-        placeholder="Rechercher un dépôt, tech…"
+        placeholder="Rechercher…"
         autocomplete="off"
         aria-label="Rechercher un dépôt (Ctrl+F)"
       />
-      <span class="kbd-shortcut" aria-hidden="true">Ctrl+F</span>
       <div id="search-results" class="search-results" role="listbox"></div>
     </div>
 
@@ -973,12 +1033,12 @@
     );
 
     // -------------------------------------------------------------------------
-    // 2. DISPOSITIONS SPATIALES ADAPTATIVES (4 MODES INTERACTIFS)
+    // 2. DISPOSITIONS SPATIALES ADAPTATIVES (TUNNEL LONG & LISIBLE)
     // -------------------------------------------------------------------------
     const N = REPOS.length;
-    const TOTAL_DEPTH = Math.max(54, N * 1.02);
+    const TOTAL_DEPTH = Math.max(96, N * 2.15);
     const MIN_CLEARANCE = 4.2;
-    const CORRIDOR_RADIUS = 4.4;
+    const CORRIDOR_RADIUS = 3.7;
 
     const catOrder = new Map(CATEGORIES.map((c, i) => [c, i]));
     const sortedIndices = [...REPOS.keys()].sort((a, b) => {
@@ -991,14 +1051,14 @@
         sortedIndices.forEach((repoIdx, orderPos) => {
           const repo = REPOS[repoIdx];
           const t = N > 1 ? orderPos / (N - 1) : 0.5;
-          const turns = Math.max(4, N / 18);
+          const turns = Math.max(6, N / 12);
           const angle = t * Math.PI * 2 * turns;
-          const radius = 5.6 + (orderPos % 2) * 2.2;
-          repo.targetPosition.x = Math.cos(angle) * radius * 1.15;
-          repo.targetPosition.y = Math.sin(angle) * radius * 0.72;
+          const radius = 4.05 + (orderPos % 2) * 1.25;
+          repo.targetPosition.x = Math.cos(angle) * radius * 1.08;
+          repo.targetPosition.y = Math.sin(angle) * radius * 0.68;
           repo.targetPosition.z = -t * TOTAL_DEPTH;
           repo.targetRotation.x = 0;
-          repo.targetRotation.y = -Math.cos(angle) * 0.22;
+          repo.targetRotation.y = -Math.cos(angle) * 0.24;
           repo.targetRotation.z = 0;
         });
       } else if (mode === 'archipelago') {
@@ -1111,10 +1171,11 @@
     const container = document.getElementById('canvas-container');
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xe6e9fa, 30, Math.max(105, TOTAL_DEPTH * 0.95));
+    scene.fog = new THREE.Fog(0xe6e9fa, 18, 62);
 
+    const isPortraitViewport = () => window.innerWidth / window.innerHeight < 0.85;
     const camera = new THREE.PerspectiveCamera(
-      52,
+      isPortraitViewport() ? 64 : 50,
       window.innerWidth / window.innerHeight,
       0.1,
       Math.max(240, TOTAL_DEPTH + 90)
@@ -1652,6 +1713,24 @@
     });
     scene.add(contactGroup);
 
+    function layoutContactsForViewport() {
+      const mobile = window.innerWidth < 680;
+      contactLogoGroups.forEach((group, idx) => {
+        if (mobile) {
+          const col = idx % 2 === 0 ? -1.45 : 1.45;
+          const row = idx < 2 ? 1.25 : -1.25;
+          group.position.x = col;
+          group.userData.baseY = row;
+          group.userData.baseRotY = col > 0 ? -0.14 : 0.14;
+        } else {
+          group.position.x = CONTACTS[idx].x;
+          group.userData.baseY = 0;
+          group.userData.baseRotY = CONTACTS[idx].rotY;
+        }
+      });
+    }
+    layoutContactsForViewport();
+
     // -------------------------------------------------------------------------
     // 4. TRAJECTOIRE DYNAMIQUE (CatmullRomCurve3)
     // -------------------------------------------------------------------------
@@ -1844,6 +1923,7 @@
     const heroEnterBtn = document.getElementById('hero-enter-btn');
     const quickBarEl = document.querySelector('.quick-bar');
     const scrollTrackEl = document.querySelector('.scroll-track');
+    let heroOrigin = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
 
     function updateHeroOrigin() {
       const prevTransform = heroIntroEl.style.transform;
@@ -1851,6 +1931,7 @@
       const rect = heroPortalEEl.getBoundingClientRect();
       const ox = rect.left + rect.width * 0.52;
       const oy = rect.top + rect.height * 0.55;
+      heroOrigin = { x: ox, y: oy };
       heroIntroEl.style.transformOrigin = `${ox}px ${oy}px`;
       heroIntroEl.style.transform = prevTransform;
     }
@@ -1928,7 +2009,30 @@
     const groupFilterEl = document.getElementById('group-filter');
     const statusFilterEl = document.getElementById('status-filter');
     const jumpContactsBtn = document.getElementById('jump-contacts');
+    const searchWrapEl = document.getElementById('search-wrap');
+    const searchToggleBtn = document.getElementById('search-toggle');
     const searchInputEl = document.getElementById('search-input');
+
+    function openSearchBar() {
+      searchWrapEl.classList.add('open');
+      searchInputEl.focus();
+      searchInputEl.select();
+    }
+
+    function closeSearchBarIfEmpty() {
+      if (!searchInputEl.value.trim()) {
+        searchWrapEl.classList.remove('open');
+        searchResultsEl.classList.remove('open');
+      }
+    }
+
+    searchToggleBtn.addEventListener('click', () => {
+      if (searchWrapEl.classList.contains('open') && !searchInputEl.value.trim()) {
+        searchWrapEl.classList.remove('open');
+      } else {
+        openSearchBar();
+      }
+    });
     const searchResultsEl = document.getElementById('search-results');
     const resetFilterBtn = document.getElementById('reset-filter');
     const hudCountEl = document.getElementById('hud-count');
@@ -2121,6 +2225,7 @@
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.control-group')) {
         searchResultsEl.classList.remove('open');
+        closeSearchBarIfEmpty();
       }
     });
 
@@ -2130,8 +2235,7 @@
         if (state.targetScroll < INTRO_END) {
           state.targetScroll = INTRO_END + 0.03;
         }
-        searchInputEl.focus();
-        searchInputEl.select();
+        openSearchBar();
         return;
       }
       if (e.key === 'Escape') {
@@ -2152,11 +2256,13 @@
     // 8. REDIMENSIONNEMENT & BOUCLE DE RENDU
     // -------------------------------------------------------------------------
     window.addEventListener('resize', () => {
+      camera.fov = isPortraitViewport() ? 64 : 50;
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
-      if (state.currentScroll < 0.02) updateHeroOrigin();
+      layoutContactsForViewport();
+      updateHeroOrigin();
     });
 
     const clock = new THREE.Clock();
@@ -2181,13 +2287,20 @@
 
       scrollThumbEl.style.transform = `translateY(${state.currentScroll * 354}%)`;
 
-      // Zoom immersif dans le "e" minuscule de Jules REYMOND (0 -> INTRO_END)
+      // Portail circulaire centré dans le "e" : la scène 3D n'apparaît que depuis l'intérieur du "e"
       const introProgress = THREE.MathUtils.clamp(state.currentScroll / INTRO_END, 0, 1);
-      const backdropOpacity = 1 - THREE.MathUtils.smoothstep(introProgress, 0.15, 0.82);
-      heroBackdropEl.style.opacity = backdropOpacity.toFixed(3);
-      heroBackdropEl.style.visibility = backdropOpacity > 0.01 ? 'visible' : 'hidden';
-
       if (introProgress < 0.995) {
+        const holeProgress = THREE.MathUtils.smoothstep(introProgress, 0.08, 0.96);
+        const maxR = Math.hypot(window.innerWidth, window.innerHeight) * 1.1;
+        const holeR = holeProgress * holeProgress * maxR;
+        const maskVal = holeR <= 1
+          ? 'none'
+          : `radial-gradient(circle at ${heroOrigin.x.toFixed(1)}px ${heroOrigin.y.toFixed(1)}px, transparent ${(holeR * 0.86).toFixed(1)}px, black ${holeR.toFixed(1)}px)`;
+        heroBackdropEl.style.webkitMaskImage = maskVal;
+        heroBackdropEl.style.maskImage = maskVal;
+        heroBackdropEl.style.opacity = '1';
+        heroBackdropEl.style.visibility = 'visible';
+
         const eased = Math.pow(introProgress, 1.35);
         const heroScale = 1 + eased * 14;
         const heroOpacity = 1 - THREE.MathUtils.smoothstep(introProgress, 0.55, 0.98);
@@ -2196,6 +2309,8 @@
         heroIntroEl.style.opacity = heroOpacity.toFixed(3);
         heroIntroEl.classList.toggle('passed', introProgress > 0.45);
       } else {
+        heroBackdropEl.style.visibility = 'hidden';
+        heroBackdropEl.style.opacity = '0';
         heroIntroEl.style.visibility = 'hidden';
         heroIntroEl.style.opacity = '0';
         heroIntroEl.style.transform = 'translate3d(0,0,0) scale(1)';
