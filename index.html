@@ -423,16 +423,16 @@
       position: fixed;
       z-index: 15;
       pointer-events: none;
-      padding: 7px 11px;
+      padding: 8px 12px;
       background: rgba(20, 22, 26, 0.92);
       color: #ffffff;
-      border-radius: 8px;
-      font-size: 12px;
-      line-height: 1.35;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.38;
       transform: translate(12px, 12px);
       opacity: 0;
       transition: opacity 0.12s ease;
-      max-width: 300px;
+      max-width: 320px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
     }
 
@@ -448,12 +448,13 @@
     }
 
     .hover-tooltip-sub {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: rgba(255, 255, 255, 0.74);
-      white-space: nowrap;
+      margin-top: 2px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* Panneau latéral fiche dépôt */
@@ -926,9 +927,9 @@
     // 2. DISPOSITIONS SPATIALES ADAPTATIVES (4 MODES INTERACTIFS)
     // -------------------------------------------------------------------------
     const N = REPOS.length;
-    const TOTAL_DEPTH = Math.max(48, N * 0.92);
-    const MIN_CLEARANCE = 3.55;
-    const CORRIDOR_RADIUS = 3.9;
+    const TOTAL_DEPTH = Math.max(54, N * 1.02);
+    const MIN_CLEARANCE = 4.2;
+    const CORRIDOR_RADIUS = 4.4;
 
     const catOrder = new Map(CATEGORIES.map((c, i) => [c, i]));
     const sortedIndices = [...REPOS.keys()].sort((a, b) => {
@@ -1321,7 +1322,7 @@
       img.src = repo.jacketUrl;
     });
 
-    const cardGeometry = new THREE.BoxGeometry(2.3, 1.5, 0.22);
+    const cardGeometry = new THREE.BoxGeometry(2.85, 1.86, 0.26);
     const uvRectAttr = new THREE.InstancedBufferAttribute(uvRectArray, 4);
     const dimAttr = new THREE.InstancedBufferAttribute(dimArray, 1);
     dimAttr.setUsage(THREE.DynamicDrawUsage);
@@ -1385,7 +1386,7 @@
     instancedMesh.frustumCulled = false;
     scene.add(instancedMesh);
 
-    const highlightGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.52, 1.72, 0.34));
+    const highlightGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(3.08, 2.08, 0.38));
     const highlightMat = new THREE.LineBasicMaterial({ color: 0x14161a, transparent: true, opacity: 0.9 });
     const highlightFrame = new THREE.LineSegments(highlightGeo, highlightMat);
     highlightFrame.visible = false;
@@ -1689,7 +1690,7 @@
 
         renderer.domElement.style.cursor = 'pointer';
         tooltipTitleEl.textContent = repo.title;
-        tooltipSubEl.textContent = `${repo.repoSlug} · ${repo.group}`;
+        tooltipSubEl.textContent = repo.tagline || repo.description;
         tooltipEl.style.left = `${clientX}px`;
         tooltipEl.style.top = `${clientY}px`;
         tooltipEl.classList.add('visible');
@@ -2242,7 +2243,7 @@
       const tNow = clock.elapsedTime;
       contactLogoGroups.forEach((group, idx) => {
         const isHovered = hoveredContact && hoveredContact.userData.logoGroup === group;
-        const targetS = isHovered ? 1.16 : 1.0;
+        const targetS = isHovered ? 1.38 : 1.2;
         group.scale.lerp(new THREE.Vector3(targetS, targetS, targetS), scaleAlpha);
         group.position.y = group.userData.baseY + Math.sin(tNow * 1.6 + idx * 1.1) * 0.08;
         group.rotation.y = group.userData.baseRotY + (isHovered ? Math.sin(tNow * 3) * 0.08 : 0);
