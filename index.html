@@ -39,14 +39,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #dce4f7;
-      background-image:
-        radial-gradient(circle at 18% 22%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 82% 76%, rgba(236, 72, 153, 0.16) 0%, transparent 48%),
-        radial-gradient(circle at 55% 48%, rgba(56, 189, 248, 0.16) 0%, transparent 55%),
-        radial-gradient(rgba(55, 65, 115, 0.14) 1.1px, transparent 1.1px),
-        linear-gradient(135deg, #d7e3fc 0%, #e2dff9 48%, #f3dff3 100%);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 100% 100%;
+      background: #e9e4da;
       color: var(--text);
       font-family: var(--font);
       -webkit-font-smoothing: antialiased;
@@ -65,197 +58,180 @@
       outline: none;
     }
 
-    /* Page d'accueil éditoriale + portail zoom dans le "e" */
+    .scene-paper,
     .hero-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 24;
-      background-color: #dce4f7;
-      background-image:
-        radial-gradient(circle at 50% 48%, #f8faff 0%, #dde6fc 42%, #e9e2fc 75%, #f5ddf0 100%),
-        radial-gradient(rgba(55, 65, 115, 0.14) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px;
       pointer-events: none;
-      will-change: opacity, -webkit-mask-image, mask-image;
+    }
+
+    .scene-paper {
+      overflow: hidden;
+      background: #e9e4da;
+    }
+
+    .scene-paper::before {
+      content: "";
+      position: absolute;
+      inset: -18%;
+      background:
+        repeating-radial-gradient(ellipse at 98% 48%, transparent 0 34px, #59492d17 35px 36px, transparent 37px 54px),
+        radial-gradient(ellipse at 3% 15%, #afc1a8, transparent 46%),
+        radial-gradient(ellipse at 88% 88%, #d8a48c, transparent 52%);
+      transform: translate3d(var(--paper-x, 0), var(--paper-y, 0), 0);
+    }
+
+    .scene-paper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, #f8f5eea8, transparent 76%),
+        radial-gradient(#4c3b292c 0.75px, transparent 0.9px) 0 0 / 19px 19px;
+    }
+
+    .hero-backdrop {
+      z-index: 24;
+      background: #f2ecdf;
+      background-image: radial-gradient(#342b1e20 0.7px, transparent 0.9px);
+      background-size: 7px 7px;
     }
 
     .hero-intro {
       position: fixed;
       inset: 0;
       z-index: 25;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: transparent;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: clamp(16px, 4vw, 64px);
+      padding: clamp(20px, 5vw, 80px);
+      color: #242920;
       will-change: transform, opacity;
-      pointer-events: auto;
     }
 
-    .hero-frame {
-      position: absolute;
-      inset: 22px;
-      border: 1px solid rgba(20, 22, 26, 0.1);
-      border-radius: 18px;
-      pointer-events: none;
-      overflow: hidden;
-    }
+    .hero-intro.passed { pointer-events: none; }
 
-    .hero-rings {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(72vw, 560px);
-      height: min(72vw, 560px);
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      border: 1px dashed rgba(37, 99, 235, 0.22);
-      pointer-events: none;
-    }
-
-    .hero-rings::before,
-    .hero-rings::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .hero-rings::before {
-      inset: 14%;
-      border: 1px solid rgba(124, 58, 237, 0.16);
-    }
-
-    .hero-rings::after {
-      inset: 30%;
-      border: 1px solid rgba(20, 22, 26, 0.08);
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.07) 0%, transparent 72%);
-    }
-
-    .hero-disciplines {
-      margin-top: 22px;
+    .hero-masthead {
+      grid-column: 1 / -1;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      max-width: 520px;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #24292050;
+      font: 600 0.8rem var(--mono);
+      letter-spacing: 0.08em;
     }
 
-    .hero-pill {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
-      color: #363d4a;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(20, 22, 26, 0.08);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .hero-corner {
-      position: absolute;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .hero-corner.tl { top: 16px; left: 20px; }
-    .hero-corner.tr { top: 16px; right: 20px; }
-    .hero-corner.bl { bottom: 16px; left: 20px; }
-    .hero-corner.br { bottom: 16px; right: 20px; }
-
-    .hero-intro.passed {
-      pointer-events: none;
-    }
-
-    .hero-kicker {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(37, 99, 235, 0.08);
-      border: 1px solid rgba(37, 99, 235, 0.18);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 22px;
-      text-align: center;
-    }
+    .hero-copy { align-self: center; }
 
     .hero-title {
       margin: 0;
-      text-align: center;
-      line-height: 0.94;
-      color: var(--text);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(48px, 8vw, 118px);
-      letter-spacing: -0.025em;
-      user-select: none;
-    }
-
-    .hero-title-sub {
-      display: block;
-      font-family: var(--font);
-      font-size: clamp(12px, 1.25vw, 15px);
-      font-weight: 500;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 16px;
+      font: 600 clamp(3rem, 8.5vw, 9.5rem) / 0.82 "Cormorant Garamond", Georgia, serif;
+      letter-spacing: -0.07em;
     }
 
     .hero-name-last {
+      display: block;
       font-style: italic;
-      font-weight: 600;
-      letter-spacing: 0.02em;
     }
 
     .hero-portal-e {
       display: inline-block;
-      position: relative;
-      color: var(--accent);
-      font-style: normal;
-      font-weight: 600;
+      color: #a83925;
     }
 
-    .hero-portal-e::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 56%;
-      width: 1.08em;
-      height: 1.08em;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      border: 1.5px solid rgba(37, 99, 235, 0.35);
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
-      pointer-events: none;
+    .hero-description {
+      max-width: 32ch;
+      margin: clamp(16px, 4vh, 40px) 0 0;
+      font-size: clamp(1rem, 1.65vw, 1.35rem);
+      line-height: 1.45;
+      text-wrap: pretty;
     }
 
     .hero-enter-btn {
-      margin-top: 38px;
-      border: 1px solid rgba(20, 22, 26, 0.14);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 11px 22px;
-      border-radius: 999px;
+      margin-top: clamp(14px, 3vh, 32px);
+      border: 1px solid #242920;
+      background: #242920;
+      color: #fff9eb;
+      font: 600 0.9rem var(--font);
+      padding: 12px 18px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
-      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .hero-enter-btn:hover {
-      background: #ffffff;
-      border-color: var(--accent);
-      transform: translateY(-2px);
+    .hero-enter-btn:hover,
+    .hero-enter-btn:focus-visible {
+      background: #a83925;
+      border-color: #a83925;
+    }
+
+    .hero-plate {
+      position: relative;
+      align-self: center;
+      justify-self: center;
+      width: min(100%, 62vh, 590px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid #394233;
+      background:
+        linear-gradient(#edf2d62b 1px, transparent 1px),
+        linear-gradient(90deg, #edf2d62b 1px, transparent 1px),
+        radial-gradient(ellipse at 48% 52%, #65765b, #283c34);
+      background-size: 8% 8%, 8% 8%, 100% 100%;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: 10% 27%;
+      border: 1px solid #eae8cfaa;
+      border-radius: 50%;
+      transform: rotate(41deg);
+    }
+
+    .hero-orbit::before,
+    .hero-orbit::after {
+      content: "";
+      position: absolute;
+      inset: -6% -27%;
+      border: 1px solid #eae8cf70;
+      border-radius: 50%;
+    }
+
+    .hero-orbit::after { transform: rotate(64deg); }
+
+    .hero-glyph {
+      position: relative;
+      color: #f6ecd1;
+      font: italic 600 clamp(5rem, 19vw, 19rem) / 0.8 "Cormorant Garamond", Georgia, serif;
+      transform: translate(-9%, -8%);
+    }
+
+    .hero-plate::after {
+      content: "";
+      position: absolute;
+      top: 21%;
+      right: 24%;
+      width: 7%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #f08e64;
+    }
+
+    @media (max-width: 650px) {
+      .hero-intro {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        gap: clamp(12px, 3vh, 28px);
+      }
+      .hero-title { font-size: clamp(3.2rem, 15vw, 6.5rem); }
+      .hero-plate { width: min(62vw, 100%, 26svh); }
+    }
+
+    @media (max-height: 440px) and (max-width: 650px) {
+      .hero-plate { display: none; }
     }
 
     .quick-bar.intro-hidden,
@@ -794,12 +770,6 @@
     }
 
     @media (max-width: 780px) {
-      .hero-frame {
-        inset: 12px;
-      }
-      .hero-title {
-        font-size: clamp(38px, 12vw, 72px);
-      }
       .hud-topbar {
         top: 12px;
         left: 12px;
@@ -855,31 +825,26 @@
   </script>
 </head>
 <body>
+  <div class="scene-paper" id="scene-paper" aria-hidden="true"></div>
   <div id="canvas-container" aria-label="Portfolio spatial 3D des dépôts"></div>
 
   <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
   <section class="hero-intro" id="hero-intro" aria-label="Accueil">
-    <div class="hero-frame" aria-hidden="true">
-      <div class="hero-rings"></div>
-      <span class="hero-corner tl">Je-tu-il</span>
-      <span class="hero-corner tr">Index Spatial</span>
-      <span class="hero-corner bl">Paris · FR</span>
-      <span class="hero-corner br">Scroll ↓</span>
+    <div class="hero-masthead">
+      <span>je-tu-il</span>
+      <span>Portfolio interactif</span>
     </div>
-    <div class="hero-kicker" id="hero-kicker">Creative Technologist · Software & 3D</div>
-    <h1 class="hero-title">
-      <span class="hero-title-sub">Portfolio de</span>
-      Jul<span class="hero-portal-e" id="hero-portal-e">e</span>s <span class="hero-name-last">REYMOND</span>
-    </h1>
-    <div class="hero-disciplines" aria-hidden="true">
-      <span class="hero-pill">iOS &amp; Mobile</span>
-      <span class="hero-pill">Web &amp; 3D</span>
-      <span class="hero-pill">Cybersécurité</span>
-      <span class="hero-pill">Hardware &amp; IoT</span>
+    <div class="hero-copy">
+      <h1 class="hero-title">
+        Jul<span class="hero-portal-e" id="hero-portal-e">e</span>s <span class="hero-name-last">Reymond</span>
+      </h1>
+      <p class="hero-description">Je d?veloppe des applications, je fa?onne des objets en 3D et je d?monte des syst?mes pour comprendre comment ils fonctionnent.</p>
+      <button class="hero-enter-btn" id="hero-enter-btn" type="button">Explorer les projets</button>
     </div>
-    <button class="hero-enter-btn" id="hero-enter-btn" type="button">
-      Entrer dans le catalogue ↓
-    </button>
+    <div class="hero-plate" aria-hidden="true">
+      <div class="hero-orbit"></div>
+      <span class="hero-glyph"> J</span>
+    </div>
   </section>
 
   <div class="hud-topbar">
@@ -1006,9 +971,18 @@
       '#dc2626', '#0284c7', '#4f46e5', '#059669'
     ];
 
-    const KNOWN_APP_ICONS = new Set([
-      'bestcam', 'champibad', 'fingerpick', 'hidecam', 'jetuil',
-      'nousdeux', 'offgrid', 'passapp', 'stacklaunch', 'synctrain'
+    // Chemins des ic?nes d?clar?es par les applications dans leurs d?p?ts publics.
+    const APP_ICON_SOURCES = new Map([
+      ['bestcam', ['bestcam', 'Assets.xcassets/AppIcon.appiconset/icon.png']],
+      ['champibad', ['champibad', 'assets/icon.png']],
+      ['starterplayer', ['fingerpick', 'ios-fingerpick/FingerPick/Assets.xcassets/AppIcon.appiconset/icon.png']],
+      ['hidecam', ['hidecam', 'ios/StealthRecorder/Assets.xcassets/AppIcon.appiconset/icon.png']],
+      ['jetuil', ['jetuil']],
+      ['nousdeux', ['nousdeux', 'assets/images/icon.png']],
+      ['guardian-phone', ['offgrid', 'ios/OffGrid/Assets.xcassets/AppIcon.appiconset/icon.png']],
+      ['passapp', ['passapp', 'apps/ios/PassApp/Assets.xcassets/AppIcon.appiconset/icon.png']],
+      ['dump-phone', ['stacklaunch', 'ios/StackLaunch/Assets.xcassets/AppIcon.appiconset/icon.png']],
+      ['synctrain_offlinemusic', ['synctrain', 'ios/SyncTrain/Assets.xcassets/AppIcon.appiconset/icon.png']]
     ]);
 
     function normalizeCategory(raw) {
@@ -1026,14 +1000,22 @@
       }
     }
 
-    function resolveJacketUrl(item, repoSlug) {
-      if (item.jacket) return item.jacket;
-      if (item.coverImage) return item.coverImage;
-      const slugName = (repoSlug.split('/').pop() || '').toLowerCase();
-      if (KNOWN_APP_ICONS.has(slugName)) {
-        return `assets/app-icons/${slugName}.png`;
+    function resolveJacketSources(item, repoSlug) {
+      const sources = [];
+      const [owner, repoName] = repoSlug.toLowerCase().split('/');
+      if (owner === 'je-tu-il' && APP_ICON_SOURCES.has(repoName)) {
+        const [localName, path] = APP_ICON_SOURCES.get(repoName);
+        if (path) {
+          sources.push({
+            url: `https://raw.githubusercontent.com/${repoSlug}/HEAD/${path}`,
+            isIcon: true
+          });
+        }
+        sources.push({ url: `assets/app-icons/${localName}.png`, isIcon: true });
       }
-      return '';
+      const cover = item.jacket || item.coverImage;
+      if (cover) sources.push({ url: cover, isIcon: false });
+      return sources;
     }
 
     function createRng(seed) {
@@ -1073,7 +1055,7 @@
         techStack: Array.isArray(item.techStack) ? item.techStack : [],
         githubUrl: item.githubUrl || 'https://github.com/je-tu-il',
         runnableUrl: item.isRunnable && item.runnableUrl ? item.runnableUrl : '',
-        jacketUrl: resolveJacketUrl(item, repoSlug),
+        jacketSources: resolveJacketSources(item, repoSlug),
         repoSlug,
         position: { x: 0, y: 0, z: 0 },
         rotation: { x: 0, y: 0, z: 0 },
@@ -1231,7 +1213,7 @@
     const container = document.getElementById('canvas-container');
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xe6e9fa, isMobileScreen ? 18 : 26, isMobileScreen ? 62 : 95);
+    scene.fog = new THREE.Fog(0xe9e4da, isMobileScreen ? 18 : 26, isMobileScreen ? 62 : 95);
 
     const isPortraitViewport = () => window.innerWidth / window.innerHeight < 0.85;
     const camera = new THREE.PerspectiveCamera(
@@ -1336,7 +1318,7 @@
       return lines;
     }
 
-    function drawJacketTile(repo, col, row, loadedImg = null) {
+    function drawJacketTile(repo, col, row, loadedImg = null, isIcon = false) {
       const x = col * tileW;
       const y = row * tileH;
       const pad = Math.round(tileW * 0.065);
@@ -1350,7 +1332,7 @@
 
       // Si une jaquette pleine largeur (photo/illustration) est chargée : l'afficher pure, sans filtre ni texte par-dessus
       const isFullCover = Boolean(
-        loadedImg && Math.abs(loadedImg.width - loadedImg.height) >= loadedImg.width * 0.15
+        loadedImg && !isIcon && Math.abs(loadedImg.width - loadedImg.height) >= loadedImg.width * 0.15
       );
 
       if (isFullCover) {
@@ -1398,7 +1380,7 @@
 
       // Icône d'app carrée éventuelle
       if (loadedImg) {
-        const iconSize = Math.round(tileH * 0.34);
+        const iconSize = Math.round(tileH * (isIcon ? 0.46 : 0.34));
         const ix = x + tileW - pad - iconSize;
         const iy = y + pad + 4;
         ctx.save();
@@ -1415,7 +1397,8 @@
       ctx.fillText(`#${String(repo.num).padStart(3, '0')} · ${repo.status.toUpperCase()}`, x + pad, y + pad + Math.round(tileH * 0.08));
 
       // Titre du dépôt
-      const titleMaxW = tileW - pad * 2 - (loadedImg ? Math.round(tileH * 0.38) : 0);
+      const iconSpace = isIcon ? 0.50 : 0.38;
+      const titleMaxW = tileW - pad * 2 - (loadedImg ? Math.round(tileH * iconSpace) : 0);
       const titleFontSize = Math.max(13, Math.round(tileH * 0.105));
       ctx.fillStyle = '#14161a';
       ctx.font = `700 ${titleFontSize}px -apple-system, BlinkMacSystemFont, "Inter", sans-serif`;
@@ -1480,16 +1463,24 @@
     }
 
     REPOS.forEach((repo, i) => {
-      if (!repo.jacketUrl) return;
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        const col = i % atlasCols;
-        const row = Math.floor(i / atlasCols);
-        drawJacketTile(repo, col, row, img);
-        scheduleAtlasUpload();
-      };
-      img.src = repo.jacketUrl;
+      const col = i % atlasCols;
+      const row = Math.floor(i / atlasCols);
+
+      function loadJacket(sourceIndex) {
+        const source = repo.jacketSources[sourceIndex];
+        if (!source) return;
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          drawJacketTile(repo, col, row, img, source.isIcon);
+          scheduleAtlasUpload();
+        };
+        img.onerror = () => loadJacket(sourceIndex + 1);
+        img.src = source.url;
+      }
+
+      loadJacket(0);
     });
 
     const cardGeometry = new THREE.BoxGeometry(2.85, 1.86, 0.26);
@@ -1977,6 +1968,9 @@
     const panelResumeBtn = document.getElementById('panel-resume');
 
     const INTRO_END = 0.12;
+    const scenePaperEl = document.getElementById('scene-paper');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let lastPaperStep = -1;
     const heroBackdropEl = document.getElementById('hero-backdrop');
     const heroIntroEl = document.getElementById('hero-intro');
     const heroPortalEEl = document.getElementById('hero-portal-e');
@@ -2349,8 +2343,8 @@
 
       // Portail circulaire centré dans le "e" : la scène 3D n'apparaît que depuis l'intérieur du "e"
       const introProgress = THREE.MathUtils.clamp(state.currentScroll / INTRO_END, 0, 1);
-      if (introProgress < 0.995) {
-        const holeProgress = THREE.MathUtils.smoothstep(introProgress, 0.08, 0.96);
+      if (introProgress < 0.995 && (!reducedMotion.matches || state.targetScroll < INTRO_END)) {
+        const holeProgress = reducedMotion.matches ? 0 : THREE.MathUtils.smoothstep(introProgress, 0.08, 0.96);
         const maxR = Math.hypot(window.innerWidth, window.innerHeight) * 1.1;
         const holeR = holeProgress * holeProgress * maxR;
         const maskVal = holeR <= 1
@@ -2361,7 +2355,7 @@
         heroBackdropEl.style.opacity = '1';
         heroBackdropEl.style.visibility = 'visible';
 
-        const eased = Math.pow(introProgress, 1.35);
+        const eased = reducedMotion.matches ? 0 : Math.pow(introProgress, 1.35);
         const heroScale = 1 + eased * 14;
         const heroOpacity = 1 - THREE.MathUtils.smoothstep(introProgress, 0.55, 0.98);
         heroIntroEl.style.visibility = 'visible';
@@ -2394,6 +2388,14 @@
         0,
         1
       );
+
+      const paperStep = reducedMotion.matches ? 0 : Math.round(curveT * 240);
+      if (paperStep !== lastPaperStep) {
+        lastPaperStep = paperStep;
+        const progress = paperStep / 240;
+        scenePaperEl.style.setProperty('--paper-x', `${Math.sin(progress * Math.PI * 2) * 11}%`);
+        scenePaperEl.style.setProperty('--paper-y', `${progress * -12}%`);
+      }
 
       if (state.mode === 'scroll') {
         const pt = cameraCurve.getPointAt(curveT);
