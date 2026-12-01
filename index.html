@@ -1,64 +1,1448 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Je-tu-il — Index des projets</title>
-  <meta name="description" content="Portfolio officiel de Jules R. (Je-tu-il) : applications web, cybersécurité, portages calculatrice TI-84, mobile iOS, outils bas niveau et intelligence artificielle.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="canonical" href="https://je-tu-il.github.io/">
-  <meta property="og:title" content="Je-tu-il — Index des projets">
-  <meta property="og:description" content="Explorez les applications iOS/Android, outils desktop, jeux web, projets 3D et solutions d'ingénierie logicielle de Je-tu-il.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://je-tu-il.github.io/">
-  <meta property="og:image" content="https://je-tu-il.github.io/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Portfolio Je-tu-il",
-    "url": "https://je-tu-il.github.io/",
-    "description": "Hub de projets logiciels, applications mobiles, jeux web et outils open-source par Jules R. (Je-tu-il).",
-    "author": {
-      "@type": "Person",
-      "name": "Jules R.",
-      "alternateName": "je-tu-il",
-      "url": "https://github.com/je-tu-il"
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Je-tu-il — Portfolio Spatial 3D</title>
+  <meta name="description" content="Portfolio officiel de Jules R. (Je-tu-il) : dépôts GitHub, applications web & mobiles, cybersécurité, portages calculatrice, outils bas niveau et intelligence artificielle." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://je-tu-il.github.io/" />
+  <meta property="og:title" content="Je-tu-il — Portfolio Spatial 3D" />
+  <meta property="og:description" content="Explorez les dépôts GitHub, applications iOS/Android, outils desktop, jeux web et projets R&D de Je-tu-il." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://je-tu-il.github.io/" />
+  <meta property="og:image" content="https://je-tu-il.github.io/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #f3f2ee;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-solid: #ffffff;
+      --border: rgba(20, 22, 26, 0.1);
+      --text: #14161a;
+      --muted: #666b75;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --shadow: 0 12px 32px rgba(15, 18, 24, 0.08);
+      --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-  }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* En-tête minimaliste */
+    .hud-header {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 10;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .hud-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .hud-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hud-links {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+    }
+
+    .hud-hint {
+      color: var(--muted);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .hud-ext {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: background 0.15s ease;
+    }
+
+    .hud-ext:hover {
+      background: var(--surface-solid);
+    }
+
+    /* Barre d'accès rapide discrète */
+    .quick-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      max-width: calc(100vw - 32px);
+    }
+
+    .control-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .quick-select,
+    .quick-input {
+      appearance: none;
+      border: 1px solid transparent;
+      background: rgba(20, 22, 26, 0.045);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 8px;
+      outline: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-select {
+      padding-right: 26px;
+      cursor: pointer;
+      max-width: 190px;
+      text-overflow: ellipsis;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666b75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+
+    .quick-input {
+      width: 240px;
+      padding-left: 30px;
+      padding-right: 52px;
+    }
+
+    .quick-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .kbd-shortcut {
+      position: absolute;
+      right: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 5px;
+      pointer-events: none;
+    }
+
+    .quick-select:hover,
+    .quick-input:hover {
+      background-color: rgba(20, 22, 26, 0.075);
+    }
+
+    .quick-select:focus,
+    .quick-input:focus {
+      background-color: var(--surface-solid);
+      border-color: var(--accent);
+    }
+
+    .quick-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .quick-btn:hover {
+      background: rgba(20, 22, 26, 0.06);
+      color: var(--text);
+    }
+
+    .quick-btn.hidden {
+      display: none;
+    }
+
+    .divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    /* Résultats de recherche */
+    .search-results {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 0;
+      width: 340px;
+      max-height: 280px;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 6px;
+      display: none;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text);
+      font-family: var(--font);
+    }
+
+    .search-item:hover {
+      background: var(--accent-soft);
+    }
+
+    .search-item-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .search-item-id {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-item-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-item-meta {
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-empty {
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Tooltip de survol */
+    .hover-tooltip {
+      position: fixed;
+      z-index: 15;
+      pointer-events: none;
+      padding: 7px 11px;
+      background: rgba(20, 22, 26, 0.92);
+      color: #ffffff;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.35;
+      transform: translate(12px, 12px);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      max-width: 300px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .hover-tooltip.visible {
+      opacity: 1;
+    }
+
+    .hover-tooltip-title {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hover-tooltip-sub {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.74);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Panneau latéral fiche dépôt */
+    .project-panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      bottom: 20px;
+      width: min(390px, calc(100vw - 40px));
+      z-index: 30;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transform: translateX(calc(100% + 32px));
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .project-panel.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .panel-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .panel-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(20, 22, 26, 0.06);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 500;
+      width: fit-content;
+    }
+
+    .panel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.22;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-tagline {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .panel-summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #464c56;
+    }
+
+    .panel-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .stack-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(20, 22, 26, 0.055);
+      color: #323741;
+    }
+
+    .panel-repo-name {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 11px 14px;
+      border-radius: 10px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(29, 78, 216, 0.2);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-demo:hover {
+      background: rgba(29, 78, 216, 0.14);
+    }
+
+    .btn-demo.hidden {
+      display: none;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(20, 22, 26, 0.04);
+    }
+
+    /* Indicateur de progression scroll */
+    .scroll-track {
+      position: fixed;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 120px;
+      background: rgba(20, 22, 26, 0.08);
+      border-radius: 999px;
+      z-index: 10;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .scroll-thumb {
+      width: 100%;
+      height: 22%;
+      background: var(--text);
+      border-radius: 999px;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .quick-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        bottom: 12px;
+      }
+      .quick-input {
+        width: 185px;
+      }
+      .divider,
+      .hud-hint,
+      .kbd-shortcut {
+        display: none;
+      }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
   </script>
-<link rel="stylesheet" href="catalogue.css?v=atelier-2">
 </head>
 <body>
-  <header class="masthead page">
-    <a href="index.html" rel="home">Je-tu-il</a>
-    <a href="https://github.com/je-tu-il">GitHub ↗</a>
+  <div id="canvas-container" aria-label="Portfolio spatial 3D des dépôts"></div>
+
+  <header class="hud-header">
+    <span class="hud-title">Je-tu-il · Dépôts</span>
+    <span class="hud-meta" id="hud-count">Chargement…</span>
   </header>
-  <main class="page" id="catalogue">
-    <div class="cover">
-      <h1>Index des<br>projets<span>.</span></h1>
-      <p><strong data-project-total></strong> projets</p>
+
+  <div class="hud-links">
+    <span class="hud-hint" id="hint-scroll">Défiler pour naviguer · Ctrl+F pour filtrer</span>
+    <a class="hud-ext" href="https://github.com/je-tu-il" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-thumb" id="scroll-thumb"></div>
+  </div>
+
+  <div class="hover-tooltip" id="hover-tooltip" role="status" aria-live="polite">
+    <div class="hover-tooltip-title" id="tooltip-title"></div>
+    <div class="hover-tooltip-sub" id="tooltip-sub"></div>
+  </div>
+
+  <nav class="quick-bar" aria-label="Accès rapide aux dépôts">
+    <div class="control-group">
+      <select id="group-filter" class="quick-select" aria-label="Filtrer par catégorie">
+        <option value="">Toutes catégories</option>
+      </select>
     </div>
-    <div class="catalogue-tools">
-      <label for="mainSearchInput">Rechercher un projet</label>
-      <input type="search" id="mainSearchInput" placeholder="Nom, mot-clé ou technologie" autocomplete="off">
-      <nav id="categoryTabs" aria-label="Catégories"></nav>
+
+    <div class="control-group">
+      <select id="status-filter" class="quick-select" aria-label="Filtrer par statut">
+        <option value="">Tous statuts</option>
+      </select>
     </div>
-    <p id="countDisplay" role="status" class="search-status"></p>
-    <div id="projectsGrid"></div>
-    <noscript>Activez JavaScript pour parcourir le catalogue.</noscript>
-  </main>
-  <footer class="page">
-    <a href="apps.json">Source LiveContainer</a>
-    <a href="mentions-legales.html">Mentions légales</a>
-  </footer>
-  <script src="data/projects.js?v=20261129" defer></script>
-  <script src="projects/workflows.js" defer></script>
-  <script src="projects/interactive-demos.js?v=atelier-3" defer></script>
-  <script src="projects/interactive-demos-suite.js?v=atelier-1" defer></script>
-  <script src="projects/interactive-demos-rich.js?v=atelier-1" defer></script>
-  <script src="assets/portfolio-theme.js" defer></script>
-  <script src="main.js?v=atelier-4" defer></script>
+
+    <div class="divider"></div>
+
+    <div class="control-group">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        id="search-input"
+        class="quick-input"
+        type="search"
+        placeholder="Rechercher un dépôt, tech…"
+        autocomplete="off"
+        aria-label="Rechercher un dépôt (Ctrl+F)"
+      />
+      <span class="kbd-shortcut" aria-hidden="true">Ctrl+F</span>
+      <div id="search-results" class="search-results" role="listbox"></div>
+    </div>
+
+    <button id="reset-filter" class="quick-btn hidden" type="button">Réinitialiser</button>
+  </nav>
+
+  <aside id="project-panel" class="project-panel" aria-hidden="true">
+    <div class="panel-top">
+      <div class="panel-kicker">
+        <span id="panel-id">#001</span>
+        <span id="panel-status">Production</span>
+      </div>
+      <div class="panel-badge">
+        <span class="panel-dot" id="panel-dot"></span>
+        <span id="panel-group">Catégorie</span>
+      </div>
+      <h2 class="panel-title" id="panel-title">Titre du dépôt</h2>
+      <p class="panel-tagline" id="panel-tagline"></p>
+      <p class="panel-summary" id="panel-summary"></p>
+      <div class="panel-stack" id="panel-stack"></div>
+      <div class="panel-repo-name">
+        <span>Dépôt GitHub</span>
+        <span id="panel-repo">je-tu-il/repo</span>
+      </div>
+    </div>
+
+    <div class="panel-actions">
+      <a id="panel-link" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+        Ouvrir le dépôt GitHub
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a id="panel-demo" class="btn-demo hidden" href="#" target="_blank" rel="noopener noreferrer">
+        Lancer la démo interactive
+        <span aria-hidden="true">↗</span>
+      </a>
+      <button id="panel-resume" class="btn-secondary" type="button">
+        Reprendre la navigation
+      </button>
+    </div>
+  </aside>
+
+  <!-- Source de données dynamique du portfolio (facile à étendre avec un nouveau dépôt) -->
+  <script src="data/projects.js?v=20261201"></script>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // -------------------------------------------------------------------------
+    // 1. CHARGEMENT DYNAMIQUE DES DÉPÔTS & ADAPTATION AUTOMATIQUE
+    // -------------------------------------------------------------------------
+    async function loadRepositories() {
+      if (Array.isArray(window.PROJECTS_DATA) && window.PROJECTS_DATA.length > 0) {
+        return window.PROJECTS_DATA;
+      }
+      const res = await fetch('data/projects.json');
+      if (!res.ok) throw new Error('Impossible de charger data/projects.json');
+      return res.json();
+    }
+
+    const CATEGORY_ALIASES = {
+      'Applications mobiles': 'Applications Mobiles',
+      'Applications Bureau': 'Applications Desktop',
+      'Web et jeux': 'Web, Jeux & Démos',
+      'Applications Web & Jeux': 'Web, Jeux & Démos',
+      'Applications Web & Outils': 'Web, Jeux & Démos',
+      'Hardware, IoT & Systèmes': 'Hardware, IoT & Calcs'
+    };
+
+    const PALETTE = [
+      '#2563eb', '#0f766e', '#b45309', '#7c3aed',
+      '#dc2626', '#0284c7', '#4f46e5', '#059669'
+    ];
+
+    function normalizeCategory(raw) {
+      const label = (raw.categoryLabel || raw.category || 'Autres').trim();
+      return CATEGORY_ALIASES[label] || label;
+    }
+
+    function extractRepoSlug(githubUrl, fallbackId) {
+      if (!githubUrl) return fallbackId;
+      try {
+        const parts = new URL(githubUrl).pathname.split('/').filter(Boolean);
+        return parts.length >= 2 ? `${parts[0]}/${parts[1]}` : githubUrl;
+      } catch {
+        return fallbackId;
+      }
+    }
+
+    // PRNG déterministe (Mulberry32) pour une disposition organique stable
+    function createRng(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    const rawRepos = await loadRepositories();
+
+    // Construction dynamique du catalogue : chaque case = 1 dépôt
+    const REPOS = rawRepos.map((item, idx) => {
+      const group = normalizeCategory(item);
+      const repoSlug = extractRepoSlug(item.githubUrl, item.id || `repo-${idx + 1}`);
+      return {
+        index: idx,
+        num: idx + 1,
+        id: item.id || `repo-${idx + 1}`,
+        title: item.title || repoSlug,
+        tagline: item.tagline || '',
+        description: item.description || item.tagline || '',
+        group,
+        status: item.status || 'GitHub Repo',
+        techStack: Array.isArray(item.techStack) ? item.techStack : [],
+        githubUrl: item.githubUrl || 'https://github.com/je-tu-il',
+        runnableUrl: item.isRunnable && item.runnableUrl ? item.runnableUrl : '',
+        repoSlug,
+        position: { x: 0, y: 0, z: 0 },
+        rotation: { x: 0, y: 0, z: 0 }
+      };
+    });
+
+    // Catégories et statuts extraits dynamiquement (s'adapte à tout nouveau dépôt)
+    const CATEGORIES = [...new Set(REPOS.map((r) => r.group))];
+    const STATUSES = [...new Set(REPOS.map((r) => r.status))];
+    const GROUP_COLOR_MAP = new Map(
+      CATEGORIES.map((cat, idx) => [cat, new THREE.Color(PALETTE[idx % PALETTE.length])])
+    );
+
+    // -------------------------------------------------------------------------
+    // 2. DISPOSITION ORGANIQUE ("MOINS ORGANISÉ") & ADAPTATIVE AU NOMBRE DE DÉPÔTS
+    // -------------------------------------------------------------------------
+    const N = REPOS.length;
+    const TOTAL_DEPTH = Math.max(48, N * 0.92);
+    const MIN_CLEARANCE = 3.55;
+    const CORRIDOR_RADIUS = 3.9;
+
+    // Placement initial en constellation organique le long de Z (regroupement lâche par catégorie)
+    const catOrder = new Map(CATEGORIES.map((c, i) => [c, i]));
+    const sortedIndices = [...REPOS.keys()].sort((a, b) => {
+      const diff = catOrder.get(REPOS[a].group) - catOrder.get(REPOS[b].group);
+      return diff !== 0 ? diff : a - b;
+    });
+
+    sortedIndices.forEach((repoIdx, orderPos) => {
+      const repo = REPOS[repoIdx];
+      const rng = createRng(hashString(repo.id) ^ (orderPos + 1) * 2654435761);
+
+      const t = N > 1 ? orderPos / (N - 1) : 0.5;
+      const baseZ = -t * TOTAL_DEPTH + (rng() - 0.5) * 11.5;
+      const angle = orderPos * 2.3999632 + (rng() - 0.5) * 1.05;
+      const radius = CORRIDOR_RADIUS + 0.5 + Math.pow(rng(), 0.78) * 9.2;
+
+      repo.position.x = Math.cos(angle) * radius * 1.18;
+      repo.position.y = Math.sin(angle) * radius * 0.74 + (rng() - 0.5) * 1.4;
+      repo.position.z = baseZ;
+
+      repo.rotation.x = (rng() - 0.5) * 0.16;
+      repo.rotation.y = (rng() - 0.5) * 0.28;
+      repo.rotation.z = (rng() - 0.5) * 0.12;
+    });
+
+    // Relaxation légère pour éviter tout chevauchement tout en gardant le couloir central libre
+    for (let iter = 0; iter < 6; iter++) {
+      for (let i = 0; i < N; i++) {
+        const a = REPOS[i].position;
+        for (let j = i + 1; j < N; j++) {
+          const b = REPOS[j].position;
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dz = a.z - b.z;
+          const distSq = dx * dx + dy * dy + dz * dz;
+          if (distSq < MIN_CLEARANCE * MIN_CLEARANCE && distSq > 0.0001) {
+            const dist = Math.sqrt(distSq);
+            const push = (MIN_CLEARANCE - dist) * 0.45;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const nz = dz / dist;
+            a.x += nx * push;
+            a.y += ny * push;
+            a.z += nz * push;
+            b.x -= nx * push;
+            b.y -= ny * push;
+            b.z -= nz * push;
+          }
+        }
+        // Maintenir le couloir central dégagé pour la caméra
+        const rXY = Math.hypot(a.x, a.y);
+        if (rXY < CORRIDOR_RADIUS) {
+          const scale = CORRIDOR_RADIUS / Math.max(0.01, rXY);
+          a.x *= scale;
+          a.y *= scale;
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. SCÈNE THREE.JS & INSTANCEDMESH (1 SEUL DRAW CALL)
+    // -------------------------------------------------------------------------
+    const container = document.getElementById('canvas-container');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf3f2ee);
+    scene.fog = new THREE.Fog(0xf3f2ee, 26, Math.max(95, TOTAL_DEPTH * 0.9));
+
+    const camera = new THREE.PerspectiveCamera(
+      52,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      Math.max(240, TOTAL_DEPTH + 90)
+    );
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d5cd, 1.35);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    keyLight.position.set(14, 22, 18);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xeef2ff, 0.55);
+    rimLight.position.set(-16, -10, -24);
+    scene.add(rimLight);
+
+    const gridSize = Math.max(180, TOTAL_DEPTH + 60);
+    const gridHelper = new THREE.GridHelper(gridSize, Math.round(gridSize / 4), 0xd4d2ca, 0xe4e2da);
+    gridHelper.position.set(0, -12.5, -TOTAL_DEPTH * 0.5);
+    scene.add(gridHelper);
+
+    const cardGeometry = new THREE.BoxGeometry(2.3, 1.5, 0.22);
+    const cardMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.38,
+      metalness: 0.06
+    });
+
+    const instancedMesh = new THREE.InstancedMesh(cardGeometry, cardMaterial, Math.max(1, N));
+    instancedMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    instancedMesh.frustumCulled = false;
+    scene.add(instancedMesh);
+
+    const highlightGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.52, 1.72, 0.34));
+    const highlightMat = new THREE.LineBasicMaterial({ color: 0x14161a, transparent: true, opacity: 0.9 });
+    const highlightFrame = new THREE.LineSegments(highlightGeo, highlightMat);
+    highlightFrame.visible = false;
+    scene.add(highlightFrame);
+
+    const dummy = new THREE.Object3D();
+    const baseColors = REPOS.map((r) => GROUP_COLOR_MAP.get(r.group).clone());
+    const mutedColor = new THREE.Color(0xdad8d0);
+    const hoverTint = new THREE.Color(0xffffff);
+    const currentScales = new Float32Array(N).fill(1);
+    const targetScales = new Float32Array(N).fill(1);
+
+    REPOS.forEach((repo, i) => {
+      dummy.position.set(repo.position.x, repo.position.y, repo.position.z);
+      dummy.rotation.set(repo.rotation.x, repo.rotation.y, repo.rotation.z);
+      dummy.scale.setScalar(1);
+      dummy.updateMatrix();
+      instancedMesh.setMatrixAt(i, dummy.matrix);
+      instancedMesh.setColorAt(i, baseColors[i]);
+    });
+    if (N > 0) {
+      instancedMesh.instanceMatrix.needsUpdate = true;
+      instancedMesh.instanceColor.needsUpdate = true;
+      instancedMesh.computeBoundingSphere();
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. TRAJECTOIRE DYNAMIQUE (CatmullRomCurve3)
+    // -------------------------------------------------------------------------
+    const curveStartZ = 16;
+    const curveEndZ = -TOTAL_DEPTH - 6;
+    const curveSegments = Math.max(6, Math.ceil((curveStartZ - curveEndZ) / 18));
+    const pathPoints = [];
+    for (let s = 0; s <= curveSegments; s++) {
+      const t = s / curveSegments;
+      const z = THREE.MathUtils.lerp(curveStartZ, curveEndZ, t);
+      const swayX = Math.sin(t * Math.PI * 3.2) * 1.25;
+      const swayY = Math.cos(t * Math.PI * 2.4) * 0.65;
+      pathPoints.push(new THREE.Vector3(swayX, swayY, z));
+    }
+    const cameraCurve = new THREE.CatmullRomCurve3(pathPoints, false, 'catmullrom', 0.5);
+
+    const state = {
+      targetScroll: 0,
+      currentScroll: 0,
+      pointerX: 0,
+      pointerY: 0,
+      smoothPointerX: 0,
+      smoothPointerY: 0,
+      hoveredId: -1,
+      selectedIndex: -1,
+      mode: 'scroll',
+      activeGroup: '',
+      activeStatus: '',
+      searchQuery: '',
+      focusCamPos: new THREE.Vector3(),
+      focusLookAt: new THREE.Vector3(),
+      currentCamPos: new THREE.Vector3(),
+      currentLookAt: new THREE.Vector3(0, 0, -20)
+    };
+
+    state.currentCamPos.copy(cameraCurve.getPointAt(0));
+    camera.position.copy(state.currentCamPos);
+    camera.lookAt(state.currentLookAt);
+
+    // -------------------------------------------------------------------------
+    // 5. RAYCASTING (SURVOL & CLIC)
+    // -------------------------------------------------------------------------
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+
+    const tooltipEl = document.getElementById('hover-tooltip');
+    const tooltipTitleEl = document.getElementById('tooltip-title');
+    const tooltipSubEl = document.getElementById('tooltip-sub');
+    const scrollThumbEl = document.getElementById('scroll-thumb');
+    const hintScrollEl = document.getElementById('hint-scroll');
+
+    function updateHover(clientX, clientY) {
+      pointerNdc.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerNdc.y = -(clientY / window.innerHeight) * 2 + 1;
+
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObject(instancedMesh, false);
+      const validHit = hits.find(
+        (h) => h.instanceId !== undefined && currentScales[h.instanceId] > 0.12
+      );
+
+      if (validHit) {
+        const idx = validHit.instanceId;
+        state.hoveredId = idx;
+        const repo = REPOS[idx];
+
+        renderer.domElement.style.cursor = 'pointer';
+        tooltipTitleEl.textContent = repo.title;
+        tooltipSubEl.textContent = `${repo.repoSlug} · ${repo.group}`;
+        tooltipEl.style.left = `${clientX}px`;
+        tooltipEl.style.top = `${clientY}px`;
+        tooltipEl.classList.add('visible');
+      } else {
+        state.hoveredId = -1;
+        renderer.domElement.style.cursor = 'default';
+        tooltipEl.classList.remove('visible');
+      }
+    }
+
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      state.pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+      state.pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+      updateHover(e.clientX, e.clientY);
+    });
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (moved > 6) return;
+
+      updateHover(e.clientX, e.clientY);
+      if (state.hoveredId !== -1) {
+        focusRepo(state.hoveredId);
+      }
+    });
+
+    // Scroll spatial
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (e.target.closest('.search-results') || e.target.closest('.panel-top')) return;
+        e.preventDefault();
+
+        if (state.mode === 'focus' && Math.abs(e.deltaY) > 12) {
+          resumeNavigation();
+        }
+
+        state.targetScroll = THREE.MathUtils.clamp(
+          state.targetScroll + e.deltaY * 0.00042,
+          0,
+          1
+        );
+      },
+      { passive: false }
+    );
+
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.target.closest('.search-results') || e.target.closest('.panel-top') || e.touches.length !== 1) return;
+      const dy = touchStartY - e.touches[0].clientY;
+      touchStartY = e.touches[0].clientY;
+      if (state.mode === 'focus' && Math.abs(dy) > 8) resumeNavigation();
+      state.targetScroll = THREE.MathUtils.clamp(state.targetScroll + dy * 0.0014, 0, 1);
+    }, { passive: true });
+
+    // -------------------------------------------------------------------------
+    // 6. FICHE DÉPÔT & FOCUS CAMÉRA
+    // -------------------------------------------------------------------------
+    const panelEl = document.getElementById('project-panel');
+    const panelIdEl = document.getElementById('panel-id');
+    const panelStatusEl = document.getElementById('panel-status');
+    const panelGroupEl = document.getElementById('panel-group');
+    const panelDotEl = document.getElementById('panel-dot');
+    const panelTitleEl = document.getElementById('panel-title');
+    const panelTaglineEl = document.getElementById('panel-tagline');
+    const panelSummaryEl = document.getElementById('panel-summary');
+    const panelStackEl = document.getElementById('panel-stack');
+    const panelRepoEl = document.getElementById('panel-repo');
+    const panelLinkEl = document.getElementById('panel-link');
+    const panelDemoEl = document.getElementById('panel-demo');
+    const panelResumeBtn = document.getElementById('panel-resume');
+
+    function zToCurveT(z) {
+      return THREE.MathUtils.clamp((curveStartZ - z) / (curveStartZ - curveEndZ), 0, 1);
+    }
+
+    function focusRepo(index) {
+      const repo = REPOS[index];
+      if (!repo) return;
+
+      state.selectedIndex = index;
+      state.mode = 'focus';
+
+      const p = repo.position;
+      const lateralOffset = p.x >= 0 ? -1.4 : 1.4;
+      state.focusCamPos.set(p.x + lateralOffset, p.y + 0.35, p.z + 6.4);
+      state.focusLookAt.set(p.x + 0.65, p.y, p.z);
+      state.targetScroll = zToCurveT(p.z + 8);
+
+      panelIdEl.textContent = `#${String(repo.num).padStart(3, '0')}`;
+      panelStatusEl.textContent = repo.status;
+      panelGroupEl.textContent = repo.group;
+      panelDotEl.style.background = GROUP_COLOR_MAP.get(repo.group).getStyle();
+      panelTitleEl.textContent = repo.title;
+      panelTaglineEl.textContent = repo.tagline;
+      panelSummaryEl.textContent = repo.description;
+      panelRepoEl.textContent = repo.repoSlug;
+      panelLinkEl.href = repo.githubUrl;
+
+      panelStackEl.innerHTML = '';
+      repo.techStack.slice(0, 8).forEach((tech) => {
+        const tag = document.createElement('span');
+        tag.className = 'stack-tag';
+        tag.textContent = tech;
+        panelStackEl.appendChild(tag);
+      });
+
+      if (repo.runnableUrl) {
+        panelDemoEl.href = repo.runnableUrl;
+        panelDemoEl.classList.remove('hidden');
+      } else {
+        panelDemoEl.classList.add('hidden');
+      }
+
+      panelEl.classList.add('open');
+      panelEl.setAttribute('aria-hidden', 'false');
+      hintScrollEl.style.opacity = '0';
+
+      refreshInstanceAppearance();
+    }
+
+    function resumeNavigation() {
+      state.mode = 'scroll';
+      state.selectedIndex = -1;
+      panelEl.classList.remove('open');
+      panelEl.setAttribute('aria-hidden', 'true');
+      hintScrollEl.style.opacity = '1';
+      refreshInstanceAppearance();
+    }
+
+    panelResumeBtn.addEventListener('click', resumeNavigation);
+
+    // -------------------------------------------------------------------------
+    // 7. FILTRES, RECHERCHE PROGRESSIVE & RACCOURCI CTRL+F
+    // -------------------------------------------------------------------------
+    const groupFilterEl = document.getElementById('group-filter');
+    const statusFilterEl = document.getElementById('status-filter');
+    const searchInputEl = document.getElementById('search-input');
+    const searchResultsEl = document.getElementById('search-results');
+    const resetFilterBtn = document.getElementById('reset-filter');
+    const hudCountEl = document.getElementById('hud-count');
+
+    CATEGORIES.forEach((cat) => {
+      const opt = document.createElement('option');
+      opt.value = cat;
+      opt.textContent = cat;
+      groupFilterEl.appendChild(opt);
+    });
+
+    STATUSES.forEach((st) => {
+      const opt = document.createElement('option');
+      opt.value = st;
+      opt.textContent = st;
+      statusFilterEl.appendChild(opt);
+    });
+
+    function matchesSearch(repo, q) {
+      if (!q) return true;
+      const cleanNum = q.replace(/^#/, '');
+      const numStr = String(repo.num);
+      const paddedNum = numStr.padStart(3, '0');
+      return (
+        repo.title.toLowerCase().includes(q) ||
+        repo.repoSlug.toLowerCase().includes(q) ||
+        repo.group.toLowerCase().includes(q) ||
+        repo.tagline.toLowerCase().includes(q) ||
+        repo.techStack.some((t) => t.toLowerCase().includes(q)) ||
+        numStr === cleanNum ||
+        paddedNum.includes(cleanNum)
+      );
+    }
+
+    function matchesFilters(repo) {
+      const okGroup = !state.activeGroup || repo.group === state.activeGroup;
+      const okStatus = !state.activeStatus || repo.status === state.activeStatus;
+      return okGroup && okStatus;
+    }
+
+    function refreshInstanceAppearance() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const hasSearch = q.length > 0;
+      const hasSelectFilter = Boolean(state.activeGroup || state.activeStatus);
+      const colorTmp = new THREE.Color();
+      let visibleCount = 0;
+
+      for (let i = 0; i < N; i++) {
+        const repo = REPOS[i];
+        const okSelect = matchesFilters(repo);
+        const okSearch = matchesSearch(repo, q);
+        const isMatch = okSelect && okSearch;
+
+        if (isMatch) visibleCount++;
+
+        const isSelected = i === state.selectedIndex;
+        const isHovered = i === state.hoveredId;
+
+        if (hasSearch && !okSearch) {
+          // Disparition progressive des éléments non correspondants lors de la saisie
+          colorTmp.copy(mutedColor);
+          targetScales[i] = 0;
+        } else if (isSelected) {
+          colorTmp.copy(baseColors[i]).lerp(hoverTint, 0.18);
+          targetScales[i] = 1.18;
+        } else if (isHovered && (!hasSelectFilter || okSelect)) {
+          colorTmp.copy(baseColors[i]).lerp(hoverTint, 0.28);
+          targetScales[i] = 1.12;
+        } else if (hasSelectFilter && !okSelect) {
+          colorTmp.copy(mutedColor);
+          targetScales[i] = hasSearch ? 0 : 0.65;
+        } else {
+          colorTmp.copy(baseColors[i]);
+          targetScales[i] = hasSearch || hasSelectFilter ? 1.08 : 1.0;
+        }
+
+        instancedMesh.setColorAt(i, colorTmp);
+      }
+
+      if (N > 0) {
+        instancedMesh.instanceColor.needsUpdate = true;
+      }
+
+      const anyActive = hasSearch || hasSelectFilter;
+      hudCountEl.textContent = anyActive
+        ? `${visibleCount} / ${N} dépôts`
+        : `${N} dépôts`;
+      resetFilterBtn.classList.toggle('hidden', !anyActive);
+    }
+
+    function glideToMatchingZone() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const matching = REPOS.filter((r) => matchesFilters(r) && matchesSearch(r, q));
+      if (matching.length === 0) return;
+
+      const avgZ = matching.reduce((acc, r) => acc + r.position.z, 0) / matching.length;
+      if (state.mode === 'focus') resumeNavigation();
+      state.targetScroll = zToCurveT(avgZ + 12);
+    }
+
+    groupFilterEl.addEventListener('change', () => {
+      state.activeGroup = groupFilterEl.value;
+      refreshInstanceAppearance();
+      if (state.activeGroup) glideToMatchingZone();
+    });
+
+    statusFilterEl.addEventListener('change', () => {
+      state.activeStatus = statusFilterEl.value;
+      refreshInstanceAppearance();
+      if (state.activeStatus) glideToMatchingZone();
+    });
+
+    function resetAllFilters() {
+      state.activeGroup = '';
+      state.activeStatus = '';
+      state.searchQuery = '';
+      groupFilterEl.value = '';
+      statusFilterEl.value = '';
+      searchInputEl.value = '';
+      searchResultsEl.classList.remove('open');
+      searchResultsEl.innerHTML = '';
+      refreshInstanceAppearance();
+    }
+
+    resetFilterBtn.addEventListener('click', resetAllFilters);
+
+    function renderSearchDropdown(q) {
+      if (!q) {
+        searchResultsEl.classList.remove('open');
+        searchResultsEl.innerHTML = '';
+        return;
+      }
+
+      const matches = REPOS.filter((r) => matchesFilters(r) && matchesSearch(r, q)).slice(0, 12);
+      searchResultsEl.innerHTML = '';
+
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'search-empty';
+        empty.textContent = 'Aucun dépôt correspondant';
+        searchResultsEl.appendChild(empty);
+      } else {
+        matches.forEach((repo) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'search-item';
+          btn.setAttribute('role', 'option');
+          btn.innerHTML = `
+            <span class="search-item-main">
+              <span class="search-item-id">#${String(repo.num).padStart(3, '0')}</span>
+              <span class="search-item-title">${repo.title}</span>
+            </span>
+            <span class="search-item-meta">${repo.status}</span>
+          `;
+          btn.addEventListener('click', () => {
+            searchResultsEl.classList.remove('open');
+            searchInputEl.blur();
+            focusRepo(repo.index);
+          });
+          searchResultsEl.appendChild(btn);
+        });
+      }
+      searchResultsEl.classList.add('open');
+    }
+
+    searchInputEl.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      refreshInstanceAppearance();
+      renderSearchDropdown(state.searchQuery.trim().toLowerCase());
+      if (state.searchQuery.trim()) {
+        glideToMatchingZone();
+      }
+    });
+
+    searchInputEl.addEventListener('focus', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (q) renderSearchDropdown(q);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.control-group')) {
+        searchResultsEl.classList.remove('open');
+      }
+    });
+
+    // Raccourci clavier Ctrl+F (ou Cmd+F) pour aller directement dans la recherche
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        searchInputEl.focus();
+        searchInputEl.select();
+        return;
+      }
+      if (e.key === 'Escape') {
+        if (document.activeElement === searchInputEl && searchInputEl.value) {
+          resetAllFilters();
+          searchInputEl.blur();
+        } else if (state.mode === 'focus') {
+          resumeNavigation();
+        } else {
+          searchResultsEl.classList.remove('open');
+        }
+      }
+    });
+
+    refreshInstanceAppearance();
+
+    // -------------------------------------------------------------------------
+    // 8. REDIMENSIONNEMENT & BOUCLE DE RENDU
+    // -------------------------------------------------------------------------
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    const desiredCamPos = new THREE.Vector3();
+    const desiredLookAt = new THREE.Vector3();
+    let prevHovered = -1;
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const damp = 1 - Math.exp(-6.5 * dt);
+
+      if (prevHovered !== state.hoveredId) {
+        prevHovered = state.hoveredId;
+        refreshInstanceAppearance();
+      }
+
+      state.currentScroll = THREE.MathUtils.lerp(state.currentScroll, state.targetScroll, damp);
+      state.smoothPointerX = THREE.MathUtils.lerp(state.smoothPointerX, state.pointerX, damp);
+      state.smoothPointerY = THREE.MathUtils.lerp(state.smoothPointerY, state.pointerY, damp);
+
+      scrollThumbEl.style.transform = `translateY(${state.currentScroll * 354}%)`;
+
+      if (state.mode === 'scroll') {
+        const pt = cameraCurve.getPointAt(state.currentScroll);
+        const lookT = Math.min(1, state.currentScroll + 0.065);
+        const lookPt = cameraCurve.getPointAt(lookT);
+
+        desiredCamPos.set(
+          pt.x + state.smoothPointerX * 0.9,
+          pt.y - state.smoothPointerY * 0.6,
+          pt.z
+        );
+        desiredLookAt.set(
+          lookPt.x + state.smoothPointerX * 0.35,
+          lookPt.y - state.smoothPointerY * 0.25,
+          lookPt.z - 4
+        );
+      } else {
+        desiredCamPos.set(
+          state.focusCamPos.x + state.smoothPointerX * 0.25,
+          state.focusCamPos.y - state.smoothPointerY * 0.18,
+          state.focusCamPos.z
+        );
+        desiredLookAt.copy(state.focusLookAt);
+      }
+
+      state.currentCamPos.lerp(desiredCamPos, damp);
+      state.currentLookAt.lerp(desiredLookAt, damp);
+
+      camera.position.copy(state.currentCamPos);
+      camera.lookAt(state.currentLookAt);
+
+      // Interpolation fluide des échelles (y compris disparition progressive à 0)
+      let matrixDirty = false;
+      for (let i = 0; i < N; i++) {
+        const diff = targetScales[i] - currentScales[i];
+        if (Math.abs(diff) > 0.001) {
+          currentScales[i] += diff * Math.min(1, dt * 11);
+          const repo = REPOS[i];
+          dummy.position.set(repo.position.x, repo.position.y, repo.position.z);
+          dummy.rotation.set(repo.rotation.x, repo.rotation.y, repo.rotation.z);
+          dummy.scale.setScalar(Math.max(0.0001, currentScales[i]));
+          dummy.updateMatrix();
+          instancedMesh.setMatrixAt(i, dummy.matrix);
+          matrixDirty = true;
+        }
+      }
+      if (matrixDirty) {
+        instancedMesh.instanceMatrix.needsUpdate = true;
+      }
+
+      const activeIdx = state.selectedIndex !== -1 ? state.selectedIndex : state.hoveredId;
+      if (activeIdx !== -1 && currentScales[activeIdx] > 0.12) {
+        const repo = REPOS[activeIdx];
+        highlightFrame.position.set(repo.position.x, repo.position.y, repo.position.z);
+        highlightFrame.rotation.set(repo.rotation.x, repo.rotation.y, repo.rotation.z);
+        highlightFrame.scale.setScalar(currentScales[activeIdx]);
+        highlightFrame.visible = true;
+      } else {
+        highlightFrame.visible = false;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
 </body>
 </html>
