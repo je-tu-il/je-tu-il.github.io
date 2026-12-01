@@ -1156,7 +1156,24 @@
       ctx.rect(x, y, tileW, tileH);
       ctx.clip();
 
-      // Fond de jaquette neutre et graphique
+      // Si une jaquette pleine largeur (photo/illustration) est chargée : l'afficher pure, sans filtre ni texte par-dessus
+      const isFullCover = Boolean(
+        loadedImg && Math.abs(loadedImg.width - loadedImg.height) >= loadedImg.width * 0.15
+      );
+
+      if (isFullCover) {
+        const scale = Math.max(tileW / loadedImg.width, tileH / loadedImg.height);
+        const dw = loadedImg.width * scale;
+        const dh = loadedImg.height * scale;
+        ctx.drawImage(loadedImg, x + (tileW - dw) * 0.5, y + (tileH - dh) * 0.5, dw, dh);
+        ctx.strokeStyle = 'rgba(20, 22, 26, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 0.5, y + 0.5, tileW - 1, tileH - 1);
+        ctx.restore();
+        return;
+      }
+
+      // Fond de jaquette neutre et graphique (pour les dépôts sans jaquette dédiée)
       ctx.fillStyle = '#fcfbf8';
       ctx.fillRect(x, y, tileW, tileH);
 
@@ -1172,49 +1189,28 @@
       ctx.fillStyle = accent;
       ctx.fillRect(x, y, tileW, Math.max(4, Math.round(tileH * 0.035)));
 
-      // Si une image (icône d'app ou jaquette personnalisée) est disponible
+      // Icône d'app carrée éventuelle
       if (loadedImg) {
-        const isSquareIcon = Math.abs(loadedImg.width - loadedImg.height) < loadedImg.width * 0.15;
-        if (isSquareIcon) {
-          const iconSize = Math.round(tileH * 0.34);
-          const ix = x + tileW - pad - iconSize;
-          const iy = y + pad + 4;
-          ctx.save();
-          ctx.beginPath();
-          ctx.roundRect(ix, iy, iconSize, iconSize, Math.round(iconSize * 0.22));
-          ctx.clip();
-          ctx.drawImage(loadedImg, ix, iy, iconSize, iconSize);
-          ctx.restore();
-        } else {
-          // Jaquette pleine largeur avec léger voile lisible en bas
-          const scale = Math.max(tileW / loadedImg.width, tileH / loadedImg.height);
-          const dw = loadedImg.width * scale;
-          const dh = loadedImg.height * scale;
-          ctx.drawImage(loadedImg, x + (tileW - dw) * 0.5, y + (tileH - dh) * 0.5, dw, dh);
-
-          const grad = ctx.createLinearGradient(x, y + tileH * 0.25, x, y + tileH);
-          grad.addColorStop(0, 'rgba(15, 18, 24, 0.18)');
-          grad.addColorStop(1, 'rgba(15, 18, 24, 0.86)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(x, y, tileW, tileH);
-        }
+        const iconSize = Math.round(tileH * 0.34);
+        const ix = x + tileW - pad - iconSize;
+        const iy = y + pad + 4;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(ix, iy, iconSize, iconSize, Math.round(iconSize * 0.22));
+        ctx.clip();
+        ctx.drawImage(loadedImg, ix, iy, iconSize, iconSize);
+        ctx.restore();
       }
 
-      const isFullCover = Boolean(
-        loadedImg && Math.abs(loadedImg.width - loadedImg.height) >= loadedImg.width * 0.15
-      );
-      const fgMain = isFullCover ? '#ffffff' : '#14161a';
-      const fgMuted = isFullCover ? 'rgba(255,255,255,0.74)' : '#666b75';
-
       // Numéro & statut
-      ctx.fillStyle = fgMuted;
+      ctx.fillStyle = '#666b75';
       ctx.font = `600 ${Math.max(10, Math.round(tileH * 0.068))}px ui-monospace, SFMono-Regular, monospace`;
       ctx.fillText(`#${String(repo.num).padStart(3, '0')} · ${repo.status.toUpperCase()}`, x + pad, y + pad + Math.round(tileH * 0.08));
 
       // Titre du dépôt
-      const titleMaxW = tileW - pad * 2 - (loadedImg && !isFullCover ? Math.round(tileH * 0.38) : 0);
+      const titleMaxW = tileW - pad * 2 - (loadedImg ? Math.round(tileH * 0.38) : 0);
       const titleFontSize = Math.max(13, Math.round(tileH * 0.105));
-      ctx.fillStyle = fgMain;
+      ctx.fillStyle = '#14161a';
       ctx.font = `700 ${titleFontSize}px -apple-system, BlinkMacSystemFont, "Inter", sans-serif`;
       const lines = wrapTextLines(repo.title, Math.max(80, titleMaxW), 2);
       const lineH = Math.round(titleFontSize * 1.2);
@@ -1223,14 +1219,14 @@
       });
 
       // Slug dépôt
-      ctx.fillStyle = isFullCover ? 'rgba(255,255,255,0.82)' : accent;
+      ctx.fillStyle = accent;
       ctx.font = `500 ${Math.max(9, Math.round(tileH * 0.062))}px ui-monospace, SFMono-Regular, monospace`;
       ctx.fillText(repo.repoSlug, x + pad, y + tileH - pad - Math.round(tileH * 0.14));
 
       // Tags tech (2 max en bas)
       const techs = repo.techStack.slice(0, 3).join(' · ');
       if (techs) {
-        ctx.fillStyle = fgMuted;
+        ctx.fillStyle = '#666b75';
         ctx.font = `500 ${Math.max(9, Math.round(tileH * 0.058))}px -apple-system, BlinkMacSystemFont, sans-serif`;
         const techLine = wrapTextLines(techs, tileW - pad * 2, 1)[0] || '';
         ctx.fillText(techLine, x + pad, y + tileH - pad);
@@ -1330,6 +1326,12 @@
               diffuseColor.rgb = sampledDiffuseColor.rgb * vDim;
             }
           #endif`
+        )
+        .replace(
+          '#include <color_fragment>',
+          `if (vIsFront <= 0.5) {
+            #include <color_fragment>
+          }`
         );
     };
 
