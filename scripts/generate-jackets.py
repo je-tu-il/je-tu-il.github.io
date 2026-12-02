@@ -13,17 +13,29 @@ SIZE = (432, 216)
 COLS = 8
 ATLAS_SIZE = (288, 144)
 
-# Field, main ink, second ink. Each combination is assigned once per motif.
-PALETTES = [
-    ("#182e31", "#ffd878", "#ff735a"), ("#352444", "#f7deaa", "#f087ab"),
-    ("#eee0b8", "#233b30", "#ed594c"), ("#26395e", "#c5e7ee", "#ffa071"),
-    ("#f0b716", "#25272e", "#f7ead8"), ("#692b37", "#ffd7a0", "#f68e8c"),
-    ("#26233a", "#f0acda", "#b6c4ff"), ("#c5d2ad", "#1a3837", "#d44b38"),
-    ("#422e24", "#f3dd91", "#8fd1c1"), ("#d5c6e8", "#43283c", "#e96b4d"),
-    ("#123e58", "#f8ecae", "#7edcc3"), ("#efe5d7", "#2f3b75", "#d95147"),
-    ("#333324", "#eee6ba", "#f9956a"), ("#a5c9d4", "#302844", "#b22f4e"),
-    ("#512951", "#ffd483", "#86dbca"), ("#f1ba9f", "#3b2937", "#7e334e"),
-]
+# A family shares the tunnel's hue while keeping several paper and ink tones.
+CATEGORY_FAMILY = {
+    "3d-hardware": "copper", "hardware": "copper",
+    "mobile": "fuchsia", "security": "jade", "desktop": "steel",
+    "games": "indigo", "web": "indigo", "concepts": "indigo", "docs": "sepia",
+}
+
+# Each family defines paper tones, opaque ink and offset ink.
+FAMILIES = {
+    "copper": (("#594631", "#69472e", "#784b2e", "#503421"),
+               "#ffe0a3", ("#f78a53", "#ffe4a8", "#de9b69", "#ffd16c")),
+    "fuchsia": (("#572a55", "#68275c", "#76335e", "#482440"),
+                "#ffdaec", ("#ff91c8", "#edacff", "#ffb18e", "#c5a5ff")),
+    "jade": (("#254437", "#255642", "#23634f", "#1a3e33"),
+             "#d4f7bd", ("#64e5ac", "#c2ee87", "#92f0e2", "#a4db70")),
+    "steel": (("#34445d", "#395573", "#355c72", "#2a394f"),
+              "#dbeafa", ("#8fc5f8", "#9bdccc", "#aab9ee", "#b8e3ff")),
+    "indigo": (("#322c75", "#473782", "#34366f", "#49306d"),
+               "#eddbff", ("#68bdff", "#c7a6ff", "#ff9ee0", "#88e0f8")),
+    "sepia": (("#674838", "#795645", "#735460", "#54382e"),
+              "#ffe8c9", ("#d5a086", "#f7ba92", "#dfa1ad", "#e7c89a")),
+}
+
 
 # Drawing vocabulary. Coordinates use an imaginary 100 x 100 drafting square.
 # Each part goes on either the main or second printing plate.
@@ -145,7 +157,8 @@ def render(project_id, motif, palette):
 def main():
     projects = json.loads((ROOT / "data/projects.json").read_text(encoding="utf-8"))
     motifs = json.loads(Path(__file__).with_name("jacket-motifs.json").read_text(encoding="utf-8"))
-    ids = {project["id"] for project in projects}
+    projects_by_id = {project["id"]: project for project in projects}
+    ids = projects_by_id.keys()
     assert ids == motifs.keys(), "Add a motif for each project in jacket-motifs.json."
     OUT.mkdir(parents=True, exist_ok=True)
     atlas = Image.new("RGB", (COLS*ATLAS_SIZE[0], math.ceil(len(ids)/COLS)*ATLAS_SIZE[1]))
@@ -153,12 +166,15 @@ def main():
     manifest = {}
     for index, project_id in enumerate(sorted(ids)):
         motif = motifs[project_id]
-        choices = used.setdefault(motif, set())
+        family = CATEGORY_FAMILY[projects_by_id[project_id]["category"]]
+        papers, ink, accents = FAMILIES[family]
+        palettes = [(paper, ink, accent) for paper in papers for accent in accents]
+        choices = used.setdefault((family, motif), set())
         seed = int.from_bytes(hashlib.sha256(project_id.encode()).digest()[:4])
-        palette = next((seed+step) % len(PALETTES) for step in range(len(PALETTES))
-                       if (seed+step) % len(PALETTES) not in choices)
+        palette = next((seed+step) % len(palettes) for step in range(len(palettes))
+                       if (seed+step) % len(palettes) not in choices)
         choices.add(palette)
-        image = render(project_id, motif, PALETTES[palette])
+        image = render(project_id, motif, palettes[palette])
         image.save(OUT / f"{project_id}.webp", quality=86, method=5)
         atlas.paste(image.resize(ATLAS_SIZE, Image.Resampling.LANCZOS),
                     ((index % COLS)*ATLAS_SIZE[0], (index // COLS)*ATLAS_SIZE[1]))

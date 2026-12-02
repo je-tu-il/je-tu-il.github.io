@@ -35,7 +35,7 @@
 
 ## Jaquettes du catalogue 3D
 
-Les illustrations reprennent les orbites de l'accueil et les codes d'une impression en deux encres. Chaque projet part d'un pictogramme choisi dans `scripts/jacket-motifs.json`. Le script trace la silhouette, décale une couche d'encre comme sur un tirage légèrement décalé, puis ajoute une trame de points et des repères de coupe. L'identifiant du projet détermine la palette, le cadrage et l'orientation. Deux projets qui partagent un pictogramme reçoivent des palettes différentes.
+Les illustrations reprennent les orbites de l'accueil et les codes d'une impression en deux encres. Chaque projet part d'un pictogramme choisi dans `scripts/jacket-motifs.json`. Le script trace la silhouette, décale une couche d'encre comme sur un tirage légèrement décalé, puis ajoute une trame de points et des repères de coupe. Le fond suit la famille chromatique de la catégorie dans le tunnel. Les huit catégories se répartissent entre six familles de jaquettes, avec le cuivre et l'ambre ensemble, ainsi que le cobalt et l'indigo. L'identifiant du projet choisit la nuance, l'encre décalée, le cadrage et l'orientation. Deux projets qui partagent un motif et une famille reçoivent des combinaisons de nuances différentes.
 
 Pour ajouter une jaquette, ajoute l'identifiant du projet au fichier de motifs et choisis une silhouette dans `GLYPHS`. Pour inventer une silhouette, combine quelques formes simples sur le carré de dessin 100 × 100. Vérifie le résultat en miniature. Une silhouette forte et deux aplats suffisent souvent.
 

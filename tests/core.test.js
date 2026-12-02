@@ -218,3 +218,21 @@ test('the PassApp demo encrypts the vault and requires the correct phrase to sho
   await unlock.events.click();
   assert.deepEqual(values(), ['secret fictif']);
 });
+
+test('Torrent Studio sample metadata matches the downloadable files and their pieces', () => {
+  const {createHash} = require('node:crypto');
+  const folder = path.join(root, 'projects/torrent-studio/samples');
+  const samples = require('../projects/torrent-studio/samples/index.json');
+  assert.equal(samples.length, 2);
+  for (const sample of samples) {
+    const torrent = fs.readFileSync(path.join(folder, sample.id + '.torrent'));
+    const bytes = fs.readFileSync(path.join(folder, sample.name));
+    assert.equal(createHash('sha256').update(torrent).digest('hex'), sample.metadata);
+    assert.equal(bytes.length, sample.size);
+    const pieces = [];
+    for (let offset = 0; offset < bytes.length; offset += sample.pieceSize) {
+      pieces.push(createHash('sha1').update(bytes.subarray(offset, offset + sample.pieceSize)).digest('hex'));
+    }
+    assert.deepEqual(pieces, sample.pieces);
+  }
+});

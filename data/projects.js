@@ -1788,7 +1788,7 @@ window.PROJECTS_DATA = [
     "category": "desktop",
     "categoryLabel": "Applications Desktop",
     "status": "Production",
-    "isRunnable": false,
+    "isRunnable": true,
     "runnableUrl": "projects/torrent-studio/index.html",
     "githubUrl": "https://github.com/je-tu-il/Torrent-Studio",
     "techStack": [

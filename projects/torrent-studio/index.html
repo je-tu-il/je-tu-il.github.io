@@ -995,8 +995,11 @@
 .search-box { min-width: 0; }
 .torrent-card { border-radius: .875rem; }
 :where(button, input, select, a):focus-visible { outline: 2px solid #96cfff; outline-offset: 2px; }
+#preview-samples p { margin: 0.45rem 0; }
+#preview-samples a { color: #a9deff; }
+#preview-choices { flex-wrap: wrap; margin-block: 0.75rem; }
 </style>
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
 @media screen {
   :root { --interface-accent: #2d65a5; --interface-edge: color-mix(in srgb, var(--interface-accent) 58%, currentColor 42%); }
@@ -1024,7 +1027,7 @@
         </div>
         <div class="brand-text">
           <h1>Torrent Studio <span class="brand-badge">PRO v2</span></h1>
-          <p>Moteur libtorrent 2.1 • DHT actif</p>
+          <p id="engine-status">Moteur libtorrent 2.1 • DHT actif</p>
         </div>
       </div>
 
@@ -1071,6 +1074,13 @@
   </header>
 
   <main>
+    <section class="form-panel" aria-label="Torrents de démonstration" id="preview-samples" hidden>
+      <h2>Torrents de démonstration</h2>
+      <p>Choisissez un exemple ou glissez-le dans la liste des téléchargements. Le navigateur reçoit et vérifie chaque pièce du fichier par HTTP.</p>
+      <div class="controls-bar" id="preview-choices"></div>
+      <p id="preview-server" role="status">Mode navigateur. Essaim BitTorrent et accès disque via <a href="https://github.com/je-tu-il/Torrent-Studio#readme">le serveur FastAPI d'origine</a>.</p>
+      <p><a id="open-local-server" href="http://127.0.0.1:5050/" target="_blank" rel="noopener">Ouvrir Torrent Studio si le serveur tourne sur cet appareil</a></p>
+    </section>
     <!-- TAB 1: TÉLÉCHARGEMENTS -->
     <section id="tab-downloads" class="tab-content active">
       <div class="section-header">
@@ -1437,7 +1447,10 @@
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 
+  <script src="browser-preview.js"></script>
   <script>
+    const browserPreview = location.port === '5050' ? null : window.TorrentStudioPreview;
+    const apiFetch = browserPreview ? browserPreview.request : window.fetch.bind(window);
     // State
     const appState = {
       torrents: [],
@@ -1549,7 +1562,7 @@
     // API Calls
     async function fetchTorrents() {
       try {
-        const res = await fetch('/api/torrents');
+        const res = await apiFetch('/api/torrents');
         if (!res.ok) return;
         const data = await res.json();
         appState.torrents = data.torrents || [];
@@ -1563,7 +1576,7 @@
 
     async function fetchSettings() {
       try {
-        const res = await fetch('/api/settings');
+        const res = await apiFetch('/api/settings');
         if (!res.ok) return;
         const s = await res.json();
         appState.settings = s;
@@ -1587,7 +1600,7 @@
 
     async function fetchHistory() {
       try {
-        const res = await fetch('/api/history');
+        const res = await apiFetch('/api/history');
         if (!res.ok) return;
         appState.history = await res.json();
         renderHistoryTable();
@@ -1705,7 +1718,7 @@
                     🌱 <b>${t.num_seeds}</b> seeds <span style="opacity:0.6;">(${t.num_peers} pairs)</span>
                   </span>
                   <span class="eta-text" title="Temps restant estimé">
-                    ⏱️ ${formatEta(t.eta_seconds)}
+                    ⏱️ ${isFinished ? '—' : formatEta(t.eta_seconds)}
                   </span>
                 </div>
               </div>
@@ -1715,10 +1728,9 @@
             <div class="card-bottom">
               <div class="card-actions-left">
                 <!-- Dedicated Seed Toggle Button -->
-                ${seedToggleBtnHtml}
+                ${browserPreview ? '' : seedToggleBtnHtml}
 
-                <!-- Priority selector -->
-                <div style="display:flex; align-items:center; gap:5px;">
+                ${browserPreview ? '' : `<div style="display:flex; align-items:center; gap:5px;">
                   <span style="font-size:0.73rem; color:var(--text-dim); font-weight:600;">Priorité :</span>
                   <select class="priority-select" onchange="setPriority('${t.hash}', this.value)">
                     <option value="low" ${t.priority === 'low' ? 'selected' : ''}>Basse</option>
@@ -1726,11 +1738,12 @@
                     <option value="high" ${t.priority === 'high' ? 'selected' : ''}>Haute</option>
                     <option value="max" ${t.priority === 'max' ? 'selected' : ''}>Maximale</option>
                   </select>
-                </div>
+                </div>`}
               </div>
 
               <div class="card-actions-right">
-                ${isPaused ? `
+                ${t.downloadUrl ? `<a class="btn btn-primary btn-sm" href="${t.downloadUrl}" download="${escapeHtml(t.name)}">Enregistrer le fichier</a>` : ''}
+                ${browserPreview && !['paused','downloading'].includes(t.state) ? '' : isPaused ? `
                   <button class="btn btn-secondary btn-sm" onclick="torrentAction('${t.hash}', 'resume')" title="Reprendre le téléchargement">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                     Reprendre
@@ -1799,7 +1812,7 @@
       if (action === 'toggle_seed') payload.seed_enabled = extraValue;
 
       try {
-        const res = await fetch('/api/torrents/action', {
+        const res = await apiFetch('/api/torrents/action', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -1820,7 +1833,7 @@
 
     async function setPriority(hash, priority) {
       try {
-        await fetch('/api/torrents/action', {
+        await apiFetch('/api/torrents/action', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ hash, action: 'set_priority', priority })
@@ -1845,7 +1858,7 @@
       const deleteFiles = document.getElementById('deleteWithFilesCheckbox').checked;
 
       try {
-        const res = await fetch('/api/torrents/action', {
+        const res = await apiFetch('/api/torrents/action', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ hash, action: 'delete', delete_files: deleteFiles })
@@ -1888,7 +1901,7 @@
           fd.append('priority', priority);
           fd.append('auto_seed', autoSeed);
 
-          const res = await fetch('/api/torrents/add-file', { method: 'POST', body: fd });
+          const res = await apiFetch('/api/torrents/add-file', { method: 'POST', body: fd });
           const data = await res.json();
           if (data.success) {
             showToast(`Fichier « ${file.name} » ajouté avec succès !`, "success");
@@ -1898,7 +1911,7 @@
             showToast(data.detail || "Échec de l'ajout", "error");
           }
         } else if (magnet) {
-          const res = await fetch('/api/torrents/add-magnet', {
+          const res = await apiFetch('/api/torrents/add-magnet', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ magnet, save_path: savePath, priority, auto_seed: autoSeed })
@@ -1989,7 +2002,7 @@
       btn.innerHTML = `<span style="font-size:0.75rem;">Ouverture...</span>`;
 
       try {
-        const res = await fetch('/api/browse-folder');
+        const res = await apiFetch('/api/browse-folder');
         if (!res.ok) throw new Error("Erreur de connexion au serveur");
         const data = await res.json();
         if (data.path) {
@@ -2011,7 +2024,7 @@
       btn.innerHTML = `<span style="font-size:0.75rem;">Ouverture...</span>`;
 
       try {
-        const res = await fetch('/api/browse-file');
+        const res = await apiFetch('/api/browse-file');
         if (!res.ok) throw new Error("Erreur de connexion au serveur");
         const data = await res.json();
         if (data.path) {
@@ -2063,7 +2076,7 @@
       btn.textContent = "Hachage et création du .torrent en cours...";
 
       try {
-        const res = await fetch('/api/torrents/create', {
+        const res = await apiFetch('/api/torrents/create', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -2103,14 +2116,14 @@
 
     // History Actions
     async function deleteHistoryItem(hash) {
-      await fetch(`/api/history?hash=${hash}`, { method: 'DELETE' });
+      await apiFetch(`/api/history?hash=${hash}`, { method: 'DELETE' });
       showToast("Entrée supprimée de l'historique", "info");
       fetchHistory();
     }
 
     document.getElementById('clearHistoryBtn').addEventListener('click', async () => {
       if (confirm("Voulez-vous vraiment vider tout l'historique ?")) {
-        await fetch('/api/history', { method: 'DELETE' });
+        await apiFetch('/api/history', { method: 'DELETE' });
         showToast("Historique vidé", "info");
         fetchHistory();
       }
@@ -2131,7 +2144,7 @@
       const maxUl = parseInt(document.getElementById('settingMaxUl').value || 0, 10) * 1024;
 
       try {
-        const res = await fetch('/api/settings', {
+        const res = await apiFetch('/api/settings', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -2180,7 +2193,7 @@
 
     async function loadQuickFolders() {
       try {
-        const res = await fetch('/api/quick-folders');
+        const res = await apiFetch('/api/quick-folders');
         if (!res.ok) return;
         const data = await res.json();
         const folders = data.folders || [];
@@ -2297,13 +2310,13 @@
     // ==========================================
     setInterval(async () => {
       try {
-        await fetch('/api/heartbeat');
+        await apiFetch('/api/heartbeat');
       } catch (_) {}
     }, 8000);
 
     function onTabAwake() {
       if (!document.hidden) {
-        fetch('/api/heartbeat').catch(() => {});
+        apiFetch('/api/heartbeat').catch(() => {});
         fetchTorrents();
       }
     }
@@ -2313,16 +2326,70 @@
     // Avertir le serveur lors de la fermeture de l'onglet
     window.addEventListener('beforeunload', () => {
       try {
-        navigator.sendBeacon('/api/leave');
+        if (!browserPreview) navigator.sendBeacon('/api/leave');
       } catch (_) {}
     });
+
+    if (browserPreview) {
+      const panel = document.getElementById('preview-samples');
+      const choices = document.getElementById('preview-choices');
+      panel.hidden = false;
+      document.getElementById('engine-status').textContent = 'Démonstration web · Source HTTP';
+      for (const id of ['create', 'settings']) document.querySelector(`[data-tab="${id}"]`).style.display = 'none';
+      document.getElementById('clearHistoryBtn').style.display = 'none';
+      document.getElementById('magnetInput').disabled = true;
+      document.getElementById('addSavePath').disabled = true;
+      document.getElementById('addAutoSeed').disabled = true;
+      document.getElementById('addPriority').disabled = true;
+      document.getElementById('deleteWithFilesCheckbox').disabled = true;
+
+      async function startSample(id) {
+        try {
+          const response = await fetch(`samples/${id}.torrent`);
+          if (!response.ok) throw new Error('Fichier torrent indisponible.');
+          const file = new File([await response.blob()], `${id}.torrent`);
+          handleFileSelect(file);
+          document.getElementById('submitAddBtn').click();
+        } catch (error) {
+          showToast(error.message, 'error');
+        }
+      }
+
+      browserPreview.samples.then(items => {
+        for (const item of items) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn btn-secondary';
+          button.draggable = true;
+          button.textContent = item.name;
+          button.addEventListener('click', () => startSample(item.id));
+          button.addEventListener('dragstart', event => {
+            event.dataTransfer.setData('application/x-torrent-studio-sample', item.id);
+          });
+          choices.append(button);
+        }
+
+        for (const target of [document.getElementById('tab-downloads'), dropzone]) {
+          target.addEventListener('dragover', event => {
+            if (event.dataTransfer.types.includes('application/x-torrent-studio-sample')) event.preventDefault();
+          });
+          target.addEventListener('drop', event => {
+            const id = event.dataTransfer.getData('application/x-torrent-studio-sample');
+            if (items.some(item => item.id === id)) {
+              event.preventDefault();
+              startSample(id);
+            }
+          });
+        }
+      }).catch(error => showToast(error.message, 'error'));
+    }
 
     // Init & Polling
     fetchSettings();
     loadQuickFolders();
     fetchTorrents();
-    setInterval(fetchTorrents, 1000);
+    setInterval(fetchTorrents, browserPreview ? 200 : 1000);
   </script>
-  <script src="../../assets/portfolio-back.js" defer></script>
+  <script src="../../assets/portfolio-back.js" data-native-theme defer></script>
 </body>
 </html>

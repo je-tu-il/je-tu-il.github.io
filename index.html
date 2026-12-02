@@ -1103,7 +1103,9 @@
     // -------------------------------------------------------------------------
     const N = REPOS.length;
     const isMobileScreen = window.innerWidth < 780;
-    const TOTAL_DEPTH = isMobileScreen ? Math.max(96, N * 2.15) : Math.max(54, N * 1.02);
+    const projectDepth = isMobileScreen ? Math.max(96, N * 2.15) : Math.max(54, N * 1.02);
+    const sectionGap = isMobileScreen ? 5 : 3.8;
+    const TOTAL_DEPTH = projectDepth + Math.max(0, CATEGORIES.length - 1) * sectionGap;
     const MIN_CLEARANCE = 4.2;
     const CORRIDOR_RADIUS = isMobileScreen ? 3.7 : 4.2;
 
@@ -1112,6 +1114,21 @@
       const diff = catOrder.get(REPOS[a].group) - catOrder.get(REPOS[b].group);
       return diff !== 0 ? diff : a - b;
     });
+
+    const sectionByCategory = new Map();
+    const depthByRepo = new Map();
+    let sectionStart = 0;
+    for (const category of CATEGORIES) {
+      const indices = sortedIndices.filter(index => REPOS[index].group === category);
+      const span = projectDepth * indices.length / Math.max(1, N);
+      const section = { category, start: sectionStart, end: sectionStart + span };
+      sectionByCategory.set(category, section);
+      indices.forEach((index, offset) => {
+        depthByRepo.set(index, section.start + span * (offset + 0.5) / indices.length);
+      });
+      sectionStart = section.end + sectionGap;
+    }
+    const categorySections = [...sectionByCategory.values()];
 
     function computeLayoutTargets(mode, immediate = false) {
       if (mode === 'helix') {
@@ -1123,13 +1140,12 @@
           const radius = isMobileScreen ? (4.05 + (orderPos % 2) * 1.25) : (5.4 + (orderPos % 2) * 2.0);
           repo.targetPosition.x = Math.cos(angle) * radius * (isMobileScreen ? 1.08 : 1.15);
           repo.targetPosition.y = Math.sin(angle) * radius * (isMobileScreen ? 0.68 : 0.72);
-          repo.targetPosition.z = -t * TOTAL_DEPTH;
+          repo.targetPosition.z = -depthByRepo.get(repoIdx);
           repo.targetRotation.x = 0;
           repo.targetRotation.y = -Math.cos(angle) * 0.24;
           repo.targetRotation.z = 0;
         });
       } else if (mode === 'archipelago') {
-        const numCats = Math.max(1, CATEGORIES.length);
         const catCounts = new Map();
         REPOS.forEach((r) => catCounts.set(r.group, (catCounts.get(r.group) || 0) + 1));
         const catSeen = new Map();
@@ -1142,7 +1158,8 @@
           const totalInCat = catCounts.get(repo.group) || 1;
           const rng = createRng(hashString(repo.id) ^ 0x9e3779b9);
 
-          const islandZ = -((cIdx + 0.5) / numCats) * TOTAL_DEPTH;
+          const section = sectionByCategory.get(repo.group);
+          const islandZ = -(section.start + section.end) / 2;
           const islandSide = cIdx % 2 === 0 ? -1 : 1;
           const islandCenterX = islandSide * 6.4;
           const islandCenterY = ((cIdx % 3) - 1) * 1.9;
@@ -1165,7 +1182,7 @@
           const wave = Math.sin(t * Math.PI * 6);
           repo.targetPosition.x = side * (4.6 + Math.abs(wave) * 3.4);
           repo.targetPosition.y = Math.sin(t * Math.PI * 10 + side) * 3.8;
-          repo.targetPosition.z = -t * TOTAL_DEPTH;
+          repo.targetPosition.z = -depthByRepo.get(repoIdx);
           repo.targetRotation.x = 0;
           repo.targetRotation.y = -side * 0.24;
           repo.targetRotation.z = wave * 0.05;
@@ -1176,7 +1193,7 @@
           const repo = REPOS[repoIdx];
           const rng = createRng(hashString(repo.id) ^ (orderPos + 1) * 2654435761);
           const t = N > 1 ? orderPos / (N - 1) : 0.5;
-          const baseZ = -t * TOTAL_DEPTH + (rng() - 0.5) * 11.5;
+          const baseZ = -depthByRepo.get(repoIdx) + (rng() - 0.5) * 11.5;
           const angle = orderPos * 2.3999632 + (rng() - 0.5) * 1.05;
           const radius = CORRIDOR_RADIUS + 0.5 + Math.pow(rng(), 0.78) * 9.2;
 
@@ -1221,6 +1238,11 @@
           }
         }
       }
+
+      REPOS.forEach(repo => {
+        const section = sectionByCategory.get(repo.group);
+        repo.targetPosition.z = THREE.MathUtils.clamp(repo.targetPosition.z, -section.end, -section.start);
+      });
 
       if (immediate) {
         REPOS.forEach((repo) => {
@@ -1491,11 +1513,11 @@
       const base = 'assets/project-jackets';
       try {
         const [manifest, image] = await Promise.all([
-          fetch(`${base}/atlas.json`).then(response => {
+          fetch(`${base}/atlas.json?v=2`).then(response => {
             if (!response.ok) throw new Error('Atlas de jaquettes indisponible');
             return response.json();
           }),
-          loadJacketImage(`${base}/atlas.webp`)
+          loadJacketImage(`${base}/atlas.webp?v=2`)
         ]);
         artworkAtlas = { ...manifest, image };
         REPOS.forEach(redrawJacket);
@@ -2039,18 +2061,24 @@
     });
 
     function updateTunnel(z, elapsed, snap = false) {
-      const nextIndex = Math.round(THREE.MathUtils.clamp((-z + 11) / TOTAL_DEPTH, 0, 1)
-        * Math.max(0, sortedIndices.length - 1));
-      const category = REPOS[state.selectedIndex]?.group || state.activeGroup
-        || REPOS[sortedIndices[nextIndex]]?.group;
-      const theme = tunnelThemes.find(candidate => candidate.id === tunnelSelect.value)
-        || tunnelByCategory.get(category) || tunnelThemes[0];
+      const depth = -z;
+      const sectionIndex = categorySections.findIndex(section => depth < section.end + sectionGap);
+      const index = sectionIndex === -1 ? categorySections.length - 1 : sectionIndex;
+      const section = categorySections[index];
+      const next = categorySections[index + 1];
+      const selectedCategory = REPOS[state.selectedIndex]?.group || state.activeGroup;
+      const fixed = tunnelThemes.find(candidate => candidate.id === tunnelSelect.value)
+        || tunnelByCategory.get(selectedCategory);
+      const theme = fixed || tunnelByCategory.get(section?.category) || tunnelThemes[0];
+      const nextTheme = fixed || tunnelByCategory.get(next?.category) || theme;
+      const mix = next && nextTheme !== theme
+        ? THREE.MathUtils.smoothstep(depth, section.end, next.start) : 0;
       const blend = snap || reducedMotion.matches ? 1 : 1 - Math.exp(-4.6 * elapsed);
 
       tunnelCore.setRGB(0, 0, 0);
       tunnelRim.setRGB(0, 0, 0);
       for (const candidate of tunnelThemes) {
-        const target = candidate === theme ? 1 : 0;
+        const target = (candidate === theme ? 1 - mix : 0) + (candidate === nextTheme ? mix : 0);
         candidate.weight = THREE.MathUtils.lerp(candidate.weight, target, blend);
         if (Math.abs(candidate.weight - target) < 0.004) candidate.weight = target;
         candidate.mesh.visible = candidate.weight > 0;
@@ -2142,7 +2170,9 @@
       });
 
       if (repo.runnableUrl) {
-        panelDemoEl.href = repo.runnableUrl;
+        const demoUrl = new URL(repo.runnableUrl, window.location.href);
+        demoUrl.searchParams.set('utm_source', 'portfolio');
+        panelDemoEl.href = demoUrl.href;
         panelDemoEl.classList.remove('hidden');
       } else {
         panelDemoEl.classList.add('hidden');
