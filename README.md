@@ -33,6 +33,19 @@
 
 ---
 
+## Jaquettes du catalogue 3D
+
+Les illustrations reprennent les orbites de l'accueil et les codes d'une impression en deux encres. Chaque projet part d'un pictogramme choisi dans `scripts/jacket-motifs.json`. Le script trace la silhouette, décale une couche d'encre comme sur un tirage légèrement décalé, puis ajoute une trame de points et des repères de coupe. L'identifiant du projet détermine la palette, le cadrage et l'orientation. Deux projets qui partagent un pictogramme reçoivent des palettes différentes.
+
+Pour ajouter une jaquette, ajoute l'identifiant du projet au fichier de motifs et choisis une silhouette dans `GLYPHS`. Pour inventer une silhouette, combine quelques formes simples sur le carré de dessin 100 × 100. Vérifie le résultat en miniature. Une silhouette forte et deux aplats suffisent souvent.
+
+```sh
+python -m pip install Pillow
+python scripts/generate-jackets.py
+```
+
+Le script exporte un WebP par projet dans `assets/project-jackets/` et regroupe les illustrations dans une planche que le navigateur charge en une requête d'image. Le site compose le bandeau titre au moment de l'affichage et y ajoute l'icône d'app quand elle est disponible. Les changements de titre se répercutent ainsi sans regénérer les images.
+
 ## 📂 Structure du Répertoire
 
 ```text

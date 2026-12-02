@@ -90,6 +90,82 @@
         radial-gradient(#4c3b292c 0.75px, transparent 0.9px) 0 0 / 19px 19px;
     }
 
+    .scene-paper[data-background="blueprint"] {
+      background: #d3e2e8;
+    }
+
+    .scene-paper[data-background="blueprint"]::before {
+      background:
+        repeating-linear-gradient(90deg, #2749612c 0 1px, transparent 1px 84px),
+        repeating-linear-gradient(#2749612c 0 1px, transparent 1px 84px),
+        repeating-linear-gradient(90deg, #27496115 0 1px, transparent 1px 14px),
+        repeating-linear-gradient(#27496115 0 1px, transparent 1px 14px);
+    }
+
+    .scene-paper[data-background="screen"] {
+      background: #eed9b7;
+    }
+
+    .scene-paper[data-background="screen"]::before {
+      background:
+        radial-gradient(#ab3d39 1.4px, transparent 1.7px) 0 0 / 18px 18px,
+        radial-gradient(#326660 1.2px, transparent 1.5px) 9px 9px / 18px 18px,
+        repeating-linear-gradient(135deg, transparent 0 96px, #d892751f 96px 147px);
+    }
+
+    .scene-paper[data-background="ink"] {
+      background: #25342f;
+    }
+
+    .scene-paper[data-background="ink"]::before {
+      background:
+        repeating-radial-gradient(ellipse at 86% 32%, transparent 0 26px, #e5dcaa2e 27px 28px, transparent 29px 42px),
+        repeating-radial-gradient(ellipse at 4% 90%, transparent 0 40px, #80aa9530 41px 42px, transparent 43px 57px);
+    }
+
+    .scene-paper[data-background="bands"] {
+      background: #dcd5c4;
+    }
+
+    .scene-paper[data-background="bands"]::before {
+      background: repeating-linear-gradient(118deg,
+        #dcd5c4 0 22%, #d2a893 22% 30%, #b6c3a9 30% 46%, #dcd5c4 46% 58%);
+    }
+
+    .scene-paper[data-background="solid"] {
+      background: #ece9dd;
+    }
+
+    .scene-paper:is([data-background="blueprint"], [data-background="screen"],
+      [data-background="ink"], [data-background="bands"], [data-background="solid"])::after,
+    .scene-paper[data-background="solid"]::before {
+      display: none;
+    }
+
+    .hud-topbar[data-background="ink"] .hud-header {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    select.hud-background {
+      appearance: none;
+      font: inherit;
+      cursor: pointer;
+      padding-right: 22px;
+      max-width: 10em;
+      background-image: linear-gradient(45deg, transparent 50%, #343934 50%),
+        linear-gradient(135deg, #343934 50%, transparent 50%);
+      background-position: right 11px center, right 7px center;
+      background-size: 4px 4px;
+      background-repeat: no-repeat;
+    }
+
+    @media (max-width: 490px) {
+      .hud-header .hud-meta { display: none; }
+      select.hud-background { max-width: 8em; padding-right: 19px; }
+    }
+
     .hero-backdrop {
       z-index: 24;
       background: #f2ecdf;
@@ -234,6 +310,7 @@
       .hero-plate { display: none; }
     }
 
+    .hud-topbar.intro-hidden,
     .quick-bar.intro-hidden,
     .scroll-track.intro-hidden {
       opacity: 0;
@@ -301,7 +378,15 @@
     }
 
     .hud-ext:hover {
-      background: var(--surface-solid);
+      background-color: var(--surface-solid);
+    }
+
+    select.hud-background {
+      background-color: var(--surface);
+    }
+
+    select.hud-background:hover {
+      background-color: var(--surface-solid);
     }
 
     /* Barre d'accès rapide alignée sur une seule ligne */
@@ -838,7 +923,7 @@
       <h1 class="hero-title">
         Jul<span class="hero-portal-e" id="hero-portal-e">e</span>s <span class="hero-name-last">Reymond</span>
       </h1>
-      <p class="hero-description">Je d?veloppe des applications, je fa?onne des objets en 3D et je d?monte des syst?mes pour comprendre comment ils fonctionnent.</p>
+      <p class="hero-description">Je développe des applications, je façonne des objets en 3D et je démonte des systèmes pour comprendre comment ils fonctionnent.</p>
       <button class="hero-enter-btn" id="hero-enter-btn" type="button">Explorer les projets</button>
     </div>
     <div class="hero-plate" aria-hidden="true">
@@ -847,13 +932,21 @@
     </div>
   </section>
 
-  <div class="hud-topbar">
+  <div class="hud-topbar intro-hidden" inert>
     <header class="hud-header">
       <span class="hud-title">Je-tu-il</span>
       <span class="hud-meta" id="hud-count">Chargement…</span>
     </header>
 
     <div class="hud-links">
+      <select class="hud-ext hud-background" id="background-select" aria-label="Fond du catalogue">
+        <option value="paper">Fond papier</option>
+        <option value="blueprint">Fond quadrillé</option>
+        <option value="screen">Fond tramé</option>
+        <option value="ink">Fond encre</option>
+        <option value="bands">Fond à bandes</option>
+        <option value="solid">Fond uni</option>
+      </select>
       <button class="hud-ext" id="jump-contacts" type="button" style="cursor:pointer; font-family:inherit; font-size:inherit;">Contacts ↓</button>
       <a class="hud-ext" href="https://github.com/je-tu-il" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
@@ -1213,7 +1306,7 @@
     const container = document.getElementById('canvas-container');
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xe9e4da, isMobileScreen ? 18 : 26, isMobileScreen ? 62 : 95);
+    scene.fog = new THREE.Fog(0xe9e4da, isMobileScreen ? 27 : 32, isMobileScreen ? 77 : 103);
 
     const isPortraitViewport = () => window.innerWidth / window.innerHeight < 0.85;
     const camera = new THREE.PerspectiveCamera(
@@ -1293,140 +1386,97 @@
     atlasCanvas.height = atlasRows * tileH;
     const ctx = atlasCanvas.getContext('2d');
 
-    function wrapTextLines(text, maxWidth, maxLines) {
-      const words = String(text || '').split(/\s+/).filter(Boolean);
-      const lines = [];
-      let current = '';
-      for (const word of words) {
-        const test = current ? `${current} ${word}` : word;
-        if (ctx.measureText(test).width <= maxWidth) {
-          current = test;
-        } else {
-          if (current) lines.push(current);
-          current = word;
-          if (lines.length >= maxLines) break;
-        }
-      }
-      if (current && lines.length < maxLines) lines.push(current);
-      if (lines.length === maxLines && words.length > 0) {
-        let last = lines[maxLines - 1];
-        while (ctx.measureText(`${last}…`).width > maxWidth && last.length > 3) {
-          last = last.slice(0, -1);
-        }
-        if (lines.join(' ').length < text.length) lines[maxLines - 1] = `${last}…`;
-      }
-      return lines;
-    }
+    let artworkAtlas = null;
+    const jacketIcons = new Map();
+    const fallbackCovers = new Map();
 
-    function drawJacketTile(repo, col, row, loadedImg = null, isIcon = false) {
+    function drawJacketTile(repo, col, row) {
       const x = col * tileW;
       const y = row * tileH;
-      const pad = Math.round(tileW * 0.065);
-      const accent = GROUP_HEX_MAP.get(repo.group) || '#2563eb';
-      const rng = createRng(hashString(repo.id));
+      const pad = Math.round(tileW * 0.045);
+      const artworkHeight = Math.round(tileH * 0.71);
+      const bandY = y + artworkHeight;
+      const bandHeight = tileH - artworkHeight;
+      const icon = jacketIcons.get(repo.id);
+      const artwork = artworkAtlas?.tiles[repo.id];
 
       ctx.save();
       ctx.beginPath();
       ctx.rect(x, y, tileW, tileH);
       ctx.clip();
 
-      // Si une jaquette pleine largeur (photo/illustration) est chargée : l'afficher pure, sans filtre ni texte par-dessus
-      const isFullCover = Boolean(
-        loadedImg && !isIcon && Math.abs(loadedImg.width - loadedImg.height) >= loadedImg.width * 0.15
-      );
-
-      if (isFullCover) {
-        const scale = Math.max(tileW / loadedImg.width, tileH / loadedImg.height);
-        const dw = loadedImg.width * scale;
-        const dh = loadedImg.height * scale;
-        ctx.drawImage(loadedImg, x + (tileW - dw) * 0.5, y + (tileH - dh) * 0.5, dw, dh);
-
-        // Bandeau titre compact en bas (laisse l'image nette au-dessus)
-        const barH = Math.round(tileH * 0.24);
-        ctx.fillStyle = 'rgba(14, 16, 22, 0.8)';
-        ctx.fillRect(x, y + tileH - barH, tileW, barH);
-
-        ctx.fillStyle = accent;
-        ctx.fillRect(x, y + tileH - barH, tileW, 2);
-
-        const titleSize = Math.max(11, Math.round(tileH * 0.082));
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `600 ${titleSize}px -apple-system, BlinkMacSystemFont, "Inter", sans-serif`;
-        const shortTitle = wrapTextLines(repo.title, tileW - pad * 2, 1)[0] || repo.title;
-        ctx.fillText(shortTitle, x + pad, y + tileH - Math.round(barH * 0.36));
-
-        ctx.strokeStyle = 'rgba(20, 22, 26, 0.14)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(x + 0.5, y + 0.5, tileW - 1, tileH - 1);
-        ctx.restore();
-        return;
-      }
-
-      // Fond de jaquette neutre et graphique (pour les dépôts sans jaquette dédiée)
-      ctx.fillStyle = '#fcfbf8';
-      ctx.fillRect(x, y, tileW, tileH);
-
-      // Motif géométrique discret en arrière-plan
-      ctx.fillStyle = `${accent}12`;
-      const cx = x + tileW * (0.68 + rng() * 0.2);
-      const cy = y + tileH * (0.35 + rng() * 0.3);
-      ctx.beginPath();
-      ctx.arc(cx, cy, tileH * (0.36 + rng() * 0.22), 0, Math.PI * 2);
-      ctx.fill();
-
-      // Bande supérieure couleur catégorie
-      ctx.fillStyle = accent;
-      ctx.fillRect(x, y, tileW, Math.max(4, Math.round(tileH * 0.035)));
-
-      // Icône d'app carrée éventuelle
-      if (loadedImg) {
-        const iconSize = Math.round(tileH * (isIcon ? 0.46 : 0.34));
-        const ix = x + tileW - pad - iconSize;
-        const iy = y + pad + 4;
+      ctx.fillStyle = GROUP_HEX_MAP.get(repo.group) || '#344339';
+      ctx.fillRect(x, y, tileW, artworkHeight);
+      if (Number.isInteger(artwork)) {
+        const { image, columns, width, height } = artworkAtlas;
+        ctx.drawImage(image, (artwork % columns) * width, Math.floor(artwork / columns) * height,
+          width, height, x, y, tileW, artworkHeight);
+      } else if (fallbackCovers.has(repo.id)) {
+        const cover = fallbackCovers.get(repo.id);
+        const scale = Math.max(tileW / cover.width, artworkHeight / cover.height);
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(ix, iy, iconSize, iconSize, Math.round(iconSize * 0.22));
+        ctx.rect(x, y, tileW, artworkHeight);
         ctx.clip();
-        ctx.drawImage(loadedImg, ix, iy, iconSize, iconSize);
+        ctx.drawImage(cover, x + (tileW - cover.width * scale) / 2,
+          y + (artworkHeight - cover.height * scale) / 2, cover.width * scale, cover.height * scale);
         ctx.restore();
       }
 
-      // Numéro & statut
-      ctx.fillStyle = '#666b75';
-      ctx.font = `600 ${Math.max(10, Math.round(tileH * 0.068))}px ui-monospace, SFMono-Regular, monospace`;
-      ctx.fillText(`#${String(repo.num).padStart(3, '0')} · ${repo.status.toUpperCase()}`, x + pad, y + pad + Math.round(tileH * 0.08));
+      ctx.fillStyle = '#fbf3dd';
+      ctx.fillRect(x, bandY, tileW, bandHeight);
+      ctx.fillStyle = '#242920';
+      ctx.fillRect(x, bandY - 1, tileW, 2);
 
-      // Titre du dépôt
-      const iconSpace = isIcon ? 0.50 : 0.38;
-      const titleMaxW = tileW - pad * 2 - (loadedImg ? Math.round(tileH * iconSpace) : 0);
-      const titleFontSize = Math.max(13, Math.round(tileH * 0.105));
-      ctx.fillStyle = '#14161a';
-      ctx.font = `700 ${titleFontSize}px -apple-system, BlinkMacSystemFont, "Inter", sans-serif`;
-      const lines = wrapTextLines(repo.title, Math.max(80, titleMaxW), 2);
-      const lineH = Math.round(titleFontSize * 1.2);
-      lines.forEach((line, li) => {
-        ctx.fillText(line, x + pad, y + pad + Math.round(tileH * 0.26) + li * lineH);
-      });
-
-      // Slug dépôt
-      ctx.fillStyle = accent;
-      ctx.font = `500 ${Math.max(9, Math.round(tileH * 0.062))}px ui-monospace, SFMono-Regular, monospace`;
-      ctx.fillText(repo.repoSlug, x + pad, y + tileH - pad - Math.round(tileH * 0.14));
-
-      // Tags tech (2 max en bas)
-      const techs = repo.techStack.slice(0, 3).join(' · ');
-      if (techs) {
-        ctx.fillStyle = '#666b75';
-        ctx.font = `500 ${Math.max(9, Math.round(tileH * 0.058))}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        const techLine = wrapTextLines(techs, tileW - pad * 2, 1)[0] || '';
-        ctx.fillText(techLine, x + pad, y + tileH - pad);
+      const iconSize = icon ? Math.round(bandHeight * 0.66) : 0;
+      if (icon) {
+        const ix = x + tileW - pad - iconSize;
+        const iy = bandY + (bandHeight - iconSize) / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(ix, iy, iconSize, iconSize, iconSize * 0.20);
+        ctx.clip();
+        ctx.drawImage(icon, ix, iy, iconSize, iconSize);
+        ctx.restore();
       }
 
-      // Liseré subtil
-      ctx.strokeStyle = 'rgba(20, 22, 26, 0.12)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x + 0.5, y + 0.5, tileW - 1, tileH - 1);
-
+      // Le nom d'usage reste dans la jaquette. Le titre complet est dans la fiche.
+      const title = repo.title.split(/\s+[—–]\s+/)[0].trim();
+      const maxWidth = tileW - 2 * pad - (icon ? iconSize + pad : 0);
+      const fontSize = Math.max(12, Math.round(tileH * 0.12));
+      const lineHeight = fontSize * 1.04;
+      ctx.fillStyle = '#242920';
+      const titleFont = size => `700 ${size}px system-ui, sans-serif`;
+      ctx.font = titleFont(fontSize);
+      ctx.textBaseline = 'middle';
+      const lines = [title];
+      if (ctx.measureText(title).width > maxWidth) {
+        const words = title.split(/\s+/);
+        let bestWidth = Infinity;
+        for (let split = 1; split < words.length; split++) {
+          const first = words.slice(0, split).join(' ');
+          const second = words.slice(split).join(' ');
+          const width = Math.max(ctx.measureText(first).width, ctx.measureText(second).width);
+          if (width < bestWidth) {
+            bestWidth = width;
+            lines.splice(0, lines.length, first, second);
+          }
+        }
+      }
+      const longestLine = Math.max(...lines.map(line => ctx.measureText(line).width));
+      const fittedSize = fontSize * Math.max(0.82, Math.min(1, maxWidth / longestLine));
+      ctx.font = titleFont(fittedSize);
+      lines.forEach((line, index) => {
+        let visible = line;
+        if (ctx.measureText(visible).width > maxWidth) {
+          const characters = [...visible];
+          while (characters.length && ctx.measureText(characters.join('').trimEnd() + '…').width > maxWidth) {
+            characters.pop();
+          }
+          visible = characters.join('').trimEnd() + '…';
+        }
+        ctx.fillText(visible, x + pad, bandY + bandHeight / 2 + (index - (lines.length - 1) / 2) * lineHeight);
+      });
       ctx.restore();
     }
 
@@ -1436,7 +1486,7 @@
     REPOS.forEach((repo, i) => {
       const col = i % atlasCols;
       const row = Math.floor(i / atlasCols);
-      drawJacketTile(repo, col, row, null);
+      drawJacketTile(repo, col, row);
 
       const u0 = col / atlasCols;
       const v0 = 1 - (row + 1) / atlasRows;
@@ -1462,25 +1512,58 @@
       }, 180);
     }
 
-    REPOS.forEach((repo, i) => {
-      const col = i % atlasCols;
-      const row = Math.floor(i / atlasCols);
+    function redrawJacket(repo) {
+      drawJacketTile(repo, repo.index % atlasCols, Math.floor(repo.index / atlasCols));
+    }
 
-      function loadJacket(sourceIndex) {
-        const source = repo.jacketSources[sourceIndex];
-        if (!source) return;
-
+    function loadJacketImage(url) {
+      return new Promise((resolve, reject) => {
         const img = new Image();
         img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          drawJacketTile(repo, col, row, img, source.isIcon);
-          scheduleAtlasUpload();
-        };
-        img.onerror = () => loadJacket(sourceIndex + 1);
-        img.src = source.url;
-      }
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
 
-      loadJacket(0);
+    async function loadProjectArtwork() {
+      const base = 'assets/project-jackets';
+      try {
+        const [manifest, image] = await Promise.all([
+          fetch(`${base}/atlas.json`).then(response => {
+            if (!response.ok) throw new Error('Atlas de jaquettes indisponible');
+            return response.json();
+          }),
+          loadJacketImage(`${base}/atlas.webp`)
+        ]);
+        artworkAtlas = { ...manifest, image };
+        REPOS.forEach(redrawJacket);
+        scheduleAtlasUpload();
+      } catch {
+        // Les illustrations individuelles restent utilisables sans le fichier groupé.
+      }
+      REPOS.filter(repo => !Number.isInteger(artworkAtlas?.tiles[repo.id])).forEach(async repo => {
+        const cover = repo.jacketSources.find(source => !source.isIcon)?.url;
+        const individual = `${base}/${encodeURIComponent(repo.id)}.webp`;
+        const image = await loadJacketImage(individual).catch(() => cover && loadJacketImage(cover).catch(() => null));
+        if (image) {
+          fallbackCovers.set(repo.id, image);
+          redrawJacket(repo);
+          scheduleAtlasUpload();
+        }
+      });
+    }
+
+    loadProjectArtwork();
+    REPOS.forEach(async repo => {
+      for (const source of repo.jacketSources.filter(source => source.isIcon)) {
+        const icon = await loadJacketImage(source.url).catch(() => null);
+        if (!icon) continue;
+        jacketIcons.set(repo.id, icon);
+        redrawJacket(repo);
+        scheduleAtlasUpload();
+        break;
+      }
     });
 
     const cardGeometry = new THREE.BoxGeometry(2.85, 1.86, 0.26);
@@ -1969,6 +2052,37 @@
 
     const INTRO_END = 0.12;
     const scenePaperEl = document.getElementById('scene-paper');
+    const backgroundSelect = document.getElementById('background-select');
+    const hudTopbar = backgroundSelect.closest('.hud-topbar');
+    const backgroundStorageKey = 'jetuil.catalogue.background';
+    const backgroundColors = new Map([
+      ['paper', 0xe9e4da], ['blueprint', 0xd3e2e8], ['screen', 0xeed9b7],
+      ['ink', 0x25342f], ['bands', 0xdcd5c4], ['solid', 0xece9dd]
+    ]);
+
+    function applyBackground(value) {
+      const background = backgroundColors.has(value) ? value : 'paper';
+      scenePaperEl.dataset.background = background;
+      hudTopbar.dataset.background = background;
+      backgroundSelect.value = background;
+      scene.fog.color.setHex(backgroundColors.get(background));
+    }
+
+    try {
+      applyBackground(localStorage.getItem(backgroundStorageKey));
+    } catch {
+      applyBackground('paper');
+    }
+
+    backgroundSelect.addEventListener('change', () => {
+      applyBackground(backgroundSelect.value);
+      try {
+        localStorage.setItem(backgroundStorageKey, backgroundSelect.value);
+      } catch {
+        // Le fond reste sélectionné pour la visite en cours.
+      }
+    });
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let lastPaperStep = -1;
     const heroBackdropEl = document.getElementById('hero-backdrop');
@@ -2372,6 +2486,8 @@
       }
 
       const inIntro = introProgress < 0.85;
+      hudTopbar.classList.toggle('intro-hidden', inIntro);
+      hudTopbar.inert = inIntro;
       quickBarEl.classList.toggle('intro-hidden', inIntro);
       scrollTrackEl.classList.toggle('intro-hidden', inIntro);
 
