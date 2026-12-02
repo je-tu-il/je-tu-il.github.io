@@ -58,106 +58,28 @@
       outline: none;
     }
 
-    .scene-paper,
+    .scene-tunnel,
     .hero-backdrop {
       position: fixed;
       inset: 0;
       pointer-events: none;
     }
 
-    .scene-paper {
-      overflow: hidden;
-      background: #e9e4da;
-    }
-
-    .scene-paper::before {
-      content: "";
-      position: absolute;
-      inset: -18%;
-      background:
-        repeating-radial-gradient(ellipse at 98% 48%, transparent 0 34px, #59492d17 35px 36px, transparent 37px 54px),
-        radial-gradient(ellipse at 3% 15%, #afc1a8, transparent 46%),
-        radial-gradient(ellipse at 88% 88%, #d8a48c, transparent 52%);
-      transform: translate3d(var(--paper-x, 0), var(--paper-y, 0), 0);
-    }
-
-    .scene-paper::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at center, #f8f5eea8, transparent 76%),
-        radial-gradient(#4c3b292c 0.75px, transparent 0.9px) 0 0 / 19px 19px;
-    }
-
-    .scene-paper[data-background="tunnel"] {
+    .scene-tunnel {
       background: radial-gradient(ellipse at 50% 49%,
-        #121814 0 12%, #202c27 43%, #3b4132 82%, #504638 100%);
+        var(--tunnel-core, #161914) 0 12%,
+        var(--tunnel-mid, #242c24) 46%,
+        var(--tunnel-rim, #514735) 100%);
     }
 
-    .scene-paper[data-background="tunnel"]::before {
+    .scene-tunnel::after {
+      content: "";
+      position: absolute;
       inset: 0;
-      background: radial-gradient(#f6e1aa24 0.6px, transparent 0.9px) 0 0 / 7px 7px;
-      transform: none;
+      background: radial-gradient(#f6e1aa20 0.6px, transparent 0.9px) 0 0 / 7px 7px;
     }
 
-    .scene-paper[data-background="tunnel"]::after {
-      display: none;
-    }
-
-    .scene-paper[data-background="blueprint"] {
-      background: #d3e2e8;
-    }
-
-    .scene-paper[data-background="blueprint"]::before {
-      background:
-        repeating-linear-gradient(90deg, #2749612c 0 1px, transparent 1px 84px),
-        repeating-linear-gradient(#2749612c 0 1px, transparent 1px 84px),
-        repeating-linear-gradient(90deg, #27496115 0 1px, transparent 1px 14px),
-        repeating-linear-gradient(#27496115 0 1px, transparent 1px 14px);
-    }
-
-    .scene-paper[data-background="screen"] {
-      background: #eed9b7;
-    }
-
-    .scene-paper[data-background="screen"]::before {
-      background:
-        radial-gradient(#ab3d39 1.4px, transparent 1.7px) 0 0 / 18px 18px,
-        radial-gradient(#326660 1.2px, transparent 1.5px) 9px 9px / 18px 18px,
-        repeating-linear-gradient(135deg, transparent 0 96px, #d892751f 96px 147px);
-    }
-
-    .scene-paper[data-background="ink"] {
-      background: #25342f;
-    }
-
-    .scene-paper[data-background="ink"]::before {
-      background:
-        repeating-radial-gradient(ellipse at 86% 32%, transparent 0 26px, #e5dcaa2e 27px 28px, transparent 29px 42px),
-        repeating-radial-gradient(ellipse at 4% 90%, transparent 0 40px, #80aa9530 41px 42px, transparent 43px 57px);
-    }
-
-    .scene-paper[data-background="bands"] {
-      background: #dcd5c4;
-    }
-
-    .scene-paper[data-background="bands"]::before {
-      background: repeating-linear-gradient(118deg,
-        #dcd5c4 0 22%, #d2a893 22% 30%, #b6c3a9 30% 46%, #dcd5c4 46% 58%);
-    }
-
-    .scene-paper[data-background="solid"] {
-      background: #ece9dd;
-    }
-
-    .scene-paper:is([data-background="blueprint"], [data-background="screen"],
-      [data-background="ink"], [data-background="bands"], [data-background="solid"])::after,
-    .scene-paper[data-background="solid"]::before {
-      display: none;
-    }
-
-    .hud-topbar:is([data-background="tunnel"], [data-background="ink"]) .hud-header {
+    .hud-topbar .hud-header {
       padding: 6px 8px;
       border-radius: 8px;
       background: var(--surface);
@@ -925,7 +847,7 @@
   </script>
 </head>
 <body>
-  <div class="scene-paper" id="scene-paper" aria-hidden="true"></div>
+  <div class="scene-tunnel" id="scene-tunnel" aria-hidden="true"></div>
   <div id="canvas-container" aria-label="Portfolio spatial 3D des dépôts"></div>
 
   <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
@@ -954,14 +876,8 @@
     </header>
 
     <div class="hud-links">
-      <select class="hud-ext hud-background" id="background-select" aria-label="Fond du catalogue">
-        <option value="tunnel">Fond tunnel</option>
-        <option value="paper">Fond papier</option>
-        <option value="blueprint">Fond quadrillé</option>
-        <option value="screen">Fond tramé</option>
-        <option value="ink">Fond encre</option>
-        <option value="bands">Fond à bandes</option>
-        <option value="solid">Fond uni</option>
+      <select class="hud-ext hud-background" id="tunnel-select" aria-label="Thème du tunnel">
+        <option value="auto">Tunnel auto</option>
       </select>
       <button class="hud-ext" id="jump-contacts" type="button" style="cursor:pointer; font-family:inherit; font-size:inherit;">Contacts ↓</button>
       <a class="hud-ext" href="https://github.com/je-tu-il" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -1351,82 +1267,73 @@
     rimLight.position.set(-16, -10, -24);
     scene.add(rimLight);
 
-    const gridSize = Math.max(180, TOTAL_DEPTH + 60);
-    const gridHelper = new THREE.GridHelper(gridSize, Math.round(gridSize / 4), 0xc7d2e8, 0xdbe3f3);
-    gridHelper.position.set(0, -12.5, -TOTAL_DEPTH * 0.5);
-    scene.add(gridHelper);
-
-    // Des sections dans la profondeur de la scene, derriere les cartes.
-    const tunnel = new THREE.Group();
-    const tunnelMajor = [];
-    const tunnelMinor = [];
-    const tunnelRails = [];
-    const tunnelSegments = 32;
-    const ringCount = Math.ceil((TOTAL_DEPTH + 86) / 5.2);
-    let previousRing;
-    for (let ringIndex = 0; ringIndex < ringCount; ringIndex++) {
-      const z = 45 - ringIndex * 5.2;
-      const radius = 9.2 + Math.sin(ringIndex * 0.34) * 0.42;
-      const ring = Array.from({ length: tunnelSegments }, (_, segment) => {
-        const angle = 2 * Math.PI * segment / tunnelSegments;
-        return [Math.cos(angle) * radius * 1.22, Math.sin(angle) * radius, z];
-      });
-      const ringLines = ringIndex % 4 === 0 ? tunnelMajor : tunnelMinor;
-      ring.forEach((point, segment) => {
-        ringLines.push(...point, ...ring[(segment + 1) % tunnelSegments]);
-        if (previousRing && segment % 4 === 0) tunnelRails.push(...previousRing[segment], ...point);
-      });
-      previousRing = ring;
-    }
-
-    for (const [positions, color, opacity] of [
-      [tunnelMajor, 0xd4a66e, 0.58],
-      [tunnelMinor, 0xa2b798, 0.30],
-      [tunnelRails, 0xb6c4a4, 0.16]
-    ]) {
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-      const material = new THREE.LineBasicMaterial({
-        color, transparent: true, opacity, depthWrite: false, toneMapped: false
-      });
-      tunnel.add(new THREE.LineSegments(geometry, material));
-    }
-    scene.add(tunnel);
-
-
-    // Fond coloré subtil (particules pastel légères qui donnent de la profondeur sans voler la vedette)
-    const particleCount = 320;
-    const particlePositions = new Float32Array(particleCount * 3);
-    const particleColors = new Float32Array(particleCount * 3);
-    const bgPalette = [
-      new THREE.Color('#60a5fa'),
-      new THREE.Color('#a78bfa'),
-      new THREE.Color('#34d399'),
-      new THREE.Color('#f472b6')
+    const tunnelThemes = [
+      { id: 'atelier', category: 'Entreprise, 3D & E-commerce', label: 'Atelier cuivre',
+        core: 0x191915, rim: 0x594631, main: 0xe9b67f, detail: 0xa2b798, sides: 32, spacing: 5.2, twist: 0, rails: 4 },
+      { id: 'halo', category: 'Applications Mobiles', label: 'Halo fuchsia',
+        core: 0x1d152b, rim: 0x572a55, main: 0xffacd6, detail: 0xb9a7ef, sides: 40, spacing: 3.6, twist: 0.045, rails: 8 },
+      { id: 'circuit', category: 'Extensions, Securite & Scripts', label: 'Circuit jade',
+        core: 0x10201b, rim: 0x254437, main: 0x8befb2, detail: 0x60b194, sides: 6, spacing: 4.1, twist: 0, rails: 1 },
+      { id: 'console', category: 'Applications Desktop', label: 'Console acier',
+        core: 0x161b26, rim: 0x34445d, main: 0xa9d2fa, detail: 0x7895bb, sides: 4, spacing: 5.7, twist: 0, rotation: Math.PI / 4, rails: 1 },
+      { id: 'arcade', category: 'Web, Jeux & Démos', label: 'Arcade cobalt',
+        core: 0x171630, rim: 0x322c75, main: 0xb9aaff, detail: 0x4dbbed, sides: 8, spacing: 4.7, twist: 0.1, rails: 2 },
+      { id: 'orbite', category: 'Laboratoire & R&D', label: 'Orbite indigo',
+        core: 0x17152b, rim: 0x443570, main: 0xc3acff, detail: 0x8183df, sides: 28, spacing: 7.4, twist: 0.10, rails: 7, wave: 0.75 },
+      { id: 'chassis', category: 'Hardware, IoT & Calcs', label: 'Châssis ambre',
+        core: 0x231913, rim: 0x644525, main: 0xffc478, detail: 0xcd8a67, sides: 12, spacing: 3.8, twist: 0, rails: 1 },
+      { id: 'archives', category: 'Documentation & Savoirs', label: 'Archives sépia',
+        core: 0x261e1b, rim: 0x674838, main: 0xe9c5a1, detail: 0xc18a86, sides: 16, spacing: 6.8, twist: -0.035, rails: 4 }
     ];
-    const bgRng = createRng(20261201);
-    for (let p = 0; p < particleCount; p++) {
-      particlePositions[p * 3 + 0] = (bgRng() - 0.5) * 62;
-      particlePositions[p * 3 + 1] = (bgRng() - 0.5) * 36;
-      particlePositions[p * 3 + 2] = 28 - bgRng() * (TOTAL_DEPTH + 52);
-      const col = bgPalette[p % bgPalette.length];
-      particleColors[p * 3 + 0] = col.r;
-      particleColors[p * 3 + 1] = col.g;
-      particleColors[p * 3 + 2] = col.b;
+
+    function createTunnel(theme) {
+      const group = new THREE.Group();
+      const major = [];
+      const minor = [];
+      const rails = [];
+      const ringCount = Math.ceil((TOTAL_DEPTH + 86) / theme.spacing);
+      let previousRing;
+      for (let ringIndex = 0; ringIndex < ringCount; ringIndex++) {
+        const z = 45 - ringIndex * theme.spacing;
+        const radius = (theme.sides === 4 ? 12 : 9.2)
+          + Math.sin(ringIndex * 0.34) * (theme.wave ?? 0.32);
+        const ring = Array.from({ length: theme.sides }, (_, segment) => {
+          const angle = 2 * Math.PI * segment / theme.sides
+            + ringIndex * theme.twist + (theme.rotation || 0);
+          return [Math.cos(angle) * radius * 1.22, Math.sin(angle) * radius, z];
+        });
+        const ringLines = ringIndex % 4 === 0 ? major : minor;
+        ring.forEach((point, segment) => {
+          ringLines.push(...point, ...ring[(segment + 1) % theme.sides]);
+          if (previousRing && segment % theme.rails === 0) rails.push(...previousRing[segment], ...point);
+        });
+        previousRing = ring;
+      }
+
+      for (const [positions, color, opacity] of [
+        [major, theme.main, 0.64], [minor, theme.detail, 0.34], [rails, theme.detail, 0.18]
+      ]) {
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        const material = new THREE.LineBasicMaterial({
+          color, transparent: true, opacity: 0, depthWrite: false, toneMapped: false
+        });
+        const lines = new THREE.LineSegments(geometry, material);
+        lines.userData.fullOpacity = opacity;
+        group.add(lines);
+      }
+      group.visible = false;
+      scene.add(group);
+      return group;
     }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-    particleGeo.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
-    const particleMat = new THREE.PointsMaterial({
-      size: 0.18,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.48,
-      sizeAttenuation: true,
-      depthWrite: false
+
+    const tunnelByCategory = new Map(tunnelThemes.map(theme => [theme.category, theme]));
+    tunnelThemes.forEach(theme => {
+      theme.mesh = createTunnel(theme);
+      theme.coreColor = new THREE.Color(theme.core);
+      theme.rimColor = new THREE.Color(theme.rim);
+      theme.weight = 0;
     });
-    const ambientPoints = new THREE.Points(particleGeo, particleMat);
-    scene.add(ambientPoints);
 
     // Génération dynamique de l'atlas de jaquettes
     const maxTexSize = Math.min(4096, renderer.capabilities.maxTextureSize || 4096);
@@ -2105,43 +2012,72 @@
     const panelResumeBtn = document.getElementById('panel-resume');
 
     const INTRO_END = 0.12;
-    const scenePaperEl = document.getElementById('scene-paper');
-    const backgroundSelect = document.getElementById('background-select');
-    const hudTopbar = backgroundSelect.closest('.hud-topbar');
-    const backgroundStorageKey = 'jetuil.catalogue.background';
-    const backgroundColors = new Map([
-      ['tunnel', 0x18211c], ['paper', 0xe9e4da], ['blueprint', 0xd3e2e8], ['screen', 0xeed9b7],
-      ['ink', 0x25342f], ['bands', 0xdcd5c4], ['solid', 0xece9dd]
-    ]);
+    const sceneTunnelEl = document.getElementById('scene-tunnel');
+    const tunnelSelect = document.getElementById('tunnel-select');
+    const hudTopbar = tunnelSelect.closest('.hud-topbar');
+    const tunnelStorageKey = 'jetuil.catalogue.tunnel';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const tunnelCore = new THREE.Color();
+    const tunnelRim = new THREE.Color();
+    const tunnelMid = new THREE.Color();
+    const tunnelColors = new Map();
 
-    function applyBackground(value) {
-      const background = backgroundColors.has(value) ? value : 'tunnel';
-      scenePaperEl.dataset.background = background;
-      hudTopbar.dataset.background = background;
-      backgroundSelect.value = background;
-      scene.fog.color.setHex(backgroundColors.get(background));
-      tunnel.visible = background === 'tunnel';
-      gridHelper.visible = !tunnel.visible;
-      ambientPoints.visible = !tunnel.visible;
-    }
-
+    tunnelThemes.forEach(theme => tunnelSelect.add(new Option(theme.label, theme.id)));
     try {
-      applyBackground(localStorage.getItem(backgroundStorageKey));
+      const saved = localStorage.getItem(tunnelStorageKey);
+      if (tunnelThemes.some(theme => theme.id === saved)) tunnelSelect.value = saved;
     } catch {
-      applyBackground('tunnel');
+      // Le mode automatique reste disponible sans stockage.
     }
 
-    backgroundSelect.addEventListener('change', () => {
-      applyBackground(backgroundSelect.value);
+    tunnelSelect.addEventListener('change', () => {
       try {
-        localStorage.setItem(backgroundStorageKey, backgroundSelect.value);
+        localStorage.setItem(tunnelStorageKey, tunnelSelect.value);
       } catch {
-        // Le fond reste sélectionné pour la visite en cours.
+        // Le choix reste actif pour la visite.
       }
     });
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let lastPaperStep = -1;
+    function updateTunnel(z, elapsed, snap = false) {
+      const nextIndex = Math.round(THREE.MathUtils.clamp((-z + 11) / TOTAL_DEPTH, 0, 1)
+        * Math.max(0, sortedIndices.length - 1));
+      const category = REPOS[state.selectedIndex]?.group || state.activeGroup
+        || REPOS[sortedIndices[nextIndex]]?.group;
+      const theme = tunnelThemes.find(candidate => candidate.id === tunnelSelect.value)
+        || tunnelByCategory.get(category) || tunnelThemes[0];
+      const blend = snap || reducedMotion.matches ? 1 : 1 - Math.exp(-4.6 * elapsed);
+
+      tunnelCore.setRGB(0, 0, 0);
+      tunnelRim.setRGB(0, 0, 0);
+      for (const candidate of tunnelThemes) {
+        const target = candidate === theme ? 1 : 0;
+        candidate.weight = THREE.MathUtils.lerp(candidate.weight, target, blend);
+        if (Math.abs(candidate.weight - target) < 0.004) candidate.weight = target;
+        candidate.mesh.visible = candidate.weight > 0;
+        if (!candidate.mesh.visible) continue;
+        for (const lines of candidate.mesh.children) {
+          lines.material.opacity = lines.userData.fullOpacity * candidate.weight;
+        }
+        tunnelCore.r += candidate.coreColor.r * candidate.weight;
+        tunnelCore.g += candidate.coreColor.g * candidate.weight;
+        tunnelCore.b += candidate.coreColor.b * candidate.weight;
+        tunnelRim.r += candidate.rimColor.r * candidate.weight;
+        tunnelRim.g += candidate.rimColor.g * candidate.weight;
+        tunnelRim.b += candidate.rimColor.b * candidate.weight;
+      }
+
+      scene.fog.color.copy(tunnelCore);
+      tunnelMid.copy(tunnelCore).lerp(tunnelRim, 0.42);
+      for (const [stop, color] of [['core', tunnelCore], ['mid', tunnelMid], ['rim', tunnelRim]]) {
+        const value = color.getHexString();
+        if (tunnelColors.get(stop) !== value) {
+          sceneTunnelEl.style.setProperty(`--tunnel-${stop}`, `#${value}`);
+          tunnelColors.set(stop, value);
+        }
+      }
+    }
+
+    updateTunnel(curveStartZ, 0, true);
     const heroBackdropEl = document.getElementById('hero-backdrop');
     const heroIntroEl = document.getElementById('hero-intro');
     const heroPortalEEl = document.getElementById('hero-portal-e');
@@ -2562,14 +2498,6 @@
         1
       );
 
-      const paperStep = reducedMotion.matches ? 0 : Math.round(curveT * 240);
-      if (paperStep !== lastPaperStep) {
-        lastPaperStep = paperStep;
-        const progress = paperStep / 240;
-        scenePaperEl.style.setProperty('--paper-x', `${Math.sin(progress * Math.PI * 2) * 11}%`);
-        scenePaperEl.style.setProperty('--paper-y', `${progress * -12}%`);
-      }
-
       if (state.mode === 'scroll') {
         const pt = cameraCurve.getPointAt(curveT);
         const lookT = Math.min(1, curveT + 0.065);
@@ -2608,6 +2536,7 @@
 
       camera.position.copy(state.currentCamPos);
       camera.lookAt(state.currentLookAt);
+      updateTunnel(camera.position.z, dt);
 
       const moveAlpha = Math.min(1, dt * 7);
       const scaleAlpha = Math.min(1, dt * 11);
