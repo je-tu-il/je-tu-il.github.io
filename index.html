@@ -90,6 +90,21 @@
         radial-gradient(#4c3b292c 0.75px, transparent 0.9px) 0 0 / 19px 19px;
     }
 
+    .scene-paper[data-background="tunnel"] {
+      background: radial-gradient(ellipse at 50% 49%,
+        #121814 0 12%, #202c27 43%, #3b4132 82%, #504638 100%);
+    }
+
+    .scene-paper[data-background="tunnel"]::before {
+      inset: 0;
+      background: radial-gradient(#f6e1aa24 0.6px, transparent 0.9px) 0 0 / 7px 7px;
+      transform: none;
+    }
+
+    .scene-paper[data-background="tunnel"]::after {
+      display: none;
+    }
+
     .scene-paper[data-background="blueprint"] {
       background: #d3e2e8;
     }
@@ -142,7 +157,7 @@
       display: none;
     }
 
-    .hud-topbar[data-background="ink"] .hud-header {
+    .hud-topbar:is([data-background="tunnel"], [data-background="ink"]) .hud-header {
       padding: 6px 8px;
       border-radius: 8px;
       background: var(--surface);
@@ -940,6 +955,7 @@
 
     <div class="hud-links">
       <select class="hud-ext hud-background" id="background-select" aria-label="Fond du catalogue">
+        <option value="tunnel">Fond tunnel</option>
         <option value="paper">Fond papier</option>
         <option value="blueprint">Fond quadrillé</option>
         <option value="screen">Fond tramé</option>
@@ -1339,6 +1355,44 @@
     const gridHelper = new THREE.GridHelper(gridSize, Math.round(gridSize / 4), 0xc7d2e8, 0xdbe3f3);
     gridHelper.position.set(0, -12.5, -TOTAL_DEPTH * 0.5);
     scene.add(gridHelper);
+
+    // Des sections dans la profondeur de la scene, derriere les cartes.
+    const tunnel = new THREE.Group();
+    const tunnelMajor = [];
+    const tunnelMinor = [];
+    const tunnelRails = [];
+    const tunnelSegments = 32;
+    const ringCount = Math.ceil((TOTAL_DEPTH + 86) / 5.2);
+    let previousRing;
+    for (let ringIndex = 0; ringIndex < ringCount; ringIndex++) {
+      const z = 45 - ringIndex * 5.2;
+      const radius = 9.2 + Math.sin(ringIndex * 0.34) * 0.42;
+      const ring = Array.from({ length: tunnelSegments }, (_, segment) => {
+        const angle = 2 * Math.PI * segment / tunnelSegments;
+        return [Math.cos(angle) * radius * 1.22, Math.sin(angle) * radius, z];
+      });
+      const ringLines = ringIndex % 4 === 0 ? tunnelMajor : tunnelMinor;
+      ring.forEach((point, segment) => {
+        ringLines.push(...point, ...ring[(segment + 1) % tunnelSegments]);
+        if (previousRing && segment % 4 === 0) tunnelRails.push(...previousRing[segment], ...point);
+      });
+      previousRing = ring;
+    }
+
+    for (const [positions, color, opacity] of [
+      [tunnelMajor, 0xd4a66e, 0.58],
+      [tunnelMinor, 0xa2b798, 0.30],
+      [tunnelRails, 0xb6c4a4, 0.16]
+    ]) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      const material = new THREE.LineBasicMaterial({
+        color, transparent: true, opacity, depthWrite: false, toneMapped: false
+      });
+      tunnel.add(new THREE.LineSegments(geometry, material));
+    }
+    scene.add(tunnel);
+
 
     // Fond coloré subtil (particules pastel légères qui donnent de la profondeur sans voler la vedette)
     const particleCount = 320;
@@ -2056,22 +2110,25 @@
     const hudTopbar = backgroundSelect.closest('.hud-topbar');
     const backgroundStorageKey = 'jetuil.catalogue.background';
     const backgroundColors = new Map([
-      ['paper', 0xe9e4da], ['blueprint', 0xd3e2e8], ['screen', 0xeed9b7],
+      ['tunnel', 0x18211c], ['paper', 0xe9e4da], ['blueprint', 0xd3e2e8], ['screen', 0xeed9b7],
       ['ink', 0x25342f], ['bands', 0xdcd5c4], ['solid', 0xece9dd]
     ]);
 
     function applyBackground(value) {
-      const background = backgroundColors.has(value) ? value : 'paper';
+      const background = backgroundColors.has(value) ? value : 'tunnel';
       scenePaperEl.dataset.background = background;
       hudTopbar.dataset.background = background;
       backgroundSelect.value = background;
       scene.fog.color.setHex(backgroundColors.get(background));
+      tunnel.visible = background === 'tunnel';
+      gridHelper.visible = !tunnel.visible;
+      ambientPoints.visible = !tunnel.visible;
     }
 
     try {
       applyBackground(localStorage.getItem(backgroundStorageKey));
     } catch {
-      applyBackground('paper');
+      applyBackground('tunnel');
     }
 
     backgroundSelect.addEventListener('change', () => {
