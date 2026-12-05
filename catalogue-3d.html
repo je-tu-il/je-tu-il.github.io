@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogue 3D — 128 Projets</title>
+  <style>
+    :root {
+      --bg: #f3f2ee;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --border: rgba(20, 22, 26, 0.1);
+      --text: #14161a;
+      --muted: #666b75;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --shadow: 0 12px 32px rgba(15, 18, 24, 0.08);
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* En-tête minimaliste */
+    .hud-header {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 10;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .hud-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .hud-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Barre d'accès rapide discrète */
+    .quick-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      max-width: calc(100vw - 32px);
+    }
+
+    .control-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .quick-select,
+    .quick-input {
+      appearance: none;
+      border: 1px solid transparent;
+      background: rgba(20, 22, 26, 0.045);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 8px;
+      outline: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-select {
+      padding-right: 26px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666b75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+    }
+
+    .quick-input {
+      width: 210px;
+      padding-left: 30px;
+    }
+
+    .quick-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      width: 14px;
+      height: 14px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .quick-select:hover,
+    .quick-input:hover {
+      background-color: rgba(20, 22, 26, 0.075);
+    }
+
+    .quick-select:focus,
+    .quick-input:focus {
+      background-color: var(--surface-solid);
+      border-color: var(--accent);
+    }
+
+    .quick-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .quick-btn:hover {
+      background: rgba(20, 22, 26, 0.06);
+      color: var(--text);
+    }
+
+    .quick-btn.hidden {
+      display: none;
+    }
+
+    .divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    /* Résultats de recherche */
+    .search-results {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 0;
+      width: 310px;
+      max-height: 280px;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 6px;
+      display: none;
+    }
+
+    .search-results.open {
+      display: block;
+    }
+
+    .search-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--text);
+      font-family: var(--font);
+    }
+
+    .search-item:hover {
+      background: var(--accent-soft);
+    }
+
+    .search-item-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .search-item-id {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-item-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-item-meta {
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-empty {
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Tooltip de survol */
+    .hover-tooltip {
+      position: fixed;
+      z-index: 15;
+      pointer-events: none;
+      padding: 6px 10px;
+      background: rgba(20, 22, 26, 0.9);
+      color: #ffffff;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.35;
+      transform: translate(12px, 12px);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .hover-tooltip.visible {
+      opacity: 1;
+    }
+
+    .hover-tooltip-sub {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Panneau latéral fiche projet */
+    .project-panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      bottom: 20px;
+      width: min(360px, calc(100vw - 40px));
+      z-index: 30;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(calc(100% + 32px));
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .project-panel.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .panel-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(20, 22, 26, 0.06);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 500;
+      width: fit-content;
+    }
+
+    .panel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-summary {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #3a3f47;
+    }
+
+    .panel-coords {
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .panel-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 11px 14px;
+      border-radius: 10px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(20, 22, 26, 0.04);
+    }
+
+    /* Indicateur de progression scroll */
+    .scroll-track {
+      position: fixed;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 120px;
+      background: rgba(20, 22, 26, 0.08);
+      border-radius: 999px;
+      z-index: 10;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .scroll-thumb {
+      width: 100%;
+      height: 22%;
+      background: var(--text);
+      border-radius: 999px;
+      transform: translateY(0);
+    }
+
+    .hint-scroll {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 10;
+      font-size: 11.5px;
+      color: var(--muted);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    @media (max-width: 720px) {
+      .quick-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        bottom: 12px;
+      }
+      .quick-input {
+        width: 160px;
+      }
+      .divider {
+        display: none;
+      }
+      .hint-scroll {
+        display: none;
+      }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container" aria-label="Catalogue 3D interactif"></div>
+
+  <header class="hud-header">
+    <span class="hud-title">Catalogue Spatial</span>
+    <span class="hud-meta" id="hud-count">128 projets</span>
+  </header>
+
+  <div class="hint-scroll" id="hint-scroll">Défiler pour naviguer · Cliquer pour inspecter</div>
+
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-thumb" id="scroll-thumb"></div>
+  </div>
+
+  <div class="hover-tooltip" id="hover-tooltip" role="status" aria-live="polite">
+    <div id="tooltip-title"></div>
+    <div class="hover-tooltip-sub" id="tooltip-sub"></div>
+  </div>
+
+  <nav class="quick-bar" aria-label="Accès rapide au catalogue">
+    <div class="control-group">
+      <select id="group-filter" class="quick-select" aria-label="Filtrer par groupe">
+        <option value="">Tous les groupes</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <select id="year-filter" class="quick-select" aria-label="Filtrer par année">
+        <option value="">Toutes les années</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="control-group">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        id="search-input"
+        class="quick-input"
+        type="search"
+        placeholder="Rechercher nom ou n°…"
+        autocomplete="off"
+        aria-label="Rechercher un projet par nom ou numéro"
+      />
+      <div id="search-results" class="search-results" role="listbox"></div>
+    </div>
+
+    <button id="reset-filter" class="quick-btn hidden" type="button">Réinitialiser</button>
+  </nav>
+
+  <aside id="project-panel" class="project-panel" aria-hidden="true">
+    <div class="panel-top">
+      <div class="panel-kicker">
+        <span id="panel-id">#001</span>
+        <span id="panel-year">2024</span>
+      </div>
+      <div class="panel-badge">
+        <span class="panel-dot" id="panel-dot"></span>
+        <span id="panel-group">Groupe</span>
+      </div>
+      <h2 class="panel-title" id="panel-title">Titre du projet</h2>
+      <p class="panel-summary" id="panel-summary">Description du projet.</p>
+      <div class="panel-coords">
+        <span>Position spatiale</span>
+        <span id="panel-pos">0, 0, 0</span>
+      </div>
+    </div>
+
+    <div class="panel-actions">
+      <a id="panel-link" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+        Ouvrir la fiche externe
+        <span aria-hidden="true">↗</span>
+      </a>
+      <button id="panel-resume" class="btn-secondary" type="button">
+        Reprendre la navigation
+      </button>
+    </div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // -------------------------------------------------------------------------
+    // 1. DONNÉES : 128 PROJETS GÉNÉRIQUES RÉPARTIS EN 8 COUCHES DE 4×4
+    // -------------------------------------------------------------------------
+    const GROUPS = [
+      { name: 'Architecture', color: '#2563eb' },
+      { name: 'Design Systèmes', color: '#0f766e' },
+      { name: 'Visualisation', color: '#b45309' },
+      { name: 'Outils Audio', color: '#7c3aed' }
+    ];
+
+    const YEARS = [2021, 2022, 2023, 2024, 2025, 2026];
+
+    const TITLE_PREFIXES = [
+      'Atlas', 'Module', 'Prisme', 'Trame', 'Séquence', 'Vecteur', 'Cadence', 'Indice',
+      'Repère', 'Synthèse', 'Matrice', 'Grille', 'Contrepoint', 'Profil', 'Épure', 'Horizon'
+    ];
+
+    const TITLE_SUFFIXES = [
+      'Modulaire', 'Linéaire', 'Spatial', 'Analytique', 'Ouvert', 'Dynamique', 'Structuré', 'Continu'
+    ];
+
+    const SUMMARY_TEMPLATES = [
+      'Étude générique de mise en forme interactive et de structuration modulaire pour un déploiement multi-supports.',
+      'Prototype exploratoire axé sur la lisibilité, la fluidité des transitions et l’organisation claire des données.',
+      'Dispositif léger conçu pour tester une architecture de composants réutilisables et des interactions directes.',
+      'Expérimentation visuelle et fonctionnelle mettant l’accent sur la sobriété, la précision et la réactivité.'
+    ];
+
+    // Disposition spatiale : 8 couches le long de Z, chacune avec 4 colonnes × 4 rangées (16 par couche = 128).
+    // Le couloir central (entre les colonnes centrales) reste dégagé pour le passage de la caméra.
+    const X_SLOTS = [-9.6, -3.6, 3.6, 9.6];
+    const Y_SLOTS = [6.0, 2.0, -2.0, -6.0];
+    const LAYER_Z_STEP = 16;
+
+    const PROJECTS = Array.from({ length: 128 }, (_, index) => {
+      const id = index + 1;
+      const layer = Math.floor(index / 16);            // 0 .. 7
+      const inLayer = index % 16;                      // 0 .. 15
+      const row = Math.floor(inLayer / 4);             // 0 .. 3
+      const col = inLayer % 4;                         // 0 .. 3
+
+      // Chaque groupe occupe 2 couches consécutives (32 projets par groupe)
+      const groupObj = GROUPS[Math.floor(layer / 2)];
+      const year = YEARS[(index + layer) % YEARS.length];
+
+      const prefix = TITLE_PREFIXES[index % TITLE_PREFIXES.length];
+      const suffix = TITLE_SUFFIXES[(Math.floor(index / 4) + layer) % TITLE_SUFFIXES.length];
+      const code = String(id).padStart(3, '0');
+
+      const x = X_SLOTS[col];
+      const y = Y_SLOTS[row];
+      const z = -layer * LAYER_Z_STEP;
+
+      return {
+        id,
+        title: `${prefix} ${suffix} ${code}`,
+        group: groupObj.name,
+        year,
+        summary: SUMMARY_TEMPLATES[index % SUMMARY_TEMPLATES.length],
+        url: `https://catalogue.exemple.org/projets/${code}`,
+        position: { x, y, z }
+      };
+    });
+
+    const GROUP_COLOR_MAP = new Map(GROUPS.map((g) => [g.name, new THREE.Color(g.color)]));
+
+    // -------------------------------------------------------------------------
+    // 2. SCÈNE THREE.JS, ÉCLAIRAGE ET INSTANCEDMESH (1 SEUL DRAW CALL)
+    // -------------------------------------------------------------------------
+    const container = document.getElementById('canvas-container');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf3f2ee);
+    scene.fog = new THREE.Fog(0xf3f2ee, 28, 105);
+
+    const camera = new THREE.PerspectiveCamera(
+      52,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      240
+    );
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+
+    // Éclairage neutre de studio architectural
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d5cd, 1.35);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    keyLight.position.set(14, 22, 18);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xeef2ff, 0.55);
+    rimLight.position.set(-16, -10, -24);
+    scene.add(rimLight);
+
+    // Repère spatial discret au sol (grille épurée)
+    const gridHelper = new THREE.GridHelper(180, 45, 0xd4d2ca, 0xe4e2da);
+    gridHelper.position.set(0, -10.5, -56);
+    scene.add(gridHelper);
+
+    // Géométrie & matériau uniques pour les 128 entrées
+    const cardGeometry = new THREE.BoxGeometry(2.35, 1.55, 0.22);
+    const cardMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.38,
+      metalness: 0.06
+    });
+
+    const instancedMesh = new THREE.InstancedMesh(cardGeometry, cardMaterial, PROJECTS.length);
+    instancedMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    instancedMesh.frustumCulled = false;
+    scene.add(instancedMesh);
+
+    // Cadre filaire discret pour mettre en évidence l'élément survolé ou sélectionné
+    const highlightGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.58, 1.78, 0.34));
+    const highlightMat = new THREE.LineBasicMaterial({ color: 0x14161a, transparent: true, opacity: 0.9 });
+    const highlightFrame = new THREE.LineSegments(highlightGeo, highlightMat);
+    highlightFrame.visible = false;
+    scene.add(highlightFrame);
+
+    // État visuel par instance (couleurs & échelles cibles pour animation fluide)
+    const dummy = new THREE.Object3D();
+    const baseColors = PROJECTS.map((p) => GROUP_COLOR_MAP.get(p.group).clone());
+    const mutedColor = new THREE.Color(0xdad8d0);
+    const hoverTint = new THREE.Color(0xffffff);
+    const currentScales = new Float32Array(PROJECTS.length).fill(1);
+    const targetScales = new Float32Array(PROJECTS.length).fill(1);
+
+    function applyInitialInstances() {
+      PROJECTS.forEach((project, i) => {
+        dummy.position.set(project.position.x, project.position.y, project.position.z);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.setScalar(1);
+        dummy.updateMatrix();
+        instancedMesh.setMatrixAt(i, dummy.matrix);
+        instancedMesh.setColorAt(i, baseColors[i]);
+      });
+      instancedMesh.instanceMatrix.needsUpdate = true;
+      instancedMesh.instanceColor.needsUpdate = true;
+      instancedMesh.computeBoundingSphere();
+    }
+    applyInitialInstances();
+
+    // -------------------------------------------------------------------------
+    // 3. TRAJECTOIRE FLUIDE (CatmullRomCurve3) & NAVIGATION
+    // -------------------------------------------------------------------------
+    const pathPoints = [
+      new THREE.Vector3(0, 0.4, 15),
+      new THREE.Vector3(-1.2, 0.8, 0),
+      new THREE.Vector3(1.1, -0.5, -18),
+      new THREE.Vector3(-0.9, 0.6, -36),
+      new THREE.Vector3(1.2, 0.4, -56),
+      new THREE.Vector3(-1.1, -0.6, -76),
+      new THREE.Vector3(0.8, 0.5, -96),
+      new THREE.Vector3(0, 0.2, -114)
+    ];
+    const cameraCurve = new THREE.CatmullRomCurve3(pathPoints, false, 'catmullrom', 0.5);
+
+    const state = {
+      targetScroll: 0,
+      currentScroll: 0,
+      pointerX: 0,
+      pointerY: 0,
+      smoothPointerX: 0,
+      smoothPointerY: 0,
+      hoveredId: -1,
+      selectedIndex: -1,
+      mode: 'scroll', // 'scroll' | 'focus'
+      activeGroup: '',
+      activeYear: '',
+      focusCamPos: new THREE.Vector3(),
+      focusLookAt: new THREE.Vector3(),
+      currentCamPos: new THREE.Vector3(),
+      currentLookAt: new THREE.Vector3(0, 0, -20)
+    };
+
+    // Position initiale de la caméra
+    state.currentCamPos.copy(cameraCurve.getPointAt(0));
+    camera.position.copy(state.currentCamPos);
+    camera.lookAt(state.currentLookAt);
+
+    // -------------------------------------------------------------------------
+    // 4. RAYCASTING (SURVOL & CLIC)
+    // -------------------------------------------------------------------------
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+
+    const tooltipEl = document.getElementById('hover-tooltip');
+    const tooltipTitleEl = document.getElementById('tooltip-title');
+    const tooltipSubEl = document.getElementById('tooltip-sub');
+    const scrollThumbEl = document.getElementById('scroll-thumb');
+    const hintScrollEl = document.getElementById('hint-scroll');
+
+    function updateHover(clientX, clientY) {
+      pointerNdc.x = (clientX / window.innerWidth) * 2 - 1;
+      pointerNdc.y = -(clientY / window.innerHeight) * 2 + 1;
+
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObject(instancedMesh, false);
+
+      if (hits.length > 0 && hits[0].instanceId !== undefined) {
+        const idx = hits[0].instanceId;
+        state.hoveredId = idx;
+        const proj = PROJECTS[idx];
+
+        renderer.domElement.style.cursor = 'pointer';
+        tooltipTitleEl.textContent = proj.title;
+        tooltipSubEl.textContent = `#${String(proj.id).padStart(3, '0')} · ${proj.group} · ${proj.year}`;
+        tooltipEl.style.left = `${clientX}px`;
+        tooltipEl.style.top = `${clientY}px`;
+        tooltipEl.classList.add('visible');
+      } else {
+        state.hoveredId = -1;
+        renderer.domElement.style.cursor = 'default';
+        tooltipEl.classList.remove('visible');
+      }
+    }
+
+    renderer.domElement.addEventListener('pointermove', (e) => {
+      state.pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+      state.pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+      updateHover(e.clientX, e.clientY);
+    });
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (moved > 6) return;
+
+      updateHover(e.clientX, e.clientY);
+      if (state.hoveredId !== -1) {
+        focusProject(state.hoveredId);
+      }
+    });
+
+    // Scroll spatial (molette + tactile)
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        // Ne pas bloquer le scroll interne de la liste de recherche
+        if (e.target.closest('.search-results')) return;
+        e.preventDefault();
+
+        if (state.mode === 'focus' && Math.abs(e.deltaY) > 12) {
+          resumeNavigation();
+        }
+
+        state.targetScroll = THREE.MathUtils.clamp(
+          state.targetScroll + e.deltaY * 0.00042,
+          0,
+          1
+        );
+      },
+      { passive: false }
+    );
+
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.target.closest('.search-results') || e.touches.length !== 1) return;
+      const dy = touchStartY - e.touches[0].clientY;
+      touchStartY = e.touches[0].clientY;
+      if (state.mode === 'focus' && Math.abs(dy) > 8) resumeNavigation();
+      state.targetScroll = THREE.MathUtils.clamp(state.targetScroll + dy * 0.0014, 0, 1);
+    }, { passive: true });
+
+    // -------------------------------------------------------------------------
+    // 5. FICHE PROJET & FOCUS CAMÉRA
+    // -------------------------------------------------------------------------
+    const panelEl = document.getElementById('project-panel');
+    const panelIdEl = document.getElementById('panel-id');
+    const panelYearEl = document.getElementById('panel-year');
+    const panelGroupEl = document.getElementById('panel-group');
+    const panelDotEl = document.getElementById('panel-dot');
+    const panelTitleEl = document.getElementById('panel-title');
+    const panelSummaryEl = document.getElementById('panel-summary');
+    const panelPosEl = document.getElementById('panel-pos');
+    const panelLinkEl = document.getElementById('panel-link');
+    const panelResumeBtn = document.getElementById('panel-resume');
+
+    function focusProject(index) {
+      const project = PROJECTS[index];
+      if (!project) return;
+
+      state.selectedIndex = index;
+      state.mode = 'focus';
+
+      // Position confortable légèrement décalée vers le centre pour dégager la vue sur la droite (panneau)
+      const p = project.position;
+      const lateralOffset = p.x >= 0 ? -1.4 : 1.4;
+      state.focusCamPos.set(p.x + lateralOffset, p.y + 0.35, p.z + 6.4);
+      state.focusLookAt.set(p.x + 0.6, p.y, p.z);
+
+      // Synchroniser approximativement le scroll pour une reprise fluide
+      const approxT = THREE.MathUtils.clamp((15 - p.z) / 129, 0, 1);
+      state.targetScroll = approxT;
+
+      // Remplir le panneau latéral
+      panelIdEl.textContent = `#${String(project.id).padStart(3, '0')}`;
+      panelYearEl.textContent = String(project.year);
+      panelGroupEl.textContent = project.group;
+      panelDotEl.style.background = GROUP_COLOR_MAP.get(project.group).getStyle();
+      panelTitleEl.textContent = project.title;
+      panelSummaryEl.textContent = project.summary;
+      panelPosEl.textContent = `${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}`;
+      panelLinkEl.href = project.url;
+
+      panelEl.classList.add('open');
+      panelEl.setAttribute('aria-hidden', 'false');
+      hintScrollEl.style.opacity = '0';
+
+      refreshInstanceAppearance();
+    }
+
+    function resumeNavigation() {
+      state.mode = 'scroll';
+      state.selectedIndex = -1;
+      panelEl.classList.remove('open');
+      panelEl.setAttribute('aria-hidden', 'true');
+      hintScrollEl.style.opacity = '1';
+      refreshInstanceAppearance();
+    }
+
+    panelResumeBtn.addEventListener('click', resumeNavigation);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.mode === 'focus') {
+        resumeNavigation();
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 6. FILTRES (GROUPE / ANNÉE) & RECHERCHE RAPIDE
+    // -------------------------------------------------------------------------
+    const groupFilterEl = document.getElementById('group-filter');
+    const yearFilterEl = document.getElementById('year-filter');
+    const searchInputEl = document.getElementById('search-input');
+    const searchResultsEl = document.getElementById('search-results');
+    const resetFilterBtn = document.getElementById('reset-filter');
+    const hudCountEl = document.getElementById('hud-count');
+
+    GROUPS.forEach((g) => {
+      const opt = document.createElement('option');
+      opt.value = g.name;
+      opt.textContent = g.name;
+      groupFilterEl.appendChild(opt);
+    });
+
+    YEARS.forEach((y) => {
+      const opt = document.createElement('option');
+      opt.value = String(y);
+      opt.textContent = String(y);
+      yearFilterEl.appendChild(opt);
+    });
+
+    function matchesFilters(project) {
+      const okGroup = !state.activeGroup || project.group === state.activeGroup;
+      const okYear = !state.activeYear || String(project.year) === state.activeYear;
+      return okGroup && okYear;
+    }
+
+    function refreshInstanceAppearance() {
+      let matchCount = 0;
+      const hasFilter = Boolean(state.activeGroup || state.activeYear);
+      const colorTmp = new THREE.Color();
+
+      for (let i = 0; i < PROJECTS.length; i++) {
+        const proj = PROJECTS[i];
+        const isMatch = matchesFilters(proj);
+        if (isMatch) matchCount++;
+
+        const isSelected = i === state.selectedIndex;
+        const isHovered = i === state.hoveredId;
+
+        if (isSelected) {
+          colorTmp.copy(baseColors[i]).lerp(hoverTint, 0.18);
+          targetScales[i] = 1.16;
+        } else if (isHovered) {
+          colorTmp.copy(baseColors[i]).lerp(hoverTint, 0.28);
+          targetScales[i] = 1.1;
+        } else if (hasFilter && !isMatch) {
+          colorTmp.copy(mutedColor);
+          targetScales[i] = 0.72;
+        } else {
+          colorTmp.copy(baseColors[i]);
+          targetScales[i] = hasFilter ? 1.06 : 1.0;
+        }
+
+        instancedMesh.setColorAt(i, colorTmp);
+      }
+
+      instancedMesh.instanceColor.needsUpdate = true;
+      hudCountEl.textContent = hasFilter
+        ? `${matchCount} / ${PROJECTS.length} projets`
+        : `${PROJECTS.length} projets`;
+      resetFilterBtn.classList.toggle('hidden', !hasFilter);
+    }
+
+    function glideToFilteredZone() {
+      const matching = PROJECTS.filter(matchesFilters);
+      if (matching.length === 0) return;
+
+      // Calcul du Z moyen des projets correspondants pour amener la caméra dans la zone
+      const avgZ = matching.reduce((acc, p) => acc + p.position.z, 0) / matching.length;
+      const targetT = THREE.MathUtils.clamp((15 - (avgZ + 12)) / 129, 0, 1);
+
+      if (state.mode === 'focus') resumeNavigation();
+      state.targetScroll = targetT;
+    }
+
+    groupFilterEl.addEventListener('change', () => {
+      state.activeGroup = groupFilterEl.value;
+      refreshInstanceAppearance();
+      if (state.activeGroup) glideToFilteredZone();
+    });
+
+    yearFilterEl.addEventListener('change', () => {
+      state.activeYear = yearFilterEl.value;
+      refreshInstanceAppearance();
+      if (state.activeYear) glideToFilteredZone();
+    });
+
+    resetFilterBtn.addEventListener('click', () => {
+      state.activeGroup = '';
+      state.activeYear = '';
+      groupFilterEl.value = '';
+      yearFilterEl.value = '';
+      refreshInstanceAppearance();
+    });
+
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        searchResultsEl.classList.remove('open');
+        searchResultsEl.innerHTML = '';
+        return;
+      }
+
+      const cleanNum = q.replace(/^#/, '');
+      const matches = PROJECTS.filter((p) => {
+        const idStr = String(p.id);
+        const paddedId = idStr.padStart(3, '0');
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.group.toLowerCase().includes(q) ||
+          idStr === cleanNum ||
+          paddedId.includes(cleanNum)
+        );
+      }).slice(0, 12);
+
+      searchResultsEl.innerHTML = '';
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'search-empty';
+        empty.textContent = 'Aucun projet trouvé';
+        searchResultsEl.appendChild(empty);
+      } else {
+        matches.forEach((proj) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'search-item';
+          btn.setAttribute('role', 'option');
+          btn.innerHTML = `
+            <span class="search-item-main">
+              <span class="search-item-id">#${String(proj.id).padStart(3, '0')}</span>
+              <span class="search-item-title">${proj.title}</span>
+            </span>
+            <span class="search-item-meta">${proj.year}</span>
+          `;
+          btn.addEventListener('click', () => {
+            searchResultsEl.classList.remove('open');
+            searchInputEl.blur();
+            focusProject(proj.id - 1);
+          });
+          searchResultsEl.appendChild(btn);
+        });
+      }
+      searchResultsEl.classList.add('open');
+    }
+
+    searchInputEl.addEventListener('input', (e) => renderSearchResults(e.target.value));
+    searchInputEl.addEventListener('focus', (e) => {
+      if (e.target.value.trim()) renderSearchResults(e.target.value);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.control-group')) {
+        searchResultsEl.classList.remove('open');
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 7. REDIMENSIONNEMENT & BOUCLE DE RENDU
+    // -------------------------------------------------------------------------
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    const desiredCamPos = new THREE.Vector3();
+    const desiredLookAt = new THREE.Vector3();
+    let prevHovered = -1;
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const damp = 1 - Math.exp(-6.5 * dt);
+
+      // Rafraîchir les couleurs si l'élément survolé a changé
+      if (prevHovered !== state.hoveredId) {
+        prevHovered = state.hoveredId;
+        refreshInstanceAppearance();
+      }
+
+      // Inertie du scroll et de la parallaxe curseur
+      state.currentScroll = THREE.MathUtils.lerp(state.currentScroll, state.targetScroll, damp);
+      state.smoothPointerX = THREE.MathUtils.lerp(state.smoothPointerX, state.pointerX, damp);
+      state.smoothPointerY = THREE.MathUtils.lerp(state.smoothPointerY, state.pointerY, damp);
+
+      // Mise à jour de la jauge de scroll
+      scrollThumbEl.style.transform = `translateY(${state.currentScroll * 354}%)`;
+
+      if (state.mode === 'scroll') {
+        const pt = cameraCurve.getPointAt(state.currentScroll);
+        const lookT = Math.min(1, state.currentScroll + 0.065);
+        const lookPt = cameraCurve.getPointAt(lookT);
+
+        desiredCamPos.set(
+          pt.x + state.smoothPointerX * 0.9,
+          pt.y - state.smoothPointerY * 0.6,
+          pt.z
+        );
+        desiredLookAt.set(
+          lookPt.x + state.smoothPointerX * 0.35,
+          lookPt.y - state.smoothPointerY * 0.25,
+          lookPt.z - 4
+        );
+      } else {
+        desiredCamPos.set(
+          state.focusCamPos.x + state.smoothPointerX * 0.25,
+          state.focusCamPos.y - state.smoothPointerY * 0.18,
+          state.focusCamPos.z
+        );
+        desiredLookAt.copy(state.focusLookAt);
+      }
+
+      state.currentCamPos.lerp(desiredCamPos, damp);
+      state.currentLookAt.lerp(desiredLookAt, damp);
+
+      camera.position.copy(state.currentCamPos);
+      camera.lookAt(state.currentLookAt);
+
+      // Animation douce des échelles d'instances
+      let matrixDirty = false;
+      for (let i = 0; i < PROJECTS.length; i++) {
+        const diff = targetScales[i] - currentScales[i];
+        if (Math.abs(diff) > 0.001) {
+          currentScales[i] += diff * Math.min(1, dt * 10);
+          const p = PROJECTS[i].position;
+          dummy.position.set(p.x, p.y, p.z);
+          dummy.rotation.set(0, 0, 0);
+          dummy.scale.setScalar(currentScales[i]);
+          dummy.updateMatrix();
+          instancedMesh.setMatrixAt(i, dummy.matrix);
+          matrixDirty = true;
+        }
+      }
+      if (matrixDirty) {
+        instancedMesh.instanceMatrix.needsUpdate = true;
+      }
+
+      // Positionner le cadre de mise en évidence
+      const activeIdx = state.selectedIndex !== -1 ? state.selectedIndex : state.hoveredId;
+      if (activeIdx !== -1) {
+        const p = PROJECTS[activeIdx].position;
+        highlightFrame.position.set(p.x, p.y, p.z);
+        highlightFrame.scale.setScalar(currentScales[activeIdx]);
+        highlightFrame.visible = true;
+      } else {
+        highlightFrame.visible = false;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
