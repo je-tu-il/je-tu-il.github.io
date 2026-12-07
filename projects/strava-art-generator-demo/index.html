@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Strava Art — Générateur de tracé GPS & GPX</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; height: 100vh; }
+    #sidebar { width: 340px; padding: 20px; background: #1e293b; border-right: 1px solid #334155; display: flex; flex-direction: column; gap: 12px; }
+    #map { flex: 1; }
+    input, button { padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; }
+    button { background: #fc4c02; border: none; font-weight: 700; cursor: pointer; }
+    button.sec { background: #38bdf8; color: #0f172a; }
+    .stat { background: #0f172a; padding: 10px; border-radius: 8px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <h2 style="margin:0;color:#fc4c02;">🏃 Strava Art</h2>
+    <label>Mot / Phrase à écrire :</label>
+    <input id="text" value="RUN" maxlength="16" placeholder="Ex: RUN, JULES...">
+    <label>Distance cible (km) :</label>
+    <input id="dist" type="number" value="5" min="1" max="50" step="0.5">
+    <div class="stat" id="info">Clique sur la carte pour déplacer le point de départ.</div>
+    <button onclick="generate()">Générer le tracé</button>
+    <button class="sec" onclick="downloadGPX()">Télécharger .GPX (Montre / Strava)</button>
+  </div>
+  <div id="map"></div>
+
+  <script>
+    // Police vectorielle simple (coordonnées normalisées 0..1 par lettre)
+    const FONT = {
+      A: [[0,0],[0.5,1],[1,0],[0.75,0.45],[0.25,0.45]],
+      B: [[0,0],[0,1],[0.7,1],[0.85,0.75],[0.6,0.5],[0,0.5],[0.7,0.5],[0.9,0.25],[0.7,0],[0,0]],
+      C: [[1,0.85],[0.5,1],[0,0.75],[0,0.25],[0.5,0],[1,0.15]],
+      D: [[0,0],[0,1],[0.7,0.9],[1,0.5],[0.7,0.1],[0,0]],
+      E: [[1,1],[0,1],[0,0.5],[0.7,0.5],[0,0.5],[0,0],[1,0]],
+      F: [[1,1],[0,1],[0,0.5],[0.7,0.5],[0,0.5],[0,0]],
+      G: [[1,0.85],[0.5,1],[0,0.75],[0,0.25],[0.5,0],[1,0.2],[1,0.5],[0.5,0.5]],
+      H: [[0,1],[0,0],[0,0.5],[1,0.5],[1,1],[1,0]],
+      I: [[0.2,1],[0.8,1],[0.5,1],[0.5,0],[0.2,0],[0.8,0]],
+      J: [[0.8,1],[0.8,0.2],[0.5,0],[0.1,0.2]],
+      K: [[0,1],[0,0],[0,0.5],[1,1],[0,0.5],[1,0]],
+      L: [[0,1],[0,0],[1,0]],
+      M: [[0,0],[0,1],[0.5,0.4],[1,1],[1,0]],
+      N: [[0,0],[0,1],[1,0],[1,1]],
+      O: [[0.5,1],[0,0.75],[0,0.25],[0.5,0],[1,0.25],[1,0.75],[0.5,1]],
+      P: [[0,0],[0,1],[0.8,1],[1,0.75],[0.8,0.5],[0,0.5]],
+      R: [[0,0],[0,1],[0.8,1],[1,0.75],[0.8,0.5],[0,0.5],[1,0]],
+      S: [[1,0.9],[0.5,1],[0,0.8],[0.5,0.5],[1,0.2],[0.5,0],[0,0.1]],
+      T: [[0,1],[1,1],[0.5,1],[0.5,0]],
+      U: [[0,1],[0,0.2],[0.5,0],[1,0.2],[1,1]],
+      V: [[0,1],[0.5,0],[1,1]],
+      W: [[0,1],[0.25,0],[0.5,0.6],[0.75,0],[1,1]],
+      X: [[0,1],[1,0],[0.5,0.5],[0,0],[1,1]],
+      Y: [[0,1],[0.5,0.5],[1,1],[0.5,0.5],[0.5,0]],
+      Z: [[0,1],[1,1],[0,0],[1,0]]
+    };
+
+    let startLat = 48.6921, startLon = 6.1844; // Nancy par défaut
+    const map = L.map('map').setView([startLat, startLon], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' }).addTo(map);
+    let poly = null, currentCoords = [];
+
+    map.on('click', (e) => { startLat = e.latlng.lat; startLon = e.latlng.lng; generate(); });
+
+    function haversine(a, b) {
+      const R = 6371, dLat = (b[0]-a[0])*Math.PI/180, dLon = (b[1]-a[1])*Math.PI/180;
+      const s = Math.sin(dLat/2)**2 + Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLon/2)**2;
+      return 2 * R * Math.asin(Math.sqrt(s));
+    }
+
+    function generate() {
+      const word = document.getElementById('text').value.toUpperCase().replace(/[^A-Z ]/g, '');
+      const targetKm = parseFloat(document.getElementById('dist').value) || 5;
+      let raw = [], offsetX = 0;
+      for (const ch of word) {
+        if (ch === ' ') { offsetX += 0.8; continue; }
+        const pts = FONT[ch] || FONT['O'];
+        pts.forEach(p => raw.push([p[0] + offsetX, p[1]]));
+        offsetX += 1.35;
+      }
+      if (!raw.length) return;
+
+      // Calcul longueur unitaire puis mise à l'échelle pour atteindre targetKm
+      let unitLen = 0;
+      for (let i = 1; i < raw.length; i++) unitLen += Math.hypot(raw[i][0]-raw[i-1][0], raw[i][1]-raw[i-1][1]);
+      const kmPerDegLat = 111.32, kmPerDegLon = 111.32 * Math.cos(startLat * Math.PI / 180);
+      const scaleKm = targetKm / (unitLen || 1);
+
+      currentCoords = raw.map(p => [startLat + (p[1] * scaleKm) / kmPerDegLat, startLon + (p[0] * scaleKm) / kmPerDegLon]);
+      if (poly) map.removeLayer(poly);
+      poly = L.polyline(currentCoords, { color: '#fc4c02', weight: 5 }).addTo(map);
+      map.fitBounds(poly.getBounds(), { padding: [30, 30] });
+
+      let realKm = 0;
+      for (let i = 1; i < currentCoords.length; i++) realKm += haversine(currentCoords[i-1], currentCoords[i]);
+      document.getElementById('info').innerHTML = `✅ Tracé généré : <b>${realKm.toFixed(2)} km</b> (${currentCoords.length} points).<br>Clique sur la carte pour changer le départ.`;
+    }
+
+    function downloadGPX() {
+      if (!currentCoords.length) return;
+      const pts = currentCoords.map(c => `      <trkpt lat="${c[0].toFixed(6)}" lon="${c[1].toFixed(6)}"></trkpt>`).join('\n');
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="StravaArtGen">\n  <trk><name>Strava Art</name><trkseg>\n${pts}\n  </trkseg></trk>\n</gpx>`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([gpx], { type: 'application/gpx+xml' }));
+      a.download = 'strava_art.gpx';
+      a.click();
+    }
+    generate();
+  </script>
+</body>
+</html>

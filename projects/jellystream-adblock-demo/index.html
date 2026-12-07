@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>JellyStream + AdBlock — Hub</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #090d16; color: #f8fafc; margin: 0; display: flex; height: 100vh; }
+    aside { width: 260px; background: #1e293b; padding: 20px; border-right: 1px solid #334155; }
+    main { flex: 1; padding: 24px; }
+    input, button { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; margin-bottom: 10px; box-sizing: border-box; }
+    button { background: #8b5cf6; border: none; font-weight: 700; cursor: pointer; }
+    .badge { background: #10b981; color: #0f172a; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <aside>
+    <h2>🎬 JellyStream</h2>
+    <span class="badge">🛡️ AdBlock Actif (uBlock/EasyList)</span>
+    <hr style="border-color:#334155;margin:16px 0;">
+    <label>Serveur Jellyfin :</label>
+    <input id="jfUrl" value="http://localhost:8096">
+    <button onclick="document.getElementById('status').textContent='Connecté à Jellyfin : '+jfUrl.value">Connecter Jellyfin</button>
+    <label>Site Streaming :</label>
+    <input id="stUrl" value="https://french-stream.example">
+    <button onclick="document.getElementById('status').textContent='Navigation sécurisée (popups & pubs bloqués) : '+stUrl.value">Ouvrir avec AdBlock</button>
+  </aside>
+  <main>
+    <h3 id="status">Prêt — Choisis Jellyfin ou un site de streaming à gauche.</h3>
+    <p>Dans une app Electron/Tauri, les requêtes vers les domaines publicitaires et les popups `window.open` sont interceptées avant chargement.</p>
+  </main>
+</body>
+</html>

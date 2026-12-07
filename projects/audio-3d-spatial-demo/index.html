@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Audio 3D Spatial — Démo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 720px; margin: 30px auto; padding: 20px; text-align: center; }
+    canvas { background: #1e293b; border-radius: 12px; border: 1px solid #334155; cursor: grab; }
+    button { background: #38bdf8; color: #0f172a; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <h1>🎧 Audio 3D Spatial (HRTF)</h1>
+  <p>Déplace le point bleu autour de toi (centre) avec la souris (mets un casque).</p>
+  <button onclick="toggleAudio()">Démarrer / Stopper le son</button><br>
+  <canvas id="c" width="500" height="400"></canvas>
+  <script>
+    const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+    let srcPos = { x: 350, y: 200 }, dragging = false, audioCtx = null, panner = null, osc = null;
+
+    function draw() {
+      ctx.clearRect(0, 0, 500, 400);
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(250, 200, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(srcPos.x, srcPos.y, 16, 0, Math.PI * 2); ctx.fill();
+    }
+    function updatePanner() {
+      if (!panner) return;
+      panner.positionX.value = (srcPos.x - 250) / 40;
+      panner.positionZ.value = (srcPos.y - 200) / 40;
+    }
+    canvas.onmousedown = () => dragging = true;
+    window.onmouseup = () => dragging = false;
+    canvas.onmousemove = (e) => {
+      if (!dragging) return;
+      const r = canvas.getBoundingClientRect();
+      srcPos = { x: e.clientX - r.left, y: e.clientY - r.top };
+      draw(); updatePanner();
+    };
+    function toggleAudio() {
+      if (audioCtx) { osc.stop(); audioCtx.close(); audioCtx = null; return; }
+      audioCtx = new AudioContext();
+      osc = audioCtx.createOscillator();
+      osc.type = 'sawtooth'; osc.frequency.value = 180;
+      const gain = audioCtx.createGain(); gain.gain.value = 0.15;
+      panner = audioCtx.createPanner(); panner.panningModel = 'HRTF';
+      osc.connect(gain).connect(panner).connect(audioCtx.destination);
+      osc.start(); updatePanner();
+    }
+    draw();
+  </script>
+</body>
+</html>

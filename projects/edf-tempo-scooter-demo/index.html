@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>EDF Tempo — Alerte Recharge Scooter</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 720px; margin: 40px auto; padding: 20px; }
+    .card { background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 16px; border: 1px solid #334155; }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 700; }
+    .bleu { background: #2563eb; } .blanc { background: #e2e8f0; color: #0f172a; } .rouge { background: #dc2626; }
+    button { background: #38bdf8; color: #0f172a; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-right: 8px; }
+    .notif { background: #7f1d1d; border: 1px solid #ef4444; padding: 14px; border-radius: 8px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>⚡ EDF Tempo — Recharge Scooter</h1>
+  <div class="card">
+    <p>Simulation des couleurs Tempo (Aujourd'hui & Demain / Après-demain) :</p>
+    <div>
+      Aujourd'hui : <span id="today" class="badge bleu">BLEU</span>
+      Demain : <span id="tomorrow" class="badge rouge">ROUGE</span>
+      Après-demain : <span id="day2" class="badge rouge">ROUGE</span>
+    </div>
+    <div style="margin-top:16px;">
+      <button onclick="simulate('bleu','rouge','rouge')">Simuler 2 Jours Rouges</button>
+      <button onclick="simulate('bleu','blanc','bleu')">Simuler Normal</button>
+      <button onclick="requestNotif()">Activer Notifs Navigateur</button>
+    </div>
+    <div id="alertBox" class="notif"></div>
+  </div>
+  <script>
+    function evaluateCharge(today, tomorrow, day2) {
+      const box = document.getElementById('alertBox');
+      if (tomorrow === 'rouge' && day2 === 'rouge') {
+        const msg = "🚨 ALERTE : 2 jours ROUGES consécutifs arrivent ! Recharge ton scooter CE SOIR en heures creuses (22h–6h).";
+        box.textContent = msg;
+        box.style.display = 'block';
+        if (Notification.permission === 'granted') new Notification('EDF Tempo Scooter', { body: msg });
+      } else if (tomorrow === 'rouge') {
+        const msg = "⚠️ Demain est ROUGE. Pense à charger ton scooter cette nuit avant 6h.";
+        box.textContent = msg;
+        box.style.display = 'block';
+      } else {
+        box.textContent = "✅ Pas de jour rouge imminent. Recharge normale.";
+        box.style.background = '#064e3b';
+        box.style.borderColor = '#10b981';
+      }
+    }
+    function simulate(t, tm, d2) {
+      ['today','tomorrow','day2'].forEach((id, i) => {
+        const val = [t, tm, d2][i];
+        const el = document.getElementById(id);
+        el.className = 'badge ' + val;
+        el.textContent = val.toUpperCase();
+      });
+      evaluateCharge(t, tm, d2);
+    }
+    function requestNotif() {
+      Notification.requestPermission().then(p => alert('Permission notifications : ' + p));
+    }
+    evaluateCharge('bleu', 'rouge', 'rouge');
+  </script>
+</body>
+</html>

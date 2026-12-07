@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Feu Vert Predictor — Démo & Spécification</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 760px; margin: 40px auto; padding: 20px; }
+    .card { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 16px; }
+    .light { width: 60px; height: 60px; border-radius: 50%; margin: 12px auto; background: #ef4444; box-shadow: 0 0 20px #ef4444; }
+    button { background: #22c55e; color: #0f172a; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>🚦 Feu Vert Predictor — Démo</h1>
+  <div class="card">
+    <h3>1. Mode Cycle Fixe (ex: 20s Rouge / 5s Vert)</h3>
+    <div id="light" class="light"></div>
+    <p id="timerText">Prochain passage au vert dans : <b>20s</b></p>
+    <button onclick="carDetected()">Simuler Détection Voiture (Mode Capteur : +5s)</button>
+  </div>
+  <div class="card">
+    <h3>2. Logique de déduction</h3>
+    <ul>
+      <li><b>Mode Cycle Fixe :</b> Mesure de l'intervalle entre 2 passages au vert (ex. 20s rouge, 5s vert) pour afficher un compte à rebours exact.</li>
+      <li><b>Mode Capteur / Pattern :</b> Si une voiture franchit une zone de détection, le feu passe au vert 5s plus tard.</li>
+    </ul>
+  </div>
+  <script>
+    let sec = 20, green = false;
+    setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        green = !green;
+        sec = green ? 5 : 20;
+        const l = document.getElementById('light');
+        l.style.background = green ? '#22c55e' : '#ef4444';
+        l.style.boxShadow = green ? '0 0 20px #22c55e' : '0 0 20px #ef4444';
+      }
+      document.getElementById('timerText').innerHTML = green ? `🟢 VERT pendant encore <b>${sec}s</b>` : `🔴 Prochain passage au vert dans : <b>${sec}s</b>`;
+    }, 1000);
+    function carDetected() {
+      if (!green) { sec = 5; document.getElementById('timerText').innerHTML = `🚗 Voiture détectée → Passage au vert dans <b>5s</b>`; }
+    }
+  </script>
+</body>
+</html>

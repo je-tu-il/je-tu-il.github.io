@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Vochlea Like — Voix vers MIDI / Synthé</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 720px; margin: 40px auto; padding: 20px; text-align: center; }
+    .card { background: #1e293b; padding: 24px; border-radius: 14px; border: 1px solid #334155; }
+    button { background: #ec4899; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    #note { font-size: 3rem; font-weight: 800; color: #38bdf8; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <h1>🎤 Vochlea Like — Fredonne → Note / Synthé</h1>
+  <div class="card">
+    <button onclick="startMic()">Activer le Micro</button>
+    <div id="note">--</div>
+    <p id="freq">Fréquence : 0 Hz | MIDI : --</p>
+  </div>
+  <script>
+    const NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    async function startMic() {
+      const ctx = new AudioContext();
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const src = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      src.connect(analyser);
+      const buf = new Float32Array(analyser.fftSize);
+      function loop() {
+        analyser.getFloatTimeDomainData(buf);
+        let rms = 0; for (let v of buf) rms += v * v;
+        if (Math.sqrt(rms / buf.length) > 0.02) {
+          // Autocorrelation simple
+          let bestOffset = -1, bestCorr = 0;
+          for (let off = 40; off < 600; off++) {
+            let corr = 0;
+            for (let i = 0; i < 600; i++) corr += buf[i] * buf[i + off];
+            if (corr > bestCorr) { bestCorr = corr; bestOffset = off; }
+          }
+          if (bestOffset > 0) {
+            const f = ctx.sampleRate / bestOffset;
+            const midi = Math.round(69 + 12 * Math.log2(f / 440));
+            const name = NOTES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1);
+            document.getElementById('note').textContent = name;
+            document.getElementById('freq').textContent = `Fréquence : ${f.toFixed(1)} Hz | MIDI : ${midi}`;
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+  </script>
+</body>
+</html>

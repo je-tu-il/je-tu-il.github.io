@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>MorphGlow — Transformation Fille ↔ Garçon & Glow-Up</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 760px; margin: 40px auto; padding: 20px; text-align: center; }
+    .card { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+    img { max-width: 260px; border-radius: 12px; margin-top: 12px; }
+    button { background: #a855f7; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; margin: 6px; }
+    pre { text-align: left; background: #020617; padding: 12px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>✨ MorphGlow — Fille ↔ Garçon + Glow-Up</h1>
+  <div class="card">
+    <input type="file" accept="image/*" onchange="loadImg(event)"><br>
+    <img id="prev" style="display:none;"><br>
+    <button onclick="setMode('F2M')">Fille → Garçon (Séduisant)</button>
+    <button onclick="setMode('M2F')">Garçon → Fille (Séduisante)</button>
+    <pre id="pipe">Charge une photo et choisis une direction pour générer le pipeline IA (SDXL / Flux + IP-Adapter FaceID).</pre>
+  </div>
+  <script>
+    function loadImg(e) {
+      const img = document.getElementById('prev');
+      img.src = URL.createObjectURL(e.target.files[0]);
+      img.style.display = 'inline-block';
+    }
+    function setMode(m) {
+      const target = m === 'F2M' ? 'handsome charismatic man, sharp jawline, natural skin, studio lighting' : 'gorgeous charismatic woman, soft features, natural makeup, studio lighting';
+      document.getElementById('pipe').textContent = `Pipeline prêt (ComfyUI / Flux Img2Img + FaceID) :\nPrompt : "${target}"\nDenoising : 0.55 | Identity Preservation : 0.75`;
+    }
+  </script>
+</body>
+</html>

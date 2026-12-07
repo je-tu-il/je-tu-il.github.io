@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Lecture Rapide — RSVP</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 760px; margin: 40px auto; padding: 20px; text-align: center; }
+    #display { font-size: 3.5rem; font-weight: 800; height: 140px; display: flex; align-items: center; justify-content: center; background: #1e293b; border-radius: 16px; margin: 20px 0; border: 1px solid #334155; }
+    textarea { width: 100%; height: 100px; background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 10px; }
+    .controls { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+    button { background: #38bdf8; color: #0f172a; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>⚡ Lecture Rapide</h1>
+  <p>Espace = Pause/Lecture | Flèches Haut/Bas = Vitesse ±25 MPM</p>
+  <div id="display">Prêt</div>
+  <div class="controls">
+    <label>Vitesse : <strong id="wpmLabel">350</strong> MPM</label>
+    <input type="color" id="bgPick" value="#1e293b" oninput="document.getElementById('display').style.background=this.value">
+    <input type="color" id="txtPick" value="#f8fafc" oninput="document.getElementById('display').style.color=this.value">
+    <button onclick="toggle()">Lecture / Pause</button>
+  </div>
+  <textarea id="txt">Colle ton texte ici pour lire ultra rapidement. Utilise la barre espace pour mettre en pause et les flèches pour ajuster la vitesse en direct.</textarea>
+  <script>
+    let words = [], idx = 0, wpm = 350, running = false, timer = null;
+    function toggle() {
+      if (running) { running = false; clearInterval(timer); return; }
+      words = document.getElementById('txt').value.trim().split(/\s+/);
+      if (idx >= words.length) idx = 0;
+      running = true;
+      startLoop();
+    }
+    function startLoop() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (idx >= words.length) { running = false; clearInterval(timer); return; }
+        document.getElementById('display').textContent = words[idx++];
+      }, 60000 / wpm);
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); toggle(); }
+      if (e.code === 'ArrowUp') { wpm = Math.min(1200, wpm + 25); document.getElementById('wpmLabel').textContent = wpm; if (running) startLoop(); }
+      if (e.code === 'ArrowDown') { wpm = Math.max(100, wpm - 25); document.getElementById('wpmLabel').textContent = wpm; if (running) startLoop(); }
+    });
+  </script>
+</body>
+</html>

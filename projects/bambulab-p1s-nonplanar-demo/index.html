@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Bambu Lab P1S — Custom Non-Planar G-Code Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 800px; margin: 30px auto; padding: 20px; }
+    .card { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+    textarea { width: 100%; height: 180px; background: #020617; color: #38bdf8; font-family: monospace; padding: 10px; border-radius: 8px; border: 1px solid #334155; }
+    button { background: #10b981; color: #0f172a; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🖨️ Bambu Lab P1S — Impression Non-Planaire (Monte/Descend)</h1>
+  <div class="card">
+    <label>Amplitude Z (mm) : <input type="number" id="amp" value="2.5" step="0.5"></label>
+    <label>Fréquence vague : <input type="number" id="freq" value="0.2" step="0.05"></label>
+    <button onclick="gen()">Générer G-Code Non-Planaire</button>
+    <textarea id="out" readonly></textarea>
+  </div>
+  <script>
+    function gen() {
+      const amp = parseFloat(document.getElementById('amp').value);
+      const freq = parseFloat(document.getElementById('freq').value);
+      let gcode = "; Bambu Lab P1S Custom Non-Planar Demo\nG28 ; Home\nG1 Z5 F3000\n";
+      for (let x = 20; x <= 120; x += 5) {
+        const z = (5 + Math.sin(x * freq) * amp).toFixed(2);
+        gcode += `G1 X${x} Y100 Z${z} E${(x * 0.05).toFixed(2)} F1200\n`;
+      }
+      document.getElementById('out').value = gcode;
+    }
+    gen();
+  </script>
+</body>
+</html>

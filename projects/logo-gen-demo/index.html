@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>LogoGen — Générateur de Logo Simple</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 720px; margin: 40px auto; padding: 20px; text-align: center; }
+    input { padding: 10px 14px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 1rem; }
+    button { background: #a855f7; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    #preview { margin: 24px auto; background: #fff; border-radius: 16px; padding: 30px; width: 320px; }
+    pre { text-align: left; background: #1e293b; padding: 14px; border-radius: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>🎨 LogoGen — Logo Minimaliste depuis un Nom</h1>
+  <input id="brand" value="Laptop" placeholder="Nom de marque...">
+  <button onclick="generate()">Générer</button>
+  <div id="preview"></div>
+  <pre id="promptOut"></pre>
+  <script>
+    function generate() {
+      const name = document.getElementById('brand').value.trim() || 'Laptop';
+      const first = name[0].toUpperCase();
+      const rest = name.slice(1);
+      document.getElementById('preview').innerHTML = `
+        <svg viewBox="0 0 260 100" width="260" height="100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 30 20 L 30 70 L 95 70" stroke="#0f172a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <line x1="95" y1="70" x2="115" y2="70" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+          <text x="125" y="70" font-family="system-ui,sans-serif" font-size="38" font-weight="800" fill="#0f172a">${rest}</text>
+        </svg>`;
+      document.getElementById('promptOut').textContent = `Prompt IA recommandé :\n"Minimalist flat vector logo for '${name}'. Elongate the first letter '${first}' subtly to suggest the object silhouette, clean geometric strokes, 2 colors max, white background, no gradients."`;
+    }
+    generate();
+  </script>
+</body>
+</html>

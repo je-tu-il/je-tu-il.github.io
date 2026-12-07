@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Stade 3D — Choix de place</title>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: system-ui, sans-serif; background: #090d16; color: #fff; }
+    #hud { position: fixed; top: 16px; left: 16px; background: rgba(15,23,42,0.85); padding: 14px 18px; border-radius: 10px; border: 1px solid #334155; max-width: 320px; }
+    button { margin-top: 8px; padding: 8px 12px; border: none; border-radius: 6px; background: #38bdf8; color: #0f172a; font-weight: 700; cursor: pointer; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+  <div id="hud">
+    <h3 style="margin:0 0 6px;">🏟️ Parc des Princes — Démo 3D</h3>
+    <div id="info">Clique sur un siège <span style="color:#22c55e">vert (libre)</span> pour t'asseoir et voir la vue terrain. Rouge = pris.</div>
+    <button onclick="resetCam()">Vue Globale</button>
+  </div>
+  <script>
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x090d16);
+    const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 500);
+    camera.position.set(0, 35, 45);
+    camera.lookAt(0, 0, 0);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const dir = new THREE.DirectionalLight(0xffffff, 0.8);
+    dir.position.set(20, 40, 20);
+    scene.add(dir);
+
+    // Terrain
+    const pitch = new THREE.Mesh(new THREE.PlaneGeometry(40, 26), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+    pitch.rotation.x = -Math.PI / 2;
+    scene.add(pitch);
+
+    // Sièges
+    const seats = [];
+    const seatGeo = new THREE.BoxGeometry(1.2, 0.8, 1.2);
+    for (let row = 0; row < 5; row++) {
+      for (let col = -8; col <= 8; col++) {
+        const taken = Math.random() < 0.35;
+        const mat = new THREE.MeshStandardMaterial({ color: taken ? 0xef4444 : 0x22c55e });
+        const seat = new THREE.Mesh(seatGeo, mat);
+        seat.position.set(col * 1.8, 2 + row * 1.4, 16 + row * 2.2);
+        seat.userData = { row: row + 1, col: col + 9, taken };
+        scene.add(seat);
+        seats.push(seat);
+      }
+    }
+
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+    window.addEventListener('click', (e) => {
+      mouse.x = (e.clientX / innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / innerHeight) * 2 + 1;
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(seats);
+      if (hits.length) {
+        const s = hits[0].object;
+        if (s.userData.taken) {
+          document.getElementById('info').textContent = `Rang ${s.userData.row}, Place ${s.userData.col} : DÉJÀ PRISE.`;
+          return;
+        }
+        camera.position.set(s.position.x, s.position.y + 1.2, s.position.z);
+        camera.lookAt(0, 0, 0);
+        document.getElementById('info').textContent = `Assis au Rang ${s.userData.row}, Place ${s.userData.col} !`;
+      }
+    });
+    function resetCam() { camera.position.set(0, 35, 45); camera.lookAt(0, 0, 0); }
+    function animate() { requestAnimationFrame(animate); renderer.render(scene, camera); }
+    animate();
+  </script>
+</body>
+</html>

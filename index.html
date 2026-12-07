@@ -965,7 +965,7 @@
   </aside>
 
   <!-- Source de données dynamique du portfolio -->
-  <script src="data/projects.js?v=20261201"></script>
+  <script src="data/projects.js?v=20261207"></script>
 
   <script type="module">
     import * as THREE from 'three';
@@ -1007,7 +1007,17 @@
       ['guardian-phone', ['offgrid', 'ios/OffGrid/Assets.xcassets/AppIcon.appiconset/icon.png']],
       ['passapp', ['passapp', 'apps/ios/PassApp/Assets.xcassets/AppIcon.appiconset/icon.png']],
       ['dump-phone', ['stacklaunch', 'ios/StackLaunch/Assets.xcassets/AppIcon.appiconset/icon.png']],
-      ['synctrain_offlinemusic', ['synctrain', 'ios/SyncTrain/Assets.xcassets/AppIcon.appiconset/icon.png']]
+      ['synctrain_offlinemusic', ['synctrain', 'ios/SyncTrain/Assets.xcassets/AppIcon.appiconset/icon.png']],
+      ['scrolltax', ['scrolltax', 'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png']],
+      ['subkiller', ['subkiller', 'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png']],
+      ['splitsnap', ['splitsnap', 'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png']],
+      ['glowupai', ['glowupai', 'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png']],
+      ['lockin', ['lockin', 'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png']],
+      ['vibecheck', ['vibecheck', 'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png']],
+      ['proteinsnap', ['proteinsnap', 'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png']],
+      ['rizzcards', ['rizzcards', 'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png']],
+      ['sleepdrift', ['sleepdrift', 'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png']],
+      ['flipfast', ['flipfast', 'Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png']]
     ]);
 
     function normalizeCategory(raw) {
@@ -1513,11 +1523,11 @@
       const base = 'assets/project-jackets';
       try {
         const [manifest, image] = await Promise.all([
-          fetch(`${base}/atlas.json?v=2`).then(response => {
+          fetch(`${base}/atlas.json?v=3`).then(response => {
             if (!response.ok) throw new Error('Atlas de jaquettes indisponible');
             return response.json();
           }),
-          loadJacketImage(`${base}/atlas.webp?v=2`)
+          loadJacketImage(`${base}/atlas.webp?v=3`)
         ]);
         artworkAtlas = { ...manifest, image };
         REPOS.forEach(redrawJacket);

@@ -48,9 +48,9 @@ function openDemo(id, guided = true) {
   return {get, window, redirected};
 }
 
-test('the static and JSON catalogues contain the same 128 projects', () => {
+test('the static and JSON catalogues contain the same 153 projects', () => {
   const json = require('../data/projects.json');
-  assert.equal(projects.length, 128);
+  assert.equal(projects.length, 153);
   assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
   assert.deepEqual(JSON.parse(JSON.stringify(projects)), json);
 });

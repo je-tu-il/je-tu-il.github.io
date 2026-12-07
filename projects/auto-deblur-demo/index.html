@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>AutoDeblur — Déflouteur Intuitif (ImageJ-like)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 800px; margin: 30px auto; padding: 20px; text-align: center; }
+    canvas { max-width: 100%; border-radius: 10px; border: 1px solid #334155; margin-top: 16px; }
+    button { background: #10b981; color: #0f172a; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; margin: 6px; }
+  </style>
+</head>
+<body>
+  <h1>🔍 AutoDeblur — Défloutage Intuitif</h1>
+  <input type="file" accept="image/*" onchange="load(event)">
+  <button onclick="autoTune()">✨ Mode Auto</button>
+  <label>Netteté : <input type="range" id="amt" min="0" max="3" step="0.1" value="1" oninput="sharpen(+this.value)"></label>
+  <br><canvas id="c" width="600" height="360"></canvas>
+  <script>
+    const c = document.getElementById('c'), ctx = c.getContext('2d');
+    let orig = null;
+    function load(e) {
+      const img = new Image();
+      img.onload = () => { c.width = img.width; c.height = img.height; ctx.drawImage(img, 0, 0); orig = ctx.getImageData(0, 0, c.width, c.height); };
+      img.src = URL.createObjectURL(e.target.files[0]);
+    }
+    function autoTune() { document.getElementById('amt').value = 1.6; sharpen(1.6); }
+    function sharpen(k) {
+      if (!orig) return;
+      const w = orig.width, h = orig.height, src = orig.data, out = ctx.createImageData(w, h), dst = out.data;
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const i = (y * w + x) * 4;
+          for (let ch = 0; ch < 3; ch++) {
+            const val = src[i+ch]*(1+4*k) - k*(src[i-4+ch]+src[i+4+ch]+src[i-w*4+ch]+src[i+w*4+ch]);
+            dst[i+ch] = Math.min(255, Math.max(0, val));
+          }
+          dst[i+3] = 255;
+        }
+      }
+      ctx.putImageData(out, 0, 0);
+    }
+  </script>
+</body>
+</html>
