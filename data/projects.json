@@ -1778,5 +1778,27 @@
     "description": "Interface de lecture rapide affichant mot par mot à cadence réglable (WPM) pour doubler sa vitesse de lecture sans fatigue oculaire.",
     "folder": "03_WEB_ET_JEUX",
     "jacket": "assets/project-jackets/lecture-rapide-demo.webp"
+  },
+  {
+    "id": "livecontainer",
+    "title": "LiveContainer",
+    "tagline": "Exécute des applications iOS (.ipa) sans installation ni limite de 3 apps sur iPhone.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Production",
+    "isRunnable": false,
+    "runnableUrl": "",
+    "githubUrl": "https://github.com/je-tu-il/LiveContainer",
+    "downloadUrl": "https://github.com/je-tu-il/LiveContainer/archive/refs/heads/main.zip",
+    "techStack": [
+      "Objective-C",
+      "Swift",
+      "iOS",
+      "JIT / Sideloading"
+    ],
+    "icon": "📱",
+    "description": "Conteneur iOS permettant de lancer plusieurs applications iOS non signées dans un seul bundle sans consommer les emplacements AltStore/SideStore.",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "jacket": "assets/project-jackets/livecontainer.webp"
   }
 ]
