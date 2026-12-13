@@ -1,74 +1,5 @@
 window.PROJECTS_DATA = [
   {
-    "id": "aura-nutraceutics",
-    "title": "AURA Nutraceutics",
-    "tagline": "Plateforme premium de diagnostic et prescription de micronutrition clinique sur-mesure.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/aura-nutraceutics/index.html",
-    "githubUrl": "https://github.com/je-tu-il/AuraNutri",
-    "techStack": [
-      "HTML5",
-      "Tailwind CSS",
-      "Python",
-      "QR Code",
-      "Micro-interactions"
-    ],
-    "icon": "🏢",
-    "description": "Entonnoir d'évaluation biologique et algorithme de formulation personnalisée de compléments alimentaires (Ashwagandha KSM-66, Magnésium Bisglycinate, CoQ10, Oméga-3 Épax, Probiotiques 50B). Expérience luxe mobile-first avec serveur LAN autonome et QR code.",
-    "features": [
-      [
-        "Proposer un diagnostic micronutritionnel en 8 étapes pour particuliers et athlètes",
-        "Formuler automatiquement une synergie de 4 actifs brevetés ultra-biodisponibles",
-        "Monétiser sous forme d'abonnement récurrent D2C (49€/mois) avec sachets quotidiens personnalisés"
-      ],
-      [
-        "Zéro fioriture : actifs validés par des études cliniques (Albion, Kaneka, Épax, KSM-66)",
-        "Ultra fluide sur smartphone (100% responsive, dark mode luxe, animations haptiques)",
-        "Serveur autonome sur Wi-Fi local avec QR code de connexion instantanée"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "100/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/AuraNutri/archive/refs/heads/main.zip",
-    "jacket": "assets/jackets/aura-nutraceutics.jpg"
-  },
-  {
-    "id": "facturefast-plateforme-facturation-2026",
-    "title": "FactureFast ⚡ — Plateforme Facturation 2026",
-    "tagline": "Plateforme SaaS tout-en-un de facturation électronique conforme à la réforme légale française 2026 (Factur-X & transmission PDP).",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": true,
-    "runnableUrl": "projects/facturefast/index.html",
-    "githubUrl": "https://github.com/je-tu-il/FactureFast",
-    "techStack": [
-      "Next.js 14",
-      "TypeScript",
-      "Tailwind CSS",
-      "Prisma",
-      "PostgreSQL",
-      "XML/Factur-X"
-    ],
-    "icon": "🏢",
-    "description": "FactureFast est une solution moderne de facturation d'entreprise conçue pour répondre à l'obligation légale de facturation électronique entrant en vigueur en France dès septembre 2026. L'application génère des factures mixtes conformes au standard Factur-X (PDF lisible par l'humain couplé à un flux XML structuré conforme à la norme européenne EN 16931). Elle intègre la validation en temps réel des 4 nouvelles mentions obligatoires (SIREN client, adresse de livraison, catégorie de l'opération, option pour le paiement de la taxe d'après les débits) et prépare l'interfaçage avec les Plateformes de Dématérialisation Partenaires (PDP) suite à l'abandon du Portail Public de Facturation (PPF) pour la saisie directe.",
-    "features": [
-      "Fournir aux TPE, PME et freelances un outil clé en main pour se conformer sans douleur à la réforme 2026. Réduire le temps d'émission d'une facture à moins de 60 secondes tout en garantissant un taux de conformité fiscale de 100%.",
-      "Génération automatique Factur-X certifié (profils Minimum, Basic, Comfort), tableau de bord des flux entrants et sortants, vérification automatique des numéros SIREN/TVA via l'API INSEE/VIES, alertes sur les délais de paiement et calcul automatique des pénalités.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "98/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/FactureFast/archive/refs/heads/main.zip",
-    "jacket": "assets/jackets/facturefast.jpg"
-  },
-  {
     "id": "passapp-coffre-fort-d-centralis-local-first",
     "title": "PassApp — Coffre-Fort Décentralisé Local-First",
     "tagline": "Gestionnaire de mots de passe souverain, décentralisé et multiplateforme bâti en Rust et Tauri avec chiffrement militaire.",
@@ -426,34 +357,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/Dual-Audio/archive/refs/heads/main.zip"
   },
   {
-    "id": "audio3d-studio-spatialisation-sonore-3d-binaural",
-    "title": "Audio3d — Studio Spatialisation Sonore 3D & Binaural",
-    "tagline": "Laboratoire acoustique interactif de spatialisation sonore tridimensionnelle avec simulation HRTF et réverbération physique.",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Audio3d",
-    "techStack": [
-      "Web Audio API",
-      "PannerNode HRTF",
-      "JavaScript ES6+",
-      "HTML5 Canvas 2D/3D"
-    ],
-    "icon": "📦",
-    "description": "Audio3d est un studio acoustique virtuel interactif exploitant la Web Audio API et les algorithmes HRTF (Head-Related Transfer Function). Il permet de positionner et déplacer des sources sonores dans un repère tridimensionnel autour d'un auditeur virtuel, en appliquant des modèles physiques d'atténuation en champ libre, d'absorption d'air, d'effet Doppler et de réverbération à convolution spatiale.",
-    "features": [
-      "Fournir aux sound designers, développeurs de jeux vidéo et créateurs de contenu audio immersif un outil rapide de prototypage et de spatialisation binaurale.",
-      "Interface visuelle intuitive avec vue en plan 2D/3D et prévisualisation instantanée au casque, contrôle dynamique des propriétés acoustiques de la pièce (taille, matériaux des murs), support de fichiers audio multipistes.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Audio3d/archive/refs/heads/main.zip"
-  },
-  {
     "id": "patchguard-d-tecteur-d-exploits-cve-navigateur",
     "title": "PatchGuard — Détecteur d'Exploits & CVE Navigateur",
     "tagline": "Extension de sécurité WebExtension Manifest V3 pour la détection temps réel de comportements d'exploits et failles zero-day.",
@@ -568,43 +471,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/LedCheat/archive/refs/heads/main.zip"
   },
   {
-    "id": "syncvault-airsync",
-    "title": "SyncVault & AirSync",
-    "tagline": "Écosystème de Synchronisation P2P Hors-Ligne & Lecteur Multimédia",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Sync",
-    "techStack": [
-      "Go / Syncthing",
-      "Swift / iOS",
-      "Python 3.11",
-      "HTML5",
-      "Docker"
-    ],
-    "icon": "📦",
-    "description": "Solution complète de synchronisation hors-ligne directe Windows-iPhone type AirDrop P2P, intégrant un lecteur Obsidian natif et un lecteur multimédia multi-profils.",
-    "features": [
-      [
-        "Synchronisation P2P directe sans cloud",
-        "Lecteur Obsidian Markdown natif",
-        "Lecteur multimédia avec mode aléatoire"
-      ],
-      [
-        "Zéro dépendance réseau extérieur",
-        "Confidentialité totale des données",
-        "Compatibilité multi-plateforme"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Sync/archive/refs/heads/main.zip"
-  },
-  {
     "id": "ai-bookmark-assistant-extension-chrome-de-favoris",
     "title": "AI Bookmark Assistant — Extension Chrome de Favoris ⭐",
     "tagline": "Extension Chrome Manifest V3 d'organisation, déduplication et classification sémantique automatique des favoris par IA.",
@@ -632,35 +498,6 @@ window.PROJECTS_DATA = [
     "folder": "08_ARCHIVES_ET_DIVERS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/GestFav/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "pipeline-d-automatisation-mon-tisation-avatars-ia",
-    "title": "Pipeline d'Automatisation & Monétisation Avatars IA",
-    "tagline": "Suite logicielle et framework d'automatisation pour générer, scénariser et monétiser des vidéos courtes avec des avatars IA.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Ia_Argent",
-    "techStack": [
-      "Python 3.11",
-      "FFmpeg",
-      "OpenAI / Claude API",
-      "ElevenLabs SDK",
-      "HeyGen / Video APIs"
-    ],
-    "icon": "🏢",
-    "description": "Ia_Argent est un pipeline d'automatisation complet pour la production de contenu vidéo à grande échelle sur TikTok, YouTube Shorts et Instagram Reels. Il orchestre la génération de scripts accrocheurs par LLM, la synthèse vocale ultra-réaliste (ElevenLabs), la synchronisation labiale d'avatars virtuels (HeyGen / Kling) et l'assemblage dynamique de sous-titres animés et de musique de fond via FFmpeg.",
-    "features": [
-      "Permettre à des créateurs ou entrepreneurs de gérer des dizaines de canaux vidéo thématiques entièrement automatisés générant des revenus publicitaires et d'affiliation.",
-      "Génération de vidéos de 30 à 60 secondes en moins de 3 minutes, templates visuels pré-optimisés pour maximiser la rétention d'audience, intégration d'appels à l'action d'affiliation automatisés.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Ia_Argent/archive/refs/heads/main.zip"
   },
   {
     "id": "teleprompter-pro-prompteur-vid-o-studio-broadcast",
@@ -717,36 +554,6 @@ window.PROJECTS_DATA = [
     "folder": "08_ARCHIVES_ET_DIVERS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Racc/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "rea-climatisation-reverse-engineering-iot-daikin-lg",
-    "title": "REA Climatisation — Reverse Engineering IoT Daikin & LG",
-    "tagline": "Framework d'ingénierie inverse et tableau de bord unifié pour contrôler localement les climatiseurs connectés Daikin et LG ThinQ.",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/rea-climatisation/index.html",
-    "githubUrl": "https://github.com/je-tu-il/REA",
-    "techStack": [
-      "Python 3.11+",
-      "FastAPI",
-      "Uvicorn",
-      "IoT Reverse Engineering",
-      "mDNS/UDP Discovery",
-      "HTML5/JS Dashboard"
-    ],
-    "icon": "📦",
-    "description": "REA est une solution d'ingénierie inverse matérielle et logicielle pour les climatiseurs et pompes à chaleur Daikin et LG. Suite au verrouillage progressif des API cloud par les constructeurs, REA intercepte les tokens d'authentification OAuth2, découvre les unités présentes sur le réseau local via mDNS et requêtes UDP, et expose une API REST FastAPI et un dashboard web moderne pour un contrôle local et souverain sans passer par les serveurs des fabricants.",
-    "features": [
-      "Redonner aux propriétaires de matériel domotique le contrôle total de leurs équipements sans dépendre des pannes de serveurs cloud ou des abonnements imposés.",
-      "Contrôle local ultra-rapide sans latence, surveillance des températures intérieure/extérieure, consommation électrique réelle, compatibilité Home Assistant et scripts d'optimisation tarifaire heures pleines / heures creuses.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/REA/archive/refs/heads/main.zip"
   },
   {
     "id": "lilygo-t-dongle-s3-esp32-s3-hardware-sdk",
@@ -891,35 +698,6 @@ window.PROJECTS_DATA = [
     "folder": "02_APPLICATIONS_MOBILES",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Dump-phone/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "moneytrain-hub-saas-facturation-r-forme-2026",
-    "title": "MoneyTrain — Hub & SaaS Facturation Réforme 2026",
-    "tagline": "Hub stratégique et suite d'outils d'acquisition pour capitaliser sur la manne financière de la réforme de facturation 2026.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Pack-Conformit-2026",
-    "techStack": [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Stripe API",
-      "PostgreSQL"
-    ],
-    "icon": "🏢",
-    "description": "MoneyTrain est une plateforme regroupant plusieurs briques logicielles, simulateurs d'impact financier et entonnoirs de conversion destinés à capturer la demande massive d'équipement des entreprises françaises d'ici 2026. Le projet combine un moteur d'évaluation de conformité de devis, des calculateurs de pénalités de retard et des modèles d'intégration pour plateformes PDP.",
-    "features": [
-      "Générer des flux de revenus récurrents et structurer une offre B2B irrésistible avant l'échéance légale de dématérialisation obligatoire des factures.",
-      "Tableaux d'analyse comparative de solutions logicielles, calculateurs de retour sur investissement (ROI) de la dématérialisation, tunnels d'acquisition d'emails qualifiés de dirigeants d'entreprise.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Pack-Conformit-2026/archive/refs/heads/main.zip"
   },
   {
     "id": "ffmpeg-studio-atelier-visuel-de-montage-vid-o",
@@ -1143,34 +921,6 @@ window.PROJECTS_DATA = [
     "folder": "07_PORTFOLIO_ET_DOCS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/je-tu-il.github.io/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "les-lanternes-de-stan-mod-lisation-3d-patrimoniale",
-    "title": "Les Lanternes de Stan — Modélisation 3D Patrimoniale 🏮",
-    "tagline": "Projet artisanal et patrimonial nancéien associant modélisation 3D d'art, impression résine et ferronnerie d'art.",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
-    "status": "Production",
-    "isRunnable": true,
-    "runnableUrl": "projects/lanterne-stan/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Lampadaire-Benji",
-    "techStack": [
-      "Modélisation CAO 3D",
-      "Fichiers STL",
-      "Impression 3D Résine (SLA)",
-      "Éclairage LED"
-    ],
-    "icon": "📦",
-    "description": "Les Lanternes de Stan est un projet de préservation et de célébration du patrimoine architectural de la ville de Nancy. Il s'agit de la reproduction minutieuse à l'échelle des célèbres lanternes et candélabres dorés de Jean Lamour ornant la prestigieuse Place Stanislas, alliant découpe laser, modélisation 3D haute précision et dorure à la feuille.",
-    "features": [
-      "Créer des objets d'art, luminaires haut de gamme et souvenirs patrimoniaux d'exception pour les amoureux de l'architecture classique et du patrimoine lorrain.",
-      "Modélisation CAO d'une fidélité historique remarquable, optimisation des fichiers STL pour l'impression 3D résine (SLA) sans déformation, guides d'assemblage et d'électrification LED intégrés.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Lampadaire-Benji/archive/refs/heads/main.zip"
   },
   {
     "id": "simulateur-refonte-ergonomique-pda-hypermarch",
@@ -1399,63 +1149,6 @@ window.PROJECTS_DATA = [
     "folder": "07_PORTFOLIO_ET_DOCS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Design/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "entreprise-p-le-e-commerce-3d-investissement",
-    "title": "ENTREPRISE — Pôle E-Commerce, 3D & Investissement 🏢",
-    "tagline": "Hub stratégique et incubateur de projets commerciaux, boutiques e-commerce et fabrication d'objets 3D pour la vente.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/ENTREPRISE",
-    "techStack": [
-      "E-Commerce Architecture",
-      "Modélisation CAO / STL",
-      "Impression 3D FDM/SLA",
-      "Analyse Financière"
-    ],
-    "icon": "🏢",
-    "description": "ENTREPRISE est la cellule de développement commercial regroupant les initiatives e-commerce, les modèles 3D prêts pour la fabrication additive et la commercialisation, ainsi que les modèles d'analyse financière. On y retrouve des modèles CAO optimisés (fichiers STL haute définition), des plans de distribution et des études de rentabilité pour des produits physiques et digitaux.",
-    "features": [
-      "Structurer des flux de revenus diversifiés en combinant vente d'objets tangibles imprimés en 3D, e-commerce spécialisé et investissements d'actifs.",
-      "Modèles 3D industriels prêts à usiner ou imprimer, calculs de marge brute et nette par produit, matrice de tarification et fiches produits d'acquisition.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/ENTREPRISE/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "suite-usb-loader-homebrew-nintendo-wii-gamecube",
-    "title": "Suite USB Loader & Homebrew Nintendo Wii / GameCube 🎮",
-    "tagline": "Kit complet d'outils PC et d'applications Homebrew pour Nintendo Wii et GameCube (USB Loader GX, Wiitdb).",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/WiiUsb",
-    "techStack": [
-      "Homebrew Channel C++",
-      "USB Loader GX",
-      "Nintendont",
-      "XML Database Wiitdb",
-      "FAT32 / WBFS"
-    ],
-    "icon": "📦",
-    "description": "WiiUsb est une suite d'utilitaires et une archive de configuration prête à l'emploi pour les consoles Nintendo Wii et vWii (Wii U). Elle centralise les meilleurs chargeurs de sauvegardes (USB Loader GX, Nintendont), la base de données intégrale des jaquettes et titres de jeux (wiitdb.xml de plus de 30 Mo), les cIOS nécessaires et les gestionnaires de disques durs au format WBFS / FAT32.",
-    "features": [
-      "Offrir une solution clé en main pour préserver sa ludothèque physique de disques optiques et profiter de temps de chargement ultra-rapides sur disque dur externe ou carte SD.",
-      "Interface graphique personnalisable avec jaquettes 3D rotatives, support complet des jeux GameCube avec cartes mémoires virtuelles, compatibilité avec toutes les manettes modernes.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/WiiUsb/archive/refs/heads/main.zip"
   },
   {
     "id": "visual-habit-routine-master-checklist",
@@ -1982,92 +1675,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/YggDex/archive/refs/heads/main.zip"
   },
   {
-    "id": "pixelthings-3d-plateforme-cybern-tique-studio-d-assets-pixel-art",
-    "title": "PixelThings 3D — Plateforme Cybernétique & Studio d'Assets Pixel Art",
-    "tagline": "Univers 3D immersif WebGL avec sound design dynamique et vitrine de vente d'assets numériques.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": true,
-    "runnableUrl": "projects/pixelthings/index.html",
-    "githubUrl": "https://github.com/je-tu-il/PixelThings",
-    "techStack": [
-      "React 19",
-      "Three.js / WebGL",
-      "Web Audio API",
-      "Vite",
-      "Tailwind CSS"
-    ],
-    "icon": "🏢",
-    "description": "Expérience Web 3D immersive combinant Three.js, un univers cybernétique rétro-futuriste, un synthétiseur audio Web Audio interactif et un catalogue d'assets 3D et pixel art. Conçu pour servir de vitrine de vente haut de gamme pour créateurs de jeux vidéo et d'art digital.",
-    "features": [
-      "Démontrer l'excellence technique et graphique en 3D temps réel dans le navigateur pour vendre des prestations et des assets 3D.",
-      "Immersion visuelle totale, sound design réactif, 60 FPS garantis sur navigateurs modernes, modale de commande intégrée.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/PixelThings/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "voxel3d-engine-moteur-de-mod-lisation-rendu-voxel-dans-le-navigateur",
-    "title": "Voxel3D Engine — Moteur de Modélisation & Rendu Voxel dans le Navigateur",
-    "tagline": "Création et exportation de scènes voxel 3D vers Three.js, glTF et formats d'impression 3D.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": true,
-    "runnableUrl": "projects/voxel3d/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Voxel3d",
-    "techStack": [
-      "Vanilla JavaScript",
-      "Three.js",
-      "Greedy Meshing",
-      "Vite",
-      "Canvas WebGL"
-    ],
-    "icon": "🏢",
-    "description": "Studio complet de création et d'édition de modèles 3D en voxels (style Minecraft / MagicaVoxel) directement dans le navigateur web. Permet de poser des blocs, peindre les matières, simuler des éclairages réalistes avec ombres douces et exporter les créations vers les formats standards du jeu vidéo (.OBJ, .GLTF) et de l'impression 3D (.STL).",
-    "features": [
-      "Offrir un outil de modélisation 3D accessible aux enfants, débutants et développeurs de jeux sans avoir à installer Blender.",
-      "Prise en main en 10 secondes, export direct vers moteurs de jeu (Godot, Unity), compatible impression 3D.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Voxel3d/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "numplay-ti-lecteur-multim-dia-mulateur-pour-ti-83-premium-ce",
-    "title": "NumPlay TI — Lecteur Multimédia & Émulateur pour TI-83 Premium CE",
-    "tagline": "Lecteur multimédia & portage exclusif du jeu Balatro pour calculatrice TI-83 Premium CE (BALATRO.8xp).",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/NumPlay_TI83PCE",
-    "techStack": [
-      "C (eZ80)",
-      "Python 3 (FFmpeg converter)",
-      "TI-Connect API",
-      "Hardware Texas Instruments"
-    ],
-    "icon": "📦",
-    "description": "Ensemble complet combinant un lecteur binaire assembleur / C (eZ80) optimisé pour l'écran couleur 320x240 de la calculatrice TI-83 Premium CE et un outil de transcodage vidéo sur PC. Compresse et adapte des vidéos, animations et musiques pour les lire directement sur la calculatrice sans altération matérielle.",
-    "features": [
-      "Pousser les limites matérielles des calculatrices scolaires et démocratiser la programmation bas-niveau eZ80.",
-      "Jeu Balatro jouable sur TI-83 CE, lecteur vidéo couleur avec son jack, convertisseur PC en 1 clic.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/NumPlay_TI83PCE/archive/refs/heads/main.zip"
-  },
-  {
     "id": "minecraft-serveur-modding-archive",
     "title": "Minecraft — Serveur & Modding Archive",
     "tagline": "Dossier d'archive et configuration de serveur / modding Minecraft privé.",
@@ -2168,43 +1775,6 @@ window.PROJECTS_DATA = [
     "folder": "04_PROJETS_ENTREPRISE_ET_3D",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/InstaGrowth_AgentSkill/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "maplead-prospector",
-    "title": "MapLead Prospector",
-    "tagline": "Scanner B2B Google Maps, Détection d'Anomalies & Audits SEO 490€",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/maplead-prospector/index.html",
-    "githubUrl": "https://github.com/je-tu-il/MapLead_Prospector",
-    "techStack": [
-      "Python 3.11",
-      "Google Places API / Scraper",
-      "Gemini 2.5 Flash",
-      "Export CSV",
-      "Docker"
-    ],
-    "icon": "🏢",
-    "description": "Machine de prospection locale pour agences et consultants : scanne les commerces sur Google Maps, détecte automatiquement les failles critiques (site absent, non-responsive, zéro avis), génère des audits PDF/Web chiffrés à 490€ et des emails de cold outreach personnalisés.",
-    "features": [
-      [
-        "Prospection B2B locale automatisée",
-        "Génération d'audits techniques valorisés",
-        "Export CSV & Cold Outreach"
-      ],
-      [
-        "Acquisition clients locaux sans prospection manuelle",
-        "Pitchs ultra-personnalisés",
-        "Rapports 490€ prêts à vendre"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/MapLead_Prospector/archive/refs/heads/main.zip"
   },
   {
     "id": "memepod-automator",
@@ -2392,43 +1962,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/NutriTikTok_Extractor/archive/refs/heads/main.zip"
   },
   {
-    "id": "restovision-ai",
-    "title": "RestoVision AI",
-    "tagline": "Surveillance Visuelle de Tables & Prédiction d'Effectif Serveurs",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/restovision-ai/index.html",
-    "githubUrl": "https://github.com/je-tu-il/RestoVision_AI",
-    "techStack": [
-      "Python 3.11",
-      "FastAPI",
-      "OpenCV / YOLO",
-      "Chart.js",
-      "Docker"
-    ],
-    "icon": "🏢",
-    "description": "Système de vision par ordinateur pour restaurants : détection automatique du statut des tables (Libre, Occupée, À Débarrasser), alertes temps réel pour le service et modèle prédictif du staffing serveurs selon le flux horaire.",
-    "features": [
-      [
-        "Vision par ordinateur & détection d'occupation",
-        "Notification temps réel débarrassage",
-        "Modélisation prédictive des besoins serveurs"
-      ],
-      [
-        "Rotation des tables accélérée de 22%",
-        "Zéro table oubliée",
-        "Optimisation des coûts de personnel"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/RestoVision_AI/archive/refs/heads/main.zip"
-  },
-  {
     "id": "rayban-voicenod",
     "title": "RayBan VoiceNod",
     "tagline": "Contrôle Gestuel Ray-Ban Meta : Hochement Tête, Dictée & Envoi WhatsApp",
@@ -2503,43 +2036,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/SmartTV_CrackerUI/archive/refs/heads/main.zip"
   },
   {
-    "id": "photometa-restorer",
-    "title": "PhotoMeta Restorer",
-    "tagline": "Reconstitution EXIF & Géolocalisation par Analyse Dossiers & Noms",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/PhotoMeta_Restorer",
-    "techStack": [
-      "Python 3.11",
-      "FastAPI",
-      "Piexif / ExifTool",
-      "Nominatim Geocoding",
-      "Docker"
-    ],
-    "icon": "📦",
-    "description": "Algorithme de restauration et renommage de métadonnées pour médiathèques exportées : analyse syntaxique des horodatages dans les noms de fichiers (ex: IMG_20230815...) et cartographie automatique des régions géographiques (ex: Lac vosges, Toul, Frouard) injectées directement dans les EXIF.",
-    "features": [
-      [
-        "Restauration EXIF sans perte",
-        "Géoréférencement par nom de dossier",
-        "Renommage chronologique standardisé"
-      ],
-      [
-        "Retrouve l'ordre chronologique exact",
-        "Photos localisées sur la carte Apple/Google",
-        "Traitement par lot ultra-rapide"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/PhotoMeta_Restorer/archive/refs/heads/main.zip"
-  },
-  {
     "id": "fruitytag-findmy",
     "title": "FruityTag FindMy",
     "tagline": "AirTag DIY 5€ sur SuperMini nRF52840, Zephyr RTOS & Apple Find My Bridge",
@@ -2575,43 +2071,6 @@ window.PROJECTS_DATA = [
     "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/FruityTag_FindMy/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "coque-3d-hp-245-g8",
-    "title": "Coque 3D HP 245 G8",
-    "tagline": "Rétro-Ingénierie Châssis PC Portable, CAO OpenSCAD & Bumper Charnières",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Coque_HP_245_G8_3D",
-    "techStack": [
-      "OpenSCAD",
-      "Three.js / WebGL",
-      "Python 3.11",
-      "FastAPI",
-      "Docker"
-    ],
-    "icon": "🏢",
-    "description": "Suite de modélisation 3D et réparation mécanique pour PC portables HP 245 G8 (plateforme TPN-I130/135) : fond de panier Cover D paramétrique avec découpes I/O intégrales, bossages renforcés pour inserts filetés laiton M2.5, bumper exosquelette anti-arrachement de charnières et visualiseur 3D interactif WebGL.",
-    "features": [
-      [
-        "Rétro-ingénierie dimensionnelle châssis HP 14 pouces",
-        "Modèles paramétriques OpenSCAD Cover D & Renforts",
-        "Visualiseur 3D Three.js & profil d'impression FDM"
-      ],
-      [
-        "Sauvetage durable de PC portables aux charnières arrachées",
-        "Tolérances thermiques optimisées PETG/ABS",
-        "Fichiers .scad personnalisables"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Coque_HP_245_G8_3D/archive/refs/heads/main.zip"
   },
   {
     "id": "optideal-moteur-d-optimisation-des-cumuls-remboursements",
@@ -2962,35 +2421,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/Me2/archive/refs/heads/main.zip"
   },
   {
-    "id": "multiserv",
-    "title": "MultiServ",
-    "tagline": "Flasheur et installateur automatisé de serveur Debian avec Cloud-Init.",
-    "category": "3d-hardware",
-    "categoryLabel": "Hardware, IoT & Systèmes",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/MultiServ",
-    "techStack": [
-      "Python",
-      "PowerShell",
-      "Cloud-Init",
-      "Debian",
-      "Rufus"
-    ],
-    "icon": "🖥️",
-    "description": "Script de flash et de configuration automatique pour serveur Debian sans intervention : préparation des partitions USB/disque et injection des profils Cloud-Init (cidata) avec clés SSH.",
-    "features": [
-      "Élévation UAC automatique et détection sécurisée du disque cible",
-      "Provisioning automatisé des utilisateurs et packages de démarrage via cidata",
-      "Amorçage serveur 100% sans clavier ni écran (headless)"
-    ],
-    "highlights": "95/100",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 95,
-    "downloadUrl": "https://github.com/je-tu-il/MultiServ/archive/refs/heads/main.zip"
-  },
-  {
     "id": "simple-sign",
     "title": "Simple Sign",
     "tagline": "Application web fluide pour signatures manuscrites avec export SVG/PNG vectoriel.",
@@ -3156,28 +2586,6 @@ window.PROJECTS_DATA = [
     "jacket": "assets/project-jackets/strava-art-generator-demo.webp"
   },
   {
-    "id": "feu-vert-predictor-demo",
-    "title": "Feu Vert Predictor — Démo & Spécification",
-    "tagline": "Prédiction et synchronisation d'ondes vertes de feux tricolores pour optimiser les trajets urbains.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Prototype",
-    "isRunnable": true,
-    "runnableUrl": "projects/feu-vert-predictor-demo/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Feu_Vert_Predictor_Demo",
-    "downloadUrl": "https://github.com/je-tu-il/Feu_Vert_Predictor_Demo/archive/refs/heads/main.zip",
-    "techStack": [
-      "HTML5",
-      "Algorithme",
-      "Temps Réel",
-      "JavaScript"
-    ],
-    "icon": "🚦",
-    "description": "Simulateur et spécification technique calculant les cycles de feux tricolores et la vitesse optimale pour franchir les intersections au vert.",
-    "folder": "03_WEB_ET_JEUX",
-    "jacket": "assets/project-jackets/feu-vert-predictor-demo.webp"
-  },
-  {
     "id": "logo-gen-demo",
     "title": "LogoGen — Générateur de Logo Simple",
     "tagline": "Créateur instantané d'icônes et monogrammes vectoriels SVG prêts à exporter.",
@@ -3220,71 +2628,5 @@ window.PROJECTS_DATA = [
     "description": "Interface de lecture rapide affichant mot par mot à cadence réglable (WPM) pour doubler sa vitesse de lecture sans fatigue oculaire.",
     "folder": "03_WEB_ET_JEUX",
     "jacket": "assets/project-jackets/lecture-rapide-demo.webp"
-  },
-  {
-    "id": "bambulab-p1s-nonplanar-demo",
-    "title": "Bambu Lab P1S — Non-Planar G-Code",
-    "tagline": "Visualiseur et générateur expérimental de trajectoires d'impression 3D non-planaires pour P1S.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Prototype",
-    "isRunnable": true,
-    "runnableUrl": "projects/bambulab-p1s-nonplanar-demo/index.html",
-    "githubUrl": "https://github.com/je-tu-il/BambuLab_P1S_NonPlanar_Demo",
-    "downloadUrl": "https://github.com/je-tu-il/BambuLab_P1S_NonPlanar_Demo/archive/refs/heads/main.zip",
-    "techStack": [
-      "G-Code",
-      "Impression 3D",
-      "Bambu Lab P1S",
-      "Canvas"
-    ],
-    "icon": "🖨️",
-    "description": "Démonstrateur de génération de couches courbes non-planaires destinées à éliminer l'effet d'escalier sur les surfaces supérieures en impression 3D.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "jacket": "assets/project-jackets/bambulab-p1s-nonplanar-demo.webp"
-  },
-  {
-    "id": "stade-3d-demo",
-    "title": "Stade 3D — Choix de Place",
-    "tagline": "Sélecteur interactif de tribunes et simulation de vue depuis son siège en stade.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Prototype",
-    "isRunnable": true,
-    "runnableUrl": "projects/stade-3d-demo/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Stade_3D_Demo",
-    "downloadUrl": "https://github.com/je-tu-il/Stade_3D_Demo/archive/refs/heads/main.zip",
-    "techStack": [
-      "3D Web",
-      "HTML5",
-      "SVG/Canvas",
-      "JavaScript"
-    ],
-    "icon": "🏟️",
-    "description": "Prototype de billetterie spatiale permettant d'explorer les gradins et de prévisualiser l'angle exact vers le terrain avant réservation.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "jacket": "assets/project-jackets/stade-3d-demo.webp"
-  },
-  {
-    "id": "edf-tempo-scooter-demo",
-    "title": "EDF Tempo — Alerte Recharge Scooter",
-    "tagline": "Suivi des jours Bleu/Blanc/Rouge EDF Tempo et déclenchement intelligent de charge scooter.",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
-    "status": "Prototype",
-    "isRunnable": true,
-    "runnableUrl": "projects/edf-tempo-scooter-demo/index.html",
-    "githubUrl": "https://github.com/je-tu-il/EDF_Tempo_Scooter_Demo",
-    "downloadUrl": "https://github.com/je-tu-il/EDF_Tempo_Scooter_Demo/archive/refs/heads/main.zip",
-    "techStack": [
-      "EDF Tempo",
-      "IoT",
-      "Domotique",
-      "JavaScript"
-    ],
-    "icon": "🔌",
-    "description": "Outil d'aide à la recharge électrique optimisant les créneaux Heures Creuses / jours Bleus pour recharger un scooter au tarif le plus bas.",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "jacket": "assets/project-jackets/edf-tempo-scooter-demo.webp"
   }
 ];

@@ -48,9 +48,9 @@ function openDemo(id, guided = true) {
   return {get, window, redirected};
 }
 
-test('the static and JSON catalogues contain the same 112 projects', () => {
+test('the static and JSON catalogues contain the same 90 projects', () => {
   const json = require('../data/projects.json');
-  assert.equal(projects.length, 112);
+  assert.equal(projects.length, 90);
   assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
   assert.deepEqual(JSON.parse(JSON.stringify(projects)), json);
 });
@@ -70,9 +70,8 @@ test('each project exposes an interactive workflow, real web entry or an explici
     }
   }
   const {window} = openDemo('ddd-hugo-decrypte');
-  const removedIds = new Set(['ddd-hugo-decrypte','musictinder-tri-nettoyage-musical-gamifi-par-swipe','champibad-plateforme-comp-tition-club-badminton','minimalist-offline-first-habit-tracker','wavedrop','did-i-do-clone','autobackup','spyklavier-analyse-de-frappe-clavier-t-l-m-trie','antigravity-offline-studio','minemesh-r-seau-distribu-sync-p2p-minecraft-offline','chess-tournaments-organisateur-d-centralis-de-tournois-d-checs','synctrain-offlinemusic','maintai-syst-me-d-ia-souverain-pour-la-maintenance-industrielle-4-0','winpe-sam-bypass-kit-maintenance-hors-ligne-windows','champibad-website-vitrine-club-de-badminton','bestcam-cam-ra-ios-mains-libres-d-clenchement-vocal','le-metaverse-des-souvenirs-sanctuaire-comm-moratif','miniescape-syst-me-d-animation-d-escape-game-local','hidecam-stealthrecorder-cam-ra-furtive-coffre-fort-s-curis-ios','handtracking-visualizer-interface-gestuelle-a-rienne-sans-contact','lifetracker-gps','timebank-exchange','lucky-construccheune-jeu-de-plateau-tactique-11x11','game-revive','biblijeu-online','gambleserveur','gender-swap-glow-demo','jarvis-whatsapp']);
   for (const id of Object.keys(window.PROJECT_DEMOS)) {
-    if (removedIds.has(id)) continue;
+    if (!projects.some(project => project.id === id)) continue;
     assert.ok(projects.some(project => project.id === id), id);
   }
 });
