@@ -471,35 +471,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/LedCheat/archive/refs/heads/main.zip"
   },
   {
-    "id": "ai-bookmark-assistant-extension-chrome-de-favoris",
-    "title": "AI Bookmark Assistant — Extension Chrome de Favoris ⭐",
-    "tagline": "Extension Chrome Manifest V3 d'organisation, déduplication et classification sémantique automatique des favoris par IA.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/GestFav",
-    "techStack": [
-      "Chrome Extensions Manifest V3",
-      "TypeScript",
-      "React",
-      "IndexedDB",
-      "Tailwind CSS"
-    ],
-    "icon": "🧪",
-    "description": "GestFav résout le problème universel des milliers de favoris web non classés, oubliés ou brisés. L'extension analyse le contenu textuel et les métadonnées OpenGraph de chaque page marquée pour lui attribuer automatiquement des tags pertinents, vérifier si le lien est toujours en ligne (détection des erreurs 404) et suggérer des dossiers thématiques cohérents.",
-    "features": [
-      "Transformer le cimetière des favoris de navigateur en une base de connaissances personnelle organisée, indexée et immédiatement consultable.",
-      "Recherche sémantique en langage naturel ('retrouve l'article sur la fiscalité crypto lu le mois dernier'), détection et suppression des doublons en un clic, archivage local du texte brut pour lecture hors-ligne.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/GestFav/archive/refs/heads/main.zip"
-  },
-  {
     "id": "teleprompter-pro-prompteur-vid-o-studio-broadcast",
     "title": "Teleprompter Pro — Prompteur Vidéo Studio Broadcast",
     "tagline": "Prompteur web professionnel autonome avec défilement vocalement synchronisé et télécommande mobile à distance.",
@@ -785,34 +756,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/My-extension/archive/refs/heads/main.zip"
   },
   {
-    "id": "objectif-10k-plan-de-mon-tisation-app-couple",
-    "title": "Objectif 10K — Plan de Monétisation App Couple 🚀",
-    "tagline": "Plan d'action stratégique et playbook de croissance pour propulser une application mobile à 10 000€/mois récurrents.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Objectif_10K",
-    "techStack": [
-      "Business Strategy",
-      "Growth Hacking",
-      "RevenueCat / App Store Subscriptions",
-      "ASO Optimization"
-    ],
-    "icon": "🧪",
-    "description": "Objectif_10K est un dossier stratégique et opérationnel exhaustif conçu pour amener une application mobile (le projet 'NousDeux' / 'DuoSparks') au palier des 10 000€ de revenus mensuels récurrents (MRR). Il détaille la stratégie d'acquisition organique via TikTok et Instagram Reels, la structure du paywall d'abonnement, l'optimisation ASO sur l'App Store et la rétention des utilisateurs sur 90 jours.",
-    "features": [
-      "Transformer un projet de code personnel en une entreprise rentable et automatisée générant des revenus récurrents pérennes.",
-      "Scripts de vidéos TikTok virales prêts à tourner, analyse de pricing psychologique (freemium vs essai gratuit 7 jours), modèles d'e-mails d'onboarding et calculs prévisionnels de LTV et CAC.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Objectif_10K/archive/refs/heads/main.zip"
-  },
-  {
     "id": "steam-manifest-tool-manager",
     "title": "Steam Manifest Tool & Manager 🎮",
     "tagline": "Générateur et gestionnaire sécurisé de fichiers manifests Steam (.acf) et synchronisation de librairies multi-disques.",
@@ -866,33 +809,6 @@ window.PROJECTS_DATA = [
     "folder": "08_ARCHIVES_ET_DIVERS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Etu/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "gestionnaire-nettoyeur-de-favoris-web",
-    "title": "Gestionnaire & Nettoyeur de Favoris Web ⭐",
-    "tagline": "Outil d'analyse, d'audit et de restructuration en masse de bibliothèques de favoris web et fichiers HTML exportés.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": true,
-    "runnableUrl": "projects/fav-hub/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Fav",
-    "techStack": [
-      "Node.js / Python",
-      "HTML Netscape Bookmark Parser",
-      "HTTP Async Checker"
-    ],
-    "icon": "🧪",
-    "description": "Fav est un outil de traitement en lot de listes de marque-pages. Capable de parser des fichiers de favoris exportés au standard Netscape Bookmark Format, il teste la disponibilité HTTP de chaque lien, supprime les URLs mortes ou redirigées, élimine les doublons stricts et réorganise les dossiers selon une arborescence logique et épurée.",
-    "features": [
-      "Nettoyer des années d'accumulation de liens en quelques secondes et restaurer une navigation fluide et efficace.",
-      "Scan multithread asynchrone ultra-rapide (plus de 100 liens vérifiés par seconde), export d'un fichier HTML propre directement réimportable dans n'importe quel navigateur (Chrome, Firefox, Safari, Edge).",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Fav/archive/refs/heads/main.zip"
   },
   {
     "id": "je-tu-il-github-io-portfolio-hub-officiel",
@@ -1123,34 +1039,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/Secure/archive/refs/heads/main.zip"
   },
   {
-    "id": "p-le-graphisme-vectoriel-jeux-de-soci-t",
-    "title": "Pôle Graphisme, Vectoriel & Jeux de Société 🎨",
-    "tagline": "Répertoire central des créations graphiques vectorielles, chartes d'identité visuelle et prototypage de jeux de société.",
-    "category": "docs",
-    "categoryLabel": "Documentation & Savoirs",
-    "status": "Production",
-    "isRunnable": true,
-    "runnableUrl": "projects/design-gallery/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Design",
-    "techStack": [
-      "Figma",
-      "Inkscape / Adobe Illustrator",
-      "Format Vectoriel SVG",
-      "Design System"
-    ],
-    "icon": "📦",
-    "description": "Design regroupe les actifs visuels maîtres, logos, maquettes de plateaux et chartes graphiques de multiples projets (Champibad, Danse des Œufs, Level 8). On y retrouve des illustrations vectorielles prêtes pour l'impression haute définition, des assets pour applications mobiles et des règles de jeux de société révisées.",
-    "features": [
-      "Assurer une identité visuelle professionnelle, cohérente et percutante sur l'ensemble des projets logiciels et ludiques de l'écosystème.",
-      "Fichiers vectoriels évolutifs (SVG, AI, PDF) garantissant zéro pixellisation, palettes de couleurs harmonisées avec codes hexadécimaux et contrastes accessibles, prototypes de cartes de jeu prêts à imprimer.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "07_PORTFOLIO_ET_DOCS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Design/archive/refs/heads/main.zip"
-  },
-  {
     "id": "visual-habit-routine-master-checklist",
     "title": "Visual Habit & Routine Master (Checklist) 📋",
     "tagline": "Banque de références visuelles et modèles d'inspiration pour le suivi d'habitudes et l'organisation quotidienne.",
@@ -1177,35 +1065,6 @@ window.PROJECTS_DATA = [
     "folder": "07_PORTFOLIO_ET_DOCS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Checklist/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "ai-obsidian-vault-deuxi-me-cerveau-base-interconnect-e",
-    "title": "AI Obsidian Vault — Deuxième Cerveau & Base Interconnectée 🧠",
-    "tagline": "Vault personnel Obsidian ultra-structuré pour la gestion des connaissances interconnectées (IA, code, business, philo).",
-    "category": "docs",
-    "categoryLabel": "Documentation & Savoirs",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/_AI_Obsidian_Vault",
-    "techStack": [
-      "Obsidian",
-      "Markdown Interconnecté (Zettelkasten)",
-      "MOC Taxonomy",
-      "Graph View",
-      "Prompt Engineering"
-    ],
-    "icon": "📦",
-    "description": "Ce projet est un 'Second Cerveau' (PKM) hautement sophistiqué construit dans Obsidian. Doté d'une taxonomie rigoureuse articulée autour de Cartes de Contenu (MOC - Maps of Content), de prompts système pour agents IA, de dossiers spécialisés (Développement, Écriture, Études, Finance, IA, Outils, Philosophie), il permet de relier les idées entre elles par des liens bidirectionnels et de faire émerger de nouvelles perspectives intellectuelles et professionnelles.",
-    "features": [
-      "Centraliser l'ensemble des connaissances, idées de projets, réflexions philosophiques et apprentissages techniques dans un écosystème pérenne, souverain et exploitable par des LLM.",
-      "Fichiers Markdown bruts pérennes sans dépendance propriétaire, navigation ultra-rapide par graphe relationnel, intégration directe avec les modèles d'IA pour enrichir ou interroger sa base personnelle.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "07_PORTFOLIO_ET_DOCS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/_AI_Obsidian_Vault/archive/refs/heads/main.zip"
   },
   {
     "id": "atlas-urbex-grand-est",
