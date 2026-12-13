@@ -11,8 +11,8 @@ const projects = require('../data/projects.json');
 const readmes = require('../data/readmes.json');
 const renderMarkdown = require('../data/markdown-renderer.js');
 
-test('all 85 projects have valid githubUrl and downloadUrl', () => {
-  assert.equal(projects.length, 85);
+test('all 61 projects have valid githubUrl and downloadUrl', () => {
+  assert.equal(projects.length, 61);
   for (const p of projects) {
     assert.ok(p.githubUrl && p.githubUrl.startsWith('https://github.com/je-tu-il/'), `Project ${p.id} missing githubUrl`);
     assert.ok(p.downloadUrl && p.downloadUrl.endsWith('/archive/refs/heads/main.zip'), `Project ${p.id} missing downloadUrl`);
@@ -20,9 +20,9 @@ test('all 85 projects have valid githubUrl and downloadUrl', () => {
   }
 });
 
-test('all 85 projects have complete markdown README.md', () => {
+test('all 61 projects have complete markdown README.md', () => {
   const ids = Object.keys(readmes);
-  assert.equal(ids.length, 85);
+  assert.equal(ids.length, 61);
   for (const p of projects) {
     const md = readmes[p.id];
     assert.ok(md && md.length > 30, `Project ${p.id} has empty or missing README`);

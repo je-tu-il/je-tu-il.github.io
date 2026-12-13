@@ -48,9 +48,9 @@ function openDemo(id, guided = true) {
   return {get, window, redirected};
 }
 
-test('the static and JSON catalogues contain the same 85 projects', () => {
+test('the static and JSON catalogues contain the same 61 projects', () => {
   const json = require('../data/projects.json');
-  assert.equal(projects.length, 85);
+  assert.equal(projects.length, 61);
   assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
   assert.deepEqual(JSON.parse(JSON.stringify(projects)), json);
 });
@@ -77,7 +77,7 @@ test('each project exposes an interactive workflow, real web entry or an explici
 });
 
 test('a web demo opens the app itself even when a separate guided version exists', () => {
-  for (const id of ['nousdeux-application-mobile-couple-intimit', 'notime-memento-mori-wallpaper-engine-pour-iphone', 'indexcite-nettoyeur-de-citations-ia-pour-obsidian']) {
+  for (const id of ['nousdeux-application-mobile-couple-intimit', 'notime-memento-mori-wallpaper-engine-pour-iphone']) {
     const {get, redirected} = openDemo(id, false);
     const rootUrl = 'https://portfolio.test/';
     const expected = new URL(projects.find(project => project.id === id).runnableUrl, rootUrl);
@@ -113,7 +113,7 @@ test('NousDeux reveals live input only after both responses', () => {
   assert.equal(submit.disabled, false);
 });
 
-test('IndexCite strips only the expected markers from visitor input', () => {
+test('IndexCite strips only the expected markers from visitor input', {skip: 'IndexCite is private'}, () => {
   const {get} = openDemo('indexcite-nettoyeur-de-citations-ia-pour-obsidian');
   const [, , controls, result, status] = get('workflow').children[0].children;
   const [field, submit] = controls.children;

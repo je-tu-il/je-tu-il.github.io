@@ -61,36 +61,6 @@
     "jacket": "assets/jackets/nousdeux.jpg"
   },
   {
-    "id": "connexionbug-simulateur-de-fake-lag-mauvaise-connexion",
-    "title": "ConnexionBug — Simulateur de Fake Lag & Mauvaise Connexion",
-    "tagline": "Simulateur réaliste de pannes de connexion, saccades audio et gel d'image vidéo pour Microsoft Teams et Zoom.",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/ConnexionBug",
-    "techStack": [
-      "Python 3.11+",
-      "CustomTkinter",
-      "OpenCV",
-      "PyAudio",
-      "VB-Audio Cable",
-      "OBS Virtual Cam"
-    ],
-    "icon": "📦",
-    "description": "ConnexionBug est une application utilitaire pour Windows permettant d'altérer en temps réel le flux de sa webcam et de son micro avant leur entrée dans les logiciels de visioconférence (Teams, Zoom, Google Meet). Dotée d'un panneau de contrôle graphique moderne, elle offre des curseurs de réglage pour injecter des pertes de paquets simulées, du jitter audio (effet haché/robotique), des freezes d'image aléatoires et des baisses de framerate dégradées.",
-    "features": [
-      "Permettre de tester la robustesse des codecs de visioconférence face aux aléas réseau, ou simuler de façon imperceptible et crédible un problème technique lors d'une réunion en ligne.",
-      "Scénarios automatisés de dégradation progressive (ex: la connexion se détériore sur 45 secondes avant coupure), retour visuel et VU-mètre en direct dans le panneau de contrôle, raccourcis clavier discrets pour déclencher le bug instantanément.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/ConnexionBug/archive/refs/heads/main.zip"
-  },
-  {
     "id": "securepdf-redactor-caviardage-anonymisation-locale",
     "title": "SecurePDF Redactor — Caviardage & Anonymisation Locale",
     "tagline": "Suite web sécurisée de caviardage cryptographique, détection OCR et suppression irréversible de données confidentielles dans les PDF.",
@@ -176,35 +146,6 @@
     "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/SitRun/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "v-lomoove-audit-financier-contractuel-comptable-vls",
-    "title": "VéloMoove — Audit Financier, Contractuel & Comptable VLS",
-    "tagline": "Suite d'audit algorithmique, financier et juridique des marchés publics de vélos en libre-service (Métropole du Grand Nancy / Fifteen).",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Velomoov",
-    "techStack": [
-      "Python 3.12",
-      "Pandas",
-      "Matplotlib",
-      "PDFPlumber",
-      "Markdown Engine"
-    ],
-    "icon": "🧪",
-    "description": "VéloMoove est une plateforme d'investigation financière et d'audit contractuel automatisé développée pour analyser en profondeur les marchés publics d'exploitation de vélos en libre-service. Conçue à partir de cas réels (marché Métropole du Grand Nancy, opérateur Fifteen, JCDecaux), elle croise les engagements contractuels, les bordereaux de prix unitaires, les pénalités de disponibilité de flotte et les factures réelles émises.",
-    "features": [
-      "Mettre en lumière les écarts de facturation, les surcoûts de maintenance non justifiés, les manquements au cahier des charges et fournir un rapport d'audit opposable prêt pour les commissions des finances publiques.",
-      "Scripts Python de recalcul mathématique des formules de révision de prix, analyse automatique des documents PDF d'appels d'offres (BOAMP, TED, actes d'engagement), visualisations graphiques des dérives budgétaires.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Velomoov/archive/refs/heads/main.zip"
   },
   {
     "id": "time-travel-investing-simulator",
@@ -357,63 +298,6 @@
     "downloadUrl": "https://github.com/je-tu-il/Dual-Audio/archive/refs/heads/main.zip"
   },
   {
-    "id": "patchguard-d-tecteur-d-exploits-cve-navigateur",
-    "title": "PatchGuard — Détecteur d'Exploits & CVE Navigateur",
-    "tagline": "Extension de sécurité WebExtension Manifest V3 pour la détection temps réel de comportements d'exploits et failles zero-day.",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Bad",
-    "techStack": [
-      "WebExtensions API",
-      "Manifest V3",
-      "JavaScript",
-      "DOM Security Heuristics"
-    ],
-    "icon": "📦",
-    "description": "PatchGuard (Bad) est une extension de sécurité proactive conçue pour les navigateurs Chromium. Elle analyse en continu l'activité des scripts de pages web, surveille l'injection de code suspect dans le DOM, intercepte les tentatives de contournement de sandbox et compare les signatures comportementales avec les vulnérabilités CVE récentes du moteur V8.",
-    "features": [
-      "Offrir aux professionnels de la sécurité et aux utilisateurs soucieux de leur vie privée un bouclier actif capable d'alerter sur les cyberattaques sophistiquées avant qu'elles n'atteignent le système.",
-      "Laboratoire de simulation d'attaques intégré pour tester l'efficacité en direct, scoring de dangerosité des pages en temps réel, alertes claires et détaillées sans ralentissement de la navigation.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Bad/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "celeste-celeste-classic-sur-ti-84-plus-ce",
-    "title": "CEleste — Celeste Classic sur TI-84 Plus CE",
-    "tagline": "Portage complet et optimisé en C (ez80) du jeu vidéo légendaire Celeste Classic pour calculatrices TI-84 Plus CE.",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
-    "status": "Production",
-    "isRunnable": true,
-    "runnableUrl": "projects/celeste-ti/index.html",
-    "githubUrl": "https://github.com/je-tu-il/CELESTE2TI",
-    "techStack": [
-      "Langage C (ez80)",
-      "Assembleur Z80",
-      "CEdev SDK",
-      "TI-84 Plus CE Hardware",
-      "CEmu Emulator"
-    ],
-    "icon": "📦",
-    "description": "CEleste est un exploit technique remarquable : le portage natif à 60 FPS du chef-d'œuvre de plateforme Celeste Classic (initialement développé sur Pico-8) pour le processeur eZ80 cadencé à 48 MHz des calculatrices scolaires TI-84 Plus CE. Le jeu intègre l'ensemble des 30 tableaux, la gestion physique exacte du saut, du dash multidirectionnel, du wall-slide et le ramassage des fraises.",
-    "features": [
-      "Démontrer la puissance des calculatrices graphiques modernes en créant le jeu le plus fluide, impressionnant et complet de l'écosystème TI-84.",
-      "60 images par seconde constantes, moteur physique réécrit sur-mesure en C et assembleur, système de compression de sprites et de maps permettant de tenir dans la mémoire Flash limitée de la calculatrice, compatibilité avec l'émulateur CEmu.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/CELESTE2TI/archive/refs/heads/main.zip"
-  },
-  {
     "id": "scanall-scanner-r-seau-audit-logiciel-windows",
     "title": "ScanAll — Scanner Réseau & Audit Logiciel Windows",
     "tagline": "Mini-logiciel simple, rapide et complet pour scanner le réseau local, cartographier les machines et auditer les versions de logiciels.",
@@ -499,63 +383,6 @@
     "downloadUrl": "https://github.com/je-tu-il/Prompting/archive/refs/heads/main.zip"
   },
   {
-    "id": "suite-d-automatisation-raccourcis-windows-ahk",
-    "title": "Suite d'Automatisation & Raccourcis Windows (AHK)",
-    "tagline": "Écosystème avancé d'automatisation Windows en AutoHotkey : raccourcis globaux, contrôle multimédia et synchronisation IA.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Racc",
-    "techStack": [
-      "AutoHotkey (AHK)",
-      "Windows Win32 API",
-      "VLC Remote Control",
-      "JSON Parser"
-    ],
-    "icon": "🧪",
-    "description": "Racc est une boîte à outils d'automatisation système ultra-performante écrite en AutoHotkey (AHK). Elle centralise des centaines de raccourcis clavier et snippets de texte dynamiques (expansion de texte instantanée, insertion de formules, signatures), offre un contrôle déporté de VLC et Spotify en arrière-plan, gère un historique de presse-papier persistant et s'interface avec les conversations Gemini.",
-    "features": [
-      "Automatiser l'ensemble des tâches répétitives sur Windows et économiser des centaines d'heures de saisie et de manipulation de souris chaque année.",
-      "Temps de réponse instantané (0 ms), interception de touches au niveau du pilote système, scripts modulaires configurables via config.ini, exécutables autonomes inclus sans prérequis.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Racc/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "lilygo-t-dongle-s3-esp32-s3-hardware-sdk",
-    "title": "LILYGO T-Dongle-S3 ESP32-S3 Hardware SDK",
-    "tagline": "Environnement de développement, firmware et ressources matérielles pour clé USB intelligente programmable LILYGO T-Dongle-S3.",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/LilyGo",
-    "techStack": [
-      "C++ / C",
-      "ESP32-S3 Xtensa",
-      "PlatformIO / Arduino",
-      "FreeRTOS",
-      "TFT_eSPI Driver"
-    ],
-    "icon": "📦",
-    "description": "Ce projet regroupe la chaîne de compilation complète, les pilotes et des firmwares sur-mesure pour le microcontrôleur ESP32-S3 embarqué dans le form-factor ultra-compact d'une clé USB avec écran LCD couleur IPS (0.96 pouce) et lecteur de carte MicroSD. Il permet de transformer ce dongle en périphérique HID intelligent (BadUSB éthique), en analyseur de paquets Wi-Fi/Bluetooth ou en clé d'authentification matérielle.",
-    "features": [
-      "Exploiter pleinement les capacités du processeur double-cœur Xtensa LX7 et du module USB natif pour des applications de sécurité offensive/défensive et d'IoT portable.",
-      "Contrôle direct de l'afficheur graphique ST7735, communication USB OTG haute vitesse, gestion de stockage sur carte TF/MicroSD, code source prêt à flasher sous PlatformIO et Arduino IDE.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/LilyGo/archive/refs/heads/main.zip"
-  },
-  {
     "id": "zwift-offline-zoffline-mulateur-serveur-cyclisme",
     "title": "Zwift Offline (zoffline) — Émulateur & Serveur Cyclisme",
     "tagline": "Émulateur et serveur local autonome permettant de rouler sur Zwift avec son home-trainer sans abonnement cloud.",
@@ -583,34 +410,6 @@
     "folder": "06_EXTENSIONS_ET_SCRIPTS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Zwift/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "tesla-video-streamer-serveur-de-streaming-embarqu",
-    "title": "Tesla Video Streamer — Serveur de Streaming Embarqué",
-    "tagline": "Serveur web local de streaming vidéo optimisé pour le navigateur de bord des véhicules Tesla.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Tesla",
-    "techStack": [
-      "Python 3",
-      "Flask",
-      "HTML5 Video H.264 / MP4",
-      "Tesla Browser Hacks"
-    ],
-    "icon": "🧪",
-    "description": "Tesla Video Streamer contourne les limitations imposées au lecteur multimédia natif des véhicules Tesla en transformant le navigateur web du tableau de bord en écran de cinéma personnalisé. En hébergeant un micro-serveur local sur PC ou Raspberry Pi, il permet de diffuser en plein écran ses propres films, séries, flux IPTV ou chaînes de streaming sans restriction de format.",
-    "features": [
-      "Permettre aux conducteurs Tesla de profiter de leur catalogue vidéo personnel en très haute qualité pendant les sessions de recharge au Superchargeur.",
-      "Mode plein écran automatique activable via la redirection YouTube du système Tesla, transcodage vidéo matériel à la volée, interface tactile optimisée pour le grand écran de 15 pouces du véhicule.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Tesla/archive/refs/heads/main.zip"
   },
   {
     "id": "fingerpick-compagnon-ios-pour-jeux-de-soci-t",
@@ -756,61 +555,6 @@
     "downloadUrl": "https://github.com/je-tu-il/My-extension/archive/refs/heads/main.zip"
   },
   {
-    "id": "steam-manifest-tool-manager",
-    "title": "Steam Manifest Tool & Manager 🎮",
-    "tagline": "Générateur et gestionnaire sécurisé de fichiers manifests Steam (.acf) et synchronisation de librairies multi-disques.",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/steam-manifest-tool/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Steam",
-    "techStack": [
-      "C# / .NET / Python",
-      "Steam VDF / ACF Parser",
-      "Windows File System API"
-    ],
-    "icon": "📦",
-    "description": "Steam Manifest Tool résout les pannes récurrentes où Steam ne reconnaît plus un jeu déjà installé sur un disque dur externe ou secondaire. Il inspecte les fichiers de données du jeu, génère instantanément le fichier de configuration `.acf` adéquat (contenant l'AppID, l'état d'installation et la taille exacte) et force la détection immédiate sans avoir à retélécharger des dizaines de gigaoctets.",
-    "features": [
-      "Éviter les téléchargements inutiles et chronophages et permettre une gestion fluide de bibliothèques Steam réparties sur plusieurs disques SSD.",
-      "Reconnaissance automatique des jeux sans retéléchargement, nettoyage des fichiers temporaires de mise à jour corrompus (dossier downloading), migration de jeux d'un disque à l'autre en un clic.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Steam/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "dossier-contentieux-tudiant-actes-juridiques",
-    "title": "Dossier Contentieux Étudiant & Actes Juridiques ⚖️",
-    "tagline": "Dossier contentieux juridique, mise en demeure et générateur d'actes pour litige de rémunération vacataire étudiant.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Etu",
-    "techStack": [
-      "Python 3",
-      "python-docx",
-      "Droit Administratif",
-      "Markdown Juridique"
-    ],
-    "icon": "🧪",
-    "description": "Ce projet constitue un dossier d'investigation et d'action contentieuse administrative complet (Affaire Jules R. c/ Université de Lorraine, Service Handicap & DRH). Il comprend l'historique contractuel, le calcul des heures d'accompagnement non rémunérées, des scripts Python de génération d'actes officiels en format Word (.docx) et la stratégie de négociation juridique avant saisine du Tribunal Administratif.",
-    "features": [
-      "Faire valoir les droits des étudiants vacataires précarisés et obtenir la régularisation financière intégrale d'heures travaillées non payées.",
-      "Chiffrage financier mathématiquement incontestable avec calcul des intérêts moratoires légaux, génération automatique de lettres de mise en demeure formelles, argumentaire juridique étayé sur le décret n° 2017-963.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Etu/archive/refs/heads/main.zip"
-  },
-  {
     "id": "je-tu-il-github-io-portfolio-hub-officiel",
     "title": "je-tu-il.github.io — Portfolio & Hub Officiel 🌐",
     "tagline": "Site vitrine officiel et portfolio de Jules R. (Je-tu-il) hébergé sur GitHub Pages avec design sobre et interactif.",
@@ -837,120 +581,6 @@
     "folder": "07_PORTFOLIO_ET_DOCS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/je-tu-il.github.io/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "simulateur-refonte-ergonomique-pda-hypermarch",
-    "title": "Simulateur & Refonte Ergonomique PDA Hypermarché 🛒",
-    "tagline": "Étude ergonomique, audit des flux et simulateur interactif pour terminaux PDA de préparation de commande en hypermarché.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Leclerc",
-    "techStack": [
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Barcode Parsing",
-      "Ergonomie Industrielle"
-    ],
-    "icon": "🧪",
-    "description": "Ce projet est une étude poussée d'ergonomie logicielle et de design d'interaction pour les terminaux portables (PDA) utilisés par les préparateurs de commandes et gestionnaires de rayons en grande distribution (cas d'étude centre E.Leclerc). Il identifie les goulots d'étranglement des interfaces actuelles (clics inutiles, lenteurs de validation code-barres) et propose un simulateur web interactif d'une interface repensée.",
-    "features": [
-      "Réduire la fatigue cognitive des préparateurs, éliminer les erreurs de picking et faire gagner jusqu'à 15 secondes par article préparé en entrepôt.",
-      "Simulateur interactif navigable au clavier ou au scanner, boutons surdimensionnés adaptés aux gants, retour haptique et sonore différencié, optimisation du chemin de ramasse en rayon.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Leclerc/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "opencore-efi-bootloader-macos-hackintosh",
-    "title": "OpenCore EFI Bootloader & macOS Hackintosh 🍎",
-    "tagline": "Configuration OpenCore EFI sur-mesure et partition de récupération macOS optimisée pour PC portable Hackintosh.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/macos-drive",
-    "techStack": [
-      "OpenCore Bootloader",
-      "ACPI / SSDT Patching",
-      "Kexts Kernel Extensions",
-      "UEFI Firmware"
-    ],
-    "icon": "🧪",
-    "description": "macos drive est une solution d'ingénierie système bas niveau contenant un dossier EFI OpenCore méticuleusement configuré pour faire fonctionner macOS Sonoma / Ventura sur du matériel PC standard. Il intègre l'ensemble des correctifs ACPI personnalisés (DSDT/SSDT), les pilotes de gestion d'énergie du processeur, le support complet du trackpad I2C avec gestes multitouch Apple et l'accélération graphique native.",
-    "features": [
-      "Transformer un PC portable classique en une station de travail macOS fluide, silencieuse et productive sans investir dans le matériel coûteux d'Apple.",
-      "Gestion optimale de la batterie, veille et réveil fonctionnels, audio AppleALC sans distorsion, ports USB mappés selon la spécification stricte d'Apple, inclut la partition de récupération BaseSystem pour installation hors-ligne.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/macos-drive/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "pack-firmware-cartographie-psa-nac-citro-n-c4",
-    "title": "Pack Firmware & Cartographie PSA NAC (Citroën C4) 🚗",
-    "tagline": "Documentation technique et procédure de mise à jour pour systèmes d'infodivertissement PSA Continental NAC Wave 4.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/MAJ-C4",
-    "techStack": [
-      "Système Embarqué QNX / Linux",
-      "Continental NAC Wave 4",
-      "TomTom 3D Maps",
-      "FAT32 USB"
-    ],
-    "icon": "🧪",
-    "description": "MAJ C4 centralise les firmwares certifiés, les cartographies TomTom 3D européennes et les procédures d'installation officielles pour les calculateurs de bord NAC (Navigation Automobile Connectée) équipant les véhicules du groupe Stellantis (Citroën C4, Peugeot 208/2008/3008, DS, Opel). Il résout les échecs d'installation et sécurise les mises à jour en expliquant le rôle de la clé de licence numérique (.key).",
-    "features": [
-      "Permettre aux propriétaires de véhicules Citroën/Peugeot de mettre à jour leur système multimédia et GPS en toute sécurité sans passer par les concessions facturant l'opération à des tarifs excessifs.",
-      "Fluidité accrue de l'écran tactile, correction des bugs de connexion Apple CarPlay et Android Auto sans fil, cartes routières à jour avec limitations de vitesse réelles.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/MAJ-C4/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "manipule-cognitive-breach-lab-de-rh-torique-ia",
-    "title": "Manipule (Cognitive Breach) — Lab de Rhétorique IA 🧠",
-    "tagline": "Laboratoire expérimental de rhétorique adverse, détection de sophismes et stress-test cognitif par agents IA.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Manipule",
-    "techStack": [
-      "Next.js / React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Gemini API",
-      "NLP Semantics"
-    ],
-    "icon": "🏢",
-    "description": "Manipule (Cognitive Breach) est une plateforme de recherche et d'expérimentation en psychologie cognitive et intelligence artificielle. Elle met en scène des agents conversationnels configurés pour employer des techniques avancées d'argumentation rhétorique, de persuasion, de détection de biais de raisonnement et de sophismes (attaques ad hominem, hommes de paille, faux dilemmes).",
-    "features": [
-      "Entraîner les utilisateurs à l'esprit critique, au débat contradictoire et à la détection de la désinformation en les confrontant à des joutes verbales simulées de haute intensité.",
-      "Analyse syntaxique et sémantique des arguments en direct, scoring de rigueur intellectuelle, bibliothèque de figures de rhétorique commentées, confrontation bienveillante mais impitoyable.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Manipule/archive/refs/heads/main.zip"
   },
   {
     "id": "song-of-my-ram-ramslope-sonification-m-moire",
@@ -1037,34 +667,6 @@
     "folder": "08_ARCHIVES_ET_DIVERS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Secure/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "visual-habit-routine-master-checklist",
-    "title": "Visual Habit & Routine Master (Checklist) 📋",
-    "tagline": "Banque de références visuelles et modèles d'inspiration pour le suivi d'habitudes et l'organisation quotidienne.",
-    "category": "docs",
-    "categoryLabel": "Documentation & Savoirs",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Checklist",
-    "techStack": [
-      "Design Graphique",
-      "Bullet Journaling",
-      "Productivité Personnelle",
-      "Format PNG / PDF"
-    ],
-    "icon": "📦",
-    "description": "Checklist est une collection de grilles méthodologiques, templates de bullet journaling et maquettes d'organisation personnelle. Ces modèles visuels (fichiers 1.png à 7.png) fournissent une structure claire pour ancrer des routines du matin et du soir, suivre sa pratique sportive, sa consommation d'eau, sa lecture et ses objectifs de vie sans surcharge cognitive.",
-    "features": [
-      "Aider les personnes désireuses de structurer leur quotidien à trouver un système visuel clair, agréable et stimulant.",
-      "Design épuré et motivant, mise en page facilitant l'évaluation hebdomadaire et mensuelle, idéal pour l'impression papier ou l'intégration dans des applications pour tablettes (GoodNotes, Notability).",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "07_PORTFOLIO_ET_DOCS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Checklist/archive/refs/heads/main.zip"
   },
   {
     "id": "atlas-urbex-grand-est",
@@ -1477,35 +1079,6 @@
     "downloadUrl": "https://github.com/je-tu-il/QR-Shroud/archive/refs/heads/main.zip"
   },
   {
-    "id": "quizzyquiz-plateforme-de-quiz-interactifs-p2p-alternative-kahoot",
-    "title": "QuizzyQuiz — Plateforme de Quiz Interactifs P2P Alternative à Kahoot",
-    "tagline": "Quiz multijoueurs en direct sans abonnement ruineux, sans limite arbitraire de joueurs, via WebRTC décentralisé.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Live Demo",
-    "isRunnable": true,
-    "runnableUrl": "projects/quizzyquiz/index.html",
-    "githubUrl": "https://github.com/je-tu-il/QuizzyQuiz",
-    "techStack": [
-      "Vite 8",
-      "React 19",
-      "Tailwind CSS",
-      "PeerJS (WebRTC)",
-      "GitHub Pages"
-    ],
-    "icon": "🎮",
-    "description": "Alternative moderne, libre et ultra-rapide à Kahoot! et Mentimeter. Développée avec Vite 8, Tailwind CSS et PeerJS. Permet à un animateur de créer un quiz en 30 secondes et aux participants de rejoindre la partie instantanément depuis leur smartphone en scannant un QR code, sans créer de compte ni télécharger d'application.",
-    "features": [
-      "Libérer les enseignants, formateurs et animateurs de la politique tarifaire exorbitante de Kahoot (qui facture plus de 300€/an avec des limites drastiques de joueurs).",
-      "Zéro installation, jusqu'à des centaines de joueurs simultanés via WebRTC, animations immersives, musique d'ambiance et compteurs de points.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "96/100",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/QuizzyQuiz/archive/refs/heads/main.zip"
-  },
-  {
     "id": "yggdex-moteur-d-indexation-catalogue-multim-dia-fts5",
     "title": "YggDex — Moteur d'Indexation & Catalogue Multimédia FTS5",
     "tagline": "Moteur d'indexation multimédia avec lecteur de streaming vidéo intégré (HTTP 206 Range) et base SQLite FTS5.",
@@ -1532,34 +1105,6 @@
     "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/YggDex/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "minecraft-serveur-modding-archive",
-    "title": "Minecraft — Serveur & Modding Archive",
-    "tagline": "Dossier d'archive et configuration de serveur / modding Minecraft privé.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Minecraft",
-    "techStack": [
-      "Java",
-      "Docker",
-      "PaperMC",
-      "Spigot"
-    ],
-    "icon": "🧪",
-    "description": "Dossier d'archive destiné à l'hébergement et au déploiement d'un serveur Minecraft moddé privé. Actuellement non initialisé sur le disque, en attente de déploiement de scripts de gestion de conteneurs Docker et de plugins Spigot/Paper.",
-    "features": [
-      "Fournir un environnement de jeu multijoueur fluide, persistant et sécurisé avec sauvegardes automatiques.",
-      "Sauvegardes automatiques programmées, plugins personnalisés, configuration réseau optimisée.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Projet non initialisé sur le disque.",
-    "folder": "08_ARCHIVES_ET_DIVERS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Minecraft/archive/refs/heads/main.zip"
   },
   {
     "id": "agenttube-studio",
@@ -1710,80 +1255,6 @@
     "downloadUrl": "https://github.com/je-tu-il/WinDrop_AirApple/archive/refs/heads/main.zip"
   },
   {
-    "id": "acoustickey-spy",
-    "title": "AcousticKey Spy",
-    "tagline": "Démonstrateur IA d'Attaque par Canal Auxiliaire Acoustique Clavier",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/acoustickey-spy/index.html",
-    "githubUrl": "https://github.com/je-tu-il/AcousticKey_Spy",
-    "techStack": [
-      "Python 3.11",
-      "FastAPI",
-      "Librosa / SciPy FFT",
-      "Web Audio API",
-      "Docker"
-    ],
-    "icon": "🏢",
-    "description": "Démonstrateur de cybersécurité exploitant l'acoustique des frappes clavier : analyse spectrale FFT des bruits de touches, classification des signatures sonores par réseau de neurones et reconstruction probabiliste du texte saisi à distance.",
-    "features": [
-      [
-        "Sensibilisation aux attaques side-channel",
-        "Analyse fréquentielle FFT temps réel",
-        "Classification IA des frappes clavier"
-      ],
-      [
-        "Compréhension des vulnérabilités acoustiques",
-        "Visualisation spectrale interactive",
-        "Démonstration pédagogique clé en main"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/AcousticKey_Spy/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "autofiche-cheatsheet",
-    "title": "AutoFiche CheatSheet",
-    "tagline": "Générateur de Fiches de Pompe / Révision Recto-Verso Ultra-Denses",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/AutoFiche_CheatSheet",
-    "techStack": [
-      "Python 3.11",
-      "FastAPI",
-      "Gemini AI",
-      "CSS Paged Media / ReportLab",
-      "Docker"
-    ],
-    "icon": "🏢",
-    "description": "Compilateur et compacteur de cours académiques pour examens autorisant 1 à 2 feuilles recto-verso : analyse IA du corpus, hiérarchisation des théorèmes, formules et définitions critiques, et mise en page typographique micro-optimisée (6.5pt, multicolonne, zéro espace perdu).",
-    "features": [
-      [
-        "Condensation maximale de cours complets",
-        "Extraction IA des formules et notions clés",
-        "Mise en page A4 recto-verso ultra-dense"
-      ],
-      [
-        "100h de cours synthétisées en 2 feuilles A4",
-        "Lisibilité conservée grâce au contraste optimisé",
-        "Export PDF haute résolution prêt à imprimer"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/AutoFiche_CheatSheet/archive/refs/heads/main.zip"
-  },
-  {
     "id": "nutritiktok-extractor",
     "title": "NutriTikTok Extractor",
     "tagline": "Extraction d'Ingrédients & Rééquilibrage Macro depuis TikTok & Vidéos",
@@ -1893,43 +1364,6 @@
     "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/SmartTV_CrackerUI/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "fruitytag-findmy",
-    "title": "FruityTag FindMy",
-    "tagline": "AirTag DIY 5€ sur SuperMini nRF52840, Zephyr RTOS & Apple Find My Bridge",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/fruitytag-findmy/index.html",
-    "githubUrl": "https://github.com/je-tu-il/FruityTag_FindMy",
-    "techStack": [
-      "Nordic nRF52840",
-      "Zephyr RTOS",
-      "Python 3.11",
-      "FastAPI / Leaflet.js",
-      "Docker"
-    ],
-    "icon": "📦",
-    "description": "Balise de traçage autonome compatible réseau Apple Find My construite sur Pro Micro nRF52840 : firmware Zephyr RTOS basse consommation (14.5 µA, ~1 an d'autonomie), diffusion BLE anonyme chiffrée P-256, configuration série USB et dashboard cartographique temps réel FindMyWeb.",
-    "features": [
-      [
-        "Alternative Apple AirTag économique (~5€)",
-        "Firmware Zephyr RTOS ultra-basse consommation",
-        "Intégration passerelle Apple Find My & Anisette"
-      ],
-      [
-        "Autonomie de près d'un an sur LiPo 120mAh",
-        "Localisation mondiale via le réseau crowdsourcé Apple",
-        "100% open-source matériel et logiciel"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/FruityTag_FindMy/archive/refs/heads/main.zip"
   },
   {
     "id": "optideal-moteur-d-optimisation-des-cumuls-remboursements",
@@ -2049,35 +1483,6 @@
     "downloadUrl": "https://github.com/je-tu-il/NoTime/archive/refs/heads/main.zip"
   },
   {
-    "id": "allobsi-pont-unificateur-de-cours-pour-obsidian",
-    "title": "Allobsi 📚 — Pont & Unificateur de Cours pour Obsidian",
-    "tagline": "Outil d'automatisation Python pour transformer et synchroniser tous vos cours et dépôts de code dans votre coffre Obsidian.",
-    "category": "docs",
-    "categoryLabel": "Documentation & Savoirs",
-    "status": "GitHub Repo",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Allobsi",
-    "techStack": [
-      "Python 3",
-      "Obsidian API / Plugins",
-      "Markdown",
-      "PlantUML",
-      "Batch"
-    ],
-    "icon": "📦",
-    "description": "Allobsi est un utilitaire Python développé pour centraliser, formater et interconnecter l'ensemble des cours d'informatique et documents universitaires (PDFs, code source Java, PHP, SQL, Python, diagrammes PlantUML) dans un coffre de notes Obsidian unifié. Il configure automatiquement les extensions recommandées, génère des fiches de synthèse en Markdown avec coloration syntaxique adaptée et crée une table des matières navigable en graphe.",
-    "features": [
-      "Supprimer la dispersion des cours et documents d'études en automatisant la création d'une base de connaissances interconnectée et consultable hors-ligne.",
-      "Scannage récursif intelligent, auto-installation des plugins Obsidian clés, encapsulation du code sous blocs de syntaxe avec métadonnées de chemins relatifs et lanceur Windows double-clic (allobsi.bat).",
-      "Score professionnel qualité : 78.0/100"
-    ],
-    "highlights": "Script local haute vitesse traitant plusieurs milliers de fichiers en quelques secondes grâce à des filtres d'exclusion stricts (ignorant target, node_modules, .git).",
-    "folder": "07_PORTFOLIO_ET_DOCS",
-    "pro_score": 78,
-    "downloadUrl": "https://github.com/je-tu-il/Allobsi/archive/refs/heads/main.zip"
-  },
-  {
     "id": "switchhorizon-port-natif-minecraft-rust-sur-nintendo-switch",
     "title": "SwitchHorizon 🎮 — Port Natif Minecraft Rust sur Nintendo Switch",
     "tagline": "Recherche et portage natif ARM64 du moteur Horizon / Minecraft en Rust et Zig pour Nintendo Switch.",
@@ -2106,36 +1511,6 @@
     "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
     "pro_score": 68,
     "downloadUrl": "https://github.com/je-tu-il/SwitchHorizon/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "ios-18-security-lab-recherche-vuln-rabilit-s-patch-diffing",
-    "title": "iOS 18 Security Lab 🔬 — Recherche Vulnérabilités & Patch Diffing",
-    "tagline": "Laboratoire de recherche en sécurité offensive sur iOS 18 (iPhone 14,2) : extraction dyld, patch diffing de noyau et cartographie CNA.",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "GitHub Repo",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Jailbreak",
-    "techStack": [
-      "C",
-      "PowerShell",
-      "Mach-O Reversing",
-      "dyld_shared_cache",
-      "XNU Kernel",
-      "Apple Security Tools"
-    ],
-    "icon": "📦",
-    "description": "Dépôt de rétro-ingénierie et d'investigation avancée en sécurité offensive sur le système d'exploitation mobile Apple iOS 18 (versions 24A437 et 24B119 sur iPhone 14,2). Il documente l'analyse comparative des correctifs de sécurité (patch diffing) entre versions mineures, l'extraction et le désassemblage du cache partagé dyld, l'audit des services CNA (Captive Network Assistant) et CoreGraphics, ainsi que la recherche méthodique de primitives d'exploitation mémoire (use-after-free, out-of-bounds, heap overflow).",
-    "features": [
-      "Documenter scientifiquement les surfaces d'attaque du noyau XNU et des daemons utilisateur sur les dernières itérations durcies d'iOS.",
-      "Journaux d'investigation rigoureux de phase 1 à 5, scripts d'automatisation PowerShell pour l'extraction de symboles et UUIDs, code C d'expérimentation de primitives et matrice d'audit d'intégrité.",
-      "Score professionnel qualité : 76.0/100"
-    ],
-    "highlights": "Scripts d'analyse statique parallélisables avec Ghidra, IDA Pro ou Rizin pour analyser automatiquement les binaires de dyld_shared_cache.",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 76,
-    "downloadUrl": "https://github.com/je-tu-il/Jailbreak/archive/refs/heads/main.zip"
   },
   {
     "id": "nogpt-d-tecteur-heuristique-humaniseur-de-texte-ia",
@@ -2167,63 +1542,6 @@
     "downloadUrl": "https://github.com/je-tu-il/NoGpt/archive/refs/heads/main.zip"
   },
   {
-    "id": "dns-jumper-optimiseur-benchmark-dns-windows",
-    "title": "DNS Jumper ⚡ — Optimiseur & Benchmark DNS Windows",
-    "tagline": "Utilitaire Windows autonome (.bat + PowerShell) pour basculer sur Cloudflare DNS et benchmarker 6 résolveurs en direct.",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/DnsJumper",
-    "techStack": [
-      "Batch",
-      "PowerShell",
-      "Windows Netsh",
-      "DnsClient",
-      "Task Scheduler"
-    ],
-    "icon": "📦",
-    "description": "Script tout-en-un auto-contenant (dns_jumper.bat) doté d'une élévation UAC propre et d'un moteur PowerShell embarqué. Permet d'appliquer Cloudflare 1.1.1.1 (IPv4 & IPv6) à toutes les cartes réseau actives, de vider le cache DNS, de mesurer la latence réelle de résolution de 6 fournisseurs (Cloudflare, Google, Quad9, OpenDNS, AdGuard, FAI) et d'automatiser l'application au démarrage via tâche planifiée.",
-    "features": [
-      "Offrir un outil réseau zéro-installation en un seul fichier permettant aux utilisateurs Windows de diagnostiquer et optimiser leur résolution DNS en moins de 10 secondes.",
-      "Zéro dépendance externe, interface console colorée mettant en vert le DNS le plus rapide, réversibilité instantanée vers DHCP, mode silencieux au démarrage (--silent-apply).",
-      "Score professionnel qualité : 84.0/100"
-    ],
-    "highlights": "Outil système Windows local léger (<20 Ko), aucune infrastructure serveur requise.",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 84,
-    "downloadUrl": "https://github.com/je-tu-il/DnsJumper/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "indexcite-nettoyeur-de-citations-ia-pour-obsidian",
-    "title": "IndexCite ✦ — Nettoyeur de Citations IA pour Obsidian",
-    "tagline": "Utilitaire web sombre supprimant proprement les balises de citations IA tout en préservant liens Markdown et intervalles [0, 1].",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "Production",
-    "isRunnable": true,
-    "runnableUrl": "projects/indexcite/index.html",
-    "githubUrl": "https://github.com/je-tu-il/IndexCite",
-    "techStack": [
-      "HTML5",
-      "CSS3",
-      "Vanilla JS",
-      "Regex"
-    ],
-    "icon": "📦",
-    "description": "Application web statique épurée conçue pour nettoyer instantanément les textes copiés depuis des assistants IA (marqueurs :contentReference, [citation: ...]) avant collage dans Obsidian, tout en protégeant la syntaxe Markdown et les intervalles mathématiques.",
-    "features": [
-      "Éliminer la friction manuelle de nettoyage des notes de cours et synthèses générées par IA pour Obsidian.",
-      "Traitement instantané 100% côté client, compteur en direct des balises supprimées, bouton copie 1 clic, interface dark harmonisée avec Obsidian.",
-      "Score professionnel qualité : 81.0/100"
-    ],
-    "highlights": "Micro-outil statique universel publiable sur GitHub Pages ou convertible en plugin communautaire Obsidian.",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 81,
-    "downloadUrl": "https://github.com/je-tu-il/IndexCite/archive/refs/heads/main.zip"
-  },
-  {
     "id": "tiweb-passerelle-webusb-calculatrices-ti",
     "title": "TiWeb 🖩 — Passerelle WebUSB Calculatrices TI",
     "tagline": "Interface WebUSB navigateur pour connecter TI-82 / TI-83 Premium CE / TI-84 Plus, lire la mémoire et transférer des fichiers .8xp.",
@@ -2251,33 +1569,6 @@
     "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
     "pro_score": 76,
     "downloadUrl": "https://github.com/je-tu-il/TiWeb/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "me2-mod-lisation-cognitive-clone-prompt-priv",
-    "title": "Me2 🧠 — Modélisation Cognitive & Clone Prompt (Privé)",
-    "tagline": "Archive privée d'analyse comportementale, arbre décisionnel Mermaid et prompt système de clonage cognitif.",
-    "category": "docs",
-    "categoryLabel": "Documentation & Savoirs",
-    "status": "GitHub Repo",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Me2",
-    "techStack": [
-      "Markdown",
-      "Mermaid",
-      "Prompt Engineering"
-    ],
-    "icon": "📦",
-    "description": "Dépôt strictement privé compilant trois corpus de réflexion personnelle (MOI.txt, MOI2.txt, MOI3.txt), un rapport structuré d'architecture décisionnelle (OCEAN, diagramme Mermaid) et un prompt système de reproduction stylistique et analytique (CLONE_PROMPT.md).",
-    "features": [
-      "Capitaliser et structurer son profil de raisonnement dans un format exploitable par un assistant IA personnalisé en local.",
-      "Modélisation claire des heuristiques décisionnelles, séparation nette entre corpus brut et prompt exécutable.",
-      "Score professionnel qualité : 70.0/100"
-    ],
-    "highlights": "Base de connaissances prête pour indexation RAG locale privée (Obsidian / MaintAI).",
-    "folder": "07_PORTFOLIO_ET_DOCS",
-    "pro_score": 70,
-    "downloadUrl": "https://github.com/je-tu-il/Me2/archive/refs/heads/main.zip"
   },
   {
     "id": "simple-sign",
