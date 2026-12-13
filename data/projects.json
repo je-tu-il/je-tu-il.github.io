@@ -160,36 +160,6 @@
     "downloadUrl": "https://github.com/je-tu-il/ConnexionBug/archive/refs/heads/main.zip"
   },
   {
-    "id": "bestcam-cam-ra-ios-mains-libres-d-clenchement-vocal",
-    "title": "BestCam — Caméra iOS Mains Libres à Déclenchement Vocal",
-    "tagline": "Caméra native iOS à déclenchement vocal on-device pour capturer photos et vidéos sans toucher l'écran.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/BestCam",
-    "techStack": [
-      "Swift 5.9",
-      "SwiftUI",
-      "AVFoundation",
-      "Apple Speech Framework",
-      "XcodeGen"
-    ],
-    "icon": "📱",
-    "description": "BestCam est une application photo et vidéo native iOS écrite en Swift et SwiftUI. Elle intègre un moteur de reconnaissance vocale fonctionnant à 100% en local sur l'appareil (via Apple Speech et AVFoundation) pour permettre aux utilisateurs de photographier ou filmer par la voix. Conçue pour les créateurs de contenu solos, les sportifs, les photographes de groupe et les personnes en situation de handicap.",
-    "features": [
-      "Éliminer le besoin de perches à selfie, de retardateurs contraignants ou de télécommandes Bluetooth fragiles en transformant la voix en déclencheur photographique instantané.",
-      "Fonctionne hors-ligne sans connexion internet (confidentialité absolue), zéro latence de déclenchement, contrôle vocal complet ('Photo', 'Record', 'Stop', 'Flash', 'Flip'), gestion de rafale et retardateur intelligent.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/BestCam/archive/refs/heads/main.zip",
-    "jacket": "assets/jackets/bestcam.jpg"
-  },
-  {
     "id": "securepdf-redactor-caviardage-anonymisation-locale",
     "title": "SecurePDF Redactor — Caviardage & Anonymisation Locale",
     "tagline": "Suite web sécurisée de caviardage cryptographique, détection OCR et suppression irréversible de données confidentielles dans les PDF.",
@@ -635,35 +605,6 @@
     "downloadUrl": "https://github.com/je-tu-il/Sync/archive/refs/heads/main.zip"
   },
   {
-    "id": "le-metaverse-des-souvenirs-sanctuaire-comm-moratif",
-    "title": "Le Metaverse des Souvenirs — Sanctuaire Commémoratif 🕊️",
-    "tagline": "Sanctuaire commémoratif virtuel en Pixel Art 2D où des avatars perpétuent la mémoire et les souvenirs de proches disparus.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Live Demo",
-    "isRunnable": true,
-    "runnableUrl": "projects/gens-mort/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Gens-Mort",
-    "techStack": [
-      "Phaser.js / React",
-      "TypeScript",
-      "Canvas 2D",
-      "Pixel Art Engine",
-      "Web Audio"
-    ],
-    "icon": "🎮",
-    "description": "Le Metaverse des Souvenirs (Gens Mort) est une œuvre numérique poétique et novatrice. Dans un univers virtuel en pixel art inspiré des jeux rétro, les proches peuvent ériger des stèles commémoratives interactives, déposer des pensées, allumer des bougies virtuelles et faire revivre des anecdotes à travers des avatars scénarisés.",
-    "features": [
-      "Proposer un espace de recueillement laïque, bienveillant, intemporel et accessible depuis le monde entier pour honorer la mémoire de disparus.",
-      "Ambiance visuelle et sonore contemplative, personnalisation de monuments funéraires numériques, mur de souvenirs partagés, système de messages posthumes et respect absolu de la vie privée.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Gens-Mort/archive/refs/heads/main.zip"
-  },
-  {
     "id": "ai-bookmark-assistant-extension-chrome-de-favoris",
     "title": "AI Bookmark Assistant — Extension Chrome de Favoris ⭐",
     "tagline": "Extension Chrome Manifest V3 d'organisation, déduplication et classification sémantique automatique des favoris par IA.",
@@ -864,35 +805,6 @@
     "folder": "06_EXTENSIONS_ET_SCRIPTS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Zwift/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "miniescape-syst-me-d-animation-d-escape-game-local",
-    "title": "MiniEscape — Système d'Animation d'Escape Game Local",
-    "tagline": "Plateforme web locale et immersive pour concevoir, animer et chronométrer des sessions d'Escape Game à domicile.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Live Demo",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/MiniEscape",
-    "techStack": [
-      "Node.js",
-      "Express",
-      "React / HTML5 Canvas",
-      "WebSockets",
-      "Web Audio API"
-    ],
-    "icon": "🎮",
-    "description": "MiniEscape est un tableau de bord interactif conçu pour les maîtres du jeu (Game Masters) organisant des escape games à la maison ou en entreprise. L'application propose un compte à rebours immersif avec effets sonores d'ambiance, un système d'envoi d'indices progressifs sur un écran joueur dédié, des énigmes numériques verrouillables et une interface d'administration complète.",
-    "features": [
-      "Démocratiser la création d'escape games grandeur nature en fournissant le socle logiciel professionnel sans nécessiter de matériel coûteux.",
-      "Ambiance sonore réactive au temps restant, système de validation de codes secrets et cadenas virtuels, double écran (vue Game Master avec caméra / vue Joueurs avec énigmes), zéro dépendance internet.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/MiniEscape/archive/refs/heads/main.zip"
   },
   {
     "id": "tesla-video-streamer-serveur-de-streaming-embarqu",
@@ -1839,35 +1751,6 @@
     "downloadUrl": "https://github.com/je-tu-il/Guardian-Phone/archive/refs/heads/main.zip"
   },
   {
-    "id": "hidecam-stealthrecorder-cam-ra-furtive-coffre-fort-s-curis-ios",
-    "title": "HideCam (StealthRecorder) — Caméra Furtive & Coffre-Fort Sécurisé iOS",
-    "tagline": "Enregistrement vidéo d'enquête avec écran de camouflage (faux jeu 2048) et coffre-fort biométrique chiffré.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/HideCam",
-    "techStack": [
-      "Swift 5.9",
-      "SwiftUI",
-      "AVFoundation",
-      "LocalAuthentication (Face ID)",
-      "XcodeGen"
-    ],
-    "icon": "📱",
-    "description": "Application caméra iOS (Swift / SwiftUI) spécialisée dans la capture discrète pour le journalisme d'investigation et la sécurité personnelle. Affiche un faux jeu interactif 2048 pendant que la caméra enregistre en arrière-plan sans aucun aperçu suspect, et chiffre immédiatement les vidéos dans un coffre-fort protégé par Face ID / Touch ID.",
-    "features": [
-      "Permettre aux témoins et professionnels de filmer des situations dangereuses ou des abus sans attirer l'attention.",
-      "Camouflage parfait, enregistrement écran éteint ou simulé, verrouillage biométrique immédiat à la fermeture.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/HideCam/archive/refs/heads/main.zip"
-  },
-  {
     "id": "dicechess-3d-checs-al-atoires-multijoueur-p2p-en-temps-r-el",
     "title": "DiceChess 3D — Échecs Aléatoires Multijoueur P2P en Temps Réel",
     "tagline": "Variante stratégique d'échecs avec tirage de dés, rendu 3D Three.js et connexion directe WebRTC sans serveur.",
@@ -1954,34 +1837,6 @@
     "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/GeoGallery/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "handtracking-visualizer-interface-gestuelle-a-rienne-sans-contact",
-    "title": "HandTracking Visualizer — Interface Gestuelle Aérienne sans Contact",
-    "tagline": "Dessin et contrôle d'interface par les mouvements des mains en temps réel via la webcam (MediaPipe).",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Live Demo",
-    "isRunnable": true,
-    "runnableUrl": "projects/handtracking/index.html",
-    "githubUrl": "https://github.com/je-tu-il/HandTracking",
-    "techStack": [
-      "HTML5 Canvas",
-      "Google MediaPipe Hands",
-      "JavaScript ES6",
-      "GitHub Pages"
-    ],
-    "icon": "🎮",
-    "description": "Démonstrateur technologique et outil interactif utilisant le modèle d'intelligence artificielle Google MediaPipe Hands directement dans le navigateur. Permet de tracer des formes dans les airs, déclencher des actions par gestes de pincement (pinch) et naviguer dans une interface sans toucher l'écran ni la souris.",
-    "features": [
-      "Créer des interfaces sans contact pour les présentations orales, l'art numérique et les environnements stériles (santé, industrie).",
-      "Zéro capteur externe requis (caméra basique d'ordinateur portable suffisante), traitement IA à 60 FPS en local via WebGL.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/HandTracking/archive/refs/heads/main.zip"
   },
   {
     "id": "laps-chronom-tre-relativiste-simulateur-de-dilatation-temporelle",
@@ -2424,80 +2279,6 @@
     "folder": "01_APPLICATIONS_DESKTOP",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/WinDrop_AirApple/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "lifetracker-gps",
-    "title": "LifeTracker GPS",
-    "tagline": "Journal de Vie Géographique, Heatmap & Lieux de Rêve (iOS)",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/LifeTracker_GPS",
-    "techStack": [
-      "Swift / Web Mapbox",
-      "Python 3.11",
-      "FastAPI",
-      "Leaflet / Turf.js",
-      "Docker"
-    ],
-    "icon": "📱",
-    "description": "Traqueur de vie géolocalisé pour iOS : enregistrement passif optimisé de la position GPS, génération de heatmaps personnelles interactives, statistiques des lieux les plus fréquentés et gestionnaire de bucket list des destinations rêvées.",
-    "features": [
-      [
-        "Cartographie de vie personnelle",
-        "Calcul de heatmaps et clusters de présence",
-        "Wishlist voyage avec géofencing"
-      ],
-      [
-        "Consommation batterie quasi nulle",
-        "Confidentialité absolue des données GPS",
-        "Visualisation époustouflante de ses trajets"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/LifeTracker_GPS/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "timebank-exchange",
-    "title": "TimeBank Exchange",
-    "tagline": "Banque d'Échange de Temps d'Écran avec Validation de Justification",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/TimeBank_Exchange",
-    "techStack": [
-      "Python 3.11",
-      "FastAPI",
-      "Screen Time API / Mobile",
-      "JWT Auth",
-      "Docker"
-    ],
-    "icon": "📱",
-    "description": "Application de discipline numérique peer-to-peer : bloque le smartphone et gère une réserve de temps d'écran. Impossible de débloquer du temps sans fournir une justification légitime validée par un pair ou un tuteur.",
-    "features": [
-      [
-        "Gestion rigoureuse du temps d'écran",
-        "Système d'échange et de crédit motivé",
-        "Validation peer-to-peer / parentale"
-      ],
-      [
-        "Réduction de 45% du doomscrolling",
-        "Prise de conscience du temps passé",
-        "Gamification de la productivité"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/TimeBank_Exchange/archive/refs/heads/main.zip"
   },
   {
     "id": "acoustickey-spy",
@@ -3097,34 +2878,6 @@
     "downloadUrl": "https://github.com/je-tu-il/DnsJumper/archive/refs/heads/main.zip"
   },
   {
-    "id": "lucky-construccheune-jeu-de-plateau-tactique-11x11",
-    "title": "Lucky Construccheune 🎲 — Jeu de Plateau Tactique 11x11",
-    "tagline": "Jeu de plateau numérique complet en HTML5/JS avec grille 11x11, achat de bâtiments, Roue de la Fortune et Loterie Cible.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Live Demo",
-    "isRunnable": true,
-    "runnableUrl": "projects/lucky-construccheune/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Lucky-Construccheune",
-    "techStack": [
-      "HTML5",
-      "Tailwind CSS",
-      "Vanilla JS",
-      "Canvas"
-    ],
-    "icon": "🎮",
-    "description": "Jeu de plateau stratégique autonome codé en HTML/JS/Tailwind CSS (index.html, 1533 lignes). Les joueurs s'affrontent sur un plateau quadrillé 11x11 comportant cases Départ, Feu, Marais et propriétés constructibles (Maison, Hôpital, Armée, Pont à péage), agrémenté de mini-jeux interactifs (Roue de la Fortune sur Canvas, Loterie Cible) et d'un journal de bord en direct.",
-    "features": [
-      "Proposer un jeu de société numérique immédiat sans installation, jouable directement dans n'importe quel navigateur.",
-      "Fichier statique autonome rapide à charger, mécaniques économiques riches (loyers, soins, destruction armée), zéro dépendance serveur.",
-      "Score professionnel qualité : 82.0/100"
-    ],
-    "highlights": "Hébergeable gratuitement sur GitHub Pages ou Cloudflare Pages ; extension multijoueur WebRTC/PeerJS possible.",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 82,
-    "downloadUrl": "https://github.com/je-tu-il/Lucky-Construccheune/archive/refs/heads/main.zip"
-  },
-  {
     "id": "indexcite-nettoyeur-de-citations-ia-pour-obsidian",
     "title": "IndexCite ✦ — Nettoyeur de Citations IA pour Obsidian",
     "tagline": "Utilitaire web sombre supprimant proprement les balises de citations IA tout en préservant liens Markdown et intervalles [0, 1].",
@@ -3267,35 +3020,6 @@
     "downloadUrl": "https://github.com/je-tu-il/Simple_Sign/archive/refs/heads/main.zip"
   },
   {
-    "id": "game-revive",
-    "title": "GameRevive",
-    "tagline": "Plateforme de sauvegarde et réparation de jeux de société perdus ou incomplets.",
-    "category": "web",
-    "categoryLabel": "Applications Web & Jeux",
-    "status": "Production",
-    "isRunnable": true,
-    "runnableUrl": "projects/game-revive/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Game-Revive",
-    "techStack": [
-      "React 19",
-      "Three.js",
-      "Vite",
-      "Tailwind CSS",
-      "jsPDF"
-    ],
-    "icon": "🎲",
-    "description": "Ne jetez plus vos jeux de société incomplets ! Recherchez n'importe quel jeu, visualisez en 3D interactive et téléchargez les fichiers .STL pour impression 3D ainsi que les livrets de règles .PDF prêts à imprimer à 100%.",
-    "features": [
-      "Visualiseur 3D interactif Three.js intégré pour les pièces manquantes",
-      "Générateur et prévisualiseur de livrets de règles PDF à l'échelle",
-      "Catalogue complet avec filtres par éditeur, statut et catégorie"
-    ],
-    "highlights": "100/100",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Game-Revive/archive/refs/heads/main.zip"
-  },
-  {
     "id": "game-db",
     "title": "Game-DB",
     "tagline": "Scrapers, parseurs et bases de données de jeux de société (BGG, Philibert, Wikidata).",
@@ -3323,61 +3047,6 @@
     "folder": "03_WEB_ET_JEUX",
     "pro_score": 95,
     "downloadUrl": "https://github.com/je-tu-il/Game-DB/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "biblijeu-online",
-    "title": "BibliJeu_Online",
-    "tagline": "Photothèque et inventaire visuel de boîtes de jeux de société pour catalogage.",
-    "category": "web",
-    "categoryLabel": "Applications Web & Jeux",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/BibliJeu_Online",
-    "techStack": [
-      "Image Dataset",
-      "Computer Vision",
-      "Cataloging"
-    ],
-    "icon": "📸",
-    "description": "Jeu de données photographiques de boîtes de jeux et pions pour l'entraînement d'algorithmes de reconnaissance visuelle, OCR et enrichissement de catalogue ludique.",
-    "features": [
-      "Photothèque haute résolution de boîtes et éléments de jeu",
-      "Base d'étiquetage pour reconnaissance automatique"
-    ],
-    "highlights": "90/100",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 90,
-    "downloadUrl": "https://github.com/je-tu-il/BibliJeu_Online/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "gambleserveur",
-    "title": "GambleServeur",
-    "tagline": "Serveur Minecraft moddé Forge 1.20.1 avec Lucky Blocks, arènes PvP et profil client.",
-    "category": "web",
-    "categoryLabel": "Applications Web & Jeux",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/gambleserveur/index.html",
-    "githubUrl": "https://github.com/je-tu-il/GambleServeur",
-    "techStack": [
-      "Minecraft Forge",
-      "Java",
-      "KubeJS",
-      "Lucky Block",
-      "MultiMC"
-    ],
-    "icon": "⚔️",
-    "description": "Infrastructure complète de serveur Minecraft moddé 1.20.1 : intégration de Lucky Blocks, arènes personnalisées Lucky Arena, scripts KubeJS événementiels et profils clients prêts à importer.",
-    "features": [
-      "Scripts de lancement serveur optimisés run.bat / run.sh",
-      "Génération procédurale et mécanique d'arènes personnalisées",
-      "Profil client Prism/MultiMC prêt à l'emploi avec synchronisation"
-    ],
-    "highlights": "100/100",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/GambleServeur/archive/refs/heads/main.zip"
   },
   {
     "id": "chatverdict",
@@ -3419,28 +3088,6 @@
     "description": "Démonstrateur d'interface hub multimédia combinant lecture fluide et blocage propre des flux publicitaires et pop-ups.",
     "folder": "03_WEB_ET_JEUX",
     "jacket": "assets/project-jackets/jellystream-adblock-demo.webp"
-  },
-  {
-    "id": "gender-swap-glow-demo",
-    "title": "MorphGlow — Transformation & Glow-Up",
-    "tagline": "Simulateur visuel interactif de morphing stylisé et mise en valeur portrait côté client.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Prototype",
-    "isRunnable": true,
-    "runnableUrl": "projects/gender-swap-glow-demo/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Gender_Swap_Glow_Demo",
-    "downloadUrl": "https://github.com/je-tu-il/Gender_Swap_Glow_Demo/archive/refs/heads/main.zip",
-    "techStack": [
-      "HTML5",
-      "Canvas",
-      "Filtres CSS",
-      "JavaScript"
-    ],
-    "icon": "✨",
-    "description": "Démonstrateur front-end explorant la retouche lumineuse, le contraste stylisé et la prévisualisation instantanée avant/après.",
-    "folder": "03_WEB_ET_JEUX",
-    "jacket": "assets/project-jackets/gender-swap-glow-demo.webp"
   },
   {
     "id": "commitment-penalty-demo",
@@ -3639,28 +3286,5 @@
     "description": "Outil d'aide à la recharge électrique optimisant les créneaux Heures Creuses / jours Bleus pour recharger un scooter au tarif le plus bas.",
     "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
     "jacket": "assets/project-jackets/edf-tempo-scooter-demo.webp"
-  },
-  {
-    "id": "jarvis-whatsapp",
-    "title": "Jarvis WhatsApp — Assistant IA Local PC",
-    "tagline": "Assistant autonome pilotable depuis WhatsApp (texte & vocal), fichiers locaux, vision et TTS/STT.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
-    "status": "Prototype",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/jarvis-whatsapp",
-    "downloadUrl": "https://github.com/je-tu-il/jarvis-whatsapp/archive/refs/heads/main.zip",
-    "techStack": [
-      "Python",
-      "Node.js",
-      "WhatsApp",
-      "LLM Local",
-      "TTS/STT"
-    ],
-    "icon": "🤖",
-    "description": "Serveur d'automatisation local reliant WhatsApp, recherche de fichiers, outils de contexte, synthèse vocale Piper et déclenchement vocal.",
-    "folder": "PROJET_PERSO",
-    "jacket": "assets/project-jackets/jarvis-whatsapp.webp"
   }
 ]
