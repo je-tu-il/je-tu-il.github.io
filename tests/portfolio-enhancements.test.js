@@ -11,8 +11,8 @@ const projects = require('../data/projects.json');
 const readmes = require('../data/readmes.json');
 const renderMarkdown = require('../data/markdown-renderer.js');
 
-test('all 153 projects have valid githubUrl and downloadUrl', () => {
-  assert.equal(projects.length, 153);
+test('all 125 projects have valid githubUrl and downloadUrl', () => {
+  assert.equal(projects.length, 125);
   for (const p of projects) {
     assert.ok(p.githubUrl && p.githubUrl.startsWith('https://github.com/je-tu-il/'), `Project ${p.id} missing githubUrl`);
     assert.ok(p.downloadUrl && p.downloadUrl.endsWith('/archive/refs/heads/main.zip'), `Project ${p.id} missing downloadUrl`);
@@ -20,9 +20,9 @@ test('all 153 projects have valid githubUrl and downloadUrl', () => {
   }
 });
 
-test('all 153 projects have complete markdown README.md', () => {
+test('all 125 projects have complete markdown README.md', () => {
   const ids = Object.keys(readmes);
-  assert.equal(ids.length, 153);
+  assert.equal(ids.length, 125);
   for (const p of projects) {
     const md = readmes[p.id];
     assert.ok(md && md.length > 30, `Project ${p.id} has empty or missing README`);
@@ -105,9 +105,9 @@ test('catalogue groups the projects and combines category and accent-insensitive
   assert.equal(total.textContent, projects.length);
   assert.equal(grid.children.length, new Set(projects.map(project => project.category)).size);
   assert.equal(visible().length, projects.length);
-  search.value = 'decembre decrypte';
+  search.value = 'coffre-fort decentralise';
   search.events.input();
-  assert.deepEqual(visible().map(card => card.children[0].textContent), ['Décembre Décrypte Défi']);
+  assert.deepEqual(visible().map(card => card.children[0].textContent), ['PassApp — Coffre-Fort Décentralisé Local-First']);
   tabs.children.find(button => button.textContent === 'Versions web').events.click();
   assert.equal(visible().length, 0);
   search.value = '';

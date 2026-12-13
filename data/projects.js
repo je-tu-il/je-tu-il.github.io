@@ -160,36 +160,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/ConnexionBug/archive/refs/heads/main.zip"
   },
   {
-    "id": "champibad-plateforme-comp-tition-club-badminton",
-    "title": "Champibad — Plateforme Compétition Club Badminton",
-    "tagline": "Application mobile complète de gestion de compétition interne, classement Elo et réservation de créneaux pour clubs de badminton.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Champibad",
-    "techStack": [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "Firebase Firestore",
-      "Cloud Functions",
-      "CryptoJS"
-    ],
-    "icon": "📱",
-    "description": "Champibad transforme la pratique sportive au sein d'un club amateur en une véritable ligue compétitive dynamique. L'application calcule en temps réel un score Elo pour chaque joueur selon les résultats des matchs, intègre un algorithme d'équilibrage par handicap de points pour les confrontations entre niveaux disparates, gère l'affluence des terrains de gymnase et propose une messagerie chiffrée de bout en bout.",
-    "features": [
-      "Booster l'engagement des adhérents, faciliter les rencontres amicales et compétitives entre joueurs d'un même club, et soulager les bénévoles de la gestion manuelle des tournois internes.",
-      "Algorithme Elo certifié avec facteur d'expérience K dynamique, système de défis et cashprizes associatifs, gestion des créneaux horaires avec jauges de fréquentation en temps réel, messagerie privée sécurisée E2EE.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Champibad/archive/refs/heads/main.zip"
-  },
-  {
     "id": "bestcam-cam-ra-ios-mains-libres-d-clenchement-vocal",
     "title": "BestCam — Caméra iOS Mains Libres à Déclenchement Vocal",
     "tagline": "Caméra native iOS à déclenchement vocal on-device pour capturer photos et vidéos sans toucher l'écran.",
@@ -721,35 +691,6 @@ window.PROJECTS_DATA = [
     "folder": "08_ARCHIVES_ET_DIVERS",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/GestFav/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "minimalist-offline-first-habit-tracker",
-    "title": "Minimalist Offline-First Habit Tracker",
-    "tagline": "Application mobile offline-first au design épuré et à fort contraste pour le suivi rigoureux des routines quotidiennes.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Habit_Tracker",
-    "techStack": [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "AsyncStorage / SQLite",
-      "Lucide Icons"
-    ],
-    "icon": "📱",
-    "description": "Habit Tracker est une application mobile conçue pour éliminer la friction mentale du suivi des habitudes. Sans fioritures, sans publicités et sans compte obligatoire, elle met l'accent sur la rapidité de validation quotidienne, la clarté visuelle avec une typographie à fort contraste et un respect scrupuleux des données privées stockées uniquement sur l'appareil.",
-    "features": [
-      "Accompagner l'utilisateur dans la mise en place de nouvelles habitudes pérennes selon les principes du livre Atomic Habits de James Clear.",
-      "Zéro temps de chargement, fonctionnement intégral sans connexion internet, visualisation sous forme de chaînes de streaks, calcul du taux de réussite mensuel et rappels locaux configurables.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Habit_Tracker/archive/refs/heads/main.zip"
   },
   {
     "id": "pipeline-d-automatisation-mon-tisation-avatars-ia",
@@ -1662,34 +1603,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/_AI_Obsidian_Vault/archive/refs/heads/main.zip"
   },
   {
-    "id": "spyklavier-analyse-de-frappe-clavier-t-l-m-trie",
-    "title": "SpyKlavier — Analyse de Frappe Clavier & Télémétrie ⌨️",
-    "tagline": "Concept & prototype d'analyse ergonomique de frappe clavier et de télémétrie de saisie sous Windows (projet réservé).",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/SpyKlavier",
-    "techStack": [
-      "C++ / Python",
-      "Windows Hook API (SetWindowsHookEx)",
-      "Keystroke Dynamics",
-      "Biométrie"
-    ],
-    "icon": "🖥️",
-    "description": "SpyKlavier est un projet exploratoire d'analyse de la dynamique de frappe (Keystroke Dynamics). Destiné à des fins ergonomiques et d'authentification biométrique continue, il mesure les intervalles de temps entre les touches enfoncées (dwell time et flight time) afin de modéliser l'empreinte de frappe unique d'un utilisateur et d'identifier la fatigue ou les accès non autorisés.",
-    "features": [
-      "Explorer la biométrie comportementale du clavier pour sécuriser les sessions informatiques ou prévenir les troubles musculo-squelettiques (TMS).",
-      "Mesure au niveau du milliseconde, fonctionnement silencieux en arrière-plan, potentiel d'authentification continue sans mot de passe récurrent.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/SpyKlavier/archive/refs/heads/main.zip"
-  },
-  {
     "id": "atlas-urbex-grand-est",
     "title": "Atlas Urbex Grand Est",
     "tagline": "Cartographie Interactive, Fiches Analytiques, Notes /20 & Sécurité",
@@ -1953,34 +1866,6 @@ window.PROJECTS_DATA = [
     "folder": "02_APPLICATIONS_MOBILES",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/HideCam/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "chess-tournaments-organisateur-d-centralis-de-tournois-d-checs",
-    "title": "Chess Tournaments — Organisateur Décentralisé de Tournois d'Échecs",
-    "tagline": "Gestion de rondes suisses, appariements Elo et classements en direct synchronisés via Firebase.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Live Demo",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Chess-tournaments",
-    "techStack": [
-      "HTML5",
-      "Vanilla JavaScript",
-      "Firebase Realtime DB",
-      "GitHub Pages"
-    ],
-    "icon": "🎮",
-    "description": "Application Web complète permettant d'organiser, apparier et arbitrer des tournois d'échecs (système suisse, toutes rondes, élimination directe). Offre des calculs d'appariements FIDE automatiques, un affichage grand écran en temps réel pour projecteur de salle et une synchronisation cloud Firebase sans aucune configuration serveur requise.",
-    "features": [
-      "Démocratiser l'arbitrage d'échecs pour les clubs et écoles en remplaçant les logiciels obsolètes payants (Papi, ChessManager).",
-      "Zéro installation (Web direct), saisie des scores sur smartphone par les joueurs, export des grilles américaines certifiées.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Chess-tournaments/archive/refs/heads/main.zip"
   },
   {
     "id": "dicechess-3d-checs-al-atoires-multijoueur-p2p-en-temps-r-el",
@@ -2328,64 +2213,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/NumPlay_TI83PCE/archive/refs/heads/main.zip"
   },
   {
-    "id": "maintai-syst-me-d-ia-souverain-pour-la-maintenance-industrielle-4-0",
-    "title": "MaintAI 🏭 — Système d'IA Souverain pour la Maintenance Industrielle 4.0",
-    "tagline": "Copilote IA 100% on-premise air-gap pour la capitalisation du savoir expert et l'assistance technique en usine.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Ia_Local",
-    "techStack": [
-      "Python 3.12",
-      "Llama.cpp",
-      "GGUF Quantization",
-      "Faster-Whisper",
-      "RAG Hybride",
-      "FastAPI / HTML5"
-    ],
-    "icon": "🏢",
-    "description": "Système d'intelligence artificielle souverain et confidentiel opérant sans aucune connexion Internet sur matériel local. Intègre un moteur RAG hybride (vectoriel + BM25), des modèles LLM quantifiés (Mistral NeMo 12B, Ministral 8B, Qwen 2.5), la transcription automatique de retours d'expérience audio (faster-whisper) et un corpus complet de manuels industriels d'atelier.",
-    "features": [
-      "Résoudre la perte critique de savoir-faire liée aux départs en retraite dans l'industrie et accélérer les diagnostics de panne en usine.",
-      "Confidentialité absolue (aucune donnée ne sort de l'usine), conformité NIS 2 et secret des affaires, diagnostic guidé étape par étape, fonctionne sur PC local ou serveur dédié.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "98/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Ia_Local/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "musictinder-tri-nettoyage-musical-gamifi-par-swipe",
-    "title": "MusicTinder 🔥🎧 — Tri & Nettoyage Musical Gamifié par Swipe",
-    "tagline": "Triez des milliers de fichiers MP3/FLAC en quelques minutes avec une interface ultra-rapide inspirée de Tinder.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/MusicTinder",
-    "techStack": [
-      "Python 3.12",
-      "Tkinter",
-      "Pygame Audio",
-      "Mutagen ID3"
-    ],
-    "icon": "🖥️",
-    "description": "Application de bureau en Python avec moteur audio Pygame et analyseur de tags Mutagen. Permet d'écouter automatiquement les extraits les plus pertinents d'une bibliothèque musicale saturée et de décider en 1 clic ou touche clavier si le morceau est conservé, déplacé ou supprimé.",
-    "features": [
-      "Nettoyer des dossiers de milliers de morceaux téléchargés sans passer des heures fastidieuses sur un explorateur de fichiers classique.",
-      "Écoute instantanée sans latence, sauvegarde de session automatique, raccourcis clavier ultra-réactifs, support MP3, FLAC, WAV, AAC.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "85/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/MusicTinder/archive/refs/heads/main.zip"
-  },
-  {
     "id": "minecraft-serveur-modding-archive",
     "title": "Minecraft — Serveur & Modding Archive",
     "tagline": "Dossier d'archive et configuration de serveur / modding Minecraft privé.",
@@ -2597,43 +2424,6 @@ window.PROJECTS_DATA = [
     "folder": "01_APPLICATIONS_DESKTOP",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/WinDrop_AirApple/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "did-i-do-clone",
-    "title": "Did I Do? Clone",
-    "tagline": "Traqueur de Vérifications Quotidiennes & Sérénité Mentale (iOS)",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/DidIDo_Clone",
-    "techStack": [
-      "SwiftUI / Web App",
-      "Python 3.11",
-      "FastAPI",
-      "Local Storage / CloudKit",
-      "Docker"
-    ],
-    "icon": "📱",
-    "description": "Réplique fidèle sous architecture iOS/Web de l'application Did I Do : enregistrement instantané des vérifications compulsives du quotidien (plaques éteintes, porte verrouillée, fenêtres, médicaments) avec horodatage certifié et confirmation haptique.",
-    "features": [
-      [
-        "Suivi instantané des gestes critiques",
-        "Réduction du stress et de la charge mentale",
-        "Historique certifié horodaté"
-      ],
-      [
-        "Élimine le doute et les retours en arrière",
-        "Interface minimaliste ultra-rapide",
-        "Widget iOS & notifications"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/DidIDo_Clone/archive/refs/heads/main.zip"
   },
   {
     "id": "lifetracker-gps",
@@ -2969,43 +2759,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/PhotoMeta_Restorer/archive/refs/heads/main.zip"
   },
   {
-    "id": "synctrain-offlinemusic",
-    "title": "SyncTrain OfflineMusic",
-    "tagline": "Fork Syncthing / SyncTrain P2P Hors Ligne & Lecteur Musical Aléatoire",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/synctrain-offlinemusic/index.html",
-    "githubUrl": "https://github.com/je-tu-il/SyncTrain_OfflineMusic",
-    "techStack": [
-      "Python 3.11",
-      "FastAPI",
-      "Syncthing Protocol P2P",
-      "Web Audio API",
-      "Docker"
-    ],
-    "icon": "🖥️",
-    "description": "Fork avancé de SyncTrain / Syncthing optimisé pour les trajets en mobilité : synchronisation maillée pair-à-pair directe en Wi-Fi / Bluetooth sans Internet, couplée à un lecteur de musique intégré jouant directement depuis les dossiers synchronisés en mode aléatoire.",
-    "features": [
-      [
-        "Synchronisation P2P sans connexion internet",
-        "Partage instantané entre appareils proches",
-        "Lecteur audio multi-dossiers avec shuffle intelligent"
-      ],
-      [
-        "Écoute musicale 100% nomade",
-        "Échange de morceaux en train ou avion sans 4G",
-        "Autonomie et souveraineté totale"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "01_APPLICATIONS_DESKTOP",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/SyncTrain_OfflineMusic/archive/refs/heads/main.zip"
-  },
-  {
     "id": "fruitytag-findmy",
     "title": "FruityTag FindMy",
     "tagline": "AirTag DIY 5€ sur SuperMini nRF52840, Zephyr RTOS & Apple Find My Bridge",
@@ -3110,35 +2863,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/Bonplan/archive/refs/heads/main.zip"
   },
   {
-    "id": "champibad-website-vitrine-club-de-badminton",
-    "title": "ChampiBAD Website 🏸 — Vitrine Club de Badminton",
-    "tagline": "Site vitrine officiel moderne et réactif pour l'association sportive de badminton de Champigneulles.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Live Demo",
-    "isRunnable": true,
-    "runnableUrl": "projects/champibad/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Champibad-Website",
-    "techStack": [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "JavaScript",
-      "SVG Animations"
-    ],
-    "icon": "🎮",
-    "description": "Site web moderne, immersif et responsive dédié au club de badminton ChampiBAD (Champigneulles, 54250). Conçu pour dynamiser l'image du club et simplifier l'accès à l'information pour les adhérents et nouveaux arrivants : créneaux de jeu (loisir, compétition, jeunes), tarifs d'adhésion, formulaire d'inscription, événements festifs et tournois, trombinoscope du bureau, valeurs associatives et Foire Aux Questions complète.",
-    "features": [
-      "Remplacer les canaux d'information dispersés par un portail unique, rapide et accessible sur smartphone pour recruter de nouveaux adhérents et fédérer la communauté sportive locale.",
-      "Interface soignée en React et Vite, animations fluides, visuels SVG sur-mesure (terrain de badminton interactif, volants, icônes), FAQ interactive, formulaire de contact et compatibilité mobile parfaite.",
-      "Score professionnel qualité : 88.0/100"
-    ],
-    "highlights": "Site statique à haute performance hébergeable sur GitHub Pages, Cloudflare Pages ou Vercel sans coût d'infrastructure serveur. Temps de chargement inférieur à 1 seconde.",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 88,
-    "downloadUrl": "https://github.com/je-tu-il/Champibad-Website/archive/refs/heads/main.zip"
-  },
-  {
     "id": "lostcall-carnet-d-urgence-physique-imprimable",
     "title": "LostCall 📱 — Carnet d'Urgence Physique Imprimable",
     "tagline": "Générateur web 100% hors-ligne de mini carnets de secours format carte de crédit pour portefeuille et voyage.",
@@ -3224,35 +2948,6 @@ window.PROJECTS_DATA = [
     "folder": "02_APPLICATIONS_MOBILES",
     "pro_score": 86,
     "downloadUrl": "https://github.com/je-tu-il/NoTime/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "minemesh-r-seau-distribu-sync-p2p-minecraft-offline",
-    "title": "MineMesh ⛏️ — Réseau Distribué & Sync P2P Minecraft Offline",
-    "tagline": "Moteur de synchronisation pair-à-pair et relais distribué pour jouer à Minecraft Java en LAN sans serveur dédié.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/minemesh/index.html",
-    "githubUrl": "https://github.com/je-tu-il/OfflineMinecraftServ",
-    "techStack": [
-      "TypeScript",
-      "Node.js",
-      "WebSockets",
-      "Minecraft Anvil Engine",
-      "Express"
-    ],
-    "icon": "🖥️",
-    "description": "MineMesh (OfflineMinecraftServ) est une prouesse d'ingénierie réseau permettant à un groupe d'amis de jouer ensemble à Minecraft Java Edition sur des PC modestes sans serveur payant ni machine dédiée allumée 24h/24. Le système élit dynamiquement le PC le plus puissant du réseau local pour faire tourner le serveur, synchronise les régions du monde (format Anvil) en continu sans corruption de chunks, et transfère automatiquement l'hébergement de la partie si l'hôte quitte le jeu sans interrompre la session des autres joueurs.",
-    "features": [
-      "Supprimer la dépendance aux hébergeurs payants (Realm, OVH, Nitrado) pour les parties entre amis et garantir la conservation souveraine des sauvegardes de mondes.",
-      "Algorithme d'élection de nœud leader, registre distribué de verrous de chunks anti-duplication d'items, tunnel de relais WebSockets résilient aux déconnexions, synchroniseur différentiel de fichiers Anvil et interface de contrôle web intégrée.",
-      "Score professionnel qualité : 90.0/100"
-    ],
-    "highlights": "Topologie maillée hybride : trafic de données lourd circonscrit au réseau local, relais de signalement léger en WebSockets. Peut gérer des dizaines de serveurs LAN simultanés sans congestion.",
-    "folder": "01_APPLICATIONS_DESKTOP",
-    "pro_score": 90,
-    "downloadUrl": "https://github.com/je-tu-il/OfflineMinecraftServ/archive/refs/heads/main.zip"
   },
   {
     "id": "allobsi-pont-unificateur-de-cours-pour-obsidian",
@@ -3487,33 +3182,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/TiWeb/archive/refs/heads/main.zip"
   },
   {
-    "id": "winpe-sam-bypass-kit-maintenance-hors-ligne-windows",
-    "title": "WinPE SAM Bypass 🔐 — Kit Maintenance Hors-Ligne Windows",
-    "tagline": "Scripts PowerShell WinPE pour détection de partitions Windows, sauvegarde de ruche SAM et réinitialisation locale de récupération.",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
-    "status": "GitHub Repo",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/WinPE_SAM_Bypass",
-    "techStack": [
-      "PowerShell",
-      "WinPE",
-      "Windows Registry / SAM"
-    ],
-    "icon": "📦",
-    "description": "Documentation technique et script PowerShell WinPE (boot.ps1) destiné aux clés USB de récupération Windows PE : détection automatique de partition OS, vérification sécurité compte Microsoft vs local, sauvegarde de la ruche SAM et signalisation matérielle LED.",
-    "features": [
-      "Automatiser les opérations de dépannage d'accès administrateur local sous environnement de pré-installation WinPE sans interface graphique lourde.",
-      "Sauvegarde préalable systématique (SAM.bak), garde-fou contre les comptes Microsoft Cloud, syntaxe PowerShell auditée par AST.",
-      "Score professionnel qualité : 71.0/100"
-    ],
-    "highlights": "Script embarqué dans une image boot.wim WinPE standard.",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 71,
-    "downloadUrl": "https://github.com/je-tu-il/WinPE_SAM_Bypass/archive/refs/heads/main.zip"
-  },
-  {
     "id": "me2-mod-lisation-cognitive-clone-prompt-priv",
     "title": "Me2 🧠 — Modélisation Cognitive & Clone Prompt (Privé)",
     "tagline": "Archive privée d'analyse comportementale, arbre décisionnel Mermaid et prompt système de clonage cognitif.",
@@ -3539,64 +3207,6 @@ window.PROJECTS_DATA = [
     "folder": "07_PORTFOLIO_ET_DOCS",
     "pro_score": 70,
     "downloadUrl": "https://github.com/je-tu-il/Me2/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "autobackup",
-    "title": "AutoBackup Suite",
-    "tagline": "Suite modulaire de sauvegarde automatique avec interface graphique Tkinter.",
-    "category": "desktop",
-    "categoryLabel": "Applications Bureau",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/AutoBackup",
-    "techStack": [
-      "Python",
-      "Tkinter",
-      "Windows Registry",
-      "Syncthing",
-      "iCal"
-    ],
-    "icon": "💾",
-    "description": "Sauvegarde automatique et sélective des conversations Antigravity, compétences, sauvegardes de jeux (Hollow Knight, Silksong, etc.), registre d'applications installées, configurations Syncthing et flux Google Calendar (.ics).",
-    "features": [
-      "Interface Tkinter ergonomique avec sélection granulaire des composants",
-      "Détection automatique des sauvegardes de jeux et de l'état système",
-      "Export propre des applications installées depuis le registre Windows"
-    ],
-    "highlights": "100/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/AutoBackup/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "antigravity-offline-studio",
-    "title": "Antigravity Offline Studio",
-    "tagline": "Interface web locale pour explorer et rechercher dans vos sessions Antigravity hors-ligne.",
-    "category": "desktop",
-    "categoryLabel": "Applications Bureau",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/antigravity-offline-studio/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Antigravity_Offline_Studio",
-    "techStack": [
-      "Python",
-      "HTTP Server",
-      "JavaScript",
-      "Dark UI",
-      "Regex"
-    ],
-    "icon": "🪐",
-    "description": "Serveur local et explorateur visuel de conversations Antigravity : recherche plein texte, filtrage dynamique par projet, volet de pensée (Thinking) rétractable par défaut et gestion des favoris.",
-    "features": [
-      "Serveur Python léger avec démarrage en un clic (.bat)",
-      "Filtres par projet et statut de session en temps réel",
-      "Affichage replié des réflexions IA pour une lecture fluide"
-    ],
-    "highlights": "100/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Antigravity_Offline_Studio/archive/refs/heads/main.zip"
   },
   {
     "id": "multiserv",
@@ -3770,25 +3380,6 @@ window.PROJECTS_DATA = [
     "downloadUrl": "https://github.com/je-tu-il/GambleServeur/archive/refs/heads/main.zip"
   },
   {
-    "id": "wavedrop",
-    "title": "WaveDrop",
-    "category": "mobile",
-    "categoryLabel": "Applications mobiles",
-    "tagline": "Transfert de données entre appareils par signaux physiques.",
-    "status": "Prototype",
-    "techStack": [
-      "PWA",
-      "JavaScript"
-    ],
-    "icon": "🌊",
-    "description": "Expérimentation de transfert par lumière, son ou vibration.",
-    "runnableUrl": "projects/wavedrop/index.html",
-    "isRunnable": true,
-    "githubUrl": "https://github.com/je-tu-il/WaveDrop",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "downloadUrl": "https://github.com/je-tu-il/WaveDrop/archive/refs/heads/main.zip"
-  },
-  {
     "id": "chatverdict",
     "title": "ChatVerdict",
     "category": "games",
@@ -3806,52 +3397,6 @@ window.PROJECTS_DATA = [
     "githubUrl": "https://github.com/je-tu-il/ChatVerdict",
     "folder": "03_WEB_ET_JEUX",
     "downloadUrl": "https://github.com/je-tu-il/ChatVerdict/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "ddd-hugo-decrypte",
-    "title": "Décembre Décrypte Défi",
-    "tagline": "En décembre, regarde chaque jour autant de vidéos HugoDécrypte que le numéro du jour.",
-    "category": "games",
-    "categoryLabel": "Web et jeux",
-    "status": "Projet web",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/ddd-hugo-decrypte",
-    "downloadUrl": "https://github.com/je-tu-il/ddd-hugo-decrypte/archive/refs/heads/main.zip",
-    "techStack": [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Firebase"
-    ],
-    "description": "Un calendrier de suivi du défi HugoDécrypte, avec objectifs quotidiens et progression sur le mois.",
-    "features": [
-      "Calendrier des 31 jours",
-      "Suivi de la progression",
-      "Classement partagé"
-    ]
-  },
-  {
-    "id": "auto-deblur-demo",
-    "title": "AutoDeblur — Déflouteur Intuitif",
-    "tagline": "Défloutage d'images en un clic inspiré d'ImageJ avec réglage netteté et déconvolution locale.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Prototype",
-    "isRunnable": true,
-    "runnableUrl": "projects/auto-deblur-demo/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Auto_Deblur_Demo",
-    "downloadUrl": "https://github.com/je-tu-il/Auto_Deblur_Demo/archive/refs/heads/main.zip",
-    "techStack": [
-      "HTML5",
-      "Canvas 2D",
-      "Traitement d'image",
-      "JavaScript"
-    ],
-    "icon": "🔍",
-    "description": "Prototype web permettant de tester rapidement la restauration de netteté et la réduction de flou sur image directement dans le navigateur, sans installation.",
-    "folder": "03_WEB_ET_JEUX",
-    "jacket": "assets/project-jackets/auto-deblur-demo.webp"
   },
   {
     "id": "jellystream-adblock-demo",
@@ -3874,28 +3419,6 @@ window.PROJECTS_DATA = [
     "description": "Démonstrateur d'interface hub multimédia combinant lecture fluide et blocage propre des flux publicitaires et pop-ups.",
     "folder": "03_WEB_ET_JEUX",
     "jacket": "assets/project-jackets/jellystream-adblock-demo.webp"
-  },
-  {
-    "id": "audio-3d-spatial-demo",
-    "title": "Audio 3D Spatial — Démo",
-    "tagline": "Spatialisation sonore binaurale en temps réel avec positionnement interactif dans le navigateur.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Prototype",
-    "isRunnable": true,
-    "runnableUrl": "projects/audio-3d-spatial-demo/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Audio_3D_Spatial_Demo",
-    "downloadUrl": "https://github.com/je-tu-il/Audio_3D_Spatial_Demo/archive/refs/heads/main.zip",
-    "techStack": [
-      "Web Audio API",
-      "HRTF",
-      "HTML5",
-      "JavaScript"
-    ],
-    "icon": "🎧",
-    "description": "Expérience interactive Web Audio API plaçant des sources sonores en 3D autour de l'auditeur pour simuler un rendu binaural immersif.",
-    "folder": "03_WEB_ET_JEUX",
-    "jacket": "assets/project-jackets/audio-3d-spatial-demo.webp"
   },
   {
     "id": "gender-swap-glow-demo",
@@ -4116,249 +3639,6 @@ window.PROJECTS_DATA = [
     "description": "Outil d'aide à la recharge électrique optimisant les créneaux Heures Creuses / jours Bleus pour recharger un scooter au tarif le plus bas.",
     "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
     "jacket": "assets/project-jackets/edf-tempo-scooter-demo.webp"
-  },
-  {
-    "id": "scrolltax",
-    "title": "ScrollTax — Anti-Brainrot & Budget Dopamine",
-    "tagline": "Taxe chaque session de scroll excessif et transforme la discipline en épargne mesurable.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/ScrollTax",
-    "downloadUrl": "https://github.com/je-tu-il/ScrollTax/archive/refs/heads/main.zip",
-    "techStack": [
-      "SwiftUI",
-      "iOS 17+",
-      "StoreKit 2",
-      "XcodeGen"
-    ],
-    "icon": "📱",
-    "description": "Application iOS native qui facture symboliquement chaque tranche de 15 minutes passées sur les réseaux sociaux et propose un timer Touch Grass de détox dopamine.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/scrolltax.webp"
-  },
-  {
-    "id": "subkiller",
-    "title": "SubKiller — Détecteur d'Abonnements",
-    "tagline": "Repère tes fuites financières mensuelles et calcule ton burn rate annuel en deux gestes.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/SubKiller",
-    "downloadUrl": "https://github.com/je-tu-il/SubKiller/archive/refs/heads/main.zip",
-    "techStack": [
-      "SwiftUI",
-      "iOS 17+",
-      "StoreKit 2",
-      "XcodeGen"
-    ],
-    "icon": "💸",
-    "description": "Tracker iOS ultra-rapide d'abonnements récurrents avec préréglages en 1 tap, décompte de renouvellement et estimation d'économies annuelles.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/subkiller.webp"
-  },
-  {
-    "id": "splitsnap",
-    "title": "SplitSnap — Partage d'Addition Express",
-    "tagline": "Divise n'importe quelle note de restaurant ou voyage avec pourboire en 5 secondes.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/SplitSnap",
-    "downloadUrl": "https://github.com/je-tu-il/SplitSnap/archive/refs/heads/main.zip",
-    "techStack": [
-      "SwiftUI",
-      "iOS 17+",
-      "StoreKit 2",
-      "XcodeGen"
-    ],
-    "icon": "🧾",
-    "description": "Application iOS native de partage d'addition entre amis avec calcul du pourboire et copie instantanée du récapitulatif.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/splitsnap.webp"
-  },
-  {
-    "id": "glowupai",
-    "title": "GlowUpAI — Routine Skincare & Hydratation",
-    "tagline": "Coach quotidien AM/PM, suivi d'hydratation et score Glow sur 30 jours.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/GlowUpAI",
-    "downloadUrl": "https://github.com/je-tu-il/GlowUpAI/archive/refs/heads/main.zip",
-    "techStack": [
-      "SwiftUI",
-      "iOS 17+",
-      "StoreKit 2",
-      "XcodeGen"
-    ],
-    "icon": "🧴",
-    "description": "Assistant iOS de routine soin matin/soir avec compteur d'eau haptique, gestion des étapes et calcul du score Glow quotidien.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/glowupai.webp"
-  },
-  {
-    "id": "lockin",
-    "title": "LockIn — Monk Mode & Bruit Brun",
-    "tagline": "Minuteur Deep Work avec synthèse audio Brown/Pink Noise 100 % hors ligne.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/LockIn",
-    "downloadUrl": "https://github.com/je-tu-il/LockIn/archive/refs/heads/main.zip",
-    "techStack": [
-      "SwiftUI",
-      "AVAudioEngine",
-      "StoreKit 2",
-      "XcodeGen"
-    ],
-    "icon": "🔥",
-    "description": "Application de concentration iOS générant nativement du bruit brun et rose via AVAudioEngine, couplée à un système d'XP et de sessions Monk Mode.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/lockin.webp"
-  },
-  {
-    "id": "vibecheck",
-    "title": "VibeCheck — Cartes Couples & Soirées",
-    "tagline": "Jeux de cartes interactifs (Daily, Deep Talks, Date Night, Chaos) et suivi d'humeur.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/VibeCheck",
-    "downloadUrl": "https://github.com/je-tu-il/VibeCheck/archive/refs/heads/main.zip",
-    "techStack": [
-      "SwiftUI",
-      "iOS 17+",
-      "StoreKit 2",
-      "XcodeGen"
-    ],
-    "icon": "🃏",
-    "description": "Application sociale et couple proposant plusieurs paquets thématiques de questions et défis avec retour haptique et journal d'ambiance.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/vibecheck.webp"
-  },
-  {
-    "id": "proteinsnap",
-    "title": "ProteinSnap — Compteur Protéines 1-Tap",
-    "tagline": "Suivi ultra-rapide des protéines et calories quotidiennes sans friction.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/ProteinSnap",
-    "downloadUrl": "https://github.com/je-tu-il/ProteinSnap/archive/refs/heads/main.zip",
-    "techStack": [
-      "SwiftUI",
-      "iOS 17+",
-      "StoreKit 2",
-      "XcodeGen"
-    ],
-    "icon": "🥩",
-    "description": "Tracker fitness minimaliste centré sur l'objectif protéique journalier avec ajout instantané d'aliments prédéfinis et anneau de progression.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/proteinsnap.webp"
-  },
-  {
-    "id": "rizzcards",
-    "title": "RizzCards — Openers & Analyseur de Ton",
-    "tagline": "Phrases d'accroche, réparties, idées de rendez-vous et vérification locale du ton.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/RizzCards",
-    "downloadUrl": "https://github.com/je-tu-il/RizzCards/archive/refs/heads/main.zip",
-    "techStack": [
-      "SwiftUI",
-      "iOS 17+",
-      "StoreKit 2",
-      "XcodeGen"
-    ],
-    "icon": "💬",
-    "description": "Compagnon social iOS offrant des modèles de messages à copier en un tap et un analyseur heuristique local pour éviter les textes trop secs.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/rizzcards.webp"
-  },
-  {
-    "id": "sleepdrift",
-    "title": "SleepDrift — Respiration 4-7-8 & Theta 432Hz",
-    "tagline": "Cohérence respiratoire guidée, dette de sommeil et drone binaural hors ligne.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/SleepDrift",
-    "downloadUrl": "https://github.com/je-tu-il/SleepDrift/archive/refs/heads/main.zip",
-    "techStack": [
-      "SwiftUI",
-      "AVAudioEngine",
-      "StoreKit 2",
-      "XcodeGen"
-    ],
-    "icon": "🌙",
-    "description": "Application d'endormissement combinant animation respiratoire 4-7-8 haptique, synthèse binaurale Theta 432Hz et calculateur de dette de sommeil.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/sleepdrift.webp"
-  },
-  {
-    "id": "flipfast",
-    "title": "FlipFast — Calculateur Marge & ROI Reseller",
-    "tagline": "Calcule instantanément bénéfice net, frais Vinted/eBay/StockX et verdict Buy/Pass.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/FlipFast",
-    "downloadUrl": "https://github.com/je-tu-il/FlipFast/archive/refs/heads/main.zip",
-    "techStack": [
-      "SwiftUI",
-      "iOS 17+",
-      "StoreKit 2",
-      "XcodeGen"
-    ],
-    "icon": "📦",
-    "description": "Outil iOS dédié à l'achat-revente intégrant les commissions des plateformes, les coûts d'expédition et un registre de profits.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/flipfast.webp"
-  },
-  {
-    "id": "silenceos",
-    "title": "SilenceOS — Cockpit Silence S01 & SEAT MÓ",
-    "tagline": "Alternative mobile-first à My SEAT MÓ : batterie, commandes à distance, trajets et charge 80%.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/SilenceOS",
-    "downloadUrl": "https://github.com/je-tu-il/SilenceOS/archive/refs/heads/main.zip",
-    "techStack": [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Node.js",
-      "PWA"
-    ],
-    "icon": "🛵",
-    "description": "Cockpit temps réel pour scooters électriques Silence S01 / SEAT MÓ 125 avec suivi GPS, déduction automatique des trajets et coupure de charge Shelly/Home Assistant à 80 %.",
-    "folder": "02_APPLICATIONS_MOBILES",
-    "jacket": "assets/project-jackets/silenceos.webp"
   },
   {
     "id": "jarvis-whatsapp",
