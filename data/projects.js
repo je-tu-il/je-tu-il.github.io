@@ -1684,28 +1684,6 @@ window.PROJECTS_DATA = [
     "jacket": "assets/project-jackets/vochlea-like-demo.webp"
   },
   {
-    "id": "strava-art-generator-demo",
-    "title": "Strava Art — Générateur de Tracé GPS & GPX",
-    "tagline": "Dessinez une forme ou un mot sur carte et exportez un fichier GPX prêt pour votre sortie.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Prototype",
-    "isRunnable": true,
-    "runnableUrl": "projects/strava-art-generator-demo/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Strava_Art_Generator_Demo",
-    "downloadUrl": "https://github.com/je-tu-il/Strava_Art_Generator_Demo/archive/refs/heads/main.zip",
-    "techStack": [
-      "GPX",
-      "Géolocalisation",
-      "Canvas",
-      "JavaScript"
-    ],
-    "icon": "🏃",
-    "description": "Générateur de parcours GPS artistiques permettant de tracer des motifs vectoriels sur fond cartographique et d'exporter le GPX correspondant.",
-    "folder": "03_WEB_ET_JEUX",
-    "jacket": "assets/project-jackets/strava-art-generator-demo.webp"
-  },
-  {
     "id": "logo-gen-demo",
     "title": "LogoGen — Générateur de Logo Simple",
     "tagline": "Créateur instantané d'icônes et monogrammes vectoriels SVG prêts à exporter.",
