@@ -1483,36 +1483,6 @@
     "downloadUrl": "https://github.com/je-tu-il/NoTime/archive/refs/heads/main.zip"
   },
   {
-    "id": "switchhorizon-port-natif-minecraft-rust-sur-nintendo-switch",
-    "title": "SwitchHorizon 🎮 — Port Natif Minecraft Rust sur Nintendo Switch",
-    "tagline": "Recherche et portage natif ARM64 du moteur Horizon / Minecraft en Rust et Zig pour Nintendo Switch.",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
-    "status": "GitHub Repo",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/SwitchHorizon",
-    "techStack": [
-      "Rust",
-      "Zig",
-      "C",
-      "Nintendo Switch libnx",
-      "ARM64 Assembly",
-      "OpenGL / NVN"
-    ],
-    "icon": "📦",
-    "description": "SwitchHorizon est un projet d'ingénierie système ambitieux visant à faire tourner un moteur Minecraft moderne écrit en Rust directement sur le matériel de la Nintendo Switch (Nvidia Tegra X1, architecture AArch64). Le dépôt comprend un lanceur homebrew NRO avec vérification d'intégrité SHA-256 des ressources immuables, un moteur client compilé nativement, la gestion de l'extinction propre via envSetNextLoad et le protocole multijoueur. [Note d'audit honnête] : Projet en cours de recherche et de stabilisation, instable sur console réelle (crashes après 2 minutes, pas encore validé comme pleinement jouable en conditions réelles).",
-    "features": [
-      "Prouver la faisabilité d'un portage natif Rust sur console portable Nintendo Switch sans passer par Linux ou Android.",
-      "Compilations croisées AArch64 avec libnx et Zig, architecture de lanceur modulaire avec contrôle de corruption, protocole réseau Minecraft documenté et passation technique exhaustive.",
-      "Score professionnel qualité : 68.0/100"
-    ],
-    "highlights": "Hautes contraintes mémoire et thermique inhérentes à la console Switch (4 Go de RAM partagée). Nécessite des optimisations agressives de multithreading et de gestion de cache mémoire.",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 68,
-    "downloadUrl": "https://github.com/je-tu-il/SwitchHorizon/archive/refs/heads/main.zip"
-  },
-  {
     "id": "nogpt-d-tecteur-heuristique-humaniseur-de-texte-ia",
     "title": "NoGpt 🛡️ — Détecteur Heuristique & Humaniseur de Texte IA",
     "tagline": "Analyseur stylistique et détecteur d'empreintes LLM basé sur la variance de burstiness et la diversité lexicale.",
