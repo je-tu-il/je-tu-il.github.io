@@ -51,7 +51,7 @@
       "version": "1.0.0",
       "versionDate": "2026-11-27",
       "versionDescription": "Archive iOS v1.0.0 pour installation hors App Store.",
-      "downloadURL": "https://github.com/je-tu-il/Champibad/releases/download/v1.0.0/Champibad-unsigned.ipa",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Champibad-unsigned.ipa",
       "size": 8371398,
       "versions": [
         {
@@ -59,7 +59,7 @@
           "buildNumber": "1",
           "date": "2026-11-27",
           "localizedDescription": "Archive iOS v1.0.0 pour installation hors App Store.",
-          "downloadURL": "https://github.com/je-tu-il/Champibad/releases/download/v1.0.0/Champibad-unsigned.ipa",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Champibad-unsigned.ipa",
           "size": 8371398
         }
       ]
@@ -89,30 +89,6 @@
       ]
     },
     {
-      "name": "BestCam",
-      "bundleIdentifier": "com.bestcam.BestCam",
-      "developerName": "Je-tu-il",
-      "subtitle": "Appareil Photo & Vidéo à Déclenchement Vocal",
-      "localizedDescription": "Prenez des photos, passez en grand-angle et filmez sur iPhone à la voix hors-ligne sans toucher l'écran.",
-      "iconURL": "https://je-tu-il.github.io/assets/app-icons/bestcam.png",
-      "tintColor": "#10B981",
-      "version": "1.0.0",
-      "versionDate": "2026-11-27",
-      "versionDescription": "Archive iOS v1.0.0 pour installation hors App Store.",
-      "downloadURL": "https://github.com/je-tu-il/BestCam/releases/download/v1.0.0/BestCam.ipa",
-      "size": 781753,
-      "versions": [
-        {
-          "version": "1.0.0",
-          "buildNumber": "1",
-          "date": "2026-11-27",
-          "localizedDescription": "Archive iOS v1.0.0 pour installation hors App Store.",
-          "downloadURL": "https://github.com/je-tu-il/BestCam/releases/download/v1.0.0/BestCam.ipa",
-          "size": 781753
-        }
-      ]
-    },
-    {
       "name": "SyncTrain",
       "bundleIdentifier": "com.jetuil.synctrain.offlinemusic",
       "developerName": "Je-tu-il",
@@ -123,7 +99,7 @@
       "version": "1.0.0",
       "versionDate": "2026-11-25",
       "versionDescription": "Version 1.0.0 — Build iOS officiel (SyncTrain_OfflineMusic).",
-      "downloadURL": "https://github.com/je-tu-il/SyncTrain_OfflineMusic/releases/download/v1.0.0/SyncTrain.ipa",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/SyncTrain.ipa",
       "size": 832358,
       "versions": [
         {
@@ -131,7 +107,7 @@
           "buildNumber": "1",
           "date": "2026-11-25",
           "localizedDescription": "Release v1.0.0 publiée sur GitHub.",
-          "downloadURL": "https://github.com/je-tu-il/SyncTrain_OfflineMusic/releases/download/v1.0.0/SyncTrain.ipa",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/SyncTrain.ipa",
           "size": 832358
         }
       ]
@@ -147,7 +123,7 @@
       "version": "1.0.0",
       "versionDate": "2026-11-25",
       "versionDescription": "Version 1.0.0 — Build iOS officiel (HideCam).",
-      "downloadURL": "https://github.com/je-tu-il/HideCam/releases/download/v1.0.0/StealthRecorder.ipa",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/StealthRecorder.ipa",
       "size": 1331762,
       "versions": [
         {
@@ -155,7 +131,7 @@
           "buildNumber": "1",
           "date": "2026-11-25",
           "localizedDescription": "Release v1.0.0 publiée sur GitHub.",
-          "downloadURL": "https://github.com/je-tu-il/HideCam/releases/download/v1.0.0/StealthRecorder.ipa",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/StealthRecorder.ipa",
           "size": 1331762
         }
       ]
@@ -237,6 +213,102 @@
           "localizedDescription": "Release v1.0.0 publiée sur GitHub.",
           "downloadURL": "https://github.com/je-tu-il/StarterPlayer/releases/download/v1.0.0/fingerpick.ipa",
           "size": 5045832
+        }
+      ]
+    },
+    {
+      "name": "Bonplan",
+      "bundleIdentifier": "com.jetuil.bonplan",
+      "developerName": "Je-tu-il",
+      "subtitle": "Bons plans et réductions",
+      "localizedDescription": "Bons plans et réductions.",
+      "iconURL": "https://github.com/je-tu-il.png",
+      "tintColor": "#F59E0B",
+      "version": "1.0.0",
+      "versionDate": "2026-12-17",
+      "versionDescription": "Build iOS automatique (mobile-latest) pour installation hors App Store.",
+      "downloadURL": "https://github.com/je-tu-il/Bonplan/releases/download/mobile-latest/Bonplan.ipa",
+      "size": 912787,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2026-12-17",
+          "localizedDescription": "Build iOS automatique (mobile-latest) pour installation hors App Store.",
+          "downloadURL": "https://github.com/je-tu-il/Bonplan/releases/download/mobile-latest/Bonplan.ipa",
+          "size": 912787
+        }
+      ]
+    },
+    {
+      "name": "ChatVerdict",
+      "bundleIdentifier": "com.jetuil.chatverdict",
+      "developerName": "Je-tu-il",
+      "subtitle": "Analyse et verdict de conversations",
+      "localizedDescription": "Analyse et verdict de conversations.",
+      "iconURL": "https://github.com/je-tu-il.png",
+      "tintColor": "#6366F1",
+      "version": "1.0.0",
+      "versionDate": "2026-12-17",
+      "versionDescription": "Build iOS automatique (mobile-latest) pour installation hors App Store.",
+      "downloadURL": "https://github.com/je-tu-il/ChatVerdict/releases/download/mobile-latest/ChatVerdict.ipa",
+      "size": 746790,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2026-12-17",
+          "localizedDescription": "Build iOS automatique (mobile-latest) pour installation hors App Store.",
+          "downloadURL": "https://github.com/je-tu-il/ChatVerdict/releases/download/mobile-latest/ChatVerdict.ipa",
+          "size": 746790
+        }
+      ]
+    },
+    {
+      "name": "Commitment Penalty",
+      "bundleIdentifier": "com.jetuil.commitmentpenalty",
+      "developerName": "Je-tu-il",
+      "subtitle": "Tenez vos engagements",
+      "localizedDescription": "Tenez vos engagements.",
+      "iconURL": "https://github.com/je-tu-il.png",
+      "tintColor": "#EF4444",
+      "version": "1.0.0",
+      "versionDate": "2026-12-17",
+      "versionDescription": "Build iOS automatique (mobile-latest) pour installation hors App Store.",
+      "downloadURL": "https://github.com/je-tu-il/Commitment_Penalty_Demo/releases/download/mobile-latest/Commitment_Penalty_Demo.ipa",
+      "size": 724591,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2026-12-17",
+          "localizedDescription": "Build iOS automatique (mobile-latest) pour installation hors App Store.",
+          "downloadURL": "https://github.com/je-tu-il/Commitment_Penalty_Demo/releases/download/mobile-latest/Commitment_Penalty_Demo.ipa",
+          "size": 724591
+        }
+      ]
+    },
+    {
+      "name": "LostCall",
+      "bundleIdentifier": "com.jetuil.lostcall",
+      "developerName": "Je-tu-il",
+      "subtitle": "Retrouvez vos appels manqués",
+      "localizedDescription": "Retrouvez vos appels manqués.",
+      "iconURL": "https://github.com/je-tu-il.png",
+      "tintColor": "#10B981",
+      "version": "1.0.0",
+      "versionDate": "2026-12-17",
+      "versionDescription": "Build iOS automatique (mobile-latest) pour installation hors App Store.",
+      "downloadURL": "https://github.com/je-tu-il/LostCall/releases/download/mobile-latest/LostCall.ipa",
+      "size": 1071246,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2026-12-17",
+          "localizedDescription": "Build iOS automatique (mobile-latest) pour installation hors App Store.",
+          "downloadURL": "https://github.com/je-tu-il/LostCall/releases/download/mobile-latest/LostCall.ipa",
+          "size": 1071246
         }
       ]
     }
