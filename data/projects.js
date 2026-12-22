@@ -1684,28 +1684,6 @@ window.PROJECTS_DATA = [
     "jacket": "assets/project-jackets/vochlea-like-demo.webp"
   },
   {
-    "id": "logo-gen-demo",
-    "title": "LogoGen — Générateur de Logo Simple",
-    "tagline": "Créateur instantané d'icônes et monogrammes vectoriels SVG prêts à exporter.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Prototype",
-    "isRunnable": true,
-    "runnableUrl": "projects/logo-gen-demo/index.html",
-    "githubUrl": "https://github.com/je-tu-il/Logo_Gen_Demo",
-    "downloadUrl": "https://github.com/je-tu-il/Logo_Gen_Demo/archive/refs/heads/main.zip",
-    "techStack": [
-      "SVG",
-      "HTML5",
-      "CSS3",
-      "JavaScript"
-    ],
-    "icon": "🎨",
-    "description": "Générateur léger de logos géométriques combinant formes, dégradés et initiales avec export direct.",
-    "folder": "03_WEB_ET_JEUX",
-    "jacket": "assets/project-jackets/logo-gen-demo.webp"
-  },
-  {
     "id": "lecture-rapide-demo",
     "title": "Lecture Rapide — RSVP",
     "tagline": "Lecteur haute vitesse (Rapid Serial Visual Presentation) avec point d'ancrage optique.",
