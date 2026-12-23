@@ -18,6 +18,7 @@ CATEGORY_FAMILY = {
     "3d-hardware": "copper", "hardware": "copper",
     "mobile": "fuchsia", "security": "jade", "desktop": "steel",
     "games": "indigo", "web": "indigo", "concepts": "indigo", "docs": "sepia",
+    "finit": "copper",
 }
 
 # Each family defines paper tones, opaque ink and offset ink.

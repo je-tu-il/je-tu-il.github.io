@@ -2,12 +2,7 @@ const categories = new Map([
   ['desktop', ['Applications desktop', '#a14630']],
   ['mobile', ['Applications mobiles', '#386441']],
   ['games', ['Web et jeux', '#315e79']],
-  ['web', ['Applications web', '#3d6265']],
-  ['3d-hardware', ['Entreprise et 3D', '#914e26']],
-  ['hardware', ['Électronique et calculatrices', '#565482']],
-  ['security', ['Sécurité et scripts', '#545c31']],
-  ['docs', ['Documentation', '#7d465e']],
-  ['concepts', ['Laboratoire et R&D', '#5d5146']],
+  ['finit', ['Projets finis', '#914e26']],
 ]);
 
 const grid = document.getElementById('projectsGrid');

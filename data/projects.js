@@ -64,8 +64,8 @@ window.PROJECTS_DATA = [
     "id": "securepdf-redactor-caviardage-anonymisation-locale",
     "title": "SecurePDF Redactor — Caviardage & Anonymisation Locale",
     "tagline": "Suite web sécurisée de caviardage cryptographique, détection OCR et suppression irréversible de données confidentielles dans les PDF.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -86,7 +86,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/HidePdf/archive/refs/heads/main.zip"
   },
@@ -94,8 +94,8 @@ window.PROJECTS_DATA = [
     "id": "launcher-app-lanceur-universel-windows-ultra-rapide",
     "title": "Launcher App — Lanceur Universel Windows Ultra-Rapide",
     "tagline": "Le lanceur d'applications universel, élégant et personnalisable pour Windows (alternative moderne à Raycast et Alfred).",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/launcher-sim/index.html",
@@ -114,7 +114,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Launcher-app/archive/refs/heads/main.zip"
   },
@@ -122,8 +122,8 @@ window.PROJECTS_DATA = [
     "id": "sitrun-simulateur-injecteur-de-traces-strava",
     "title": "SitRun — Simulateur & Injecteur de Traces Strava",
     "tagline": "Générateur et injecteur de parcours sportifs GPX/FIT réalistes pour alimenter vos comptes Strava ou Garmin depuis votre canapé.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/sitrun/index.html",
@@ -143,7 +143,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/SitRun/archive/refs/heads/main.zip"
   },
@@ -151,8 +151,8 @@ window.PROJECTS_DATA = [
     "id": "time-travel-investing-simulator",
     "title": "Time Travel Investing Simulator 🕰️📈",
     "tagline": "Simulateur immersif de trading historique pour revivre les grandes crises et bull runs boursiers avec les flux de presse d'époque.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/trading-training/index.html",
@@ -173,7 +173,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/TradingTraining/archive/refs/heads/main.zip"
   },
@@ -181,8 +181,8 @@ window.PROJECTS_DATA = [
     "id": "d-mineur-ultime-web-minesweeper-global",
     "title": "Démineur Ultime — Web Minesweeper Global 💣",
     "tagline": "Plateforme multijoueur complète et compétitive de Démineur avec tournois en ligne, classements mondiaux et anti-triche.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/demineur/index.html",
@@ -203,7 +203,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/web-minesweeper-global/archive/refs/heads/main.zip"
   },
@@ -211,8 +211,8 @@ window.PROJECTS_DATA = [
     "id": "opticontrat-ai-audit-intelligent-de-contrats-paie",
     "title": "OptiContrat AI — Audit Intelligent de Contrats & Paie",
     "tagline": "Plateforme SaaS d'analyse juridique et financière automatisée des contrats de travail, devis et bulletins de paie par IA.",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -233,7 +233,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/OptiContrat/archive/refs/heads/main.zip"
   },
@@ -271,8 +271,8 @@ window.PROJECTS_DATA = [
     "id": "dualaudio-routage-audio-par-oreille-pour-casque",
     "title": "DualAudio — Routage Audio par Oreille pour Casque",
     "tagline": "Deux pistes au casque, une par oreille, avec volume indépendant et export WAV stéréo.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/dual-audio/index.html",
@@ -293,7 +293,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Dual-Audio/archive/refs/heads/main.zip"
   },
@@ -301,8 +301,8 @@ window.PROJECTS_DATA = [
     "id": "scanall-scanner-r-seau-audit-logiciel-windows",
     "title": "ScanAll — Scanner Réseau & Audit Logiciel Windows",
     "tagline": "Mini-logiciel simple, rapide et complet pour scanner le réseau local, cartographier les machines et auditer les versions de logiciels.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -322,7 +322,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/ScanAll/archive/refs/heads/main.zip"
   },
@@ -330,8 +330,8 @@ window.PROJECTS_DATA = [
     "id": "ledcheat-pro-contr-leur-clavier-led-polyvalent",
     "title": "LedCheat Pro — Contrôleur Clavier LED Polyvalent",
     "tagline": "Application Windows pour détourner les LED du clavier physique (Caps/Num/Scroll Lock) en indicateurs visuels et télégraphe.",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -350,7 +350,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/LedCheat/archive/refs/heads/main.zip"
   },
@@ -358,8 +358,8 @@ window.PROJECTS_DATA = [
     "id": "teleprompter-pro-prompteur-vid-o-studio-broadcast",
     "title": "Teleprompter Pro — Prompteur Vidéo Studio Broadcast",
     "tagline": "Prompteur web professionnel autonome avec défilement vocalement synchronisé et télécommande mobile à distance.",
-    "category": "docs",
-    "categoryLabel": "Documentation & Savoirs",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/teleprompter/index.html",
@@ -378,7 +378,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "07_PORTFOLIO_ET_DOCS",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Prompting/archive/refs/heads/main.zip"
   },
@@ -386,8 +386,8 @@ window.PROJECTS_DATA = [
     "id": "zwift-offline-zoffline-mulateur-serveur-cyclisme",
     "title": "Zwift Offline (zoffline) — Émulateur & Serveur Cyclisme",
     "tagline": "Émulateur et serveur local autonome permettant de rouler sur Zwift avec son home-trainer sans abonnement cloud.",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
+    "category": "desktop",
+    "categoryLabel": "Applications Desktop",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -407,7 +407,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
+    "folder": "01_APPLICATIONS_DESKTOP",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Zwift/archive/refs/heads/main.zip"
   },
@@ -473,8 +473,8 @@ window.PROJECTS_DATA = [
     "id": "ffmpeg-studio-atelier-visuel-de-montage-vid-o",
     "title": "FFmpeg Studio — Atelier Visuel de Montage Vidéo 🎬",
     "tagline": "Interface graphique intuitive et scripts de découpe, assemblage, compression et conversion vidéo automatisée via FFmpeg.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/ffmpeg-studio/index.html",
@@ -493,7 +493,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Montage/archive/refs/heads/main.zip"
   },
@@ -501,8 +501,8 @@ window.PROJECTS_DATA = [
     "id": "mp3-automatic-studio-tagging-id3-normalisation",
     "title": "MP3 Automatic Studio — Tagging ID3 & Normalisation",
     "tagline": "Gestionnaire local automatisé de métadonnées ID3, renommage de fichiers musicaux et normalisation de bibliothèques audio.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -522,44 +522,16 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Mp3/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "clear-notifs-nettoyeur-d-empreinte-web-notifs",
-    "title": "Clear & Notifs — Nettoyeur d'Empreinte Web & Notifs 🧹",
-    "tagline": "Extension Google Chrome (Manifest V3) tout-en-un pour le nettoyage instantané des caches/cookies et la gestion des notifications.",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/My-extension",
-    "techStack": [
-      "Chrome Extensions Manifest V3",
-      "JavaScript",
-      "Chrome BrowsingData API",
-      "CSS3 Modern UI"
-    ],
-    "icon": "📦",
-    "description": "Clear & Notifs est une extension indispensable pour naviguer l'esprit tranquille sur Google Chrome. D'un seul clic ou via raccourci clavier, elle purge l'historique récent, les cookies de tracking, le stockage local et le cache du navigateur. Elle intègre également un filtre intelligent bloquant les demandes intempestives de notifications des sites marchands.",
-    "features": [
-      "Protéger la vie privée de l'internaute au quotidien et restaurer les performances du navigateur en éliminant les gigaoctets de cache accumulés.",
-      "Nettoyage sélectif (conserver les sessions actives sur vos sites favoris tout en effaçant tout le reste), blocage automatique des bannières de notifications intrusives, icône d'état dynamique.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/My-extension/archive/refs/heads/main.zip"
   },
   {
     "id": "je-tu-il-github-io-portfolio-hub-officiel",
     "title": "je-tu-il.github.io — Portfolio & Hub Officiel 🌐",
     "tagline": "Site vitrine officiel et portfolio de Jules R. (Je-tu-il) hébergé sur GitHub Pages avec design sobre et interactif.",
-    "category": "docs",
-    "categoryLabel": "Documentation & Savoirs",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -578,7 +550,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "07_PORTFOLIO_ET_DOCS",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/je-tu-il.github.io/archive/refs/heads/main.zip"
   },
@@ -586,8 +558,8 @@ window.PROJECTS_DATA = [
     "id": "song-of-my-ram-ramslope-sonification-m-moire",
     "title": "Song of My RAM & Ramslope — Sonification Mémoire 🧠",
     "tagline": "Sonification audio et visualisation générative de l'utilisation de la mémoire vive Windows en temps réel.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/song-of-ram/index.html",
@@ -607,7 +579,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Song-of-my-Ram/archive/refs/heads/main.zip"
   },
@@ -615,8 +587,8 @@ window.PROJECTS_DATA = [
     "id": "pulse-r-seau-social-gamifi-authentique",
     "title": "PULSE — Réseau Social Gamifié & Authentique ⚡",
     "tagline": "Prototype interactif et maquette fonctionnelle d'un réseau social valorisant les interactions réelles et les défis quotidiens.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -636,7 +608,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Reseau_Social/archive/refs/heads/main.zip"
   },
@@ -644,8 +616,8 @@ window.PROJECTS_DATA = [
     "id": "diceware-wordlist-scrambler-entropie-cryptographique",
     "title": "Diceware Wordlist Scrambler & Entropie Cryptographique 🔐",
     "tagline": "Outil de mélange cryptographique de listes de mots Diceware et d'audit d'entropie pour la génération de mots de passe incassables.",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/password-generator/index.html",
@@ -664,7 +636,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Secure/archive/refs/heads/main.zip"
   },
@@ -672,8 +644,8 @@ window.PROJECTS_DATA = [
     "id": "atlas-urbex-grand-est",
     "title": "Atlas Urbex Grand Est",
     "tagline": "Cartographie Interactive, Fiches Analytiques, Notes /20 & Sécurité",
-    "category": "concepts",
-    "categoryLabel": "Laboratoire & R&D",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -701,7 +673,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "08_ARCHIVES_ET_DIVERS",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Urbex/archive/refs/heads/main.zip"
   },
@@ -709,8 +681,8 @@ window.PROJECTS_DATA = [
     "id": "clock-of-hour-horloge-design-minimaliste-multi-os",
     "title": "Clock-of-Hour — Horloge Design & Minimaliste Multi-OS",
     "tagline": "Horloge de bureau plein écran ultra-épurée pour le streaming, le focus Pomodoro et les studios.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -729,7 +701,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Clock-of-hour/archive/refs/heads/main.zip"
   },
@@ -737,8 +709,8 @@ window.PROJECTS_DATA = [
     "id": "ipscanconnect-scanner-audit-r-seau-windows-professionnel",
     "title": "IpScanConnect — Scanner & Audit Réseau Windows Professionnel",
     "tagline": "Découverte d'hôtes, cartographie IP locale, détection de ports et connexions distantes instantanées.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -756,7 +728,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/IpScanConnect/archive/refs/heads/main.zip"
   },
@@ -764,8 +736,8 @@ window.PROJECTS_DATA = [
     "id": "torrent-studio-moteur-dashboard-d-centralis-bittorrent-l-ger",
     "title": "Torrent-Studio — Moteur & Dashboard Décentralisé BitTorrent Léger",
     "tagline": "Client de streaming et téléchargement décentralisé ultra-optimisé avec interface FastAPI & PyQt6.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/torrent-studio/index.html",
@@ -785,7 +757,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Torrent-Studio/archive/refs/heads/main.zip"
   },
@@ -793,8 +765,8 @@ window.PROJECTS_DATA = [
     "id": "unfollowspy-audit-d-abonn-s-s-curit-instagram-sans-api",
     "title": "UnfollowSpy — Audit d'Abonnés & Sécurité Instagram Sans API",
     "tagline": "Détection des désabonnements Instagram 100% locale et privée à partir de l'archive officielle sans identifiants.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/unfollowspy/index.html",
@@ -814,7 +786,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/UnfollowSpy/archive/refs/heads/main.zip"
   },
@@ -822,8 +794,8 @@ window.PROJECTS_DATA = [
     "id": "vlc-musique-controller-t-l-commande-de-bureau-osd-pour-vlc",
     "title": "VLC Musique Controller — Télécommande de Bureau & OSD pour VLC",
     "tagline": "Contrôleur flottant moderne avec jaquettes, raccourcis globaux et pilotage HTTP du lecteur VLC.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -842,7 +814,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Vlc-musique-controler/archive/refs/heads/main.zip"
   },
@@ -850,8 +822,8 @@ window.PROJECTS_DATA = [
     "id": "youdlp-dashboard-suite-compl-te-de-t-l-chargement-m-dia-yt-dlp-gui",
     "title": "YouDlp-Dashboard — Suite Complète de Téléchargement Média yt-dlp GUI",
     "tagline": "Suite complète yt-dlp avec lecteur cinéma intégré, SponsorBlock, reprise de lecture et téléchargement 4K/8K.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -871,7 +843,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "92/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/YouDlp-Dashboard/archive/refs/heads/main.zip"
   },
@@ -908,8 +880,8 @@ window.PROJECTS_DATA = [
     "id": "dicechess-3d-checs-al-atoires-multijoueur-p2p-en-temps-r-el",
     "title": "DiceChess 3D — Échecs Aléatoires Multijoueur P2P en Temps Réel",
     "tagline": "Variante stratégique d'échecs avec tirage de dés, rendu 3D Three.js et connexion directe WebRTC sans serveur.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/dicechess/index.html",
@@ -929,7 +901,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/DiceChess/archive/refs/heads/main.zip"
   },
@@ -937,8 +909,8 @@ window.PROJECTS_DATA = [
     "id": "extremechessmat-r-solveur-autonome-de-finales-mats-extr-mes",
     "title": "ExtremeChessMat — Résolveur Autonome de Finales & Mats Extrêmes",
     "tagline": "Moteur d'analyse de mats complexes jusqu'à 7 pièces avec tablebases Syzygy et visualisation pédagogique.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/extremechess/index.html",
@@ -958,7 +930,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/ExtremeChessMat/archive/refs/heads/main.zip"
   },
@@ -966,8 +938,8 @@ window.PROJECTS_DATA = [
     "id": "geogallery-visualiseur-cartographique-galerie-photo-locale",
     "title": "GeoGallery — Visualiseur Cartographique & Galerie Photo Locale",
     "tagline": "Exploration de vos photos de voyage sur carte interactive Leaflet sans aucun envoi vers des serveurs distants.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/geogallery/index.html",
@@ -988,7 +960,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/GeoGallery/archive/refs/heads/main.zip"
   },
@@ -996,8 +968,8 @@ window.PROJECTS_DATA = [
     "id": "laps-chronom-tre-relativiste-simulateur-de-dilatation-temporelle",
     "title": "Laps — Chronomètre Relativiste & Simulateur de Dilatation Temporelle",
     "tagline": "Simulation scientifique interactive de la relativité restreinte d'Einstein avec chronométrie de haute précision.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/laps/index.html",
@@ -1016,7 +988,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Laps/archive/refs/heads/main.zip"
   },
@@ -1024,8 +996,8 @@ window.PROJECTS_DATA = [
     "id": "mindschem-studio-de-mind-mapping-diagrammes-collaboratifs",
     "title": "MindSchem — Studio de Mind Mapping & Diagrammes Collaboratifs",
     "tagline": "Outil de cartographie mentale ultra-rapide avec auto-layout géométrique, héritage de couleurs et export SVG/PNG.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/mindschem/index.html",
@@ -1045,7 +1017,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "95/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/MindSchem/archive/refs/heads/main.zip"
   },
@@ -1053,8 +1025,8 @@ window.PROJECTS_DATA = [
     "id": "qr-shroud-chiffrement-st-ganographie-cryptographique-dans-qr-codes",
     "title": "QR-Shroud — Chiffrement & Stéganographie Cryptographique dans QR Codes",
     "tagline": "Dissimulation et chiffrement de messages secrets et clés privées dans des QR codes d'apparence anodine.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/qr-shroud/index.html",
@@ -1074,7 +1046,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/QR-Shroud/archive/refs/heads/main.zip"
   },
@@ -1082,8 +1054,8 @@ window.PROJECTS_DATA = [
     "id": "yggdex-moteur-d-indexation-catalogue-multim-dia-fts5",
     "title": "YggDex — Moteur d'Indexation & Catalogue Multimédia FTS5",
     "tagline": "Moteur d'indexation multimédia avec lecteur de streaming vidéo intégré (HTTP 206 Range) et base SQLite FTS5.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Live Demo",
     "isRunnable": false,
     "runnableUrl": "",
@@ -1102,7 +1074,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "94/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/YggDex/archive/refs/heads/main.zip"
   },
@@ -1110,8 +1082,8 @@ window.PROJECTS_DATA = [
     "id": "agenttube-studio",
     "title": "AgentTube Studio",
     "tagline": "Plateforme Multi-Agents YouTube, Optimisation CTR & Chronologie 85 SFX",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "projects/agenttube-studio/index.html",
@@ -1139,7 +1111,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/AgentTube_Studio/archive/refs/heads/main.zip"
   },
@@ -1147,8 +1119,8 @@ window.PROJECTS_DATA = [
     "id": "instagrowth-agentskill",
     "title": "InstaGrowth AgentSkill",
     "tagline": "Suite de 13 Compétences Agentiques Instagram, Carrousels & Outreach Marques",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "projects/instagrowth-agentskill/index.html",
@@ -1176,7 +1148,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/InstaGrowth_AgentSkill/archive/refs/heads/main.zip"
   },
@@ -1184,8 +1156,8 @@ window.PROJECTS_DATA = [
     "id": "memepod-automator",
     "title": "MemePOD Automator",
     "tagline": "Intelligence Print-On-Demand TikTok, Mockup Studio & Pipelines n8n",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "projects/memepod-automator/index.html",
@@ -1213,7 +1185,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/MemePOD_Automator/archive/refs/heads/main.zip"
   },
@@ -1221,8 +1193,8 @@ window.PROJECTS_DATA = [
     "id": "windrop-airapple",
     "title": "WinDrop AirApple",
     "tagline": "Client AirDrop & LocalSend Windows Complet en UI Liquid Glass",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -1250,7 +1222,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "01_APPLICATIONS_DESKTOP",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/WinDrop_AirApple/archive/refs/heads/main.zip"
   },
@@ -1258,8 +1230,8 @@ window.PROJECTS_DATA = [
     "id": "nutritiktok-extractor",
     "title": "NutriTikTok Extractor",
     "tagline": "Extraction d'Ingrédients & Rééquilibrage Macro depuis TikTok & Vidéos",
-    "category": "3d-hardware",
-    "categoryLabel": "Entreprise, 3D & E-commerce",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "projects/nutritiktok-extractor/index.html",
@@ -1287,7 +1259,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "04_PROJETS_ENTREPRISE_ET_3D",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/NutriTikTok_Extractor/archive/refs/heads/main.zip"
   },
@@ -1295,8 +1267,8 @@ window.PROJECTS_DATA = [
     "id": "rayban-voicenod",
     "title": "RayBan VoiceNod",
     "tagline": "Contrôle Gestuel Ray-Ban Meta : Hochement Tête, Dictée & Envoi WhatsApp",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
+    "category": "desktop",
+    "categoryLabel": "Applications Desktop",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "projects/rayban-voicenod/index.html",
@@ -1324,53 +1296,16 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
+    "folder": "01_APPLICATIONS_DESKTOP",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/RayBan_VoiceNod/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "smarttv-crackerui",
-    "title": "SmartTV CrackerUI",
-    "tagline": "Suite de Root Smart TV & Lanceur 10-Foot Personnalisé Sans Pub",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/smarttv-crackerui/index.html",
-    "githubUrl": "https://github.com/je-tu-il/SmartTV_CrackerUI",
-    "techStack": [
-      "Python 3.11",
-      "FastAPI",
-      "ADB / webOS CLI",
-      "HTML5 Canvas / Gamepad API",
-      "Docker"
-    ],
-    "icon": "📦",
-    "description": "Plateforme complète pour libérer et moderniser les téléviseurs connectés : documentation et scripts d'exploit / root (LG webOS, Tizen, Android TV), couplés à une interface 10-foot pilotable à la télécommande avec lecteur IPTV .m3u, passerelle Jellyfin et bloqueur de pub natif.",
-    "features": [
-      [
-        "Root & débridage matériel Smart TV",
-        "Interface 10-foot fluide et épurée",
-        "Agrégation streaming & IPTV sans publicité"
-      ],
-      [
-        "Téléviseur libéré de toute publicité",
-        "Fluidité maximale même sur modèles anciens",
-        "Expérience multimédia sur-mesure"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/SmartTV_CrackerUI/archive/refs/heads/main.zip"
   },
   {
     "id": "optideal-moteur-d-optimisation-des-cumuls-remboursements",
     "title": "OptiDeal 🏷️ — Moteur d'Optimisation des Cumuls & Remboursements",
     "tagline": "Agrégateur intelligent de promotions et optimiseur de cumuls de courses alimentaires (Shopmium, EnvieDePlus, CouponNetwork).",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/bonplan/index.html",
@@ -1391,7 +1326,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 83.0/100"
     ],
     "highlights": "Architecture fullstack TypeScript (Node.js/Express + React 19). Moteur d'optimisation de panier exécutable côté client ou via worker threads pour absorber de forts volumes de catalogues promotionnels sans latence.",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "02_APPLICATIONS_MOBILES",
     "pro_score": 83,
     "downloadUrl": "https://github.com/je-tu-il/Bonplan/archive/refs/heads/main.zip"
   },
@@ -1399,8 +1334,8 @@ window.PROJECTS_DATA = [
     "id": "lostcall-carnet-d-urgence-physique-imprimable",
     "title": "LostCall 📱 — Carnet d'Urgence Physique Imprimable",
     "tagline": "Générateur web 100% hors-ligne de mini carnets de secours format carte de crédit pour portefeuille et voyage.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
     "status": "Live Demo",
     "isRunnable": true,
     "runnableUrl": "projects/lostcall/index.html",
@@ -1419,7 +1354,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 80.0/100"
     ],
     "highlights": "Scalabilité infinie : application zéro-serveur distribuable comme simple page web statique sur GitHub Pages ou exécutable localement en un clic.",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "02_APPLICATIONS_MOBILES",
     "pro_score": 80,
     "downloadUrl": "https://github.com/je-tu-il/LostCall/archive/refs/heads/main.zip"
   },
@@ -1427,8 +1362,8 @@ window.PROJECTS_DATA = [
     "id": "metachess-ia-chiqu-enne-raccourcis-ray-ban-meta",
     "title": "MetaChess 🕶️ — IA Échiquéenne & Raccourcis Ray-Ban Meta",
     "tagline": "Pipeline d'IA pour lunettes Ray-Ban Meta : détection de plateau d'échecs POV, calcul Stockfish et déclencheur vocal par hochement de tête.",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
+    "category": "desktop",
+    "categoryLabel": "Applications Desktop",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -1449,7 +1384,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 85.0/100"
     ],
     "highlights": "Le pipeline d'inférence peut être déporté sur un mini-serveur local (Raspberry Pi 5 ou laptop) ou conteneurisé sur un GPU distant pour traiter les frames vidéo en temps réel à 30 FPS.",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
+    "folder": "01_APPLICATIONS_DESKTOP",
     "pro_score": 85,
     "downloadUrl": "https://github.com/je-tu-il/MetaChess/archive/refs/heads/main.zip"
   },
@@ -1457,8 +1392,8 @@ window.PROJECTS_DATA = [
     "id": "notime-memento-mori-wallpaper-engine-pour-iphone",
     "title": "NoTime ⏳ — Memento Mori Wallpaper Engine pour iPhone",
     "tagline": "Fond d'écran iPhone dynamique actualisé chaque matin à 6h : une grille de 4 160 semaines matérialisant votre vie.",
-    "category": "mobile",
-    "categoryLabel": "Applications Mobiles",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/notime/index.html",
@@ -1478,7 +1413,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 86.0/100"
     ],
     "highlights": "Fonctions serverless Node.js sans état avec en-têtes Cache-Control agressifs (stale-while-revalidate), capables d'absorber des dizaines de milliers de requêtes matinales simultanées pour un coût d'infrastructure nul.",
-    "folder": "02_APPLICATIONS_MOBILES",
+    "folder": "07_FINIT",
     "pro_score": 86,
     "downloadUrl": "https://github.com/je-tu-il/NoTime/archive/refs/heads/main.zip"
   },
@@ -1486,8 +1421,8 @@ window.PROJECTS_DATA = [
     "id": "nogpt-d-tecteur-heuristique-humaniseur-de-texte-ia",
     "title": "NoGpt 🛡️ — Détecteur Heuristique & Humaniseur de Texte IA",
     "tagline": "Analyseur stylistique et détecteur d'empreintes LLM basé sur la variance de burstiness et la diversité lexicale.",
-    "category": "security",
-    "categoryLabel": "Extensions, Securite & Scripts",
+    "category": "desktop",
+    "categoryLabel": "Applications Desktop",
     "status": "Production",
     "isRunnable": false,
     "runnableUrl": "",
@@ -1507,7 +1442,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 82.0/100"
     ],
     "highlights": "Moteur d'analyse textuelle ultra-léger en Python ou JavaScript sans dépendance lourde de deep learning, capable d'analyser des documents de 10 000 mots en moins de 50 millisecondes.",
-    "folder": "06_EXTENSIONS_ET_SCRIPTS",
+    "folder": "01_APPLICATIONS_DESKTOP",
     "pro_score": 82,
     "downloadUrl": "https://github.com/je-tu-il/NoGpt/archive/refs/heads/main.zip"
   },
@@ -1515,8 +1450,8 @@ window.PROJECTS_DATA = [
     "id": "tiweb-passerelle-webusb-calculatrices-ti",
     "title": "TiWeb 🖩 — Passerelle WebUSB Calculatrices TI",
     "tagline": "Interface WebUSB navigateur pour connecter TI-82 / TI-83 Premium CE / TI-84 Plus, lire la mémoire et transférer des fichiers .8xp.",
-    "category": "hardware",
-    "categoryLabel": "Hardware, IoT & Calcs",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "GitHub Repo",
     "isRunnable": false,
     "runnableUrl": "projects/tiweb/index.html",
@@ -1536,7 +1471,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 76.0/100"
     ],
     "highlights": "Déployable en HTTPS sur GitHub Pages (WebUSB fonctionne directement en HTTPS sans serveur backend).",
-    "folder": "05_HARDWARE_IOT_ET_CALCULATRICES",
+    "folder": "03_WEB_ET_JEUX",
     "pro_score": 76,
     "downloadUrl": "https://github.com/je-tu-il/TiWeb/archive/refs/heads/main.zip"
   },
@@ -1544,8 +1479,8 @@ window.PROJECTS_DATA = [
     "id": "simple-sign",
     "title": "Simple Sign",
     "tagline": "Application web fluide pour signatures manuscrites avec export SVG/PNG vectoriel.",
-    "category": "web",
-    "categoryLabel": "Applications Web & Outils",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/simple-sign/index.html",
@@ -1565,7 +1500,7 @@ window.PROJECTS_DATA = [
       "Copie 1-clic dans le presse-papier et découpe automatique des marges"
     ],
     "highlights": "100/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Simple_Sign/archive/refs/heads/main.zip"
   },
@@ -1573,8 +1508,8 @@ window.PROJECTS_DATA = [
     "id": "game-db",
     "title": "Game-DB",
     "tagline": "Scrapers, parseurs et bases de données de jeux de société (BGG, Philibert, Wikidata).",
-    "category": "web",
-    "categoryLabel": "Applications Web & Outils",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
     "status": "Production",
     "isRunnable": true,
     "runnableUrl": "projects/game-db/index.html",
@@ -1601,8 +1536,8 @@ window.PROJECTS_DATA = [
   {
     "id": "chatverdict",
     "title": "ChatVerdict",
-    "category": "games",
-    "categoryLabel": "Web et jeux",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
     "tagline": "Exploration interactive de conversations fictives.",
     "status": "Prototype",
     "techStack": [
@@ -1614,7 +1549,7 @@ window.PROJECTS_DATA = [
     "runnableUrl": "projects/chatverdict/index.html",
     "isRunnable": true,
     "githubUrl": "https://github.com/je-tu-il/ChatVerdict",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "02_APPLICATIONS_MOBILES",
     "downloadUrl": "https://github.com/je-tu-il/ChatVerdict/archive/refs/heads/main.zip"
   },
   {
@@ -1643,8 +1578,8 @@ window.PROJECTS_DATA = [
     "id": "commitment-penalty-demo",
     "title": "PactPay — Engagement avec Pénalité",
     "tagline": "Système de discipline personnelle où chaque manquement à un engagement déclenche une pénalité.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
     "status": "Prototype",
     "isRunnable": true,
     "runnableUrl": "projects/commitment-penalty-demo/index.html",
@@ -1658,7 +1593,7 @@ window.PROJECTS_DATA = [
     ],
     "icon": "⚖️",
     "description": "Prototype d'application d'engagement financier et comportemental pour transformer une promesse quotidienne en contrat vérifiable.",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "02_APPLICATIONS_MOBILES",
     "jacket": "assets/project-jackets/commitment-penalty-demo.webp"
   },
   {
@@ -1687,8 +1622,8 @@ window.PROJECTS_DATA = [
     "id": "lecture-rapide-demo",
     "title": "Lecture Rapide — RSVP",
     "tagline": "Lecteur haute vitesse (Rapid Serial Visual Presentation) avec point d'ancrage optique.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
     "status": "Prototype",
     "isRunnable": true,
     "runnableUrl": "projects/lecture-rapide-demo/index.html",
@@ -1702,7 +1637,7 @@ window.PROJECTS_DATA = [
     ],
     "icon": "⚡",
     "description": "Interface de lecture rapide affichant mot par mot à cadence réglable (WPM) pour doubler sa vitesse de lecture sans fatigue oculaire.",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "jacket": "assets/project-jackets/lecture-rapide-demo.webp"
   },
   {
