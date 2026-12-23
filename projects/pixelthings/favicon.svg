@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06B6D4"/><stop offset="100%" stop-color="#6366F1"/></linearGradient></defs>
-    <rect width="64" height="64" rx="16" fill="#090D16"/>
-    <polygon points="32,12 50,22 32,32 14,22" fill="#38BDF8"/>
-    <polygon points="14,22 32,32 32,52 14,42" fill="#4F46E5"/>
-    <polygon points="50,22 32,32 32,52 50,42" fill="#0EA5E9"/>
-  </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 4 57 18 32 32 7 18Z" fill="#8fe3cf"/><path d="M7 18 32 32v28L7 46Z" fill="#1d5661"/><path d="M57 18 32 32v28l25-14Z" fill="#2f8283"/><path d="M41 34.5 50 29.5v9l-9 5Z" fill="#fff"/></svg>
