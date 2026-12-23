@@ -1,43 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>PactPay — Paie si tu ne tiens pas tes engagements</title>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 720px; margin: 40px auto; padding: 20px; }
-    .card { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 16px; }
-    input, button { padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; margin: 4px 0; }
-    button { background: #ef4444; border: none; font-weight: 700; cursor: pointer; }
-    button.ok { background: #22c55e; color: #0f172a; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #0f172a; border-radius: 8px; margin-top: 8px; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3bff">
+  <title>PactPay</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../assets/portfolio-back.js?v=atelier-2" data-native-theme></script>
+  <style>@media (max-width: 720px) { body:has(.portfolio-back) #hero { padding-top: 68px; } }</style>
 </head>
 <body>
-  <h1>💸 PactPay — Engagement sous pénalité</h1>
-  <div class="card">
-    <input id="task" placeholder="Ex: Me lever à 7h00" value="Me lever à 7h00">
-    <input id="stake" type="number" value="10" style="width:80px;"> €
-    <button onclick="add()">Créer Pacte</button>
-    <div id="list"></div>
-  </div>
-  <script>
-    const pacts = [];
-    function add() {
-      pacts.push({ task: document.getElementById('task').value, stake: +document.getElementById('stake').value, status: 'En cours' });
-      render();
-    }
-    function resolve(i, ok) {
-      pacts[i].status = ok ? '✅ Validé (0€ débité)' : `❌ Échoué (-${pacts[i].stake}€ débité)`;
-      render();
-    }
-    function render() {
-      document.getElementById('list').innerHTML = pacts.map((p, i) => `
-        <div class="item">
-          <div><b>${p.task}</b> (${p.stake}€) — ${p.status}</div>
-          <div><button class="ok" onclick="resolve(${i},true)">Validé</button> <button onclick="resolve(${i},false)">Raté</button></div>
-        </div>`).join('');
-    }
-    add();
-  </script>
+  <main id="home">
+    <section id="hero"></section>
+    <div id="pacts"></div>
+    <button id="new" class="main">Nouvel engagement</button>
+    <p class="note">Version d'essai : aucun argent n'est débité.</p>
+  </main>
+
+  <dialog id="create" aria-labelledby="create-title">
+    <form id="form">
+      <header><h2 id="create-title">Je m'engage à</h2><button type="button" class="x" data-close aria-label="Fermer">✕</button></header>
+      <input id="title" class="big" required maxlength="60" placeholder="aller à la salle" aria-label="Engagement" autocomplete="off">
+      <fieldset><legend>Preuve</legend>
+        <div class="pick three">
+          <label><input type="radio" name="proof" value="photo" checked><span>Photo</span></label>
+          <label><input type="radio" name="proof" value="place"><span>Lieu</span></label>
+          <label><input type="radio" name="proof" value="time"><span>Lever</span></label>
+        </div>
+        <p id="proof-help"></p>
+      </fieldset>
+      <fieldset><legend>Jours</legend><div class="pick seven" id="days"></div></fieldset>
+      <div class="two">
+        <label>Avant <input id="time" type="time" value="20:00" required></label>
+        <label>Jusqu'au <input id="end" type="date" required></label>
+      </div>
+      <fieldset><legend>Je perds, à chaque oubli</legend>
+        <div class="pick four">
+          <label><input type="radio" name="stake" value="5" checked><span>5 €</span></label>
+          <label><input type="radio" name="stake" value="10"><span>10 €</span></label>
+          <label><input type="radio" name="stake" value="20"><span>20 €</span></label>
+          <label><input type="radio" name="stake" value="50"><span>50 €</span></label>
+        </div>
+      </fieldset>
+      <p id="total"></p>
+      <p id="form-error" role="alert"></p>
+      <button class="main">Signer</button>
+    </form>
+  </dialog>
+
+  <dialog id="detail" aria-label="Détail de l'engagement"><div id="detail-body"></div></dialog>
+  <dialog id="proof" aria-label="Envoyer la preuve"><div id="proof-body"></div></dialog>
+  <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+  <script src="core.js"></script><script src="pay.js"></script><script src="app.js"></script>
 </body>
 </html>

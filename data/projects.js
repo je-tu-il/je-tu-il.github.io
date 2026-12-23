@@ -1302,8 +1302,8 @@ window.PROJECTS_DATA = [
   },
   {
     "id": "optideal-moteur-d-optimisation-des-cumuls-remboursements",
-    "title": "OptiDeal 🏷️ — Moteur d'Optimisation des Cumuls & Remboursements",
-    "tagline": "Agrégateur intelligent de promotions et optimiseur de cumuls de courses alimentaires (Shopmium, EnvieDePlus, CouponNetwork).",
+    "title": "Bonplan — Vraies promos des supermarchés",
+    "tagline": "Les vraies promos des supermarchés au même endroit, contrôlées chaque jour.",
     "category": "mobile",
     "categoryLabel": "Applications Mobiles",
     "status": "Live Demo",
@@ -1314,17 +1314,11 @@ window.PROJECTS_DATA = [
       "React 19",
       "TypeScript",
       "Vite",
-      "Tailwind CSS",
-      "Node.js",
-      "Express"
+      "Capacitor",
+      "ZXing"
     ],
     "icon": "🎮",
-    "description": "Inspiré des techniques de cumul de promotions partagées par les créateurs de contenu sur les réseaux sociaux, OptiDeal (Bonplan) est une application web complète permettant d'agréger les offres de réduction immédiate en magasin, les bons de réduction à imprimer et les applications de remboursement (Shopmium, MaVieEnCouleurs, CouponNetwork, EnvieDePlus). Le moteur calcule les combinaisons optimales pour réduire le reste à charge à zéro, voire générer un gain net par produit grâce au cumul légal des offres promotionnelles.",
-    "features": [
-      "Permettre aux consommateurs de maximiser leur pouvoir d'achat en automatisant le croisement d'offres promotionnelles multi-plateformes et en proposant un scanner de codes-barres embarqué pour valider l'éligibilité en rayon.",
-      "Moteur de calcul de cumul (cumulEngine.ts), optimiseur de panier (basketOptimizerEngine.ts), scrapers multi-sources intégrés, scanner de codes-barres en direct via caméra web/mobile, répertoire d'applications de cashback et interface réactive en React 19 et Tailwind CSS.",
-      "Score professionnel qualité : 83.0/100"
-    ],
+    "description": "Bonplan réunit les promotions des supermarchés et écarte celles qui sont expirées, épuisées ou sans prix. On cherche, on filtre par magasin ou on scanne un produit, puis la liste de courses calcule le total en caisse et ce qui revient sur la carte de fidélité. L'application fonctionne sans serveur.",
     "highlights": "Architecture fullstack TypeScript (Node.js/Express + React 19). Moteur d'optimisation de panier exécutable côté client ou via worker threads pour absorber de forts volumes de catalogues promotionnels sans latence.",
     "folder": "02_APPLICATIONS_MOBILES",
     "pro_score": 83,
@@ -1332,8 +1326,8 @@ window.PROJECTS_DATA = [
   },
   {
     "id": "lostcall-carnet-d-urgence-physique-imprimable",
-    "title": "LostCall 📱 — Carnet d'Urgence Physique Imprimable",
-    "tagline": "Générateur web 100% hors-ligne de mini carnets de secours format carte de crédit pour portefeuille et voyage.",
+    "title": "LostCall 📱 — Tes numéros sur papier",
+    "tagline": "Tes numéros de téléphone sur une feuille à plier dans ton portefeuille.",
     "category": "mobile",
     "categoryLabel": "Applications Mobiles",
     "status": "Live Demo",
@@ -1342,17 +1336,13 @@ window.PROJECTS_DATA = [
     "githubUrl": "https://github.com/je-tu-il/LostCall",
     "techStack": [
       "HTML5",
-      "CSS3 Print",
+      "CSS3",
       "JavaScript",
-      "Python 3 HTTP Server"
+      "Capacitor",
+      "PDF"
     ],
     "icon": "🎮",
-    "description": "LostCall résout un problème universel : que faire si votre smartphone n'a plus de batterie, est perdu ou volé en voyage et que vous ne connaissez aucun numéro par cœur ? L'application web transforme en un clic votre répertoire (import de fichier vCard .vcf ou saisie manuelle) en une carte d'urgence physique pliable ultra-compacte (format carte bancaire 85x54mm). Le traitement s'effectue à 100% dans le navigateur de l'utilisateur, garantissant le respect absolu de la vie privée sans transfert de carnet d'adresses vers un tiers.",
-    "features": [
-      "Fournir une sécurité physique immédiate aux voyageurs, randonneurs, enfants et personnes âgées en garantissant l'accès aux numéros cruciaux en cas de panne numérique.",
-      "Traitement 100% client-side sans cookie ni serveur distant, feuille de style d'impression CSS calibrée au millimètre avec repères de pliage, sélection rapide des contacts favoris/ICE et serveur local Python autonome.",
-      "Score professionnel qualité : 80.0/100"
-    ],
+    "description": "Pour le jour où le téléphone est perdu ou vide : LostCall met les contacts choisis sur une feuille à imprimer, en livret plié en 8, en format poche ou en page A4. Rien ne quitte l'appareil et aucun contact n'est enregistré.",
     "highlights": "Scalabilité infinie : application zéro-serveur distribuable comme simple page web statique sur GitHub Pages ou exécutable localement en un clic.",
     "folder": "02_APPLICATIONS_MOBILES",
     "pro_score": 80,
@@ -1535,17 +1525,18 @@ window.PROJECTS_DATA = [
   },
   {
     "id": "chatverdict",
-    "title": "ChatVerdict",
+    "title": "ChatVerdict — Alors, qui a tort ?",
     "category": "mobile",
     "categoryLabel": "Applications Mobiles",
-    "tagline": "Exploration interactive de conversations fictives.",
+    "tagline": "Importe une conversation et vois qui a envenimé la discussion.",
     "status": "Prototype",
     "techStack": [
-      "Web",
+      "JavaScript",
+      "Capacitor",
       "Analyse de texte"
     ],
     "icon": "💬",
-    "description": "Visualisation de conversations et synthèse de désaccords.",
+    "description": "ChatVerdict lit une conversation WhatsApp, Instagram ou SMS exportée et rend un verdict simple sur la dispute. Tout est calculé sur l'appareil.",
     "runnableUrl": "projects/chatverdict/index.html",
     "isRunnable": true,
     "githubUrl": "https://github.com/je-tu-il/ChatVerdict",
@@ -1576,8 +1567,8 @@ window.PROJECTS_DATA = [
   },
   {
     "id": "commitment-penalty-demo",
-    "title": "PactPay — Engagement avec Pénalité",
-    "tagline": "Système de discipline personnelle où chaque manquement à un engagement déclenche une pénalité.",
+    "title": "PactPay — Tu t'engages, tu prouves, ou tu paies",
+    "tagline": "Des engagements à prouver par photo, lieu ou heure de lever, avec une somme en jeu.",
     "category": "mobile",
     "categoryLabel": "Applications Mobiles",
     "status": "Prototype",
@@ -1588,11 +1579,10 @@ window.PROJECTS_DATA = [
     "techStack": [
       "HTML5",
       "JavaScript",
-      "Productivité",
-      "Behavioral Design"
+      "Capacitor"
     ],
     "icon": "⚖️",
-    "description": "Prototype d'application d'engagement financier et comportemental pour transformer une promesse quotidienne en contrat vérifiable.",
+    "description": "PactPay suit tes engagements, demande une preuve par photo, lieu ou heure de lever, et calcule ce que coûtent les oublis. Le paiement est simulé pour l'instant.",
     "folder": "02_APPLICATIONS_MOBILES",
     "jacket": "assets/project-jackets/commitment-penalty-demo.webp"
   },
@@ -1661,5 +1651,45 @@ window.PROJECTS_DATA = [
     "description": "Conteneur iOS permettant de lancer plusieurs applications iOS non signées dans un seul bundle sans consommer les emplacements AltStore/SideStore.",
     "folder": "02_APPLICATIONS_MOBILES",
     "jacket": "assets/project-jackets/livecontainer.webp"
+  },
+  {
+    "id": "roblox-game",
+    "title": "RULESTACK — Jeu Roblox multijoueur",
+    "tagline": "Expérience Roblox multijoueur en Luau, en cours de développement.",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
+    "status": "Prototype",
+    "isRunnable": false,
+    "runnableUrl": "",
+    "githubUrl": "https://github.com/je-tu-il/Roblox_Game",
+    "techStack": [
+      "Luau",
+      "Roblox Studio",
+      "Rojo"
+    ],
+    "icon": "🧱",
+    "description": "Code serveur, client et modules partagés d'un jeu Roblox multijoueur, organisé avec Rojo et accompagné de son cahier des charges.",
+    "folder": "03_WEB_ET_JEUX",
+    "downloadUrl": "https://github.com/je-tu-il/Roblox_Game/archive/refs/heads/main.zip",
+    "jacket": "assets/project-jackets/roblox-game.webp"
+  },
+  {
+    "id": "jeu-powerpoint",
+    "title": "Jeu PowerPoint",
+    "tagline": "Un petit jeu à niveaux réalisé entièrement dans PowerPoint.",
+    "category": "finit",
+    "categoryLabel": "Projets finis",
+    "status": "Production",
+    "isRunnable": false,
+    "runnableUrl": "",
+    "githubUrl": "https://github.com/je-tu-il/Jeu_PowerPoint",
+    "techStack": [
+      "PowerPoint"
+    ],
+    "icon": "🔴",
+    "description": "Le but : cliquer sur le bouton rouge pour passer au niveau suivant, sans tomber sur le Game Over. Se joue en lançant le diaporama.",
+    "folder": "07_FINIT",
+    "downloadUrl": "https://github.com/je-tu-il/Jeu_PowerPoint/archive/refs/heads/main.zip",
+    "jacket": "assets/project-jackets/jeu-powerpoint.webp"
   }
 ];
