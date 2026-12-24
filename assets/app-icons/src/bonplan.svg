@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4230"/><stop offset="1" stop-color="#0d1a14"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#3f8a62" stop-opacity=".55"/><stop offset="1" stop-color="#3f8a62" stop-opacity="0"/></radialGradient>
+<filter id="ombre" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000" flood-opacity=".32"/></filter></defs>
+<rect width="1024" height="1024" fill="url(#bg)"/><circle cx="512" cy="500" r="520" fill="url(#halo)"/>
+<g filter="url(#ombre)"><g transform="translate(512 372) rotate(-22)"><path fill="#e5193a" d="M-310-170H310a34 34 0 0 1 34 34V-62a62 62 0 0 0 0 124V136a34 34 0 0 1-34 34H-310a34 34 0 0 1-34-34V62a62 62 0 0 0 0-124V-136a34 34 0 0 1 34-34Z"/></g></g>
+<g filter="url(#ombre)"><g transform="translate(512 470) rotate(-14)"><path fill="#ff8f2b" d="M-310-170H310a34 34 0 0 1 34 34V-62a62 62 0 0 0 0 124V136a34 34 0 0 1-34 34H-310a34 34 0 0 1-34-34V62a62 62 0 0 0 0-124V-136a34 34 0 0 1 34-34Z"/></g></g>
+<g filter="url(#ombre)"><g transform="translate(512 596) rotate(-6)"><path fill="#ffe04a" d="M-310-170H310a34 34 0 0 1 34 34V-62a62 62 0 0 0 0 124V136a34 34 0 0 1-34 34H-310a34 34 0 0 1-34-34V62a62 62 0 0 0 0-124V-136a34 34 0 0 1 34-34Z"/>
+<path d="M-150-128V128" stroke="#141a16" stroke-width="16" stroke-dasharray="2 41" stroke-linecap="round"/>
+<g fill="none" stroke="#141a16" stroke-width="44" stroke-linecap="round"><path d="M192-92L-12 92"/><circle cx="10" cy="-66" r="38" stroke-width="36"/><circle cx="170" cy="66" r="38" stroke-width="36"/></g></g></g>
+</svg>

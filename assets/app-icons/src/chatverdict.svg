@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a55"/><stop offset="1" stop-color="#f0452a"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffb08c" stop-opacity=".55"/><stop offset="1" stop-color="#ffb08c" stop-opacity="0"/></radialGradient>
+<filter id="ombre" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000" flood-opacity=".32"/></filter></defs>
+<rect width="1024" height="1024" fill="url(#bg)"/><circle cx="512" cy="500" r="520" fill="url(#halo)"/>
+<g filter="url(#ombre)"><g stroke="#14110f" stroke-width="40" stroke-linecap="round" fill="none"><path d="M512 262V800M372 806H652"/><path d="M246 368L778 268"/></g>
+<g stroke="#14110f" stroke-width="16" stroke-linecap="round"><path d="M246 368V520M778 268V404"/></g><circle cx="512" cy="318" r="42" fill="#14110f"/>
+<g transform="translate(246 592)"><path fill="#0f4c45" d="M-108-96H108a50 50 0 0 1 50 50V46a50 50 0 0 1-50 50H-6L-64 158L-74 96H-108a50 50 0 0 1-50-50V-46a50 50 0 0 1 50-50Z"/><path d="M0-54V8" stroke="#fff" stroke-width="34" stroke-linecap="round"/><circle cy="56" r="19" fill="#fff"/></g><g transform="translate(778 476)"><path fill="#ffffff" d="M-108-96H108a50 50 0 0 1 50 50V46a50 50 0 0 1-50 50H74L64 158L6 96H-108a50 50 0 0 1-50-50V-46a50 50 0 0 1 50-50Z"/><g fill="#0f4c45"><circle cx="-66" r="21"/><circle r="21"/><circle cx="66" r="21"/></g></g></g>
+</svg>

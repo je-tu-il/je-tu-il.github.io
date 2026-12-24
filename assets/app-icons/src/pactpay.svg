@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5bff"/><stop offset="1" stop-color="#0622b8"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#7f9dff" stop-opacity=".55"/><stop offset="1" stop-color="#7f9dff" stop-opacity="0"/></radialGradient>
+<filter id="ombre" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000" flood-opacity=".32"/></filter></defs>
+<rect width="1024" height="1024" fill="url(#bg)"/><circle cx="512" cy="500" r="520" fill="url(#halo)"/>
+<circle cx="512" cy="512" r="352" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="44"/>
+<path d="M512 160A352 352 0 1 1 177 403" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round"/>
+<defs><linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffb01f"/></linearGradient></defs>
+<g filter="url(#ombre)"><circle cx="512" cy="530" r="252" fill="#d98500"/><circle cx="512" cy="506" r="252" fill="url(#or)"/><circle cx="512" cy="506" r="200" fill="none" stroke="#d98500" stroke-opacity=".55" stroke-width="16"/>
+<path d="M412 512L484 584L620 432" fill="none" stroke="#0c0f1d" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
