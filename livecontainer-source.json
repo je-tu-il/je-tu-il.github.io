@@ -311,6 +311,30 @@
           "size": 1071246
         }
       ]
+    },
+    {
+      "name": "BrickVault",
+      "bundleIdentifier": "fr.jules.brickvault",
+      "developerName": "Je-tu-il",
+      "subtitle": "Vos sets LEGO et leurs pièces manquantes",
+      "localizedDescription": "Notez les pièces qui manquent, set par set, et suivez le livret de montage. Tout reste dans le téléphone ; une famille peut relier ses téléphones par un QR code. Logiciel libre (AGPL), non lié au groupe LEGO.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/brickvault.png",
+      "tintColor": "#FFB800",
+      "version": "1.0.0",
+      "versionDate": "2026-12-24",
+      "versionDescription": "Première version sans ordinateur : catalogue, livrets et famille dans le téléphone.",
+      "downloadURL": "https://github.com/je-tu-il/lego-inventory/releases/download/mobile-latest/BrickVault.ipa",
+      "size": 23023407,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2026-12-24",
+          "localizedDescription": "Première version sans ordinateur : catalogue, livrets et famille dans le téléphone.",
+          "downloadURL": "https://github.com/je-tu-il/lego-inventory/releases/download/mobile-latest/BrickVault.ipa",
+          "size": 23023407
+        }
+      ]
     }
   ],
   "news": [

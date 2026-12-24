@@ -1691,5 +1691,28 @@
     "folder": "07_FINIT",
     "downloadUrl": "https://github.com/je-tu-il/Jeu_PowerPoint/archive/refs/heads/main.zip",
     "jacket": "assets/project-jackets/jeu-powerpoint.webp"
+  },
+  {
+    "id": "brickvault",
+    "title": "BrickVault",
+    "tagline": "Triez vos sets LEGO et retrouvez les pièces qui manquent, sans ordinateur ni compte.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "isRunnable": false,
+    "runnableUrl": "",
+    "githubUrl": "https://github.com/je-tu-il/lego-inventory",
+    "techStack": [
+      "React",
+      "TypeScript",
+      "Capacitor",
+      "WebAssembly",
+      "WebRTC"
+    ],
+    "icon": "🧱",
+    "description": "Toute la collection reste dans le téléphone : catalogue, pièces manquantes et livrets de montage. Une photo de la page papier ouvre la bonne étape. En option, les téléphones d'une famille s'échangent leurs sets directement, par un QR code.",
+    "folder": "03_WEB_ET_JEUX",
+    "downloadUrl": "https://github.com/je-tu-il/lego-inventory/archive/refs/heads/main.zip",
+    "jacket": "assets/project-jackets/brickvault.webp"
   }
 ]
