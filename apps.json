@@ -458,6 +458,42 @@
           "NSPhotoLibraryUsageDescription": "Pour choisir une photo de tes pièces."
         }
       }
+    },
+    {
+      "name": "VoiceNod",
+      "bundleIdentifier": "com.jetuil.voicenod",
+      "developerName": "Je-tu-il",
+      "subtitle": "Dictez vos notes d'un hochement de tête",
+      "localizedDescription": "Un hochement de tête avec des lunettes Ray-Ban Meta, vous parlez, et la note part dans Obsidian, Rappels ou un fichier. Fonctionne aussi sans lunettes, avec un bouton. Échecs contre Stockfish inclus. La détection du hochement est expérimentale. Logiciel libre (GPLv3), non lié à Meta.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/voicenod.png",
+      "tintColor": "#2563EB",
+      "version": "1.0.0",
+      "versionDate": "2026-12-25",
+      "versionDescription": "Première version : dictée vers Obsidian, lunettes Ray-Ban Meta et échecs.",
+      "downloadURL": "https://github.com/je-tu-il/VoiceNod-iOS/releases/download/latest/VoiceNod.ipa",
+      "size": 3455272,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2026-12-25",
+          "localizedDescription": "Première version : dictée vers Obsidian, lunettes Ray-Ban Meta et échecs.",
+          "downloadURL": "https://github.com/je-tu-il/VoiceNod-iOS/releases/download/latest/VoiceNod.ipa",
+          "size": 3455272,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "VoiceNod se connecte à vos lunettes Meta pour détecter les hochements de tête.",
+          "NSCameraUsageDescription": "Pour photographier un échiquier à analyser.",
+          "NSLocalNetworkUsageDescription": "Permet de joindre les lunettes sur le réseau local.",
+          "NSMicrophoneUsageDescription": "VoiceNod enregistre votre voix pendant la dictée.",
+          "NSRemindersFullAccessUsageDescription": "VoiceNod ajoute vos dictées à l'app Rappels.",
+          "NSSpeechRecognitionUsageDescription": "VoiceNod transforme votre dictée en texte."
+        }
+      }
     }
   ],
   "news": [

@@ -1714,5 +1714,28 @@ window.PROJECTS_DATA = [
     "folder": "03_WEB_ET_JEUX",
     "downloadUrl": "https://github.com/je-tu-il/lego-inventory/archive/refs/heads/main.zip",
     "jacket": "assets/project-jackets/brickvault.webp"
+  },
+  {
+    "id": "voicenod-ios",
+    "title": "VoiceNod pour iPhone",
+    "tagline": "Un hochement de tête avec des lunettes Ray-Ban Meta, vous parlez, et la note est dans Obsidian.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "isRunnable": false,
+    "runnableUrl": "",
+    "githubUrl": "https://github.com/je-tu-il/VoiceNod-iOS",
+    "techStack": [
+      "Swift",
+      "SwiftUI",
+      "Meta Wearables DAT",
+      "Stockfish WASM",
+      "GitHub Actions"
+    ],
+    "icon": "🕶️",
+    "description": "Dictée mains libres pour iPhone : la note part dans Obsidian, Rappels, un fichier ou le presse-papiers. WhatsApp, SMS et Mail s'ouvrent avec le message prêt à envoyer. Un onglet Échecs reprend MetaChess, avec Stockfish. La détection du hochement n'a pas encore été essayée sur de vraies lunettes.",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/VoiceNod-iOS/archive/refs/heads/main.zip",
+    "jacket": "assets/project-jackets/voicenod-ios.webp"
   }
 ];
