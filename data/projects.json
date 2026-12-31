@@ -383,35 +383,6 @@
     "downloadUrl": "https://github.com/je-tu-il/Prompting/archive/refs/heads/main.zip"
   },
   {
-    "id": "zwift-offline-zoffline-mulateur-serveur-cyclisme",
-    "title": "Zwift Offline (zoffline) — Émulateur & Serveur Cyclisme",
-    "tagline": "Émulateur et serveur local autonome permettant de rouler sur Zwift avec son home-trainer sans abonnement cloud.",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Zwift",
-    "techStack": [
-      "Python 3",
-      "Cryptographie SSL/TLS",
-      "Protocol Buffers (Protobuf)",
-      "ANT+ / Bluetooth FE-C",
-      "Windows Networking"
-    ],
-    "icon": "📦",
-    "description": "Zwift Offline est une suite logicielle permettant d'exécuter le célèbre simulateur de cyclisme et de course à pied virtuel Zwift en circuit fermé local. En interceptant et émulant les protocoles réseau du serveur central de Zwift, il permet aux cyclistes de s'entraîner sur tous les mondes virtuels (Watopia, Londres, France, etc.) et de profiter de la résistance automatique de leur home-trainer connecté sans abonnement récurrent.",
-    "features": [
-      "Permettre aux passionnés de cyclisme de continuer à s'entraîner en période de coupure budgétaire ou sans connexion internet stable.",
-      "Prise en charge complète des protocoles Bluetooth Smart et ANT+ FE-C, enregistrement exact des fichiers FIT à la fin de la séance, choix libre de n'importe quel monde ou parcours sans restriction de calendrier.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "01_APPLICATIONS_DESKTOP",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Zwift/archive/refs/heads/main.zip"
-  },
-  {
     "id": "fingerpick-compagnon-ios-pour-jeux-de-soci-t",
     "title": "FingerPick — Compagnon iOS pour Jeux de Société 🎲",
     "tagline": "Application iOS native (Swift/SwiftUI) pour jeux de société : tirage au sort tactile, premier joueur, dés et minuteurs.",
@@ -582,35 +553,6 @@
     "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Song-of-my-Ram/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "pulse-r-seau-social-gamifi-authentique",
-    "title": "PULSE — Réseau Social Gamifié & Authentique ⚡",
-    "tagline": "Prototype interactif et maquette fonctionnelle d'un réseau social valorisant les interactions réelles et les défis quotidiens.",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "",
-    "githubUrl": "https://github.com/je-tu-il/Reseau_Social",
-    "techStack": [
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Next.js"
-    ],
-    "icon": "🧪",
-    "description": "PULSE prend le contre-pied des réseaux sociaux addictifs traditionnels (Instagram, TikTok) en mettant l'accent sur les connexions du monde réel, la spontanéité et la gamification bienveillante. L'application propose des défis du jour à relever entre amis (sport, culture, écologie), des partages d'instants sans filtres et un système de points récompensant la créativité plutôt que la recherche de buzz superficiel.",
-    "features": [
-      "Réinventer le lien social numérique pour la génération Z en restaurant la confiance, l'authenticité et l'action dans le monde réel.",
-      "Feed chronologique pur sans algorithme de manipulation émotionnelle, système de cercles de confiance restreints, défis collectifs géolocalisés, design moderne et percutant.",
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/Reseau_Social/archive/refs/heads/main.zip"
   },
   {
     "id": "diceware-wordlist-scrambler-entropie-cryptographique",
@@ -1262,43 +1204,6 @@
     "folder": "03_WEB_ET_JEUX",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/NutriTikTok_Extractor/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "rayban-voicenod",
-    "title": "RayBan VoiceNod",
-    "tagline": "Contrôle Gestuel Ray-Ban Meta : Hochement Tête, Dictée & Envoi WhatsApp",
-    "category": "desktop",
-    "categoryLabel": "Applications Desktop",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/rayban-voicenod/index.html",
-    "githubUrl": "https://github.com/je-tu-il/RayBan_VoiceNod",
-    "techStack": [
-      "Python 3.11",
-      "FastAPI",
-      "Whisper AI",
-      "Apple Shortcuts Bridge",
-      "WhatsApp Webhook"
-    ],
-    "icon": "📦",
-    "description": "Passerelle intelligente pour lunettes connectées Ray-Ban Meta : un premier hochement de tête déclenche l'enregistrement vocal, un second hochement l'arrête, transcription automatique Whisper et routage direct en message texte ou audio WhatsApp via Apple Shortcuts.",
-    "features": [
-      [
-        "Interface mains-libres gestuelle",
-        "Intégration capteurs IMU Ray-Ban Meta",
-        "Pipeline transcription & envoi WhatsApp"
-      ],
-      [
-        "Envoi de message 100% sans les mains",
-        "Idéal en conduite, vélo ou cuisine",
-        "Architecture ultra-légère"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "01_APPLICATIONS_DESKTOP",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/RayBan_VoiceNod/archive/refs/heads/main.zip"
   },
   {
     "id": "optideal-moteur-d-optimisation-des-cumuls-remboursements",

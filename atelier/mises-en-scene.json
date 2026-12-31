@@ -4,7 +4,6 @@
   "stacklaunch-lanceur-widgets-d-applications-ios": "actions.accueil()",
   "clock-of-hour-horloge-design-minimaliste-multi-os": "Date.now=()=>new Date(2026,0,1,10,8,37).getTime()",
   "scanall-scanner-r-seau-audit-logiciel-windows": "actions.lancer();attendre=()=>Promise.resolve()",
-  "zwift-offline-zoffline-mulateur-serveur-cyclisme": "document.querySelector('.att').hidden=true;document.querySelectorAll('.serv').forEach(e=>e.classList.add('ok'));dist=900;v=9;marche=true",
   "ledcheat-pro-contr-leur-clavier-led-polyvalent": "led(true)",
   "d-mineur-ultime-web-minesweeper-global": "document.querySelectorAll('.gr button')[40].click()",
   "lecture-rapide-demo": "i=9;voir()"
