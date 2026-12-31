@@ -57,7 +57,7 @@ main > section:focus { outline: 0; }
 .poste h2 { font-size: clamp(2.2rem, 4.2vw, 4.1rem); }
 .poste p { margin: 1rem 0 1.4rem; max-width: 34ch; font-size: 1.12rem; line-height: 1.4; }
 .en-3d .poste-texte { opacity: 0; visibility: hidden; transform: translateY(1.4rem); transition: opacity .35s, transform .7s var(--sortie), visibility .35s; }
-.en-3d .poste.arrive .poste-texte { opacity: 1; visibility: visible; transform: none; }
+.en-3d .poste.arrive .poste-texte { opacity: 1; visibility: visible; transform: none; transition: opacity .35s, transform .7s var(--sortie), visibility 0s; }
 .en-3d .barre:not(.claire)::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -2.2rem; background: linear-gradient(#0a3a30d9, #0a3a3000); pointer-events: none; }
 .en-3d .poste-scene::before { content: ''; position: absolute; inset: 0 52% 0 0; background: linear-gradient(90deg, #0a3a30e6 35%, #0a3a3000); opacity: 0; transition: opacity .5s; }
 .en-3d .arrive .poste-scene::before { opacity: 1; }

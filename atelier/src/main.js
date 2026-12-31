@@ -153,11 +153,13 @@ function changer(id) {
 }
 function fermer(depuisHistorique) {
   if (!ouvert) return;
-  const p = ouvert; ouvert = null;
+  const p = ouvert, y = scrollY; ouvert = null;
   demo.classList.remove('demo-prete'); zone.replaceChildren(); racine.classList.remove('demo-ouverte'); demo.close();
   if (depuisHistorique !== true) { if (parHistorique) history.back(); else noterAdresse(null, true); }
   parHistorique = false;
-  if (retour?.isConnected) retour.focus({preventScroll: true});
+  // Revenir en arrière dans l'historique ramène le navigateur à l'ancre de l'adresse : on rétablit la position et le focus.
+  const reprendre = () => { if (ouvert) return; scrollTo({top: y, behavior: 'instant'}); if (retour?.isConnected) retour.focus({preventScroll: true}); };
+  reprendre(); addEventListener('popstate', () => { reprendre(); requestAnimationFrame(reprendre); }, {once: true, signal: AbortSignal.timeout(800)});
   scene?.montrer(p.appareil, null); if (p.appareil === 'web') scene?.ecrireTitre('JE-TU-IL');
   scene?.remonter(); suivre();
 }
