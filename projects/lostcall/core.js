@@ -18,30 +18,66 @@
     return /^0\d{9}$/.test(fr) ? fr.replace(/(\d\d)(?=\d)/g, '$1 ') : s;
   };
 
+  // « 1990-03-14 », « 19900314 », « --0314 » (sans année) ou { day, month } : on garde jour/mois
+  const birthday = b => {
+    if (!b) return '';
+    let m = b.month, d = b.day;
+    if (typeof b === 'string') { const r = b.trim().match(/^(?:\d{4}|--)-?(\d\d)-?(\d\d)/); if (!r) return ''; [, m, d] = r; }
+    return +d >= 1 && +d <= 31 && +m >= 1 && +m <= 12 ? `${String(+d).padStart(2, '0')}/${String(+m).padStart(2, '0')}` : '';
+  };
+
   function tidy(list) {
     const seen = new Set(), out = [];
     let unreadable = 0;
     for (const c of list) {
       const tel = phone(c.phone);
       if (!tel) continue;
-      const name = clean(c.name) || clean(c.org);
+      const full = clean(c.name) || clean(c.org);
+      const name = full && full + (c.tag ? ` (${c.tag})` : '');
       if (!name) { unreadable++; continue; }
       const key = name.toLowerCase() + tel;
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push({ id: out.length, name, phone: tel });
+      // Prénom et nom séparés si la fiche les donne ; sinon le premier mot est le prénom
+      let first = clean(c.first), last = clean(c.last);
+      if (!last && !first && clean(c.name)) { const w = full.split(' '); first = w.length > 1 ? w[0] : ''; last = w.slice(first ? 1 : 0).join(' '); }
+      out.push({ id: out.length, name, phone: tel, who: c.who, full, first, last, tag: c.tag || '', org: clean(c.org), birthday: birthday(c.birthday) });
     }
     out.sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
     out.unreadable = unreadable;
     return out;
   }
 
+  /* Ce qui s'imprime pour chaque contact. style : full « Léa Martin », initial « L. Martin », last « Martin ».
+     clash : noms identiques portés par des personnes différentes. fix : leur redonner le prénom. */
+  function present(contacts, { style = 'full', org = false, birthday = false, fix = false } = {}) {
+    const short = c => {
+      if (style === 'full' || !c.last) return c.full;
+      return style === 'initial' && c.first ? `${c.first[0].toUpperCase()}. ${c.last}` : c.last;
+    };
+    const fold = t => [...t].map(flat).join('').toLowerCase(), groups = new Map();
+    for (const c of contacts) {
+      const k = fold(short(c));
+      if (!groups.has(k)) groups.set(k, { label: short(c), people: new Map() });
+      groups.get(k).people.set(c.who ?? c.id, c.full);
+    }
+    const clash = [...groups.values()].filter(g => g.people.size > 1).map(g => ({ label: g.label, people: [...g.people.values()] }));
+    const doubled = new Set(clash.map(g => fold(g.label)));
+    const list = contacts.map(c => {
+      let name = short(c);
+      if (fix && doubled.has(fold(name))) name = style === 'full' ? c.full : [c.last, c.first].filter(Boolean).join(' ') || c.full;
+      const key = style === 'full' ? name : c.last || name;
+      return { ...c, key, name: name + (c.tag ? ` (${c.tag})` : '') + (org && c.org && c.org !== c.full ? `, ${c.org}` : ''), extra: birthday ? c.birthday : '' };
+    }).sort((a, b) => a.key.localeCompare(b.key, 'fr', { sensitivity: 'base' }) || a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
+    return { list, clash };
+  }
+
   // Une ligne par numéro ; le type (domicile, travail) distingue les numéros d'une même personne
   function fromNative(contacts) {
     const types = { home: 'maison', work: 'travail', company: 'travail' };
-    return tidy(contacts.flatMap(c => (c.phones || []).map((p, i) => ({
-      name: (c.name?.display || [c.name?.given, c.name?.family].filter(Boolean).join(' ')) + (i && types[p.type] ? ` (${types[p.type]})` : ''),
-      org: c.organization?.company, phone: p.number
+    return tidy(contacts.flatMap((c, who) => (c.phones || []).map((p, i) => ({
+      name: c.name?.display || [c.name?.given, c.name?.family].filter(Boolean).join(' '), tag: i ? types[p.type] : '', who,
+      first: c.name?.given, last: c.name?.family, org: c.organization?.company, birthday: c.birthday, phone: p.number
     }))));
   }
 
@@ -55,8 +91,9 @@
   };
   function parseVCF(text) {
     const out = [];
+    let who = 0;
     for (const card of text.replace(/=\r?\n/g, '').replace(/\r?\n[ \t]/g, '').split(/BEGIN:VCARD/i).slice(1)) {
-      let name = '', alt = '', org = '';
+      let name = '', alt = '', org = '', first = '', last = '', birthday = '';
       const tels = [];
       for (const line of card.split(/\r?\n/)) {
         const m = line.match(/^(?:item\d+\.)?([A-Z-]+)([^:]*):(.*)$/i);
@@ -64,11 +101,13 @@
         const key = m[1].toUpperCase();
         const v = (/QUOTED-PRINTABLE/i.test(m[2]) ? quoted(m[3]) : m[3]).replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim();
         if (key === 'FN') name = v;
-        else if (key === 'N') { const p = v.split(';'); alt = [p[1], p[0]].filter(Boolean).join(' '); }
+        else if (key === 'N') { const p = v.split(';'); [last, first] = p; alt = [first, last].filter(Boolean).join(' '); }
+        else if (key === 'BDAY') birthday = v;
         else if (key === 'ORG') org = v.replace(/;+/g, ' ');
         else if (key === 'TEL') tels.push(v.replace(/^tel:/i, ''));
       }
-      for (const t of tels) out.push({ name: name || alt, org, phone: t });
+      for (const t of tels) out.push({ name: name || alt, first, last, birthday, org, phone: t, who });
+      who++;
     }
     return out;
   }
@@ -79,11 +118,11 @@
     const cells = l => { const o = ['']; let q = false; for (const c of l) c === '"' ? q = !q : c === sep && !q ? o.push('') : o[o.length - 1] += c; return o.map(x => x.trim()); };
     const head = cells(lines[0]).map(h => h.toLowerCase());
     const find = re => head.findIndex(h => re.test(h));
-    const first = find(/first|given|pr[ée]nom/), last = find(/last|family|^nom( de famille)?$/), full = find(/^name$|display|nom complet|^nom$/);
+    const first = find(/first|given|pr[ée]nom/), last = find(/last|family|^nom( de famille)?$/), full = find(/^name$|display|nom complet|^nom$/), org = find(/organi[sz]ation.*name|^company|entreprise|soci[ée]t[ée]/), bday = find(/birthday|anniversaire|naissance/);
     const tels = head.map((h, i) => /(phone|t[ée]l|mobile|portable).*(value|number|num[ée]ro)?/.test(h) && !/label|type/.test(h) ? i : -1).filter(i => i >= 0);
-    return lines.slice(1).flatMap(l => {
+    return lines.slice(1).flatMap((l, who) => {
       const r = cells(l), name = [r[first], r[last]].filter(Boolean).join(' ') || r[full] || '';
-      return tels.flatMap(i => (r[i] || '').split(':::')).filter(Boolean).map(p => ({ name, phone: p }));
+      return tels.flatMap(i => (r[i] || '').split(':::')).filter(Boolean).map(p => ({ name, first: r[first], last: first >= 0 ? r[last] : '', org: r[org], birthday: r[bday], phone: p, who }));
     });
   }
   const parseFile = text => tidy(/BEGIN:VCARD/i.test(text) ? parseVCF(text) : parseCSV(text));
@@ -97,9 +136,9 @@
     page: { w: A4[0], h: A4[1], cols: 1, rows: 1, order: [1], max: 11, min: 7 }
   };
 
-  function plan(count, f, size) {
+  function plan(count, f, size, em) {
     const pad = f.cols === 1 ? 34 : 15, pw = f.w / f.cols - pad * 2, ph = f.h / f.rows - pad * 2;
-    const colW = Math.max(size * 17, 1), cols = Math.max(1, Math.floor((pw + 8) / (colW + 8)));
+    const colW = Math.max(size * em, 1), cols = Math.max(1, Math.floor((pw + 8) / (colW + 8)));
     const line = size * 1.32, rows = Math.floor(ph / line);
     return { pad, pw, ph, cols, line, rows, perPanel: cols * rows, size };
   }
@@ -110,13 +149,14 @@
     const lines = [];
     let letter = '';
     for (const c of contacts) {
-      const l = flat(c.name[0]).toUpperCase(), k = /[A-Z]/.test(l) ? l : '#';
+      const l = flat((c.key || c.name)[0]).toUpperCase(), k = /[A-Z]/.test(l) ? l : '#';
       if (k !== letter) { letter = k; lines.push({ letter }); }
       lines.push(c);
     }
     // Le plus grand caractère qui tient sur une seule feuille
-    let p = plan(lines.length, f, f.min);
-    for (let s = f.max; s >= f.min; s -= .25) { const t = plan(lines.length, f, s); if (t.perPanel * (panels - firstContent) >= lines.length) { p = t; break; } }
+    const em = contacts.some(c => c.extra) ? 20 : 17;   // la date d'anniversaire prend trois caractères de large
+    let p = plan(lines.length, f, f.min, em);
+    for (let s = f.max; s >= f.min; s -= .25) { const t = plan(lines.length, f, s, em); if (t.perPanel * (panels - firstContent) >= lines.length) { p = t; break; } }
 
     const pages = [], per = p.rows;
     for (let i = 0; i < lines.length;) {           // colonnes, sans lettre orpheline en bas
@@ -147,10 +187,11 @@
         cols.forEach((colLines, ci) => colLines.forEach((l, li) => {
           const x = p.pad + ci * (cw + gap), y = p.pad + (li + 1) * p.line - p.size * .3;
           if (l.letter) { put(x, y, l.letter, p.size * 1.05, true); rule(x + p.size * 1.1, y - p.size * .3, x + cw, y - p.size * .3, .4); return; }
-          const tw = width(l.phone, p.size, true);
+          const tw = width(l.phone, p.size, true) + (l.extra ? width(l.extra, p.size) + p.size * .6 : 0);
           let name = l.name;
           if (width(name, p.size) > cw - tw - 4) { while (name && width(name + '…', p.size) > cw - tw - 4) name = name.slice(0, -1); name = name.trimEnd() + '…'; }
-          put(x, y, name, p.size); put(x + cw - tw, y, l.phone, p.size, true);
+          put(x, y, name, p.size); put(x + cw - width(l.phone, p.size, true), y, l.phone, p.size, true);
+          if (l.extra) put(x + cw - tw, y, l.extra, p.size);
         }));
       });
       const cuts = [];
@@ -188,6 +229,6 @@
     return out + `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${at.map(a => String(a).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
   }
 
-  const api = { fromNative, parseFile, layout, pdf, phone, clean, width, FORMATS };
+  const api = { fromNative, parseFile, present, layout, pdf, phone, clean, width, FORMATS };
   if (typeof module !== 'undefined') module.exports = api; else root.LostCall = api;
 })(this);

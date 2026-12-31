@@ -5,6 +5,7 @@ let contacts = [], off = new Set(), sheets = [];
 
 const chosen = () => contacts.filter(c => !off.has(c.id));
 const format = () => document.querySelector('[name=format]:checked').value;
+const infos = () => ({ style: document.querySelector('[name=style]:checked').value, birthday: $('birthday').checked, org: $('org').checked, fix: $('fix').checked });
 const xml = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function fail(text) { $('error').textContent = text; $('error').hidden = !text; }
@@ -23,7 +24,7 @@ $('contacts').onclick = async () => {
     if (native?.Contacts) {
       const { contacts: perm } = await native.Contacts.requestPermissions();
       if (perm !== 'granted' && perm !== 'limited') return fail('Accès refusé. Tu peux l\'autoriser dans Réglages, LostCall, Contacts.');
-      const r = await native.Contacts.getContacts({ projection: { name: true, phones: true, organization: true } });
+      const r = await native.Contacts.getContacts({ projection: { name: true, phones: true, organization: true, birthday: true } });
       return load(LostCall.fromNative(r.contacts));
     }
     if (navigator.contacts?.select) {
@@ -41,7 +42,7 @@ $('file-input').onchange = async e => {
 };
 
 function draw() {
-  const list = chosen(), r = LostCall.layout(list, format(), { owner: $('owner').value });
+  const picked = chosen(), opts = infos(), { list, clash } = LostCall.present(picked, opts), r = LostCall.layout(list, format(), { owner: $('owner').value });
   sheets = r.sheets;
   $('sheet').innerHTML = sheets.map(s => `<svg viewBox="0 0 ${s.w} ${s.h}">${s.cuts.map(c => `<path d="M${c[0]} ${c[1]}L${c[2]} ${c[3]}" stroke="#c9c9c9" stroke-dasharray="6 6"/>`).join('')}${s.slit ? `<path d="M${s.slit[0]} ${s.slit[1]}L${s.slit[2]} ${s.slit[3]}" stroke="#111" stroke-width="1.6"/>` : ''}${s.ops.map(o => o.line
     ? `<path d="M${o.line[0]} ${o.line[1]}L${o.line[2]} ${o.line[3]}" stroke="#111" stroke-width="${o.w}"/>`
@@ -50,9 +51,23 @@ function draw() {
   $('fit').textContent = `${sheets.length > 1 ? sheets.length + ' feuilles' : '1 feuille'}. ${how}.`;
   const skipped = contacts.unreadable ? `, ${contacts.unreadable} illisible${contacts.unreadable > 1 ? 's' : ''}` : '';
   $('count').textContent = `${list.length} numéro${list.length > 1 ? 's' : ''}${skipped}`;
+  const have = k => picked.filter(c => c[k]).length;
+  $('birthday-count').textContent = have('birthday') || 'aucun'; $('org-count').textContent = have('org') || 'aucune';
+  $('birthday').disabled = !have('birthday'); $('org').disabled = !have('org');
+  warn(clash, opts.style);
   $('owner-row').hidden = format() !== 'livret';
   $('print').disabled = !list.length;
 }
+/* Homonymes : sur le papier, impossible de savoir qui est qui */
+function warn(clash, style) {
+  $('clash').hidden = !clash.length;
+  if (!clash.length) return;
+  const shown = clash.slice(0, 3).map(g => style === 'full' ? `${g.people.length} contacts « ${g.label} »` : `${g.people.length} « ${g.label} » (${g.people.slice(0, 4).join(', ')}${g.people.length > 4 ? '…' : ''})`);
+  const more = clash.length - shown.length;
+  $('clash-text').textContent = `Même nom : ${shown.join(' ; ')}${more ? ` ; et ${more} autre${more > 1 ? 's' : ''}` : ''}.`;
+  $('fix').parentElement.hidden = style === 'full';
+}
+document.querySelectorAll('#infos input, #fix').forEach(i => i.onchange = draw);
 document.querySelectorAll('[name=format]').forEach(r => r.onchange = () => { $('sheet').classList.remove('zoom'); draw(); });
 $('owner').oninput = draw;
 $('sheet').onclick = () => $('sheet').classList.toggle('zoom');

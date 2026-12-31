@@ -34,6 +34,17 @@
       <label><input type="radio" name="format" value="poche"><span>Poche</span></label>
       <label><input type="radio" name="format" value="page"><span>Page A4</span></label>
     </div>
+    <fieldset id="infos">
+      <legend>Sur la feuille</legend>
+      <div class="tabs" role="radiogroup" aria-label="Nom affiché">
+        <label><input type="radio" name="style" value="full" checked><span>Léa Martin</span></label>
+        <label><input type="radio" name="style" value="initial"><span>L. Martin</span></label>
+        <label><input type="radio" name="style" value="last"><span>Martin</span></label>
+      </div>
+      <label class="check"><input type="checkbox" id="birthday"><span>Anniversaire</span><em id="birthday-count"></em></label>
+      <label class="check"><input type="checkbox" id="org"><span>Entreprise</span><em id="org-count"></em></label>
+    </fieldset>
+    <div id="clash" role="status" hidden><p id="clash-text"></p><label class="check"><input type="checkbox" id="fix"><span>Ajouter leur prénom</span></label></div>
     <button id="who" class="row"><span id="count"></span><b>Modifier</b></button>
     <label class="row" id="owner-row"><span>À appeler si perdu</span><input id="owner" type="tel" placeholder="Facultatif" autocomplete="off"></label>
     <div class="bar"><button id="back" aria-label="Recommencer">←</button><button id="print" class="main">Imprimer</button></div>

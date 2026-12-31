@@ -1202,3 +1202,15 @@ input:checked + .slider-round:before {
   .app-header h1 { letter-spacing: -.035em; }
   .app-main :is(button, input, select):focus-visible { outline-color: #368e68; }
 }
+
+/* Téléphone : l'en-tête passe sur deux lignes et les actions défilent, sans élargir la page. */
+@media (max-width: 700px) {
+  html, body { max-width: 100vw; overflow-x: hidden; }
+  .app-header { flex-wrap: wrap; height: auto; padding: 8px 12px; }
+  .app-header > * { min-width: 0; }
+  .app-header [class*="badge"] { display: none; }
+  .header-center, .header-actions { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .header-center > *, .header-actions > * { flex: none; }
+  .btn-header-action, .sport-btn { min-height: 44px; }
+  .floating-map-toolbar { max-width: calc(100vw - 24px); }
+}

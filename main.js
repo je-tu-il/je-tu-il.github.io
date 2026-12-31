@@ -1,9 +1,13 @@
 const categories = new Map([
-  ['desktop', ['Applications desktop', '#a14630']],
-  ['mobile', ['Applications mobiles', '#386441']],
-  ['games', ['Web et jeux', '#315e79']],
-  ['finit', ['Projets finis', '#914e26']],
+  ['mobile', ['Applications mobiles', 'Mobile apps']],
+  ['desktop', ['Applications desktop', 'Desktop apps']],
+  ['games', ['Web et jeux', 'Web and games']],
+  ['finit', ['Projets finis', 'Finished projects']],
 ]);
+const mots = {
+  fr: {all: 'Tous', runnable: 'Versions web', none: 'Aucun projet trouvé. Essayez un autre mot.', one: 'projet', many: 'projets', open: 'Essayer', sheet: 'Fiche'},
+  en: {all: 'All', runnable: 'Web versions', none: 'No project found. Try another word.', one: 'project', many: 'projects', open: 'Try it', sheet: 'Details'},
+};
 
 const grid = document.getElementById('projectsGrid');
 const search = document.getElementById('mainSearchInput');
@@ -33,75 +37,82 @@ function link(label, href, className) {
   return anchor;
 }
 
-function createProject(project) {
+// Une ligne du catalogue. L'interface intercepte le clic pour ouvrir la démo dans son appareil ;
+// sans elle, le lien mène à la page de la démo.
+function createProject(project, language) {
+  const show = window.VITRINE?.[project.id];
+  const words = mots[language];
   const card = document.createElement('article');
   card.className = 'project';
-  const title = document.createElement('h3');
-  title.textContent = project.title;
+  const title = document.createElement('h4');
+  title.textContent = show?.nom || project.title;
   const description = document.createElement('p');
-  description.textContent = project.tagline;
+  description.textContent = show?.[language] || project.tagline;
   const actions = document.createElement('div');
   actions.className = 'project-actions';
-  const hasDemo = window.PORTFOLIO_WORKFLOWS?.[project.id] || window.PROJECT_DEMOS?.[project.id];
-  const label = project.runnableUrl ? 'Ouvrir sur le web ↗' : hasDemo ? 'Essayer le parcours →' : 'Voir le projet →';
-  const sheet = 'projects/project.html?id=' + encodeURIComponent(project.id);
-  const primary = link(label, project.runnableUrl || hasDemo ? launchUrl(project) : sheet, 'project-launch');
-  primary.setAttribute('aria-label', primary.textContent + ' · ' + project.title);
-  const resources = document.createElement('div');
-  resources.className = 'project-resources';
-  if (project.downloadUrl) resources.append(link('ZIP', project.downloadUrl));
-  if (project.githubUrl) resources.append(link('GitHub', project.githubUrl));
-  if (project.runnableUrl || hasDemo) resources.append(link('Fiche', sheet));
-  for (const resource of resources.children) {
-    resource.setAttribute('aria-label', resource.textContent + ' · ' + project.title);
-  }
-  actions.append(primary, resources);
+  const primary = link(words.open, show?.demo || launchUrl(project), 'project-launch');
+  primary.setAttribute('data-projet', project.id);
+  const resources = [primary, link(words.sheet, 'projects/project.html?id=' + encodeURIComponent(project.id))];
+  if (project.githubUrl) resources.push(link('GitHub', project.githubUrl));
+  if (project.downloadUrl) resources.push(link('ZIP', project.downloadUrl));
+  for (const resource of resources) resource.setAttribute('aria-label', resource.textContent + ' : ' + title.textContent);
+  actions.append(...resources);
   card.append(title, description, actions);
+  if (show) {
+    const image = document.createElement('img');
+    Object.assign(image, {src: 'assets/captures/' + project.id + '.webp', alt: '', loading: 'lazy', decoding: 'async', className: 'capture-' + show.appareil});
+    card.append(image);
+  }
   return card;
 }
 
 function initCatalogue() {
   const total = document.querySelector('[data-project-total]');
   total.textContent = projects.length;
-  const sections = new Map();
   const params = new URLSearchParams(window.location.search);
   let selected = params.get('categorie') || 'all';
+  let language = window.LANGUE || 'fr';
+  let sections, entries, filters;
   search.value = params.get('q') || '';
 
-  for (const [id, [label, color]] of categories) {
-    const section = document.createElement('section');
-    section.id = 'categorie-' + id;
-    section.style.setProperty('--ink-color', color);
-    const heading = document.createElement('h2');
-    heading.textContent = label;
-    const list = document.createElement('div');
-    list.className = 'project-list';
-    section.append(heading, list);
-    grid.append(section);
-    sections.set(id, {section, list});
-  }
-
-  const entries = projects.slice().sort((a, b) => a.title.localeCompare(b.title, 'fr')).map(project => {
-    const {list} = sections.get(project.category);
-    const card = createProject(project);
-    list.append(card);
-    const keywords = plainText([project.title, project.tagline, project.description, project.categoryLabel, ...project.techStack].join(' '));
-    return {project, card, keywords};
-  });
-
-  const filters = new Map();
-  for (const [id, label] of [['all', 'Tous'], ['runnable', 'Versions web'], ...Array.from(categories, ([id, [label]]) => [id, label])]) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = label;
-    filters.set(id, button);
-    tabs.append(button);
-    button.addEventListener('click', () => {
-      selected = id;
-      filterProjects();
+  function build() {
+    const index = language === 'en' ? 1 : 0;
+    sections = new Map();
+    filters = new Map();
+    grid.replaceChildren?.();
+    tabs.replaceChildren?.();
+    for (const [id, labels] of categories) {
+      const section = document.createElement('section');
+      section.id = 'categorie-' + id;
+      const heading = document.createElement('h3');
+      heading.textContent = labels[index];
+      const list = document.createElement('div');
+      list.className = 'project-list';
+      section.append(heading, list);
+      grid.append(section);
+      sections.set(id, {section, list});
+    }
+    const name = project => window.VITRINE?.[project.id]?.nom || project.title;
+    entries = projects.slice().sort((a, b) => name(a).localeCompare(name(b), 'fr')).map(project => {
+      const card = createProject(project, language);
+      sections.get(project.category).list.append(card);
+      const show = window.VITRINE?.[project.id];
+      const keywords = plainText([project.title, project.tagline, project.description, project.categoryLabel, show?.nom, show?.fr, show?.en, ...project.techStack].join(' '));
+      return {project, card, keywords};
     });
+    for (const [id, label] of [['all', mots[language].all], ['runnable', mots[language].runnable], ...Array.from(categories, ([id, labels]) => [id, labels[index]])]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      filters.set(id, button);
+      tabs.append(button);
+      button.addEventListener('click', () => {
+        selected = id;
+        filterProjects();
+      });
+    }
+    if (!filters.has(selected)) selected = 'all';
   }
-  if (!filters.has(selected)) selected = 'all';
 
   function filterProjects() {
     const terms = plainText(search.value).trim().split(/\s+/);
@@ -117,17 +128,25 @@ function initCatalogue() {
     }
     for (const [id, {section}] of sections) section.hidden = !visible.has(id);
     for (const [id, button] of filters) button.setAttribute('aria-pressed', String(id === selected));
-    status.textContent = count === 0 ? 'Aucun projet trouvé.' : '';
+    const words = mots[language];
+    const filtered = count !== projects.length;
+    status.textContent = count === 0 ? words.none : filtered ? count + ' ' + (count > 1 ? words.many : words.one) : '';
 
     const url = new URL(window.location.href);
     if (selected === 'all') url.searchParams.delete('categorie');
     else url.searchParams.set('categorie', selected);
     if (search.value.trim()) url.searchParams.set('q', search.value.trim());
     else url.searchParams.delete('q');
-    if (url.href !== window.location.href && url.protocol !== 'file:') history.replaceState(null, '', url);
+    if (url.href !== window.location.href && url.protocol !== 'file:') history.replaceState(history.state ?? null, '', url);
   }
 
   search.addEventListener('input', filterProjects);
+  document.addEventListener?.('langue', event => {
+    language = event.detail;
+    build();
+    filterProjects();
+  });
+  build();
   filterProjects();
 }
 

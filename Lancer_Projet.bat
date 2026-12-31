@@ -9,6 +9,13 @@ echo ========================================================
 echo   %APP_TITLE%
 echo ========================================================
 echo.
-echo [*] Ouverture automatique de index.html dans le navigateur...
-start "" "%~dp0index.html"
-exit /b 0
+where python >nul 2>nul
+if errorlevel 1 (
+  echo Python est absent : la version simple du site va s'ouvrir, sans la scene 3D.
+  start "" "%~dp0index.html"
+  exit /b 0
+)
+echo Le site s'ouvre sur http://127.0.0.1:8377/
+echo Fermez cette fenetre pour l'arreter.
+start "" "http://127.0.0.1:8377/"
+python -m http.server 8377 --bind 127.0.0.1

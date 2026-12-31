@@ -1,686 +1,2128 @@
 <!DOCTYPE html>
-<html data-atelier-app="dark" lang="fr">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projet Laps — Simulateur Relativiste & Décomposition ADM</title>
-  <meta name="description" content="Projet Laps — Simulateur Relativiste & Décomposition ADM — Application interactive et démonstration en ligne.">
+  <title>Laps — Observatoire de Chronométrie Relativiste &amp; ADM</title>
+  <meta name="description" content="Simulateur interactif de dilatation temporelle relativiste, schémas animés, feuilletage ADM 3+1 et démonstration pédagogique.">
+  <link rel="icon" type="image/png" href="./app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090d16;
-      --card-bg: #111726;
-      --card-border: #1e293b;
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --primary: #38bdf8;
-      --accent-green: #34d399;
-      --accent-red: #f87171;
-      --accent-purple: #c084fc;
-      --accent-orange: #fb923c;
+      /* Surface & Canvas Palette */
+      --bg: #050712;
+      --bg-elevated: #0a0f1f;
+      --surface: rgba(13, 20, 38, 0.80);
+      --surface-solid: #0d1426;
+      --surface-2: rgba(9, 14, 28, 0.90);
+      --surface-hover: rgba(20, 31, 56, 0.92);
+
+      /* Borders & Rings */
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --border-glow: rgba(56, 189, 248, 0.42);
+      --ring: #38bdf8;
+
+      /* Text Hierarchy (WCAG AA >= 4.5:1) */
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+
+      /* Scientific Semantic Accents */
+      --sky: #38bdf8;
+      --cyan-hud: #00e5ff;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --purple: #c084fc;
+      --amber: #fb923c;
       --gold: #fbbf24;
+
+      /* Typography & Radii */
+      --font-sans: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      line-height: 1.6;
-      padding: 24px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
     }
+
+    ::selection {
+      background: rgba(56, 189, 248, 0.32);
+      color: #fff;
+    }
+
+    /* Skip Link for Keyboard Accessibility */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 100;
+      background: var(--sky);
+      color: #040711;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: top var(--transition-fast);
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Visible Keyboard Focus */
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 3px;
+    }
+
+    /* Deep-space background */
+    #bgStars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .nebula {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 45% at 12% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 88% 10%, rgba(192, 132, 252, 0.12), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 50% 100%, rgba(52, 211, 153, 0.08), transparent 70%);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Uniform SVG Icons */
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Header & Tabs */
     header {
-      max-width: 1300px;
-      margin: 0 auto 28px;
+      padding: 16px 22px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top-color: rgba(56, 189, 248, 0.32);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      border-bottom: 1px solid var(--card-border);
-      padding-bottom: 20px;
-    }
-    .brand h1 {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .brand p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-    .nav-tags {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #1e293b;
-      color: #94a3b8;
-      border: 1px solid #334155;
-    }
-    .badge.active {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--primary);
-      border-color: rgba(56, 189, 248, 0.4);
+      margin-bottom: 22px;
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
-    main {
-      max-width: 1300px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
-    @media (max-width: 1000px) {
-      main { grid-template-columns: 1fr; }
+
+    .brand-orb {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.95), rgba(79, 70, 229, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.42);
+      animation: orbPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.38); }
+      50% { box-shadow: 0 0 32px rgba(192, 132, 252, 0.62); }
+    }
+
+    .brand h1 {
+      font-size: clamp(1.15rem, 2.3vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      background: linear-gradient(95deg, #f8fafc 0%, #38bdf8 48%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-wrap: balance;
+    }
+
+    .brand p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tabs-nav {
+      display: flex;
+      gap: 6px;
+      background: rgba(6, 10, 20, 0.82);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 9px 14px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+    .link-pill:hover {
+      color: #fff;
+      border-color: var(--border-glow);
+      background: var(--surface-hover);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.24s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grid */
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .col-12 { grid-column: span 12; }
+    .col-7 { grid-column: span 7; }
+    .col-6 { grid-column: span 6; }
+    .col-5 { grid-column: span 5; }
+    @media (max-width: 1024px) {
+      .col-7, .col-6, .col-5 { grid-column: span 12; }
     }
 
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
       padding: 22px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 45px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      position: relative;
     }
+
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
     }
+
     .card-title {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       color: #fff;
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-    .card-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
+      gap: 9px;
+      text-wrap: balance;
     }
 
-    /* Clocks display */
+    .title-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--sky);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .title-icon.purple { background: rgba(192, 132, 252, 0.12); border-color: rgba(192, 132, 252, 0.28); color: var(--purple); }
+    .title-icon.emerald { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.28); color: var(--emerald); }
+    .title-icon.amber { background: rgba(251, 146, 60, 0.12); border-color: rgba(251, 146, 60, 0.28); color: var(--amber); }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      max-width: 78ch;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button.ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(17, 26, 46, 0.92);
+      color: var(--text-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 8px 13px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    button.ctrl-btn:hover {
+      background: rgba(41, 56, 84, 0.95);
+      border-color: var(--border-strong);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    button.ctrl-btn:active {
+      transform: translateY(0);
+    }
+
+    button.ctrl-btn.active {
+      background: var(--sky);
+      color: #040711;
+      border-color: var(--sky);
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.36);
+    }
+
+    button.ctrl-btn.paused {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    /* 5 Clocks with SVG Analog-Digital Dials */
     .clocks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
     }
-    .clock-item {
-      background: #0d121f;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
+    @media (max-width: 1180px) { .clocks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 768px) { .clocks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .clocks-grid { grid-template-columns: 1fr; } }
+
+    .clock-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+    .clock-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.65);
+    }
+    .clock-card.earth { border-top: 3px solid var(--sky); }
+    .clock-card.iss   { border-top: 3px solid var(--rose); }
+    .clock-card.gps   { border-top: 3px solid var(--emerald); }
+    .clock-card.mars  { border-top: 3px solid var(--amber); }
+    .clock-card.moon  { border-top: 3px solid var(--purple); }
+
+    .clock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clock-dial {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    .clock-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .clock-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+
+    .clock-delta-big {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .clock-pill {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.88);
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .drift-bar-wrap {
+      height: 6px;
+      background: rgba(30, 41, 59, 0.95);
+      border-radius: 999px;
       position: relative;
       overflow: hidden;
     }
-    .clock-item.ref { border-color: rgba(56, 189, 248, 0.5); }
-    .clock-item.retard { border-color: rgba(248, 113, 113, 0.4); }
-    .clock-item.avance-gps { border-color: rgba(52, 211, 153, 0.4); }
-    .clock-item.avance-moon { border-color: rgba(192, 132, 252, 0.5); }
-    .clock-item.avance-mars { border-color: rgba(251, 146, 60, 0.5); }
+    .drift-bar-center {
+      position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+      background: rgba(255, 255, 255, 0.4);
+    }
+    .drift-bar-fill {
+      position: absolute; top: 0; bottom: 0; border-radius: 999px;
+    }
 
-    .clock-name {
+    .clock-meaning { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      background: #050914;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* Example Scenario Cards */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .scenario-grid { grid-template-columns: 1fr; } }
+
+    .sc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: border-color var(--transition-base), transform var(--transition-base);
+    }
+    .sc-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .sc-desc {
       font-size: 13px;
-      font-weight: 700;
-      color: #fff;
+      color: var(--muted);
+      line-height: 1.5;
     }
-    .clock-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-    .clock-time {
-      font-family: "Courier New", monospace;
-      font-size: 18px;
-      font-weight: 700;
-      color: #f8fafc;
-      letter-spacing: 1px;
-      margin: 6px 0;
-    }
-    .clock-drift {
-      font-family: "Courier New", monospace;
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .drift-zero { background: rgba(56, 189, 248, 0.15); color: var(--primary); }
-    .drift-neg { background: rgba(248, 113, 113, 0.15); color: var(--accent-red); }
-    .drift-pos { background: rgba(52, 211, 153, 0.15); color: var(--accent-green); }
-    .drift-moon { background: rgba(192, 132, 252, 0.15); color: var(--accent-purple); }
-    .drift-mars { background: rgba(251, 146, 60, 0.15); color: var(--accent-orange); }
 
-    /* Controls */
+    .sc-kpi {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sky);
+      padding: 8px 12px;
+      background: rgba(9, 14, 28, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Controls & Formula Boxes */
     .controls-panel {
-      background: #0d121f;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 16px;
-      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+    }
+    .control-group + .control-group {
+      margin-top: 16px;
     }
     .control-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
     }
     .control-label {
-      font-size: 13px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
+      font-weight: 500;
+      cursor: pointer;
     }
-    .control-val {
-      font-family: "Courier New", monospace;
-      font-size: 13px;
-      color: var(--primary);
-      font-weight: 700;
-    }
-    input[type=range] {
+    .control-val { color: var(--sky); font-weight: 700; }
+
+    /* Accessible Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
+      height: 28px;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
       height: 6px;
-      background: #1e293b;
-      border-radius: 3px;
-      outline: none;
-      -webkit-appearance: none;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.18);
     }
-    input[type=range]::-webkit-slider-thumb {
+    input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 16px;
-      height: 16px;
+      appearance: none;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: var(--primary);
-      cursor: pointer;
+      background: var(--sky);
+      border: 2px solid #050712;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      margin-top: -7px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    input[type="range"]:hover::-webkit-slider-thumb {
+      transform: scale(1.12);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--sky);
+      border: 2px solid #050712;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
     }
 
-    /* Canvas area */
-    canvas {
-      width: 100%;
-      height: 310px;
-      background: #060911;
-      border-radius: 10px;
-      border: 1px solid #1e293b;
-      display: block;
-    }
-
-    /* Equation Box */
-    .math-callout {
-      background: #0d121f;
-      border-left: 3px solid var(--primary);
-      padding: 12px 16px;
-      border-radius: 0 8px 8px 0;
-      margin: 16px 0;
-      font-family: "Courier New", monospace;
+    .math-box {
+      background: rgba(7, 11, 22, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-left: 3px solid var(--sky);
+      border-radius: 12px;
+      padding: 14px 16px;
       font-size: 13px;
-      color: #93c5fd;
+      color: #bae6fd;
+      line-height: 1.6;
+      overflow-x: auto;
     }
 
-    .btn-group {
+    .adm-legend {
       display: flex;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 14px;
       margin-top: 12px;
-    }
-    button {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      padding: 8px 14px;
-      border-radius: 6px;
       font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
+      color: var(--text-secondary);
     }
-    button:hover {
-      background: #334155;
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .kpi-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 480px) { .kpi-pair { grid-template-columns: 1fr; } }
+
+    .kpi-label { font-size: 11.5px; color: var(--muted); }
+    .kpi-value { font-size: 22px; font-weight: 700; margin-top: 2px; }
+
+    /* Tug of war bars in Pedagogy tab */
+    .tug-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-bottom: 10px;
+    }
+    .tug-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .tug-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       color: #fff;
     }
-    button.active {
-      background: var(--primary);
-      color: #090d16;
-      border-color: var(--primary);
+    .tug-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .tug-track {
+      height: 10px;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+    .tug-center {
+      position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+      background: rgba(255, 255, 255, 0.4); z-index: 2;
     }
 
-    .full-width {
-      grid-column: 1 / -1;
+    .adm-pillar {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
     }
-
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
+    .adm-pillar + .adm-pillar { margin-top: 10px; }
+    .adm-pillar-title { font-size: 13.5px; font-weight: 700; display: block; }
+    .adm-pillar-text { font-size: 12.5px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+    .adm-pillar code {
+      font-family: var(--font-mono);
       font-size: 12px;
-      text-align: left;
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.75);
+      padding: 1px 5px;
+      border-radius: 5px;
     }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
     table.data-table th {
-      padding: 10px;
-      background: #0d121f;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--card-border);
+      padding: 12px 14px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
     table.data-table td {
-      padding: 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      color: var(--text-secondary);
+    }
+    table.data-table tbody tr {
+      transition: background var(--transition-fast);
+    }
+    table.data-table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.05);
+    }
+    table.data-table tbody tr:last-child td { border-bottom: none; }
+
+    .cell-ref {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      white-space: nowrap;
+    }
+
+    .app-footer {
+      margin-top: 26px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(9, 14, 28, 0.72);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .app-footer a {
+      color: var(--sky);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .app-footer a:hover { text-decoration: underline; }
+
+    /* Responsive Tweaks (375px, 768px, 1024px) */
+    @media (max-width: 768px) {
+      .shell { padding: 14px 14px 40px; }
+      header { padding: 14px 16px; border-radius: var(--radius-lg); }
+      .card { padding: 16px; border-radius: var(--radius-lg); }
+      .tabs-nav { width: 100%; }
+      .tab-btn { flex: 1 1 auto; justify-content: center; padding: 9px 10px; font-size: 12.5px; }
+    }
+    @media (max-width: 480px) {
+      .btn-group .ctrl-btn { flex: 1 1 calc(50% - 4px); justify-content: center; }
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .clock-card:hover, .sc-card:hover, button.ctrl-btn:hover {
+        transform: none;
+      }
     }
   </style>
-  <script defer src="../../assets/portfolio-back.js?v=atelier-2"></script>
-  <link rel="stylesheet" href="../../assets/atelier-app.css?v=1">
+  <script defer src="../../assets/portfolio-back.js?v=atelier-2" data-native-theme></script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-  <header>
-    <div class="brand">
-      <h1>PROJET LAPS — SIMULATEUR DE CHRONOMÉTRIE RELATIVISTE</h1>
-      <p>Formalisme ADM (Arnowitt-Deser-Misner) • Fonction de Laps N • Temps Lunaire Coordonné (LTC)</p>
-    </div>
-    <div class="nav-tags">
-      <span class="badge active">Simulation 60 FPS</span>
-      <span class="badge">NIST / UAI 2024</span>
-      <span class="badge">CC BY-NC-ND 4.0</span>
-    </div>
-  </header>
+  <canvas id="bgStars" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
 
-  <main>
-
-    <!-- SECTION 1: RELATIVISTIC MULTI-CLOCK -->
-    <div class="card full-width">
-      <div class="card-header">
-        <h2 class="card-title">⏱️ Synchronisation des Horloges Propres (Temps Réel Relativiste)</h2>
-        <div class="btn-group">
-          <button id="btnSpeed1" class="active" onclick="setSpeed(1)">Vitesse 1x</button>
-          <button id="btnSpeedFast" onclick="setSpeed(3600)">1h / sec</button>
-          <button id="btnSpeedHyper" onclick="setSpeed(86400)">1 jour / sec</button>
-          <button id="btnReset" onclick="resetClocks()">Réinitialiser</button>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-orb" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" opacity="0.55"></circle>
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-24 12 12)"></ellipse>
+            <circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1>Laps · Observatoire Relativiste</h1>
+          <p>Dilatation du temps, schémas animés &amp; formalisme ADM (3+1)</p>
         </div>
       </div>
-      <div class="card-desc">
-        Visualisation en temps réel de la divergence chronométrique entre cinq référentiels atomiques. Les dérives sont calculées rigoureusement selon les métriques de Schwarzschild et de Lorentz.
+
+      <div class="header-right">
+        <nav class="tabs-nav" role="tablist" aria-label="Navigation principale">
+          <button id="tab-btn-clocks" class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-clocks" data-tab="clocks" onclick="switchTab('clocks')">
+            <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+            Horloges &amp; Orbites
+          </button>
+          <button id="tab-btn-examples" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-examples" tabindex="-1" data-tab="examples" onclick="switchTab('examples')">
+            <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            Exemples Animés
+          </button>
+          <button id="tab-btn-adm" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-adm" tabindex="-1" data-tab="adm" onclick="switchTab('adm')">
+            <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+            Feuilletage ADM 3D
+          </button>
+          <button id="tab-btn-guide" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-guide" tabindex="-1" data-tab="guide" onclick="switchTab('guide')">
+            <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            Comment ça marche ?
+          </button>
+        </nav>
+
+        <a class="link-pill" href="./visualizer.html" title="Ouvrir le simulateur compact sur une page unique">
+          <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="9" y1="21" x2="9" y2="9"></line>
+          </svg>
+          Vue Compacte
+        </a>
       </div>
+    </header>
 
-      <div class="clocks-grid">
-        <!-- Earth Geoid -->
-        <div class="clock-item ref">
-          <div class="clock-name">🌍 Terre (Géoïde)</div>
-          <div class="clock-sub">Étalon Pivot SI (UTC / TT)</div>
-          <div class="clock-time" id="clockEarth">00:00:00.000</div>
-          <div class="clock-drift drift-zero">Δt = 0.000 µs (Ref)</div>
-          <div style="font-size: 10px; color: #64748b; margin-top: 6px;">N = 1.000000000</div>
+    <main id="main-content">
+      <!-- =========================================================
+           ONGLET 1 : HORLOGES & ORBITES
+           ========================================================= -->
+      <section id="tab-clocks" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-clocks">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <span class="title-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a8 8 0 0 0 0-6"></path>
+                  <path d="M4.6 9a8 8 0 0 0 0 6"></path>
+                  <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"></ellipse>
+                </svg>
+              </span>
+              Visualisation Orbitale &amp; Ondes Temporelles
+            </h2>
+            <div class="btn-group" id="speedButtons" role="group" aria-label="Vitesse et contrôle de la simulation">
+              <button class="ctrl-btn" id="btnSpeed1" aria-pressed="false" onclick="setSpeed(1)">1 sec/s</button>
+              <button class="ctrl-btn" id="btnSpeedHour" aria-pressed="false" onclick="setSpeed(3600)">1 heure/s</button>
+              <button class="ctrl-btn active" id="btnSpeedDay" aria-pressed="true" onclick="setSpeed(86400)">1 jour/s</button>
+              <button class="ctrl-btn" id="btnSpeedYear" aria-pressed="false" onclick="setSpeed(31536000)">1 an/s</button>
+              <button class="ctrl-btn" id="btnPlayPause" aria-pressed="false" onclick="togglePlayPause()" aria-label="Mettre en pause ou reprendre la simulation">
+                <svg id="iconPause" class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+                <svg id="iconPlay" class="icon-sm" style="display:none;" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <span id="playPauseLabel">Pause</span>
+              </button>
+              <button class="ctrl-btn" onclick="resetClocks()" aria-label="Réinitialiser les compteurs d'horloge">
+                <svg class="icon-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+                Reset
+              </button>
+            </div>
+          </div>
+          <p class="card-desc">
+            À gauche : les 4 référentiels en orbite autour de la Terre avec leurs <strong>ondes de battement</strong>. À droite : la comparaison visuelle directe des 5 rythmes temporels.
+          </p>
+
+          <canvas id="orbitCanvas" width="1260" height="330" role="img" aria-label="Animation des orbites de l'ISS, du GPS, de la Lune et de Mars accompagnée des ondes de battement des 5 horloges relativistes"></canvas>
+
+          <!-- 5 Clocks -->
+          <div class="clocks-grid">
+            <!-- Earth -->
+            <div class="clock-card earth">
+              <div class="clock-head">
+                <div>
+                  <div class="clock-name">
+                    <svg class="icon-sm" style="color:var(--sky);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line>
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    Terre (Géoïde)
+                  </div>
+                  <div class="clock-sub">Référence UTC · 1.0 g</div>
+                </div>
+                <svg class="clock-dial" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(56,189,248,0.2)" stroke-width="3"/>
+                  <circle cx="24" cy="24" r="20" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="125" stroke-dashoffset="0"/>
+                  <line id="handEarth" x1="24" y1="24" x2="24" y2="9" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="24" r="2.2" fill="#38bdf8"/>
+                </svg>
+              </div>
+              <div class="clock-delta-big mono" style="color:var(--sky);">0.00 µs</div>
+              <div class="clock-pill mono" id="elapsedEarth">0 j · 00:00:00</div>
+              <div class="drift-bar-wrap" aria-hidden="true">
+                <div class="drift-bar-center"></div>
+                <div class="drift-bar-fill" style="left:49%;width:2%;background:var(--sky);"></div>
+              </div>
+              <div class="clock-meaning">Étalon mondial (N = 1.000000000).</div>
+            </div>
+
+            <!-- ISS -->
+            <div class="clock-card iss">
+              <div class="clock-head">
+                <div>
+                  <div class="clock-name">
+                    <svg class="icon-sm" style="color:var(--rose);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 7 9 3 5 7l4 4"></path><path d="m17 11 4 4-4 4-4-4"></path>
+                      <path d="m8 12 4 4 6-6-4-4Z"></path><path d="m16 8 3-3"></path><path d="M9 21a6 6 0 0 0-6-6"></path>
+                    </svg>
+                    Station ISS
+                  </div>
+                  <div class="clock-sub">400 km · 28 000 km/h</div>
+                </div>
+                <svg class="clock-dial" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(251,113,133,0.22)" stroke-width="3"/>
+                  <line id="handISS" x1="24" y1="24" x2="24" y2="9" stroke="#fb7185" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="24" r="2.2" fill="#fb7185"/>
+                </svg>
+              </div>
+              <div class="clock-delta-big mono" id="deltaISS" style="color:var(--rose);">-0.00 µs</div>
+              <div class="clock-pill mono" id="impactISS">Lumière : 0 m</div>
+              <div class="drift-bar-wrap" aria-hidden="true">
+                <div class="drift-bar-center"></div>
+                <div class="drift-bar-fill" style="left:25%;width:25%;background:var(--rose);"></div>
+              </div>
+              <div class="clock-meaning">La vitesse extrême ralentit le temps (<strong>-28 µs/j</strong>).</div>
+            </div>
+
+            <!-- GPS -->
+            <div class="clock-card gps">
+              <div class="clock-head">
+                <div>
+                  <div class="clock-name">
+                    <svg class="icon-sm" style="color:var(--emerald);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
+                      <circle cx="12" cy="12" r="2"></circle>
+                      <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+                    </svg>
+                    Satellites GPS
+                  </div>
+                  <div class="clock-sub">20 200 km · 14 000 km/h</div>
+                </div>
+                <svg class="clock-dial" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(52,211,153,0.22)" stroke-width="3"/>
+                  <line id="handGPS" x1="24" y1="24" x2="24" y2="9" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="24" r="2.2" fill="#34d399"/>
+                </svg>
+              </div>
+              <div class="clock-delta-big mono" id="deltaGPS" style="color:var(--emerald);">+0.00 µs</div>
+              <div class="clock-pill mono" id="impactGPS">Erreur GPS : 0 m</div>
+              <div class="drift-bar-wrap" aria-hidden="true">
+                <div class="drift-bar-center"></div>
+                <div class="drift-bar-fill" style="left:50%;width:32%;background:var(--emerald);"></div>
+              </div>
+              <div class="clock-meaning">Gravité faible dominante (<strong>+38.5 µs/j</strong>).</div>
+            </div>
+
+            <!-- Mars -->
+            <div class="clock-card mars">
+              <div class="clock-head">
+                <div>
+                  <div class="clock-name">
+                    <svg class="icon-sm" style="color:var(--amber);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <path d="M5.5 9.5c3-1.5 9-1.5 13 0"></path>
+                      <path d="M6.5 15c3.5 1 7.5 1 11 0"></path>
+                    </svg>
+                    Mars (Surface)
+                  </div>
+                  <div class="clock-sub">Gravité 0.38 g · MTC</div>
+                </div>
+                <svg class="clock-dial" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(251,146,60,0.22)" stroke-width="3"/>
+                  <line id="handMars" x1="24" y1="24" x2="24" y2="9" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="24" r="2.2" fill="#fb923c"/>
+                </svg>
+              </div>
+              <div class="clock-delta-big mono" id="deltaMars" style="color:var(--amber);">+0.00 µs</div>
+              <div class="clock-pill mono" id="impactMars">+17.9 ms / an</div>
+              <div class="drift-bar-wrap" aria-hidden="true">
+                <div class="drift-bar-center"></div>
+                <div class="drift-bar-fill" style="left:50%;width:41%;background:var(--amber);"></div>
+              </div>
+              <div class="clock-meaning">Temps martien plus rapide (<strong>+49.0 µs/j</strong>).</div>
+            </div>
+
+            <!-- Moon -->
+            <div class="clock-card moon">
+              <div class="clock-head">
+                <div>
+                  <div class="clock-name">
+                    <svg class="icon-sm" style="color:var(--purple);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                    Lune (LTC)
+                  </div>
+                  <div class="clock-sub">Gravité 1/6 g · NIST</div>
+                </div>
+                <svg class="clock-dial" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(192,132,252,0.22)" stroke-width="3"/>
+                  <line id="handMoon" x1="24" y1="24" x2="24" y2="9" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="24" r="2.2" fill="#c084fc"/>
+                </svg>
+              </div>
+              <div class="clock-delta-big mono" id="deltaMoon" style="color:var(--purple);">+0.00 µs</div>
+              <div class="clock-pill mono" id="impactMoon">+20.4 ms / an</div>
+              <div class="drift-bar-wrap" aria-hidden="true">
+                <div class="drift-bar-center"></div>
+                <div class="drift-bar-fill" style="left:50%;width:47%;background:var(--purple);"></div>
+              </div>
+              <div class="clock-meaning">La plus rapide du groupe (<strong>+56.02 µs/j</strong>).</div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <!-- ISS LEO -->
-        <div class="clock-item retard">
-          <div class="clock-name">🛰️ Station ISS</div>
-          <div class="clock-sub">LEO (~400 km, 28 000 km/h)</div>
-          <div class="clock-time" id="clockISS">00:00:00.000</div>
-          <div class="clock-drift drift-neg" id="driftISS">-28.00 µs/jour</div>
-          <div style="font-size: 10px; color: #f87171; margin-top: 6px;">Retard Cinématique (RR)</div>
+      <!-- =========================================================
+           ONGLET 2 : EXEMPLES ANIMÉS
+           ========================================================= -->
+      <section id="tab-examples" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-examples">
+        <div class="scenario-grid">
+
+          <!-- Example 1: GPS Drift -->
+          <div class="sc-card">
+            <div class="card-header" style="margin-bottom:0;">
+              <h2 class="card-title">
+                <span class="title-icon emerald" aria-hidden="true">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><circle cx="12" cy="12" r="2"></circle>
+                    <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+                  </svg>
+                </span>
+                1. Pourquoi votre GPS dériverait de 11.5 km/jour
+              </h2>
+              <span class="badge">Relativité en poche</span>
+            </div>
+            <p class="sc-desc">
+              Un signal radio voyage à 300 000 km/s. Sans correction relativiste, l'avance de <strong>+38.5 µs/j</strong> des satellites ferait dériver votre position sur la carte en continu.
+            </p>
+            <canvas id="canvasExGps" width="580" height="220" role="img" aria-label="Animation montrant l'écart progressif entre la position réelle et la position calculée sans correction relativiste GPS"></canvas>
+            <div class="sc-kpi mono" id="exGpsKpi">Dérive sans correction : +11.5 km / jour</div>
+          </div>
+
+          <!-- Example 2: Twins & Light Clock -->
+          <div class="sc-card">
+            <div class="card-header" style="margin-bottom:0;">
+              <h2 class="card-title">
+                <span class="title-icon" aria-hidden="true">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                  </svg>
+                </span>
+                2. Horloge à Photon &amp; Paradoxe des Jumeaux (0.85c)
+              </h2>
+              <span class="badge">Pythagore + Lumière</span>
+            </div>
+            <p class="sc-desc">
+              Dans une fusée à 85 % de la vitesse de la lumière, le photon doit parcourir une <strong>diagonale plus longue</strong> entre deux miroirs : chaque tic-tac prend 1.9× plus de temps.
+            </p>
+            <canvas id="canvasExTwins" width="580" height="220" role="img" aria-label="Comparaison entre une horloge à photon immobile sur Terre et une horloge à photon en mouvement à 0.85c"></canvas>
+            <div class="sc-kpi mono" style="color:var(--emerald);">10 ans sur Terre = 5.27 ans dans la fusée</div>
+          </div>
+
+          <!-- Example 3: Black Hole Interstellar -->
+          <div class="sc-card">
+            <div class="card-header" style="margin-bottom:0;">
+              <h2 class="card-title">
+                <span class="title-icon amber" aria-hidden="true">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle>
+                    <line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line>
+                  </svg>
+                </span>
+                3. Proche d'un Trou Noir (Effet Interstellar)
+              </h2>
+              <span class="badge">Horizon r = 1.15 Rs</span>
+            </div>
+            <p class="sc-desc">
+              Plus la sonde s'approche de l'horizon des événements, plus son horloge ralentit et plus la lumière qu'elle émet rougit (<strong>décalage spectral gravitationnel</strong>).
+            </p>
+            <canvas id="canvasExBH" width="580" height="220" role="img" aria-label="Animation d'une sonde s'approchant de l'horizon d'un trou noir avec étirement de la longueur d'onde lumineuse"></canvas>
+            <div class="sc-kpi mono" style="color:var(--amber);">1 h près de l'horizon ≈ 2 h 46 min sur Terre</div>
+          </div>
+
+          <!-- Example 4: Moon LTC -->
+          <div class="sc-card">
+            <div class="card-header" style="margin-bottom:0;">
+              <h2 class="card-title">
+                <span class="title-icon purple" aria-hidden="true">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                  </svg>
+                </span>
+                4. Base Lunaire &amp; Temps Lunaire Coordonné (LTC)
+              </h2>
+              <span class="badge">Standard NIST / NASA</span>
+            </div>
+            <p class="sc-desc">
+              Sur la Lune (1/6 g), les horloges prennent <strong>+56.02 µs/jour</strong>. Pour synchroniser les alunissages Artemis, la Maison-Blanche et l'UAI créent un référentiel temporel lunaire dédié.
+            </p>
+            <canvas id="canvasExMoon" width="580" height="220" role="img" aria-label="Schéma animé de synchronisation laser entre la Terre UTC et la Lune LTC"></canvas>
+            <div class="sc-kpi mono" style="color:var(--purple);">+20.45 millisecondes d'avance par an</div>
+          </div>
+
         </div>
+      </section>
 
-        <!-- GPS MEO -->
-        <div class="clock-item avance-gps">
-          <div class="clock-name">📡 Constellation GPS</div>
-          <div class="clock-sub">MEO (~20 200 km, 14 000 km/h)</div>
-          <div class="clock-time" id="clockGPS">00:00:00.000</div>
-          <div class="clock-drift drift-pos" id="driftGPS">+38.50 µs/jour</div>
-          <div style="font-size: 10px; color: #34d399; margin-top: 6px;">Avance Nette (+45.7 - 7.2)</div>
+      <!-- =========================================================
+           ONGLET 3 : FEUILLETAGE ADM 3D & LABO
+           ========================================================= -->
+      <section id="tab-adm" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-adm">
+        <div class="grid-12">
+          <div class="card col-7">
+            <div class="card-header">
+              <h2 class="card-title">
+                <span class="title-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                  </svg>
+                </span>
+                Feuilletage Spatio-Temporel ADM 3D (3+1)
+              </h2>
+              <span class="badge mono" id="lapseDisplay" aria-live="polite">N = 0.9434</span>
+            </div>
+            <p class="card-desc">
+              Maillage 3D des hypersurfaces spatiales <strong>Σ_t</strong> et <strong>Σ_(t+dt)</strong> déformées par la masse centrale. Le vecteur doré <strong>N·dt</strong> mesure l'écoulement du temps propre ; le vecteur violet <strong>βⁱ</strong> montre l'entraînement de l'espace (Lense-Thirring).
+            </p>
+            <canvas id="admCanvas" width="720" height="360" role="img" aria-label="Maillage isométrique 3D des hypersurfaces ADM déformées par la gravité avec vecteurs N·dt et βⁱ"></canvas>
+            <div class="adm-legend" aria-label="Légende du schéma ADM">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--sky);"></span>Hypersurface Σ_t</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--emerald);"></span>Hypersurface Σ_(t+dt)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--gold);"></span>Temps propre N·dt</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--purple);"></span>Vecteur Shift βⁱ</span>
+            </div>
+            <div class="math-box mono" style="margin-top:14px;">
+              ds² = -N² dt² + h_ij (dxⁱ + βⁱ dt)(dxʲ + βʲ dt) &nbsp;|&nbsp; dτ = N · dt
+            </div>
+          </div>
+
+          <div class="card col-5">
+            <div class="card-header">
+              <h2 class="card-title">
+                <span class="title-icon purple" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+                    <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line>
+                  </svg>
+                </span>
+                Laboratoire de la Fonction de Laps (N)
+              </h2>
+            </div>
+            <p class="card-desc">
+              Faites varier la masse, la distance à l'horizon et la vitesse pour voir le puits 3D se creuser et le temps ralentir en direct.
+            </p>
+
+            <div class="controls-panel">
+              <div class="control-group">
+                <div class="control-row">
+                  <label class="control-label" for="inputMass">Masse de l'astre</label>
+                  <span class="control-val mono" id="valMass">1.0 M☉</span>
+                </div>
+                <input type="range" id="inputMass" min="0.2" max="10" step="0.2" value="1.0" oninput="updatePhysics()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-row">
+                  <label class="control-label" for="inputRadius">Distance au centre (r / Rs)</label>
+                  <span class="control-val mono" id="valRadius">10.0 Rs</span>
+                </div>
+                <input type="range" id="inputRadius" min="1.02" max="40" step="0.2" value="10.0" oninput="updatePhysics()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-row">
+                  <label class="control-label" for="inputVelocity">Vitesse relative (v / c)</label>
+                  <span class="control-val mono" id="valVelocity">0.10 c</span>
+                </div>
+                <input type="range" id="inputVelocity" min="0" max="0.98" step="0.01" value="0.10" oninput="updatePhysics()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-row">
+                  <label class="control-label" for="inputShift">Rotation / Effet Shift (βⁱ)</label>
+                  <span class="control-val mono" id="valShift">0.35</span>
+                </div>
+                <input type="range" id="inputShift" min="0" max="1" step="0.05" value="0.35" oninput="updatePhysics()">
+              </div>
+            </div>
+
+            <div class="kpi-pair">
+              <div class="controls-panel">
+                <div class="kpi-label">Fonction de Laps (N)</div>
+                <div class="kpi-value mono" style="color:var(--sky);" id="resLapse" aria-live="polite">0.9434</div>
+              </div>
+              <div class="controls-panel">
+                <div class="kpi-label">1 h sur Terre =</div>
+                <div class="kpi-value mono" style="color:var(--emerald);" id="resLocalHour" aria-live="polite">56m 36s</div>
+              </div>
+            </div>
+
+            <div class="controls-panel" style="margin-top:10px;">
+              <div class="kpi-label">Régime physique</div>
+              <div style="font-size:13.5px;font-weight:700;color:#fff;margin-top:3px;" id="resRegime" aria-live="polite">Champ Faible (Newtonien)</div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <!-- Moon LTC -->
-        <div class="clock-item avance-moon">
-          <div class="clock-name">🌕 Lune (Sélénoïde)</div>
-          <div class="clock-sub">Standard LTC (NIST / OSTP)</div>
-          <div class="clock-time" id="clockMoon">00:00:00.000</div>
-          <div class="clock-drift drift-moon" id="driftMoon">+56.02 µs/jour</div>
-          <div style="font-size: 10px; color: #c084fc; margin-top: 6px;">Puits très faible (1/6 g)</div>
+      <!-- =========================================================
+           ONGLET 4 : COMMENT ÇA MARCHE ? (DÉMONSTRATION COMPLÈTE)
+           ========================================================= -->
+      <section id="tab-guide" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-guide">
+        <div class="grid-12">
+
+          <div class="card col-6">
+            <h2 class="card-title" style="margin-bottom:10px;">
+              <span class="title-icon" aria-hidden="true">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
+                  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
+                  <path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path>
+                </svg>
+              </span>
+              1. Le bras de fer : Vitesse vs Gravité
+            </h2>
+            <p class="card-desc">
+              Pourquoi l'ISS retarde-t-elle alors que le GPS avance ? Parce que deux effets opposés d'Einstein s'affrontent à chaque altitude :
+            </p>
+
+            <div class="tug-row">
+              <div class="tug-head">
+                <span class="tug-label">
+                  <svg class="icon-sm" style="color:var(--rose);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 7 9 3 5 7l4 4"></path><path d="m17 11 4 4-4 4-4-4"></path><path d="m8 12 4 4 6-6-4-4Z"></path>
+                  </svg>
+                  Station ISS (400 km)
+                </span>
+                <span class="mono" style="color:var(--rose);">Net : -28.0 µs/jour</span>
+              </div>
+              <div class="tug-sub">
+                Gravité (+3.5 µs/j) battue par la vitesse énorme (-31.5 µs/j)
+              </div>
+              <div class="tug-track" role="img" aria-label="Bilan ISS : ralentissement net de -28 microsecondes par jour">
+                <div class="tug-center"></div>
+                <div style="position:absolute;left:22%;width:28%;height:100%;background:var(--rose);"></div>
+                <div style="position:absolute;left:50%;width:4%;height:100%;background:var(--emerald);"></div>
+              </div>
+            </div>
+
+            <div class="tug-row">
+              <div class="tug-head">
+                <span class="tug-label">
+                  <svg class="icon-sm" style="color:var(--emerald);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><circle cx="12" cy="12" r="2"></circle><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+                  </svg>
+                  Satellites GPS (20 200 km)
+                </span>
+                <span class="mono" style="color:var(--emerald);">Net : +38.5 µs/jour</span>
+              </div>
+              <div class="tug-sub">
+                Gravité très faible (+45.7 µs/j) bat largement la vitesse (-7.2 µs/j)
+              </div>
+              <div class="tug-track" role="img" aria-label="Bilan GPS : avance nette de +38.5 microsecondes par jour">
+                <div class="tug-center"></div>
+                <div style="position:absolute;left:43%;width:7%;height:100%;background:var(--rose);"></div>
+                <div style="position:absolute;left:50%;width:42%;height:100%;background:var(--emerald);"></div>
+              </div>
+            </div>
+
+            <div class="tug-row">
+              <div class="tug-head">
+                <span class="tug-label">
+                  <svg class="icon-sm" style="color:var(--purple);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                  </svg>
+                  Lune (LTC · 384 400 km)
+                </span>
+                <span class="mono" style="color:var(--purple);">Net : +56.02 µs/jour</span>
+              </div>
+              <div class="tug-sub">
+                Puits lunaire 6× plus faible que la Terre → avance maximale
+              </div>
+              <div class="tug-track" role="img" aria-label="Bilan Lune : avance nette de +56.02 microsecondes par jour">
+                <div class="tug-center"></div>
+                <div style="position:absolute;left:50%;width:48%;height:100%;background:var(--purple);"></div>
+              </div>
+            </div>
+
+            <div class="math-box mono" style="margin-top:12px;">
+              • Effet Vitesse (RR) : Δτ / Δt = √(1 - v²/c²)  [ralentit toujours]<br>
+              • Effet Gravité (RG) : Δτ / Δt = √(1 - 2GM / rc²) [accélère en altitude]
+            </div>
+          </div>
+
+          <div class="card col-6">
+            <h2 class="card-title" style="margin-bottom:10px;">
+              <span class="title-icon purple" aria-hidden="true">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                </svg>
+              </span>
+              2. Comment fonctionne le formalisme ADM (3+1) ?
+            </h2>
+            <p class="card-desc">
+              En Relativité Générale, l'espace-temps est un bloc 4D. Pour le simuler sur ordinateur (trous noirs, ondes gravitationnelles), <strong>Arnowitt, Deser et Misner (1959)</strong> le découpent en tranches d'espace 3D empilées dans le temps :
+            </p>
+
+            <div class="adm-pillar">
+              <strong class="adm-pillar-title" style="color:var(--sky);">1. La Fonction de Laps (N) — « Le métronome »</strong>
+              <p class="adm-pillar-text">
+                Elle donne le rapport entre le temps propre vécu par un observateur local (<strong>dτ</strong>) et le temps coordonnée universel (<strong>dt</strong>) : <code>dτ = N · dt</code>. Près d'un trou noir, <code>N → 0</code> : le temps se fige vu de l'extérieur.
+              </p>
+            </div>
+
+            <div class="adm-pillar">
+              <strong class="adm-pillar-title" style="color:var(--purple);">2. Le Vecteur Shift (βⁱ) — « Le tapis roulant »</strong>
+              <p class="adm-pillar-text">
+                Si l'astre tourne sur lui-même, il entraîne l'espace-temps autour de lui (effet <em>Lense-Thirring</em>). Le vecteur <code>βⁱ</code> mesure ce glissement latéral entre deux tranches <code>Σ_t</code> et <code>Σ_(t+dt)</code>.
+              </p>
+            </div>
+
+            <div class="adm-pillar">
+              <strong class="adm-pillar-title" style="color:var(--emerald);">3. La Métrique Spatiale (h_ij) — « La géométrie de la nappe »</strong>
+              <p class="adm-pillar-text">
+                Elle décrit les distances réelles à l'intérieur d'une tranche <code>Σ_t</code>, qui se courbent sous l'effet de la masse (le puits gravitationnel visible dans l'onglet ADM 3D).
+              </p>
+            </div>
+          </div>
+
+          <div class="card col-12">
+            <h2 class="card-title" style="margin-bottom:14px;">
+              <span class="title-icon emerald" aria-hidden="true">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+              3. Tableau Métrologique Complet (Normes BIPM / UAI / NASA)
+            </h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">Synthèse des dérives chronométriques relativistes par référentiel spatial</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Référentiel</th>
+                    <th scope="col">Altitude / Gravité</th>
+                    <th scope="col">Vitesse orbitale</th>
+                    <th scope="col">Dérive / 24h</th>
+                    <th scope="col">Erreur lumière / jour</th>
+                    <th scope="col">Standard</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="cell-ref">
+                        <svg class="icon-sm" style="color:var(--sky);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+                        Terre (Géoïde)
+                      </span>
+                    </td>
+                    <td>0 km · 1.00 g</td>
+                    <td>0 km/h (réf.)</td>
+                    <td class="mono" style="color:var(--sky);font-weight:700;">0.00 µs/j</td>
+                    <td>0 m</td>
+                    <td>TAI / UTC (BIPM)</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="cell-ref">
+                        <svg class="icon-sm" style="color:var(--rose);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 7 9 3 5 7l4 4"></path><path d="m17 11 4 4-4 4-4-4"></path><path d="m8 12 4 4 6-6-4-4Z"></path></svg>
+                        Station ISS
+                      </span>
+                    </td>
+                    <td>400 km · 0.89 g</td>
+                    <td>28 000 km/h</td>
+                    <td class="mono" style="color:var(--rose);font-weight:700;">-28.00 µs/j</td>
+                    <td>~8.4 km/j</td>
+                    <td>NASA / Roscosmos</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="cell-ref">
+                        <svg class="icon-sm" style="color:var(--emerald);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><circle cx="12" cy="12" r="2"></circle><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>
+                        Satellites GPS
+                      </span>
+                    </td>
+                    <td>20 200 km · 0.06 g</td>
+                    <td>14 000 km/h</td>
+                    <td class="mono" style="color:var(--emerald);font-weight:700;">+38.50 µs/j</td>
+                    <td><strong>~11.5 km/j</strong></td>
+                    <td>IS-GPS-200</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="cell-ref">
+                        <svg class="icon-sm" style="color:var(--amber);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M5.5 9.5c3-1.5 9-1.5 13 0"></path></svg>
+                        Mars (Surface)
+                      </span>
+                    </td>
+                    <td>Surface · 0.38 g</td>
+                    <td>—</td>
+                    <td class="mono" style="color:var(--amber);font-weight:700;">+49.00 µs/j</td>
+                    <td>~14.7 km/j</td>
+                    <td>MTC / DSN</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="cell-ref">
+                        <svg class="icon-sm" style="color:var(--purple);" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                        Lune (LTC)
+                      </span>
+                    </td>
+                    <td>Surface · 0.165 g</td>
+                    <td>3 680 km/h</td>
+                    <td class="mono" style="color:var(--purple);font-weight:700;">+56.02 µs/j</td>
+                    <td>~16.8 km/j</td>
+                    <td>LTC (UAI / OSTP)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
         </div>
+      </section>
+    </main>
 
-        <!-- Mars MTC -->
-        <div class="clock-item avance-mars">
-          <div class="clock-name">🔴 Mars (Surface)</div>
-          <div class="clock-sub">Projet MTC (Jezero Crater)</div>
-          <div class="clock-time" id="clockMars">00:00:00.000</div>
-          <div class="clock-drift drift-mars" id="driftMars">+49.00 µs/jour</div>
-          <div style="font-size: 10px; color: #fb923c; margin-top: 6px;">Masse = 0.107 M⊕</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SECTION 2: ADM FOLIATION 3+1 CANVAS -->
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">🌌 Feuilletage Spatio-Temporel ADM (3+1)</h2>
-        <span class="badge active" id="lapseDisplay">N = 0.9999999993</span>
-      </div>
-      <div class="card-desc">
-        Représentation dynamique des hypersurfaces spatiales Σ_t séparées par le temps propre dτ = N · dt.
-      </div>
-
-      <canvas id="admCanvas" width="600" height="310"></canvas>
-
-      <div class="math-callout">
-        ds² = -N² dt² + h_ij (dxⁱ + βⁱ dt)(dxʲ + βʲ dt)<br>
-        dτ = N dt &nbsp;|&nbsp; Effet Lense-Thirring : βⁱ ≠ 0
-      </div>
-    </div>
-
-    <!-- SECTION 3: INTERACTIVE RELATIVISTIC EXPLORER -->
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">🎛️ Explorateur de la Fonction de Laps (N)</h2>
-      </div>
-      <div class="card-desc">
-        Modifiez le champ gravitationnel et la vitesse cinématique pour observer la variation instantanée de N et le comportement limite (N → 0 à l'horizon).
-      </div>
-
-      <div class="controls-panel">
-        <div class="control-row">
-          <span class="control-label">Masse de l'astre (en masses solaires M☉)</span>
-          <span class="control-val" id="valMass">1.0 M☉</span>
-        </div>
-        <input type="range" id="inputMass" min="0.000003" max="10" step="0.1" value="1.0" oninput="updatePhysics()">
-
-        <div class="control-row" style="margin-top: 14px;">
-          <span class="control-label">Distance au centre r (en rayons de Schwarzschild Rs)</span>
-          <span class="control-val" id="valRadius">10.0 Rs</span>
-        </div>
-        <input type="range" id="inputRadius" min="1.01" max="100" step="0.5" value="10.0" oninput="updatePhysics()">
-
-        <div class="control-row" style="margin-top: 14px;">
-          <span class="control-label">Vitesse relative v (fraction de c)</span>
-          <span class="control-val" id="valVelocity">0.10 c</span>
-        </div>
-        <input type="range" id="inputVelocity" min="0" max="0.99" step="0.01" value="0.10" oninput="updatePhysics()">
-      </div>
-
-      <div style="margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-        <div style="background: #0d121f; padding: 12px; border-radius: 8px; border: 1px solid #1e293b;">
-          <div style="font-size: 11px; color: var(--text-muted);">Fonction de Laps (N)</div>
-          <div style="font-family: 'Courier New', monospace; font-size: 17px; font-weight: 700; color: #38bdf8;" id="resLapse">N = 0.9433</div>
-        </div>
-        <div style="background: #0d121f; padding: 12px; border-radius: 8px; border: 1px solid #1e293b;">
-          <div style="font-size: 11px; color: var(--text-muted);">Régime Métrique</div>
-          <div style="font-size: 12px; font-weight: 700; color: #34d399;" id="resRegime">Puits Gravitationnel Faible</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SECTION 4: COMPARATIVE NORMATIVE TABLE -->
-    <div class="card full-width">
-      <div class="card-header">
-        <h2 class="card-title">📊 Synthèse des Paramètres Métrologiques et Normes Internationales</h2>
-      </div>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Cadre / Emplacement</th>
-            <th>Métrique / Vitesse</th>
-            <th>Effet Relativiste Majeur</th>
-            <th>Dérive / 24h UTC</th>
-            <th>Erreur Position sans Correction</th>
-            <th>Standard Métrologique</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Terre (Géoïde)</strong></td>
-            <td>1.0 g, rotation terrestre</td>
-            <td>Référence internationale</td>
-            <td><span style="color: #38bdf8;">0.00 µs/j</span></td>
-            <td>0 m (Étalon)</td>
-            <td>TAI / UTC (BIPM / CGPM 1967)</td>
-          </tr>
-          <tr>
-            <td><strong>ISS (Orbite LEO)</strong></td>
-            <td>v ≈ 28 000 km/h, 400 km</td>
-            <td>Ralentissement cinématique dominant</td>
-            <td><span style="color: #f87171;">-28.00 µs/j</span></td>
-            <td>~8.4 km / jour</td>
-            <td>Télémétrie NASA / Roscosmos</td>
-          </tr>
-          <tr>
-            <td><strong>GPS (Orbite MEO)</strong></td>
-            <td>v ≈ 14 000 km/h, 20 200 km</td>
-            <td>Gravitation dominante (+45.7 - 7.2)</td>
-            <td><span style="color: #34d399;">+38.50 µs/j</span></td>
-            <td>> 11.5 km / jour</td>
-            <td>IS-GPS-200 / US Space Force</td>
-          </tr>
-          <tr>
-            <td><strong>Mars (Surface)</strong></td>
-            <td>M = 0.107 M⊕, r_s = 0.952 mm</td>
-            <td>Accélération gravitationnelle</td>
-            <td><span style="color: #fb923c;">+49.00 µs/j</span></td>
-            <td>~14.7 km / jour</td>
-            <td>Projet MTC / Deep Space Network</td>
-          </tr>
-          <tr>
-            <td><strong>Lune (Sélénoïde)</strong></td>
-            <td>g ≈ 1/6 g_terre, orbite elliptique</td>
-            <td>Accélération gravitationnelle prépondérante</td>
-            <td><span style="color: #c084fc;">+56.02 µs/j</span></td>
-            <td>~16.8 km / jour</td>
-            <td>LTC (UAI Rés. III, OSTP 2026)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-  </main>
+    <footer class="app-footer">
+      <span>Projet Laps · Chronométrie Relativiste &amp; Décomposition ADM (CC BY-NC-ND 4.0)</span>
+      <a href="./visualizer.html">Accéder au Simulateur Compact &rarr;</a>
+    </footer>
+  </div>
 
   <script>
-    // Physics and simulation state
-    let speedFactor = 1;
-    let baseTime = Date.now();
-    let accumulatedSeconds = 0;
+    // =========================================================
+    // 0. REDUCED MOTION & VISIBILITY STATE
+    // =========================================================
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReducedMotion = motionQuery.matches;
+    let isPaused = prefersReducedMotion;
+
+    // =========================================================
+    // 1. TAB NAVIGATION (WAI-ARIA + KEYBOARD)
+    // =========================================================
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+    function switchTab(name) {
+      tabButtons.forEach(b => {
+        const isActive = b.dataset.tab === name;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        b.setAttribute('tabindex', isActive ? '0' : '-1');
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+    }
+
+    tabButtons.forEach((btn, idx) => {
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabButtons.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const target = tabButtons[nextIdx];
+          switchTab(target.dataset.tab);
+          target.focus();
+        }
+      });
+    });
+
+    // =========================================================
+    // 2. ANIMATED DEEP-SPACE STARFIELD
+    // =========================================================
+    const starCanvas = document.getElementById('bgStars');
+    const sctx = starCanvas.getContext('2d');
+    let stars = [];
+    function initStars() {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 110 }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.4 + 0.3,
+        a: Math.random() * 0.7 + 0.15,
+        da: (Math.random() - 0.5) * 0.015,
+      }));
+      drawStars(true);
+    }
+    window.addEventListener('resize', initStars);
+
+    function drawStars(staticOnly = false) {
+      sctx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      for (const st of stars) {
+        if (!staticOnly && !prefersReducedMotion) {
+          st.a = Math.max(0.1, Math.min(0.9, st.a + st.da));
+          if (st.a <= 0.1 || st.a >= 0.9) st.da *= -1;
+        }
+        sctx.fillStyle = `rgba(226, 232, 240, ${st.a})`;
+        sctx.beginPath();
+        sctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sctx.fill();
+      }
+    }
+    initStars();
+
+    // =========================================================
+    // 3. RELATIVISTIC CLOCKS & ORBITAL WAVE CANVAS
+    // =========================================================
+    let speedFactor = 86400;
+    let elapsedEarthSeconds = 0;
+    let simVisualTime = 0;
     let lastTick = performance.now();
 
-    // Cumulative drifts in microseconds
-    let driftCumul = {
-      iss: 0,
-      gps: 0,
-      moon: 0,
-      mars: 0
-    };
-
-    // Rates in microseconds per second of coordinate time
-    const RATES = {
+    const RATES_US_PER_SEC = {
       iss: -28.0 / 86400,
       gps: +38.5 / 86400,
+      mars: +49.0 / 86400,
       moon: +56.02 / 86400,
-      mars: +49.00 / 86400
     };
+    const LIGHT_M_PER_US = 299.792;
+
+    function updatePlayPauseUI() {
+      const btn = document.getElementById('btnPlayPause');
+      const iconPause = document.getElementById('iconPause');
+      const iconPlay = document.getElementById('iconPlay');
+      const label = document.getElementById('playPauseLabel');
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+      btn.classList.toggle('paused', isPaused);
+      iconPause.style.display = isPaused ? 'none' : 'inline-block';
+      iconPlay.style.display = isPaused ? 'inline-block' : 'none';
+      label.textContent = isPaused ? 'Reprendre' : 'Pause';
+    }
+
+    function togglePlayPause() {
+      isPaused = !isPaused;
+      lastTick = performance.now();
+      updatePlayPauseUI();
+    }
 
     function setSpeed(factor) {
       speedFactor = factor;
-      document.querySelectorAll('.btn-group button').forEach(b => b.classList.remove('active'));
-      if (factor === 1) document.getElementById('btnSpeed1').classList.add('active');
-      else if (factor === 3600) document.getElementById('btnSpeedFast').classList.add('active');
-      else if (factor === 86400) document.getElementById('btnSpeedHyper').classList.add('active');
+      const map = {
+        1: 'btnSpeed1',
+        3600: 'btnSpeedHour',
+        86400: 'btnSpeedDay',
+        31536000: 'btnSpeedYear',
+      };
+      Object.values(map).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('active');
+          el.setAttribute('aria-pressed', 'false');
+        }
+      });
+      const activeId = map[factor];
+      if (activeId) {
+        const el = document.getElementById(activeId);
+        if (el) {
+          el.classList.add('active');
+          el.setAttribute('aria-pressed', 'true');
+        }
+      }
     }
 
     function resetClocks() {
-      accumulatedSeconds = 0;
-      driftCumul = { iss: 0, gps: 0, moon: 0, mars: 0 };
+      elapsedEarthSeconds = 0;
+      simVisualTime = 0;
+      renderAll(0);
     }
 
-    function formatTime(totalSec) {
-      const sec = Math.floor(totalSec % 60);
-      const min = Math.floor((totalSec / 60) % 60);
-      const hrs = Math.floor((totalSec / 3600) % 24);
-      const ms = Math.floor((totalSec % 1) * 1000);
-      return `${String(hrs).padStart(2, '0')}:${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}.${String(ms).padStart(3, '0')}`;
+    function formatMicro(us) {
+      const sign = us >= 0 ? '+' : '-';
+      const abs = Math.abs(us);
+      if (abs >= 1e6) return `${sign}${(abs / 1e6).toFixed(2)} s`;
+      if (abs >= 1000) return `${sign}${(abs / 1000).toFixed(2)} ms`;
+      return `${sign}${abs.toFixed(2)} µs`;
     }
 
-    // Animation Loop
-    function step(now) {
-      const dt = (now - lastTick) / 1000;
-      lastTick = now;
-
-      // Update simulation time
-      accumulatedSeconds += dt * speedFactor;
-
-      // Accumulate drifts
-      driftCumul.iss += RATES.iss * dt * speedFactor;
-      driftCumul.gps += RATES.gps * dt * speedFactor;
-      driftCumul.moon += RATES.moon * dt * speedFactor;
-      driftCumul.mars += RATES.mars * dt * speedFactor;
-
-      // Update Clocks UI
-      document.getElementById('clockEarth').textContent = formatTime(accumulatedSeconds);
-      document.getElementById('clockISS').textContent = formatTime(accumulatedSeconds + driftCumul.iss / 1e6);
-      document.getElementById('clockGPS').textContent = formatTime(accumulatedSeconds + driftCumul.gps / 1e6);
-      document.getElementById('clockMoon').textContent = formatTime(accumulatedSeconds + driftCumul.moon / 1e6);
-      document.getElementById('clockMars').textContent = formatTime(accumulatedSeconds + driftCumul.mars / 1e6);
-
-      // Update Drift tags
-      document.getElementById('driftISS').textContent = `Δt = ${(driftCumul.iss).toFixed(3)} µs`;
-      document.getElementById('driftGPS').textContent = `Δt = +${(driftCumul.gps).toFixed(3)} µs`;
-      document.getElementById('driftMoon').textContent = `Δt = +${(driftCumul.moon).toFixed(3)} µs`;
-      document.getElementById('driftMars').textContent = `Δt = +${(driftCumul.mars).toFixed(3)} µs`;
-
-      drawCanvas(now / 1000);
-      requestAnimationFrame(step);
+    function formatDist(m) {
+      return m >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${Math.round(m)} m`;
     }
-    requestAnimationFrame(step);
 
-    // Canvas Foliation Drawing
-    const canvas = document.getElementById('admCanvas');
-    const ctx = canvas.getContext('2d');
+    function formatElapsed(sec) {
+      const d = Math.floor(sec / 86400);
+      const h = Math.floor((sec % 86400) / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = Math.floor(sec % 60);
+      return `${d} j · ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
 
-    function drawCanvas(t) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function rotateHand(id, angleRad) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute('x2', (24 + Math.sin(angleRad) * 14).toFixed(1));
+      el.setAttribute('y2', (24 - Math.cos(angleRad) * 14).toFixed(1));
+    }
 
-      const w = canvas.width;
-      const h = canvas.height;
+    const orbitCanvas = document.getElementById('orbitCanvas');
+    const octx = orbitCanvas.getContext('2d');
 
-      // Draw background grid
-      ctx.strokeStyle = "rgba(30, 41, 59, 0.6)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 40) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-      }
+    function drawOrbitCanvas(t) {
+      const w = orbitCanvas.width;
+      const h = orbitCanvas.height;
+      octx.clearRect(0, 0, w, h);
 
-      // Draw 3 hypersurfaces: Sigma_(t-dt), Sigma_t, Sigma_(t+dt)
-      const layers = [
-        { yBase: h * 0.78, color: '#38bdf8', label: 'Σ_t (Hypersurface spatiale t)' },
-        { yBase: h * 0.42, color: '#34d399', label: 'Σ_(t+dt) (Incrément temporel dt)' }
+      const cx = w * 0.27;
+      const cy = h * 0.52;
+
+      const bodies = [
+        { label: 'ISS (-28 µs/j)', rx: 62, ry: 34, speed: 1.7, color: '#fb7185', r: 5 },
+        { label: 'GPS (+38.5 µs/j)', rx: 108, ry: 58, speed: 0.9, color: '#34d399', r: 5.5 },
+        { label: 'Lune (+56.0 µs/j)', rx: 158, ry: 86, speed: 0.45, color: '#c084fc', r: 7 },
+        { label: 'Mars (+49.0 µs/j)', rx: 212, ry: 115, speed: 0.24, color: '#fb923c', r: 6.5 },
       ];
 
-      layers.forEach((layer, idx) => {
-        ctx.beginPath();
-        ctx.strokeStyle = layer.color;
-        ctx.lineWidth = 2.5;
-
-        for (let x = 40; x < w - 40; x += 5) {
-          // Curved well simulation
-          const distFromCenter = Math.abs(x - w / 2);
-          const well = Math.exp(-Math.pow(distFromCenter / 120, 2)) * 38;
-          const wave = Math.sin((x / 50) + t * 1.5) * 4;
-          const y = layer.yBase + well + wave;
-
-          if (x === 40) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-
-        // Label
-        ctx.fillStyle = layer.color;
-        ctx.font = "11px -apple-system, sans-serif";
-        ctx.fillText(layer.label, 50, layer.yBase - 15);
+      // 3D-tilted elliptical orbits
+      bodies.forEach(b => {
+        octx.beginPath();
+        octx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+        octx.lineWidth = 1.2;
+        octx.ellipse(cx, cy, b.rx, b.ry, -0.18, 0, Math.PI * 2);
+        octx.stroke();
       });
 
-      // Draw Lapse Vector N * n^mu
-      const px = w * 0.42;
-      const pWell1 = Math.exp(-Math.pow((px - w / 2) / 120, 2)) * 38 + Math.sin((px / 50) + t * 1.5) * 4;
-      const py1 = layers[0].yBase + pWell1;
+      // Earth + atmosphere glow
+      const grad = octx.createRadialGradient(cx, cy, 4, cx, cy, 32);
+      grad.addColorStop(0, '#38bdf8');
+      grad.addColorStop(0.5, 'rgba(56,189,248,0.28)');
+      grad.addColorStop(1, 'transparent');
+      octx.fillStyle = grad;
+      octx.beginPath();
+      octx.arc(cx, cy, 32, 0, Math.PI * 2);
+      octx.fill();
 
-      const pWell2 = Math.exp(-Math.pow((px - w / 2) / 120, 2)) * 38 + Math.sin((px / 50) + t * 1.5) * 4;
-      const py2 = layers[1].yBase + pWell2;
+      octx.fillStyle = '#38bdf8';
+      octx.beginPath();
+      octx.arc(cx, cy, 13, 0, Math.PI * 2);
+      octx.fill();
 
-      // Normal lapse line
-      ctx.beginPath();
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 3;
-      ctx.moveTo(px, py1);
-      ctx.lineTo(px, py2);
-      ctx.stroke();
+      // Orbiting bodies + expanding photon rings
+      bodies.forEach((b, i) => {
+        const ang = t * b.speed + i * 1.2;
+        const rot = -0.18;
+        const lx = Math.cos(ang) * b.rx;
+        const ly = Math.sin(ang) * b.ry;
+        const bx = cx + lx * Math.cos(rot) - ly * Math.sin(rot);
+        const by = cy + lx * Math.sin(rot) + ly * Math.cos(rot);
 
-      // Shift line beta^i
-      const shiftX = px + 65;
-      ctx.beginPath();
-      ctx.strokeStyle = '#c084fc';
-      ctx.lineWidth = 2.5;
-      ctx.setLineDash([4, 4]);
-      ctx.moveTo(px, py2);
-      ctx.lineTo(shiftX, py2);
-      ctx.stroke();
-      ctx.setLineDash([]);
+        const pulse = Math.abs(t * (1 + i * 0.15)) % 1;
+        octx.beginPath();
+        octx.strokeStyle = b.color;
+        octx.globalAlpha = 1 - pulse;
+        octx.lineWidth = 1.5;
+        octx.arc(bx, by, b.r + pulse * 18, 0, Math.PI * 2);
+        octx.stroke();
+        octx.globalAlpha = 1;
 
-      // Point dots
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(px, py1, 5, 0, Math.PI * 2);
-      ctx.fill();
+        octx.beginPath();
+        octx.fillStyle = b.color;
+        octx.arc(bx, by, b.r, 0, Math.PI * 2);
+        octx.fill();
+      });
 
-      ctx.fillStyle = '#34d399';
-      ctx.beginPath();
-      ctx.arc(shiftX, py2, 5, 0, Math.PI * 2);
-      ctx.fill();
+      // Right side: Live Sine-Wave & Photon Race comparing clock speeds
+      const rx = w * 0.54;
+      const rw = w - rx - 30;
+      octx.fillStyle = '#f1f5f9';
+      octx.font = 'bold 13px "Fira Sans", sans-serif';
+      octx.fillText('Comparaison visuelle des 5 rythmes d’horloge (amplifiés)', rx, 32);
 
-      // Annotations
-      ctx.fillStyle = '#f59e0b';
-      ctx.font = "bold 12px monospace";
-      ctx.fillText("N · dt", px - 45, (py1 + py2) / 2);
+      const waves = [
+        { name: 'Terre · Géoïde (1.000×)', rate: 1.0, color: '#38bdf8' },
+        { name: 'ISS · Orbite LEO (plus lente)', rate: 0.72, color: '#fb7185' },
+        { name: 'GPS · Orbite MEO (plus rapide)', rate: 1.28, color: '#34d399' },
+        { name: 'Mars · Surface MTC (plus rapide)', rate: 1.40, color: '#fb923c' },
+        { name: 'Lune · Surface LTC (la + rapide)', rate: 1.52, color: '#c084fc' },
+      ];
 
-      ctx.fillStyle = '#c084fc';
-      ctx.fillText("βⁱ · dt", px + 20, py2 - 8);
+      waves.forEach((wv, idx) => {
+        const y = 78 + idx * 52;
+
+        // Clean telemetry dot instead of OS emoji
+        octx.fillStyle = wv.color;
+        octx.beginPath();
+        octx.arc(rx + 5, y - 20, 4, 0, Math.PI * 2);
+        octx.fill();
+
+        octx.fillStyle = '#cbd5e1';
+        octx.font = '500 12px "Fira Sans", sans-serif';
+        octx.fillText(wv.name, rx + 15, y - 16);
+
+        // Sine wave representing ticking frequency
+        octx.beginPath();
+        octx.strokeStyle = wv.color;
+        octx.globalAlpha = 0.45;
+        octx.lineWidth = 1.8;
+        for (let px = 0; px <= rw; px += 4) {
+          const sy = y + Math.sin(px * 0.045 * wv.rate - t * 4 * wv.rate) * 9;
+          if (px === 0) octx.moveTo(rx + px, sy);
+          else octx.lineTo(rx + px, sy);
+        }
+        octx.stroke();
+        octx.globalAlpha = 1;
+
+        // Racing photon cursor
+        const prog = (t * 0.35 * wv.rate) % 1;
+        const dotX = rx + prog * rw;
+        const dotY = y + Math.sin(prog * rw * 0.045 * wv.rate - t * 4 * wv.rate) * 9;
+        octx.fillStyle = wv.color;
+        octx.beginPath();
+        octx.arc(dotX, dotY, 5.5, 0, Math.PI * 2);
+        octx.fill();
+      });
     }
 
-    // Physics Calculator updates
+    // =========================================================
+    // 4. FOUR ANIMATED EXAMPLE CANVASES (TAB 2)
+    // =========================================================
+    function drawExGps(t) {
+      const c = document.getElementById('canvasExGps');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(52,211,153,0.12)';
+      for (let x = 0; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, h * 0.65); ctx.lineTo(x, h); ctx.stroke(); }
+
+      const satX = 95 + Math.sin(t * 0.8) * 25;
+      const satY = 38;
+      ctx.fillStyle = '#34d399';
+      ctx.beginPath(); ctx.arc(satX, satY, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '11px "Fira Sans", sans-serif'; ctx.fillText('Satellite GPS', satX - 30, satY - 14);
+
+      const realX = 240, realY = 175;
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(realX, realY, 10, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#34d399'; ctx.fillText('Position réelle', realX - 38, realY + 24);
+
+      const driftPx = ((t * 28) % 210);
+      const errX = realX + 35 + driftPx;
+      ctx.strokeStyle = '#fb7185';
+      ctx.beginPath(); ctx.arc(errX, realY, 10, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#fb7185';
+      ctx.fillText(`Sans correction (+${((driftPx / 210) * 11.5).toFixed(1)} km)`, errX - 55, realY - 18);
+
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(56,189,248,0.5)';
+      ctx.beginPath(); ctx.moveTo(satX, satY); ctx.lineTo(realX, realY); ctx.stroke();
+      ctx.strokeStyle = 'rgba(251,113,133,0.5)';
+      ctx.beginPath(); ctx.moveTo(satX, satY); ctx.lineTo(errX, realY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const km = (((t * 28) % 210) / 210 * 11.54).toFixed(1);
+      const el = document.getElementById('exGpsKpi');
+      if (el) el.textContent = `Dérive simulée : +${km} km en 24h`;
+    }
+
+    function drawExTwins(t) {
+      const c = document.getElementById('canvasExTwins');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px "Fira Sans", sans-serif';
+      ctx.fillText('Terre (immobile) : trajet court', 32, 26);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(85, 50); ctx.lineTo(155, 50); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(85, 185); ctx.lineTo(155, 185); ctx.stroke();
+
+      const py1 = 56 + (Math.sin(t * 4) * 0.5 + 0.5) * 123;
+      ctx.strokeStyle = 'rgba(56,189,248,0.3)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(120, 50); ctx.lineTo(120, 185); ctx.stroke();
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(120, py1, 6, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('Fusée à 0.85c : trajet diagonal plus long', 280, 26);
+      const shipX = 310 + ((t * 55) % 190);
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(shipX - 30, 50); ctx.lineTo(shipX + 30, 50); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(shipX - 30, 185); ctx.lineTo(shipX + 30, 185); ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(52,211,153,0.35)'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(310, 185); ctx.lineTo(405, 50); ctx.lineTo(500, 185);
+      ctx.stroke();
+
+      const prog = ((t * 55) % 190) / 190;
+      const py2 = prog < 0.5 ? 185 - prog * 2 * 135 : 50 + (prog - 0.5) * 2 * 135;
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(shipX, py2, 6, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawExBH(t) {
+      const c = document.getElementById('canvasExBH');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const bx = 145, by = h / 2;
+      const g = ctx.createRadialGradient(bx, by, 26, bx, by, 95);
+      g.addColorStop(0, '#000');
+      g.addColorStop(0.38, 'rgba(251,146,60,0.85)');
+      g.addColorStop(0.65, 'rgba(251,113,133,0.25)');
+      g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(bx, by, 95, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#000';
+      ctx.beginPath(); ctx.arc(bx, by, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 1.5; ctx.stroke();
+
+      const dist = 160 - ((t * 24) % 115);
+      const px = bx + dist;
+      const redshift = 1 - (dist - 45) / 115;
+      const rCol = Math.round(56 + redshift * 195);
+      const bCol = Math.round(248 - redshift * 190);
+      const col = `rgb(${rCol}, 110, ${bCol})`;
+
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(px, by, 7, 0, Math.PI * 2); ctx.fill();
+
+      ctx.beginPath();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2;
+      for (let x = px + 14; x < w - 30; x += 3) {
+        const freq = 0.14 - redshift * 0.08;
+        const wy = by + Math.sin((x - px) * freq - t * 4) * 14;
+        if (x === px + 14) ctx.moveTo(x, wy);
+        else ctx.lineTo(x, wy);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '12px "Fira Sans", sans-serif';
+      ctx.fillText('Sonde proche horizon → lumière rougit & horloge ralentit', 240, 30);
+    }
+
+    function drawExMoon(t) {
+      const c = document.getElementById('canvasExMoon');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(90, 115, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f1f5f9'; ctx.font = 'bold 12px "Fira Sans", sans-serif'; ctx.fillText('Terre (UTC)', 56, 165);
+
+      ctx.fillStyle = '#c084fc';
+      ctx.beginPath(); ctx.arc(480, 115, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f1f5f9'; ctx.fillText('Lune (LTC +56 µs/j)', 420, 155);
+
+      const p = (t * 0.7) % 1;
+      const lx = p < 0.5 ? 120 + p * 2 * 340 : 460 - (p - 0.5) * 2 * 340;
+      ctx.strokeStyle = 'rgba(192,132,252,0.28)'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(120, 115); ctx.lineTo(460, 115); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(lx, 115, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '11px "Fira Sans", sans-serif';
+      ctx.fillText('Synchronisation laser Terre ↔ Lune (délai ~1.28 s lumière)', 140, 88);
+    }
+
+    // =========================================================
+    // 5. 3D ISOMETRIC ADM WIREFRAME MESH (TAB 3)
+    // =========================================================
+    const admCanvas = document.getElementById('admCanvas');
+    const actx = admCanvas.getContext('2d');
+    let currentLapseN = 0.9434;
+    let currentShift = 0.35;
+
+    function project3D(x, y, z, w, h) {
+      const isoX = w / 2 + (x - y) * 0.88;
+      const isoY = h * 0.42 + (x + y) * 0.36 - z;
+      return { x: isoX, y: isoY };
+    }
+
+    function drawAdm3D(t) {
+      const w = admCanvas.width, h = admCanvas.height;
+      actx.clearRect(0, 0, w, h);
+
+      const depth = Math.max(22, (1 - currentLapseN) * 145 + 24);
+      const gridN = 10;
+      const span = 165;
+
+      const layers = [
+        { zBase: -62, color: '#38bdf8', label: 'Σ_t' },
+        { zBase: 48, color: '#34d399', label: 'Σ_(t+dt)' },
+      ];
+
+      layers.forEach((layer, lIdx) => {
+        actx.strokeStyle = layer.color;
+        actx.globalAlpha = lIdx === 0 ? 0.55 : 0.78;
+        actx.lineWidth = 1.2;
+
+        const pts = [];
+        for (let i = 0; i <= gridN; i++) {
+          pts[i] = [];
+          for (let j = 0; j <= gridN; j++) {
+            const gx = -span + (i / gridN) * span * 2;
+            const gy = -span + (j / gridN) * span * 2;
+            const r2 = gx * gx + gy * gy;
+            const well = -Math.exp(-r2 / 5500) * depth;
+            const ripple = Math.sin(Math.sqrt(r2) * 0.05 - t * 2) * 3;
+            pts[i][j] = project3D(gx, gy, layer.zBase + well + ripple, w, h);
+          }
+        }
+
+        for (let i = 0; i <= gridN; i++) {
+          actx.beginPath();
+          for (let j = 0; j <= gridN; j++) {
+            if (j === 0) actx.moveTo(pts[i][j].x, pts[i][j].y);
+            else actx.lineTo(pts[i][j].x, pts[i][j].y);
+          }
+          actx.stroke();
+        }
+        for (let j = 0; j <= gridN; j++) {
+          actx.beginPath();
+          for (let i = 0; i <= gridN; i++) {
+            if (i === 0) actx.moveTo(pts[i][j].x, pts[i][j].y);
+            else actx.lineTo(pts[i][j].x, pts[i][j].y);
+          }
+          actx.stroke();
+        }
+        actx.globalAlpha = 1;
+      });
+
+      const gx = -45, gy = 30;
+      const well = -Math.exp(-(gx * gx + gy * gy) / 5500) * depth;
+      const p1 = project3D(gx, gy, -62 + well, w, h);
+      const p2 = project3D(gx, gy, 48 + well, w, h);
+      const pShift = project3D(gx + currentShift * 70, gy - currentShift * 35, 48 + well, w, h);
+
+      actx.strokeStyle = '#fbbf24'; actx.lineWidth = 3;
+      actx.beginPath(); actx.moveTo(p1.x, p1.y); actx.lineTo(p2.x, p2.y); actx.stroke();
+
+      actx.strokeStyle = '#c084fc'; actx.lineWidth = 2.5; actx.setLineDash([4, 4]);
+      actx.beginPath(); actx.moveTo(p2.x, p2.y); actx.lineTo(pShift.x, pShift.y); actx.stroke();
+      actx.setLineDash([]);
+
+      actx.fillStyle = '#fbbf24'; actx.font = 'bold 12px "Fira Code", monospace';
+      actx.fillText(`N·dt (${currentLapseN.toFixed(3)})`, p1.x + 8, (p1.y + p2.y) / 2);
+
+      actx.fillStyle = '#c084fc';
+      actx.fillText(`βⁱ·dt`, pShift.x + 6, pShift.y - 4);
+    }
+
     function updatePhysics() {
       const mass = parseFloat(document.getElementById('inputMass').value);
       const r = parseFloat(document.getElementById('inputRadius').value);
       const v = parseFloat(document.getElementById('inputVelocity').value);
+      const shift = parseFloat(document.getElementById('inputShift').value);
 
-      document.getElementById('valMass').textContent = mass.toFixed(1) + " M☉";
-      document.getElementById('valRadius').textContent = r.toFixed(1) + " Rs";
-      document.getElementById('valVelocity').textContent = v.toFixed(2) + " c";
+      document.getElementById('valMass').textContent = mass.toFixed(1) + ' M☉';
+      document.getElementById('valRadius').textContent = r.toFixed(2) + ' Rs';
+      document.getElementById('valVelocity').textContent = v.toFixed(2) + ' c';
+      document.getElementById('valShift').textContent = shift.toFixed(2);
+      currentShift = shift;
 
-      // N = sqrt(1 - 1/r - v^2) in dimensionless Rs units
-      const termGrav = 1 / r;
-      const termKin = v * v;
-      const arg = 1 - termGrav - termKin;
+      const arg = 1 - 1 / r - v * v;
+      const N = arg > 0 ? Math.sqrt(arg) : 0;
+      currentLapseN = N;
 
-      let N = 0;
-      let regime = "Régime Non Physique";
-      if (arg > 0) {
-        N = Math.sqrt(arg);
-        if (N > 0.9) regime = "Champ Faible (Newtonien / PPN)";
-        else if (N > 0.3) regime = "Champ Fort Relativiste";
-        else regime = "Extrême (Proche Horizon / Ergosurface)";
-      } else {
-        N = 0;
-        regime = "Singularité / Intérieur Horizon (N = 0)";
+      let regime = 'Horizon des événements (N = 0)';
+      if (N > 0.9) regime = 'Champ Faible (Newtonien)';
+      else if (N > 0.45) regime = 'Champ Fort Relativiste';
+      else if (N > 0) regime = 'Extrême (Proche Horizon)';
+
+      const mins = N * 60;
+      const m = Math.floor(mins);
+      const s = Math.round((mins - m) * 60);
+
+      document.getElementById('resLapse').textContent = N.toFixed(4);
+      document.getElementById('resLocalHour').textContent = `${m}m ${String(s).padStart(2, '0')}s`;
+      document.getElementById('resRegime').textContent = regime;
+      document.getElementById('lapseDisplay').textContent = 'N = ' + N.toFixed(4);
+
+      if (isPaused) {
+        drawAdm3D(simVisualTime);
+      }
+    }
+
+    // =========================================================
+    // 6. MAIN 60 FPS ANIMATION LOOP (PAUSES WHEN HIDDEN)
+    // =========================================================
+    function renderAll(t) {
+      const dISS = elapsedEarthSeconds * RATES_US_PER_SEC.iss;
+      const dGPS = elapsedEarthSeconds * RATES_US_PER_SEC.gps;
+      const dMars = elapsedEarthSeconds * RATES_US_PER_SEC.mars;
+      const dMoon = elapsedEarthSeconds * RATES_US_PER_SEC.moon;
+
+      document.getElementById('elapsedEarth').textContent = formatElapsed(elapsedEarthSeconds);
+      document.getElementById('deltaISS').textContent = formatMicro(dISS);
+      document.getElementById('deltaGPS').textContent = formatMicro(dGPS);
+      document.getElementById('deltaMars').textContent = formatMicro(dMars);
+      document.getElementById('deltaMoon').textContent = formatMicro(dMoon);
+
+      document.getElementById('impactISS').textContent = `Lumière : ${formatDist(Math.abs(dISS) * LIGHT_M_PER_US)}`;
+      document.getElementById('impactGPS').textContent = `Erreur GPS : ${formatDist(Math.abs(dGPS) * LIGHT_M_PER_US)}`;
+
+      const years = elapsedEarthSeconds / 31536000;
+      document.getElementById('impactMars').textContent = years >= 0.01 ? `Cumul : +${(dMars / 1000).toFixed(2)} ms` : `+17.9 ms / an`;
+      document.getElementById('impactMoon').textContent = years >= 0.01 ? `Cumul : +${(dMoon / 1000).toFixed(2)} ms` : `+20.4 ms / an`;
+
+      rotateHand('handEarth', t * 1.0);
+      rotateHand('handISS', t * 0.72);
+      rotateHand('handGPS', t * 1.28);
+      rotateHand('handMars', t * 1.40);
+      rotateHand('handMoon', t * 1.52);
+
+      drawStars();
+      drawOrbitCanvas(t);
+      drawExGps(t);
+      drawExTwins(t);
+      drawExBH(t);
+      drawExMoon(t);
+      drawAdm3D(t);
+    }
+
+    function step(now) {
+      const dt = Math.min(0.1, (now - lastTick) / 1000);
+      lastTick = now;
+
+      if (!isPaused && !document.hidden) {
+        elapsedEarthSeconds += dt * speedFactor;
+        simVisualTime += dt;
+        renderAll(simVisualTime);
       }
 
-      document.getElementById('resLapse').textContent = "N = " + N.toFixed(4);
-      document.getElementById('resRegime').textContent = regime;
-      document.getElementById('lapseDisplay').textContent = "N = " + N.toFixed(4);
+      requestAnimationFrame(step);
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) lastTick = performance.now();
+    });
+
+    motionQuery.addEventListener('change', (e) => {
+      prefersReducedMotion = e.matches;
+      if (prefersReducedMotion && !isPaused) {
+        isPaused = true;
+        updatePlayPauseUI();
+      }
+    });
+
+    updatePhysics();
+    updatePlayPauseUI();
+    renderAll(simVisualTime);
+    requestAnimationFrame(step);
   </script>
 </body>
 </html>

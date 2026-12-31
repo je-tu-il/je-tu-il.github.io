@@ -451,6 +451,7 @@
   .nav-tab, .btn-primary { min-height: 44px; }
 }
 </style>
+  <link rel="icon" href="../../favicon.svg">
 </head>
 <body>
 
@@ -460,7 +461,7 @@
             <p>Intelligence Print-On-Demand & Usine de Workflows n8n Autonomes</p>
         </div>
         <div class="header-meta">
-            <span class="badge-live">Serveur Local : Port 8084</span>
+            <span class="badge-live">Démo : idées d’exemple, marge calculée ici</span>
             <span class="badge-live">3 Workflows n8n Vérifiés</span>
         </div>
     </header>
@@ -637,7 +638,7 @@
                             <div><span>Déclencheur :</span> <strong>Cron / Planifié</strong></div>
                         </div>
                     </div>
-                    <a href="/api/workflows/download/workflow_meme_tiktok.json" class="btn-download" download>
+                    <a href="https://github.com/je-tu-il/MemePOD_Automator/blob/main/workflows/workflow_meme_tiktok.json" target="_blank" rel="noopener" class="btn-download">
                         Télécharger le JSON (.n8n)
                     </a>
                 </div>
@@ -654,7 +655,7 @@
                             <div><span>Déclencheur :</span> <strong>Webhook entrant</strong></div>
                         </div>
                     </div>
-                    <a href="/api/workflows/download/workflow_modifie.json" class="btn-download" download>
+                    <a href="https://github.com/je-tu-il/MemePOD_Automator/blob/main/workflows/workflow_modifie.json" target="_blank" rel="noopener" class="btn-download">
                         Télécharger le JSON (.n8n)
                     </a>
                 </div>
@@ -671,7 +672,7 @@
                             <div><span>Déclencheur :</span> <strong>Manuel / API</strong></div>
                         </div>
                     </div>
-                    <a href="/api/workflows/download/workflow_a_envoyer.json" class="btn-download" download>
+                    <a href="https://github.com/je-tu-il/MemePOD_Automator/blob/main/workflows/workflow_a_envoyer.json" target="_blank" rel="noopener" class="btn-download">
                         Télécharger le JSON (.n8n)
                     </a>
                 </div>
@@ -703,16 +704,10 @@
             const tone = document.getElementById('selectTone').value;
 
             btn.disabled = true;
-            btn.innerText = "Génération IA en cours...";
+            btn.innerText = "Recherche…";
 
             try {
-                const res = await fetch('/api/generate_slogan', {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({ niche, tone })
-                });
-                const data = await res.json();
-                renderConcepts(data.concepts);
+                renderConcepts(IDEES_LOCALES(niche, tone));
             } catch (err) {
                 console.error(err);
             } finally {
@@ -739,7 +734,6 @@
                         <strong>Prompt Visuel :</strong> ${c.visual}
                     </div>
                     <div class="concept-meta">
-                        <span class="meta-tag highlight">ROAS Est : ${c.roas_est || '3.8x'}</span>
                         <span class="meta-tag">${c.product || 'T-shirt Oversize'}</span>
                         <span class="meta-tag">${c.target || 'TikTok 18-35 ans'}</span>
                     </div>
@@ -924,6 +918,20 @@
             link.click();
         }
 
+        // Dans l'application, les idées viennent de Gemini. Ici, une courte liste écrite à la main, choisie selon le thème et le ton.
+        function IDEES_LOCALES(niche, tone) {
+            const L = {
+                dev: [['Ça marche chez moi', 'Un petit ordinateur sous cloche de verre'], ['J’ai corrigé un bug, en voici deux', 'Une hydre faite de câbles'], ['// à refaire demain', 'Un post-it collé sur un autre post-it'], ['Syndrome de l’imposteur, version 2.1', 'Une barre de mise à jour bloquée à 99 %']],
+                sport: [['Encore une série, je mens', 'Un compteur de répétitions cassé'], ['Jour des jambes, jour des escaliers', 'Un escalier très long'], ['Je soulève surtout mon sac', 'Un sac de sport plus grand que son porteur']],
+                argent: [['Acheté haut, par principe', 'Une courbe qui descend un toboggan'], ['Diversifié dans mes erreurs', 'Un camembert mangé'], ['Je regarde le cours, il me regarde', 'Deux yeux au bout d’un graphique']],
+                bureau: [['Caméra coupée, café ouvert', 'Une tasse devant un écran noir'], ['Tu es en muet', 'Un micro endormi'], ['Réunion en haut, pyjama en bas', 'Une silhouette coupée en deux']],
+                etude: [['Je révise dès lundi', 'Un calendrier sans lundi'], ['Fiches faites, lues : non', 'Une pile de fiches surlignées en entier'], ['Partiel surprise, surprise partielle', 'Une copie à moitié blanche']],
+            };
+            const n = niche.toLowerCase(), k = /gym|muscu|sport/.test(n) ? 'sport' : /crypto|finance|bourse/.test(n) ? 'argent' : /télé|cafe|café|bureau/.test(n) ? 'bureau' : /étud|partiel|école/.test(n) ? 'etude' : 'dev';
+            const depart = [...tone].reduce((s, c) => s + c.charCodeAt(0), 0) % L[k].length;
+            return [0, 1, 2].map(i => L[k][(depart + i) % L[k].length]).map(([slogan, visual]) => ({slogan, visual, tiktok_hook: 'Pour ' + niche, hook: 'Pour ' + niche, why: 'Pour ' + niche}));
+        }
+
         async function recalcMargin() {
             const retail_price = parseFloat(document.getElementById('calcRetail').value) || 0;
             const cost_price = parseFloat(document.getElementById('calcCost').value) || 0;
@@ -934,14 +942,8 @@
             const monthly_units = parseInt(document.getElementById('sliderUnits').value) || 300;
 
             try {
-                const res = await fetch('/api/calc_margin', {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({
-                        retail_price, cost_price, shipping, shipping_charged, cpa, platform_fee_pct, monthly_units
-                    })
-                });
-                const data = await res.json();
+                const revenu = retail_price + shipping_charged, frais = revenu * platform_fee_pct / 100, net = revenu - cost_price - shipping - cpa - frais, avantPub = net + cpa;
+                const data = {metrics: {net_profit_per_unit: net, net_margin_pct: revenu > 0 ? net / revenu * 100 : 0, breakeven_roas: avantPub > 0 ? revenu / avantPub : 0, monthly_net_profit: net * monthly_units}};
                 if (data.metrics) {
                     const m = data.metrics;
                     document.getElementById('kpiNetProfit').innerText = m.net_profit_per_unit.toFixed(2) + ' €';

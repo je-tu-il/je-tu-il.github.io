@@ -1,0 +1,31 @@
+/* Fiches et pages annexes aux couleurs de l'atelier. */
+@font-face { font-family: Anybody; src: url('../fonts/anybody.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('../fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+:root, :root[data-theme] {
+  color-scheme: light;
+  --paper: #e6f1e4; --sheet: #f7fbf3; --ink: #0c2a23; --muted: #3b5a50; --rule: #0c2a2340; --red: #a83600; --ink-color: #0a3a30;
+  --bg-dark: #0a3a30; --bg-card: #0f4b3e; --border-card: #c3dccb40; --accent-cyan: #ffd23e; --text-main: #f3f9e8; --text-muted: #d3e6d8; --text-dim: #c3dccb;
+}
+html body, html :is(button, input, select, textarea) { font-family: 'Instrument Sans', system-ui, sans-serif; }
+html body :is(h1, h2, h3, .brand-title) { font-family: Anybody, 'Arial Black', sans-serif; font-weight: 800; font-stretch: 115%; letter-spacing: -.01em; line-height: 1.05; }
+html body .theme-switcher { display: none; }
+html body :is(.inner-label, .tech-stack li, .project-resources, .project-resources a, .project-launch, label, p, .brand-badge) { font-family: inherit !important; }
+
+/* Fiche d'un projet, parcours guidé */
+html .inner-cover { border: 0; border-radius: 14px; background: #0a3a30; color: #f3f9e8; }
+html .inner-cover h1 { font-size: clamp(2rem, 5vw, 4rem); max-width: 18ch; line-height: 1; }
+html .inner-cover p { font-size: 1.1rem; }
+html .inner-cover .inner-label { font-size: 1rem; color: #ffd23e; }
+html .inner-panel, html #scenario, html #workflow > section { border-radius: 14px; }
+html :is(.inner-panel, .demo-stage) h2 { font-size: 1.45rem; }
+html .project-launch { border-radius: 99px; background: #ffd23e; color: #0c2a23; font-weight: 700; font-size: 1rem; }
+html .project-launch:hover { background: #ff6a1f; }
+html .project-resources a { font-size: 1rem; }
+html .tech-stack li { border-radius: 99px; padding: .3rem .8rem; font-size: .92rem; }
+html .btn-back-portfolio { border-radius: 99px; background: #0a3a30; color: #f3f9e8; box-shadow: none; border-color: #0a3a30; }
+
+/* Erreur 404, mentions, pages des applications */
+.bg-grid { background-size: 64px 64px; background-image: linear-gradient(90deg, #8fd0b51c 1px, #0000 1px), linear-gradient(#8fd0b51c 1px, #0000 1px); }
+html body:has(> .bg-grid) { background: #0a3a30; }
+html .navbar { background: #0a3a30; }
+html .btn-hero-primary { background: #ffd23e; color: #0c2a23; box-shadow: none; border-radius: 99px; }

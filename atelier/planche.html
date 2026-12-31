@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Planche des étiquettes</title>
+<style>
+@font-face{font-family:Anybody;src:url(../assets/fonts/anybody.woff2);font-weight:100 900;font-stretch:50% 150%}
+*{box-sizing:border-box}body{margin:0;width:2048px;display:grid;grid-template-columns:repeat(8,256px);grid-auto-rows:256px}
+div{position:relative;overflow:hidden;background:var(--c);color:var(--e)}
+img{position:absolute;object-fit:cover;object-position:top}.tel img{inset:0;width:100%;height:100%}
+.et img{left:0;right:0;bottom:0;width:256px;height:116px}
+b{position:absolute;left:13px;right:10px;top:12px;height:120px;font:880 58px/.9 Anybody;font-stretch:75%;letter-spacing:-.01em;display:flex;align-items:center;overflow-wrap:normal}
+.gros{display:grid;place-items:center;font:900 60px/1 Anybody;font-stretch:80%}
+.pts{display:grid;grid-template-columns:repeat(9,1fr);gap:9px;padding:26px}.pts i{border-radius:9px;background:#fff}.pts i:nth-child(n+42){background:#555}.pts i:nth-child(41){background:#ff6a1f}
+</style><body></body>
+<script src="../data/projects.js"></script><script src="../data/vitrine.js"></script><script>
+const ic={PassApp:'passapp',NousDeux:'nousdeux',FingerPick:'fingerpick',StackLaunch:'stacklaunch',OffGrid:'offgrid',Bonplan:'bonplan',LostCall:'lostcall',ChatVerdict:'chatverdict',PactPay:'pactpay',LiveContainer:'livecontainer',BrickVault:'brickvault','VoiceNod iPhone':'voicenod'};
+const cs=[['#ffd23e','#0c2a23'],['#ff6a1f','#0c2a23'],['#f1efe4','#0c2a23'],['#2b6f8f','#fff'],['#17191a','#ffd23e'],['#e6f1e4','#b43c00']];
+Object.entries(VITRINE).forEach(([id,v],i)=>{const d=document.createElement('div');const [c,e]=cs[(i*5+(i/8|0)*2)%6];d.style.cssText=`--c:${c};--e:${e}`;
+ if(v.appareil==='tel'){d.className='tel';if(ic[v.nom])d.innerHTML=`<img src="../assets/app-icons/${ic[v.nom]}.png">`;else if(v.nom==='NoTime'){d.className='pts';d.style.background='#111';d.innerHTML='<i></i>'.repeat(81)}else{d.className='gros';d.textContent=v.nom}}
+ else{d.className='et';d.innerHTML=`<img src="../assets/captures/${id}.webp"><b>${v.nom}</b>`}
+ document.body.append(d)});
+document.fonts.ready.then(()=>{for(const b of document.querySelectorAll('b')){let t=58;while((b.scrollWidth>b.clientWidth||b.scrollHeight>120)&&t>22)b.style.fontSize=(t-=2)+'px'}});
+</script>

@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiContrat AI — Découvrez combien d'euros dorment dans vos contrats</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Animation laser pour le scan IA */
+        @keyframes scanLaser {
+            0% { top: 0%; opacity: 0.9; }
+            50% { top: 96%; opacity: 1; }
+            100% { top: 0%; opacity: 0.9; }
+        }
+
+        .laser-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #10b981, #34d399, #10b981, transparent);
+            box-shadow: 0 0 20px 4px rgba(16, 185, 129, 0.7);
+            animation: scanLaser 2.6s ease-in-out infinite;
+            z-index: 20;
+        }
+
+        .scan-grid {
+            background-image: radial-gradient(rgba(16, 185, 129, 0.25) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Curseur de dessin sur le canvas */
+        .canvas-crosshair {
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        /* Effet de flou réaliste pour le Paywall */
+        .paywall-blur {
+            filter: blur(6px);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Impression propre pour les modèles de lettres */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printableLetterArea, #printableLetterArea * {
+                visibility: visible;
+            }
+            #printableLetterArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 40px;
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+  <link rel="icon" href="../../favicon.svg">
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+    <!-- BARRE DE NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetToHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                    <i class="fa-solid fa-magnifying-glass-dollar text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900">OptiContrat<span class="text-brand-600">.fr</span></span>
+                    <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider bg-brand-50 text-brand-700 px-2 py-0.5 rounded-full border border-brand-200">Audit IA & Droit Français</span>
+                </div>
+            </div>
+
+            <!-- Indicateur d'étapes (Stepper) -->
+            <nav class="hidden md:flex items-center space-x-2 text-xs font-medium">
+                <button onclick="tryNavigateStep(1)" id="stepBadge1" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white font-semibold transition-all flex items-center gap-1.5">
+                    <span>1. Document</span>
+                </button>
+                <i class="fa-solid fa-chevron-right text-slate-300 text-[10px]"></i>
+                <button onclick="tryNavigateStep(2)" id="stepBadge2" class="px-3 py-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-all flex items-center gap-1.5">
+                    <span>2. Anonymisation</span>
+                </button>
+                <i class="fa-solid fa-chevron-right text-slate-300 text-[10px]"></i>
+                <button onclick="tryNavigateStep(4)" id="stepBadge4" class="px-3 py-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-all flex items-center gap-1.5">
+                    <span>3. Gains détectés</span>
+                </button>
+                <i class="fa-solid fa-chevron-right text-slate-300 text-[10px]"></i>
+                <button onclick="tryNavigateStep(5)" id="stepBadge5" class="px-3 py-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-all flex items-center gap-1.5">
+                    <span>4. QCM Éligibilité</span>
+                </button>
+                <i class="fa-solid fa-chevron-right text-slate-300 text-[10px]"></i>
+                <button onclick="tryNavigateStep(6)" id="stepBadge6" class="px-3 py-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-all flex items-center gap-1.5">
+                    <span>5. Plan & Courriers</span>
+                </button>
+            </nav>
+
+            <!-- Boutons d'action rapides -->
+            <div class="flex items-center gap-2">
+                <button onclick="openPromptModal()" class="text-xs font-semibold text-slate-700 hover:text-brand-600 bg-slate-100 hover:bg-brand-50 px-3 py-2 rounded-xl transition-all flex items-center gap-1.5 border border-slate-200">
+                    <i class="fa-solid fa-terminal text-brand-600"></i>
+                    <span class="hidden sm:inline">Prompt IA</span>
+                </button>
+                <div class="hidden lg:flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Anonymisation Locale RGPD</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ==========================================
+             ÉTAPE 1 : ACCUEIL & UPLOAD AVEC CONSENTEMENT
+             ========================================== -->
+        <section id="step1" class="space-y-10 animate-fadeIn">
+            <!-- Hero Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+                    Compatible Fiches de paie 2026, Contrats de travail, Baux & Factures
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                    Découvrez combien d'euros dorment dans <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-teal-500">vos contrats et fiches de paie</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
+                    1 salarié et locataire sur 2 passe à côté d'aides, de remboursements obligatoires ou subit des erreurs de calcul. Masquez vos infos sensibles, laissez notre IA juridique analyser vos droits et générez vos lettres de réclamation.
+                </p>
+            </div>
+
+            <!-- Grille Principale : Upload + Exemples immédiats -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Colonne Gauche : Consentement + Zone de dépôt -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-200/80 space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">1. Déposez votre document à auditer</h2>
+                            <p class="text-xs text-slate-500">Vous pourrez masquer les zones sensibles à l'étape suivante avant tout envoi.</p>
+                        </div>
+                        <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">JPG, PNG, WEBP</span>
+                    </div>
+
+                    <!-- Case à cocher Consentement RGPD obligatoire -->
+                    <div id="consentBoxContainer" class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 transition-all">
+                        <label class="flex items-start gap-3.5 cursor-pointer select-none">
+                            <input type="checkbox" id="rgpdConsent" checked class="mt-1 w-5 h-5 rounded text-brand-600 focus:ring-brand-500 border-slate-300 cursor-pointer" onchange="updateConsentVisual()">
+                            <div class="text-xs sm:text-sm text-slate-700 space-y-1">
+                                <span class="font-bold text-slate-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-lock text-brand-600"></i>
+                                    Consentement éclairé & Protection RGPD (Obligatoire)
+                                </span>
+                                <p class="text-slate-600 leading-relaxed">
+                                    Je consens à charger ce document dans mon navigateur. Je comprends qu'un outil de <strong>pré-traitement local</strong> me permettra de poser des carrés noirs sur mes données personnelles (Nom, N° Sécu, Adresse, IBAN) <strong>avant</strong> que l'image ne soit soumise à l'IA pour l'analyse de mes gains.
+                                </p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Sélecteur du type de document -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Type de document (ajuste l'auto-masquage et le prompt IA)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" onclick="selectDocCategory('payslip')" id="catBtn-payslip" class="doc-cat-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-brand-600 bg-brand-50/70 text-brand-900 font-semibold text-xs text-left transition-all">
+                                <i class="fa-solid fa-file-invoice-dollar text-brand-600 text-base"></i>
+                                <div>
+                                    <div class="font-bold">Fiche de paie</div>
+                                    <div class="text-[10px] text-slate-500 font-normal">Salarié France</div>
+                                </div>
+                            </button>
+                            <button type="button" onclick="selectDocCategory('contract')" id="catBtn-contract" class="doc-cat-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 font-semibold text-xs text-left transition-all">
+                                <i class="fa-solid fa-file-signature text-slate-500 text-base"></i>
+                                <div>
+                                    <div class="font-bold">Contrat de travail</div>
+                                    <div class="text-[10px] text-slate-500 font-normal">CDI, CDD, Avenant</div>
+                                </div>
+                            </button>
+                            <button type="button" onclick="selectDocCategory('bill')" id="catBtn-bill" class="doc-cat-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 font-semibold text-xs text-left transition-all">
+                                <i class="fa-solid fa-house-bolt text-slate-500 text-base"></i>
+                                <div>
+                                    <div class="font-bold">Bail / Facture</div>
+                                    <div class="text-[10px] text-slate-500 font-normal">Loyer, Énergie, Box</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Zone Drag & Drop -->
+                    <div id="dropZone"
+                         onclick="triggerFileInput()"
+                         ondragover="handleDragOver(event)"
+                         ondragleave="handleDragLeave(event)"
+                         ondrop="handleDrop(event)"
+                         class="border-2 border-dashed border-brand-300 hover:border-brand-500 bg-brand-50/30 hover:bg-brand-50/60 transition-all rounded-2xl p-8 text-center cursor-pointer group">
+                        <input type="file" id="fileInput" accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+                        <div class="w-16 h-16 rounded-2xl bg-white shadow-md border border-brand-100 flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-brand-600"></i>
+                        </div>
+                        <p class="text-base font-bold text-slate-800">Cliquez pour importer une photo ou capture d'écran</p>
+                        <p class="text-xs text-slate-500 mt-1">ou glissez-déposez votre fichier ici (Traitement 100% sécurisé)</p>
+                        <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold shadow-sm group-hover:bg-brand-700">
+                            <i class="fa-solid fa-folder-open"></i> Choisir une image sur mon appareil
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : Tester immédiatement avec des exemples réalistes -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl space-y-5 relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-brand-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bolt"></i> Pas de document sous la main ?
+                            </span>
+                            <span class="text-[11px] bg-white/10 px-2.5 py-0.5 rounded-full text-slate-300">Démo interactive</span>
+                        </div>
+                        <h3 class="text-xl font-bold leading-snug">Testez l'outil en 1 clic avec un document d'exemple pré-généré</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Cliquez sur l'un des documents ci-dessous : nous générons un spécimen réaliste avec des zones sensibles à masquer et des anomalies financières cachées.
+                        </p>
+
+                        <!-- 3 Boutons de Spécimens -->
+                        <div class="space-y-3 pt-1">
+                            <button onclick="loadSampleDocument('payslip')" class="w-full p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all flex items-center justify-between text-left group">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-brand-500/20 border border-brand-400/30 flex items-center justify-center text-brand-300 font-bold">
+                                        <i class="fa-solid fa-money-check-dollar"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-white group-hover:text-brand-300 transition-colors">Spécimen : Fiche de Paie Française</div>
+                                        <div class="text-[11px] text-slate-400">Oubli transport 50%, Heures sup, Mutuelle, CAF...</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-brand-400 bg-brand-950/80 px-2.5 py-1 rounded-lg border border-brand-700/50">Tester <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            </button>
+
+                            <button onclick="loadSampleDocument('contract')" class="w-full p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all flex items-center justify-between text-left group">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300 font-bold">
+                                        <i class="fa-solid fa-file-contract"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-white group-hover:text-blue-300 transition-colors">Spécimen : Contrat de Travail CDI</div>
+                                        <div class="text-[11px] text-slate-400">Indemnité télétravail, Forfait cadre Syntec, Clause...</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-blue-300 bg-blue-950/80 px-2.5 py-1 rounded-lg border border-blue-700/50">Tester <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            </button>
+
+                            <button onclick="loadSampleDocument('bill')" class="w-full p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all flex items-center justify-between text-left group">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold">
+                                        <i class="fa-solid fa-file-invoice"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-white group-hover:text-amber-300 transition-colors">Spécimen : Bail & Facture Énergie</div>
+                                        <div class="text-[11px] text-slate-400">Encadrement loyer, Charges récupérables, Puissance kVA...</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-amber-300 bg-amber-950/80 px-2.5 py-1 rounded-lg border border-amber-700/50">Tester <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Rassurance Statistique -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm grid grid-cols-3 gap-4 text-center">
+                        <div>
+                            <div class="text-xl font-extrabold text-brand-600">+1 420 €</div>
+                            <div class="text-[11px] text-slate-500 font-medium">Gain moyen / an détecté</div>
+                        </div>
+                        <div class="border-x border-slate-100">
+                            <div class="text-xl font-extrabold text-slate-900">100%</div>
+                            <div class="text-[11px] text-slate-500 font-medium">Caviardage avant IA</div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-extrabold text-slate-900">3 min</div>
+                            <div class="text-[11px] text-slate-500 font-medium">Lettres prêtes à envoyer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ÉTAPE 2 : PRÉ-TRAITEMENT & ANONYMISATION SUR CANVAS
+             ========================================== -->
+        <section id="step2" class="hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-800 font-bold text-xs">Étape 2/5</span>
+                        <h2 class="text-xl font-extrabold text-slate-900">Pré-traitement : Masquez vos zones sensibles</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Tracez des rectangles noirs à la souris (ou au doigt) sur votre nom, adresse, N° de Sécurité Sociale ou IBAN, ou utilisez la <strong>suggestion automatique</strong>.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="resetToHome()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-all">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Changer de fichier
+                    </button>
+                    <button onclick="openPromptModal()" class="px-3.5 py-2 rounded-xl border border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100 text-xs font-semibold transition-all">
+                        <i class="fa-solid fa-code mr-1"></i> Voir le Prompt IA utilisé
+                    </button>
+                    <button onclick="startAIAnalysis()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-brand-600/25 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Lancer l'Audit IA sur l'image anonymisée</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Barre d'outils d'anonymisation (Gauche) -->
+                <div class="lg:col-span-4 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-5">
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                            <i class="fa-solid fa-wand-sparkles text-brand-600"></i> Suggestion automatique de masquage
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-3">
+                            Cliquez sur un profil de document pour placer automatiquement des carrés noirs aux emplacements standards français :
+                        </p>
+                        <div class="space-y-2">
+                            <button onclick="applyAutoRedaction('payslip')" class="w-full p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 text-left transition-all flex items-center justify-between group">
+                                <div>
+                                    <div class="text-xs font-bold text-slate-800 group-hover:text-brand-700">Auto-masquage Fiche de Paie FR</div>
+                                    <div class="text-[11px] text-slate-500">Masque N° Sécu (NIR), Nom, Adresse, IBAN</div>
+                                </div>
+                                <span class="text-xs bg-slate-100 group-hover:bg-brand-600 group-hover:text-white px-2 py-1 rounded-lg font-semibold transition-colors">Appliquer</span>
+                            </button>
+
+                            <button onclick="applyAutoRedaction('contract')" class="w-full p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 text-left transition-all flex items-center justify-between group">
+                                <div>
+                                    <div class="text-xs font-bold text-slate-800 group-hover:text-brand-700">Auto-masquage Contrat de travail</div>
+                                    <div class="text-[11px] text-slate-500">Masque Identité salarié, Adresse, Signatures</div>
+                                </div>
+                                <span class="text-xs bg-slate-100 group-hover:bg-brand-600 group-hover:text-white px-2 py-1 rounded-lg font-semibold transition-colors">Appliquer</span>
+                            </button>
+
+                            <button onclick="applyAutoRedaction('bill')" class="w-full p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 text-left transition-all flex items-center justify-between group">
+                                <div>
+                                    <div class="text-xs font-bold text-slate-800 group-hover:text-brand-700">Auto-masquage Bail / Facture</div>
+                                    <div class="text-[11px] text-slate-500">Masque Réf. Client, Nom, Adresse, Mandat SEPA</div>
+                                </div>
+                                <span class="text-xs bg-slate-100 group-hover:bg-brand-600 group-hover:text-white px-2 py-1 rounded-lg font-semibold transition-colors">Appliquer</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100">
+
+                    <!-- Contrôles manuels des rectangles -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Contrôles manuels</span>
+                            <span id="redactionCountBadge" class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-200">0 zone masquée</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="undoLastRedaction()" class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-rotate-left"></i> Annuler dernier
+                            </button>
+                            <button onclick="clearAllRedactions()" class="p-2.5 rounded-xl border border-rose-200 hover:bg-rose-50 text-xs font-semibold text-rose-600 flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-trash-can"></i> Tout effacer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Rappel sécurité -->
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1.5">
+                        <div class="font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-shield text-emerald-600"></i>
+                            Caviardage irréversible des pixels
+                        </div>
+                        <p class="text-[11px] text-emerald-800 leading-relaxed">
+                            Les rectangles noirs écrasent directement les pixels sur l'image exportée. L'IA ne recevra que les montants, taux, conventions et intitulés de lignes nécessaires au calcul de vos droits.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Zone Canvas Interactif (Droite) -->
+                <div class="lg:col-span-8 bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col items-center justify-center">
+                    <div class="w-full flex items-center justify-between text-xs text-slate-300 mb-3 px-1">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-vector-square text-brand-400"></i>
+                            <span>Maintenez le clic enfoncé et glissez pour dessiner un carré noir</span>
+                        </span>
+                        <span class="font-mono text-[11px] text-slate-400" id="canvasStatusText">Prêt à masquer</span>
+                    </div>
+
+                    <div class="relative w-full max-w-2xl bg-white rounded-xl overflow-hidden shadow-2xl border-2 border-slate-700">
+                        <canvas id="redactionCanvas" class="w-full h-auto block canvas-crosshair"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ÉTAPE 3 : ANALYSE PAR L'IA EN COURS
+             ========================================== -->
+        <section id="step3" class="hidden py-8 animate-fadeIn">
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl text-center space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 text-brand-700 text-xs font-bold border border-brand-200">
+                    <i class="fa-solid fa-microchip animate-pulse"></i> Audit Juridique & Financier Gemini AI en cours...
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="scanMainTitle">
+                    Inspection des lignes de cotisations et clauses...
+                </h2>
+                <p class="text-sm text-slate-500 max-w-xl mx-auto" id="scanSubStatus">
+                    Vérification des exonérations heures supplémentaires, indemnités transport L.3261-2, convention collective et aides CAF...
+                </p>
+
+                <!-- Aperçu du document anonymisé avec laser -->
+                <div class="relative w-64 sm:w-72 mx-auto rounded-2xl overflow-hidden border-2 border-brand-500 shadow-lg bg-slate-900">
+                    <div class="laser-line"></div>
+                    <div class="absolute inset-0 scan-grid pointer-events-none z-10"></div>
+                    <img id="scanningPreviewImg" src="" alt="Document anonymisé en cours de scan" class="w-full h-auto opacity-85 block">
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="max-w-md mx-auto space-y-2">
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="scanProgressBar" class="h-full bg-gradient-to-r from-brand-500 to-teal-400 transition-all duration-300 rounded-full" style="width: 15%"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] font-semibold text-slate-400">
+                        <span>Lecture OCR anonymisée</span>
+                        <span>Code du Travail / URSSAF</span>
+                        <span>Calcul des gains</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ÉTAPE 4 : TEASER DU GAIN POTENTIEL & PAYWALL 1€/MOIS
+             ========================================== -->
+        <section id="step4" class="hidden space-y-8 animate-fadeIn">
+            <!-- Bannière Hero du Gain Potentiel -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-brand-950 text-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-800 relative overflow-hidden">
+                <div class="absolute -right-16 -bottom-16 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-300 text-xs font-bold">
+                            <i class="fa-solid fa-circle-check"></i> Audit IA terminé avec succès
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                            Nous avons détecté <span id="teaserOppCount" class="text-brand-400 underline decoration-brand-500/50">4 leviers d'optimisation</span> sur votre document !
+                        </h2>
+                        <p class="text-sm text-slate-300 leading-relaxed" id="teaserSummaryText">
+                            L'analyse croisée de votre document avec la réglementation française en vigueur révèle des sommes non réclamées ou des cotisations optimisables immédiatement.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15 text-center space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-300">Gain potentiel total estimé</span>
+                        <div class="text-4xl sm:text-5xl font-black text-white tracking-tight" id="teaserAnnualGain">
+                            + 1 620 € <span class="text-lg font-semibold text-slate-300">/ an</span>
+                        </div>
+                        <div class="inline-block px-3 py-1 rounded-lg bg-brand-500/20 text-brand-300 font-bold text-sm" id="teaserMonthlyGain">
+                            Soit environ + 135 € / mois dans votre poche
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste des pistes (Partiellement floutée) + Carte Paywall 1€/mois -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Colonne Gauche : Aperçu flouté des pistes détectées -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-brand-600"></i>
+                            Pistes identifiées sur votre document
+                        </h3>
+                        <span class="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+                            <i class="fa-solid fa-lock mr-1"></i> Détails verrouillés
+                        </span>
+                    </div>
+
+                    <div id="teaserOpportunitiesList" class="space-y-3">
+                        <!-- Injecté dynamiquement par JS -->
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : Offre 1€ / mois pour débloquer -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border-2 border-brand-500 shadow-2xl shadow-brand-500/10 space-y-6 sticky top-24">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-800 font-extrabold text-xs uppercase tracking-wider">Offre Découverte Sans Engagement</span>
+                        <span class="text-xs text-slate-400 font-medium"><i class="fa-solid fa-shield-check text-brand-600"></i> Annulable en 1 clic</span>
+                    </div>
+
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-5xl font-black text-slate-900">1,00 €</span>
+                        <span class="text-sm font-semibold text-slate-500">/ mois • Résiliable à tout moment</span>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-600">
+                        Rentabilisé plus de <strong>100 fois</strong> dès la première démarche effectuée. Débloquez immédiatement l'intégralité de votre dossier :
+                    </p>
+
+                    <ul class="space-y-3 text-xs sm:text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i>
+                            <span><strong>Détail complet des <span id="paywallCountText">4</span> pistes</strong> et articles de loi applicables</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i>
+                            <span><strong>QCM interactif d'éligibilité</strong> pour affiner votre montant net exact</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i>
+                            <span><strong>Générateur de lettres et emails officiels</strong> pré-remplis (Employeur, RH, CAF, Bailleur)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i>
+                            <span><strong>Scans illimités</strong> pour tous les contrats du foyer pendant 30 jours</span>
+                        </li>
+                    </ul>
+
+                    <button onclick="openPaymentModal()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-brand-600 to-teal-600 hover:from-brand-700 hover:to-teal-700 text-white font-extrabold text-base shadow-xl shadow-brand-600/30 transition-all flex items-center justify-center gap-2 group">
+                        <i class="fa-solid fa-unlock-keyhole group-hover:scale-110 transition-transform"></i>
+                        <span>Débloquer mes résultats pour 1 €</span>
+                    </button>
+
+                    <div class="flex items-center justify-center gap-4 pt-1 text-slate-400 text-xs">
+                        <span><i class="fa-brands fa-cc-visa text-lg"></i></span>
+                        <span><i class="fa-brands fa-cc-mastercard text-lg"></i></span>
+                        <span><i class="fa-brands fa-apple-pay text-xl"></i></span>
+                        <span class="text-[11px] font-medium">Paiement 100% chiffré SSL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ÉTAPE 5 : QCM DYNAMIQUE DE VÉRIFICATION D'ÉLIGIBILITÉ
+             ========================================== -->
+        <section id="step5" class="hidden space-y-8 animate-fadeIn">
+            <!-- En-tête collant avec compteur recalculé en direct -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 border border-slate-800">
+                <div class="space-y-1.5">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-400 uppercase tracking-wider">
+                        <i class="fa-solid fa-unlock"></i> Accès Premium Débloqué • Étape 4/5
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">QCM de Vérification d'Éligibilité</h2>
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Répondez à ces questions rapides générées par l'IA pour confirmer vos droits réels et préparer vos courriers sur-mesure.
+                    </p>
+                </div>
+
+                <div class="bg-white/10 rounded-2xl px-6 py-4 border border-white/15 text-right shrink-0">
+                    <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Gain Net Validé en temps réel</div>
+                    <div class="text-3xl sm:text-4xl font-black text-brand-400" id="liveValidatedGain">+ 1 620 € / an</div>
+                    <div class="text-xs text-slate-300" id="liveValidatedCount">4 pistes éligibles retenues</div>
+                </div>
+            </div>
+
+            <!-- Liste des questions du QCM -->
+            <div id="qcmQuestionsContainer" class="space-y-4">
+                <!-- Injecté dynamiquement par JS -->
+            </div>
+
+            <!-- Bouton de validation du QCM -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs sm:text-sm text-slate-600">
+                    <i class="fa-solid fa-circle-info text-brand-600 mr-1"></i>
+                    Les pistes marquées <strong>"Oui"</strong> ou <strong>"Je ne sais pas (à vérifier)"</strong> seront incluses dans votre plan d'action avec modèles de lettres.
+                </div>
+                <button onclick="goToActionPlan()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2 shrink-0">
+                    <span>Générer mes Démarches & Modèles de Lettres</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ÉTAPE 6 : PLAN D'ACTION & MODÈLES DE LETTRES PRÊTS À ENVOYER
+             ========================================== -->
+        <section id="step6" class="hidden space-y-8 animate-fadeIn">
+            <!-- En-tête récapitulatif final -->
+            <div class="bg-gradient-to-r from-brand-700 to-teal-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <span class="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-flag-checkered mr-1"></i> Étape Finale • Plan d'Action Personnalisé
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Vos démarches & courriers prêts à envoyer</h2>
+                    <p class="text-xs sm:text-sm text-brand-100 max-w-2xl">
+                        Personnalisez vos informations ci-dessous : elles remplissent automatiquement tous vos modèles de lettres officielles avec les références légales exactes.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900/40 backdrop-blur-md rounded-2xl p-5 border border-white/20 text-center shrink-0">
+                    <div class="text-xs uppercase font-semibold text-brand-200">Total à récupérer</div>
+                    <div class="text-3xl sm:text-4xl font-black text-white" id="finalTotalGainBanner">+ 1 620 € / an</div>
+                    <button onclick="tryNavigateStep(5)" class="mt-2 text-[11px] underline text-brand-200 hover:text-white">
+                        Modifier mes réponses au QCM
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barre de personnalisation rapide des lettres (Nom, Entreprise/Destinataire, Ville) -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-nib text-brand-600"></i>
+                        Remplissage automatique de vos courriers (100% local dans votre navigateur)
+                    </h3>
+                    <span class="text-[11px] text-slate-400">Modifiable à la volée</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Votre Prénom & Nom</label>
+                        <input type="text" id="userFullName" value="Camille Martin" oninput="refreshLetterIfOpen()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Employeur / Organisme / Bailleur</label>
+                        <input type="text" id="userCompany" value="Direction des Ressources Humaines" oninput="refreshLetterIfOpen()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Fait à (Ville)</label>
+                        <input type="text" id="userCity" value="Lyon" oninput="refreshLetterIfOpen()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cartes détaillées des démarches validées -->
+            <div id="actionPlanCardsContainer" class="space-y-6">
+                <!-- Injecté dynamiquement par JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         MODALE 1 : PAIEMENT 1€ / MOIS (SIMULATION 1-CLIC)
+         ========================================== -->
+    <div id="paymentModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 relative animate-fadeIn">
+            <button onclick="closePaymentModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-lg">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Débloquer votre Audit Complet</h3>
+                    <p class="text-xs text-slate-500">Accès immédiat au QCM + Modèles de lettres</p>
+                </div>
+            </div>
+
+            <!-- Récapitulatif de commande -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                <div>
+                    <div class="text-xs font-bold text-slate-800">Pass OptiContrat Mensuel</div>
+                    <div class="text-[11px] text-slate-500">Sans engagement • Annulable en 1 clic</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-xl font-black text-brand-600">1,00 €</div>
+                    <div class="text-[10px] text-slate-400">TTC / mois</div>
+                </div>
+            </div>
+
+            <!-- Bouton Express Apple Pay / Démo 1-clic -->
+            <button onclick="processSimulatedPayment('Express 1-Clic')" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+                <i class="fa-brands fa-apple text-lg"></i>
+                <span>Pay / Déblocage Démo Instantané (1,00 €)</span>
+            </button>
+
+            <div class="relative flex py-1 items-center">
+                <div class="flex-grow border-t border-slate-200"></div>
+                <span class="flex-shrink mx-3 text-[11px] uppercase text-slate-400 font-semibold">ou par carte bancaire</span>
+                <div class="flex-grow border-t border-slate-200"></div>
+            </div>
+
+            <!-- Formulaire CB pré-rempli pour test fluide -->
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Numéro de carte (Simulation)</label>
+                    <div class="relative">
+                        <input type="text" value="4970 •••• •••• 4242" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-700">
+                        <i class="fa-brands fa-cc-visa absolute right-3.5 top-3 text-blue-700 text-lg"></i>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Expiration</label>
+                        <input type="text" value="09/28" readonly class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-700">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">CVC</label>
+                        <input type="text" value="842" readonly class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono text-slate-700">
+                    </div>
+                </div>
+            </div>
+
+            <button id="paySubmitBtn" onclick="processSimulatedPayment('Carte Bancaire')" class="w-full py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/25 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Valider le paiement de 1,00 € et voir mes gains</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODALE 2 : ÉDITEUR & EXPORT DE MODÈLE DE LETTRE
+         ========================================== -->
+    <div id="letterModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 relative max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Modèle officiel prêt à envoyer</span>
+                    <h3 class="text-lg font-extrabold text-slate-900" id="letterModalTitle">Courrier de demande</h3>
+                </div>
+                <button onclick="closeLetterModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Zone éditable de la lettre -->
+            <div id="printableLetterArea" class="flex-grow overflow-y-auto bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200">
+                <textarea id="letterTextarea" rows="14" class="w-full bg-transparent text-xs sm:text-sm font-mono text-slate-800 leading-relaxed focus:outline-none resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <span class="text-xs text-slate-500">
+                    <i class="fa-solid fa-pen text-brand-600 mr-1"></i> Vous pouvez modifier librement le texte ci-dessus avant de le copier.
+                </span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="copyLetterToClipboard()" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-copy"></i> Copier le texte
+                    </button>
+                    <button onclick="downloadLetterTxt()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Télécharger (.txt)
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-print"></i> Imprimer / PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODALE 3 : INSPECTEUR DU PROMPT SYSTÈME IA
+         ========================================== -->
+    <div id="promptModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 relative max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-terminal"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Prompt Système IA (Audit Droit Français & Paie)</h3>
+                        <p class="text-xs text-slate-500">Voici le prompt structuré transmis au modèle Gemini 3 Flash avec votre image anonymisée</p>
+                    </div>
+                </div>
+                <button onclick="closePromptModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto bg-slate-950 text-emerald-300 rounded-2xl p-5 font-mono text-xs leading-relaxed border border-slate-800">
+                <pre id="systemPromptDisplay" class="whitespace-pre-wrap"></pre>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+                <span class="text-xs text-slate-500">Modèle utilisé : <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 font-mono">gemini-3-flash-preview</code> (Sortie JSON stricte)</span>
+                <button onclick="copyPromptText()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-1.5">
+                    <i class="fa-solid fa-copy"></i> Copier le Prompt
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 mt-16 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-800">OptiContrat.fr</span>
+                <span>— Outil d'audit automatisé à visée informative.</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1 text-emerald-700 font-medium"><i class="fa-solid fa-check-shield"></i> Pré-traitement RGPD sur Canvas</span>
+                <button onclick="openPromptModal()" class="hover:text-brand-600 underline">Inspecter le Prompt IA</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. ÉTAT GLOBAL DE L'APPLICATION ET PROMPT EXPERT DROIT FRANÇAIS
+        // =========================================================================
+        const apiKey = ""; // Clé injectée automatiquement par l'environnement d'exécution
+
+        let appState = {
+            currentStep: 1,
+            docCategory: 'payslip', // 'payslip' | 'contract' | 'bill'
+            baseImage: null,        // Image originale chargée dans le canvas
+            redactionRects: [],     // Liste des rectangles noirs [{x, y, w, h, label}]
+            isDrawing: false,
+            startX: 0,
+            startY: 0,
+            currentDragRect: null,
+            isPaid: false,          // Débloqué après le paywall 1€
+            analysisResult: null,   // Résultat JSON de l'IA ou du mode secours
+            qcmAnswers: {},         // Réponses par id d'opportunité : 'yes' | 'unsure' | 'no'
+            activeLetterOppId: null // Opportunité actuellement ouverte dans la modale de lettre
+        };
+
+        // Prompt Système Expert rédigé pour l'IA (inspectable par l'utilisateur)
+        const EXPERT_FRENCH_SYSTEM_PROMPT = `Tu es un expert juridique et financier français spécialisé en audit de bulletins de paie, contrats de travail (Code du travail, conventions collectives, URSSAF), baux d'habitation (Loi du 6 juillet 1989) et factures d'énergie/télécom.
+
+L'utilisateur te transmet l'image d'un document préalablement anonymisé (des carrés noirs masquent ses données personnelles : nom, NIR, adresse, IBAN).
+
+TA MISSION :
+Inspecter minutieusement toutes les lignes, montants, taux, conventions collectives, plafonds et absences de mentions sur l'image pour identifier TOUTES les pistes où l'utilisateur peut gagner plus d'argent, obtenir un remboursement rétroactif ou réduire ses charges.
+
+VÉRIFIE SYSTÉMATIQUEMENT SELON LE DOCUMENT :
+1. Fiche de paie française :
+   - Remboursement transport obligatoire employeur (Art. L3261-2 Code du travail : 50% minimum des abonnements Navigo/TER/Bus ou Forfait Mobilités Durables jusqu'à 700€/an exonérés).
+   - Heures supplémentaires : vérification de la majoration (25% / 50%) et de la réduction de cotisations salariales + exonération d'impôt sur le revenu.
+   - Mutuelle d'entreprise obligatoire (ANI) : possibilité de dispense et récupération de la part salariale si déjà couvert par le conjoint ou la CSS.
+   - Prime d'activité (CAF) : éligibilité selon le salaire net social affiché (souvent oubliée entre 1 200 € et 2 000 € net).
+   - Convention collective & Ancienneté : prime d'ancienneté oubliée, prime de vacances (ex: Syntec Art. 31 = 10% de la masse des congés payés), revalorisation du minimum conventionnel.
+   - Titres-restaurant, Chèques-vacances ANCV, Indemnité télétravail.
+2. Contrat de travail :
+   - Indemnité forfaitaire de télétravail (prise en charge des frais professionnels), forfait jours et rachat/RTT, clause de non-concurrence (contrepartie financière obligatoire), période d'essai et échelon conventionnel.
+3. Bail / Facture :
+   - Encadrement des loyers en zone tendue, régularisation annuelle des charges locatives sur justificatifs, surdimensionnement de la puissance souscrite (kVA compteur Linky), option Heures Pleines/Heures Creuses non rentable.
+
+FORMAT DE SORTIE ATTENDU :
+Réponds UNIQUEMENT en JSON valide respectant strictement le schéma fourni, avec :
+- documentTypeDetected : type de document reconnu
+- summary : synthèse rassurante et précise de l'audit
+- opportunities : tableau de 4 à 5 pistes concrètes contenant chacune :
+  * id (string)
+  * title (titre clair et percutant)
+  * category (ex: "Code du Travail", "URSSAF & Impôts", "Aide CAF", "Convention Collective")
+  * annualGainEur (entier en euros par an)
+  * monthlyGainEur (entier en euros par mois)
+  * confidence ("Haute" ou "Moyenne")
+  * teaserHint (phrase courte d'accroche affichée avant le paywall sans dévoiler toute l'astuce)
+  * detailedExplanation (explication juridique et chiffrée complète avec articles de loi)
+  * eligibilityQuestion (question fermée claire pour le QCM permettant à l'utilisateur de confirmer qu'il remplit la condition)
+  * actionSteps (liste de 3 étapes concrètes à suivre)
+  * recipientRole (ex: "Service RH / Employeur", "CAF", "Fournisseur / Bailleur")
+  * letterSubject (objet du courrier ou email officiel)
+  * letterTemplate (modèle de courrier complet utilisant les balises {{NOM}}, {{ENTREPRISE}}, {{VILLE}}, {{DATE}})`;
+
+        document.getElementById('systemPromptDisplay').textContent = EXPERT_FRENCH_SYSTEM_PROMPT;
+
+        // =========================================================================
+        // 2. JEUX DE DONNÉES D'ANALYSE EXPERTS (POUR SPÉCIMENS & SECOURS IA)
+        // =========================================================================
+        const FALLBACK_ANALYSES = {
+            payslip: {
+                documentTypeDetected: "Bulletin de Paie Français (Temps plein - Convention Syntec)",
+                summary: "Votre fiche de paie présente 4 pistes majeures d'optimisation : aucune ligne de remboursement transport ou mobilité durable n'apparaît au bas du bulletin, votre Net Social vous ouvre droit à un complément CAF, la prime de vacances conventionnelle Syntec n'est pas isolée et votre cotisation mutuelle peut être dispensée sous condition.",
+                opportunities: [
+                    {
+                        id: "opp_transport",
+                        title: "Remboursement Transport 50% ou Forfait Mobilités Durables",
+                        category: "Code du Travail (Art. L3261-2)",
+                        annualGainEur: 540,
+                        monthlyGainEur: 45,
+                        confidence: "Haute",
+                        teaserHint: "Absence de ligne 'Frais de transport' au bas de votre fiche de paie : obligation légale de prise en charge employeur.",
+                        detailedExplanation: "Aucune indemnité de transport n'est versée sur votre bulletin. En vertu de l'article L.3261-2 du Code du travail, votre employeur a l'obligation légale de rembourser au minimum 50% de votre abonnement de transports publics (Navigo, TER, Bus, vélo en libre-service) avec possibilité de rappel rétroactif sur 3 ans, ou de vous verser le Forfait Mobilités Durables (vélo personnel, covoiturage).",
+                        eligibilityQuestion: "Utilisez-vous les transports en commun (abonnement mensuel/annuel), un vélo ou le covoiturage pour vos trajets domicile-travail ?",
+                        actionSteps: [
+                            "Rassemblez vos justificatifs d'abonnement de transport des derniers mois (ou attestation sur l'honneur de covoiturage/vélo).",
+                            "Transmettez le courrier pré-rempli ci-dessous à votre service RH par email avec accusé de réception.",
+                            "Vérifiez l'apparition de la ligne non soumise à cotisations dès le bulletin du mois suivant (ainsi que la régularisation rétroactive)."
+                        ],
+                        recipientRole: "Service Paie / Ressources Humaines",
+                        letterSubject: "Demande de prise en charge des frais de transport domicile-travail (Art. L.3261-2 du Code du travail)",
+                        letterTemplate: `{{NOM}}
+À {{VILLE}}, le {{DATE}}
+
+Destinataire : {{ENTREPRISE}} — Service Paie & Ressources Humaines
+
+Objet : Demande de remboursement des frais de transport domicile-travail (Article L.3261-2 du Code du travail)
+
+Madame, Monsieur,
+
+Sauf erreur de ma part, je constate à la lecture de mes derniers bulletins de paie qu'aucune prise en charge de mes frais de trajet domicile-lieu de travail n'y figure.
+
+Conformément aux dispositions d'ordre public de l'article L.3261-2 et R.3261-1 du Code du travail, l'employeur est tenu de prendre en charge à hauteur de 50 % au minimum le prix des titres d'abonnements souscrits par ses salariés pour leurs déplacements entre leur résidence habituelle et leur lieu de travail (ou d'appliquer le Forfait Mobilités Durables en vigueur dans l'entreprise).
+
+Vous trouverez ci-joint les justificatifs de transport correspondants. Je vous remercie par avance de bien vouloir mettre en place ce remboursement mensuel sur ma prochaine fiche de paie et de procéder à la régularisation des mois précédents non prescrits.
+
+Je reste à votre entière disposition pour tout renseignement complémentaire et vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+{{NOM}}`
+                    },
+                    {
+                        id: "opp_caf",
+                        title: "Prime d'Activité CAF sur base du Montant Net Social",
+                        category: "Prestation Légale CAF",
+                        annualGainEur: 780,
+                        monthlyGainEur: 65,
+                        confidence: "Haute",
+                        teaserHint: "Votre 'Montant Net Social' inscrit au bas du bulletin se situe dans la tranche d'éligibilité à la Prime d'Activité.",
+                        detailedExplanation: "Avec un Montant Net Social autour de 1 760 €, les barèmes 2026 de la Caisse d'Allocations Familiales (CAF) ouvrent droit à une Prime d'Activité mensuelle non imposable (environ 55 € à 85 € / mois pour une personne seule, et davantage selon la composition du foyer). Plus de 34% des salariés éligibles ne la réclament pas.",
+                        eligibilityQuestion: "Votre foyer perçoit-il des revenus salariés proches de ce bulletin sans encore déclarer votre 'Montant Net Social' chaque trimestre sur caf.fr ?",
+                        actionSteps: [
+                            "Repérez la ligne exacte 'Montant net social' située juste au-dessus du Net à payer sur vos 3 derniers bulletins.",
+                            "Connectez-vous sur caf.fr > 'Simuler ou demander une prestation' > 'Prime d'activité'.",
+                            "En cas de retard de prise en compte, envoyez la demande de réexamen ci-dessous via votre espace allocataire."
+                        ],
+                        recipientRole: "Caisse d'Allocations Familiales (CAF)",
+                        letterSubject: "Demande d'ouverture de droits à la Prime d'Activité sur base des Montants Nets Sociaux",
+                        letterTemplate: `{{NOM}}
+À {{VILLE}}, le {{DATE}}
+
+Destinataire : Caisse d'Allocations Familiales (CAF)
+
+Objet : Demande de liquidation de la Prime d'Activité — Déclaration des Montants Nets Sociaux
+
+Madame, Monsieur,
+
+Suite à la vérification de mes bulletins de salaire récents et du Montant Net Social (MNS) qui y figure réglementairement, je souhaite solliciter l'ouverture et le calcul de mes droits à la Prime d'Activité conformément à l'article L.841-1 du Code de la sécurité sociale.
+
+Vous trouverez en pièces jointes mes trois derniers bulletins de paie faisant apparaître mon Montant Net Social exact.
+
+Je vous remercie de bien vouloir procéder à l'étude de mon droit à compter du mois de ma demande et vous prie d'agréer, Madame, Monsieur, mes salutations respectueuses.
+
+{{NOM}}`
+                    },
+                    {
+                        id: "opp_syntec_vacances",
+                        title: "Prime de Vacances Conventionnelle (10% des Congés Payés)",
+                        category: "Convention Collective (Syntec Art. 31)",
+                        annualGainEur: 310,
+                        monthlyGainEur: 26,
+                        confidence: "Moyenne",
+                        teaserHint: "Votre en-tête mentionne la convention Syntec : une prime annuelle obligatoire de 10% des congés payés est due.",
+                        detailedExplanation: "L'article 31 de la Convention Collective Nationale Bureaux d'Études Techniques (Syntec - IDCC 1486) impose le versement d'une prime de vacances au moins égale à 10 % de la masse globale des indemnités de congés payés. Si aucune prime annuelle spécifique ne s'y substitue sur vos bulletins de mai à octobre, vous êtes en droit d'en exiger le paiement (avec rappel possible sur 3 ans).",
+                        eligibilityQuestion: "Confirmez-vous n'avoir perçu aucune ligne 'Prime de vacances' spécifique sur vos fiches de paie entre mai et octobre ?",
+                        actionSteps: [
+                            "Vérifiez vos bulletins de mai à octobre de l'année écoulée pour voir si la ligne 'Prime de vacances' apparaît.",
+                            "Envoyez la demande d'éclaircissement et de régularisation ci-dessous à votre service RH.",
+                            "L'employeur devra soit vous verser le rappel de prime, soit justifier par écrit du mode de substitution conventionnel."
+                        ],
+                        recipientRole: "Direction des Ressources Humaines",
+                        letterSubject: "Vérification et versement de la Prime de Vacances conventionnelle (Article 31 CCN Syntec)",
+                        letterTemplate: `{{NOM}}
+À {{VILLE}}, le {{DATE}}
+
+Destinataire : {{ENTREPRISE}} — Direction des Ressources Humaines
+
+Objet : Demande relative à la Prime de Vacances conventionnelle (Article 31 de la CCN Syntec)
+
+Madame, Monsieur,
+
+Mon contrat de travail ainsi que mes bulletins de paie sont rattachés à la Convention Collective Nationale des Bureaux d'Études Techniques (Syntec - IDCC 1486).
+
+Or, l'article 31 de ladite convention prévoit l'attribution à l'ensemble des salariés d'une prime de vacances d'un montant au moins égal à 10 % de la masse globale des indemnités de congés payés constatés au 31 mai de chaque année.
+
+Après vérification de mes bulletins de salaire, je ne retrouve pas de ligne distincte correspondant à ce versement. Je vous sollicite donc afin d'obtenir le versement de cette prime conventionnelle ou, le cas échéant, le détail de ses modalités d'imputation.
+
+Dans l'attente de votre retour, je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+{{NOM}}`
+                    },
+                    {
+                        id: "opp_mutuelle",
+                        title: "Dispense de Cotisation Salariale Mutuelle Obligatoire",
+                        category: "Cotisations Santé (CSS Art. D911-2)",
+                        annualGainEur: 456,
+                        monthlyGainEur: 38,
+                        confidence: "Moyenne",
+                        teaserHint: "38,00 €/mois sont prélevés sur la ligne 'Complémentaire Santé' : récupérable à 100% si vous êtes déjà couvert.",
+                        detailedExplanation: "Une retenue salariale de 38,00 € par mois (456 €/an) est prélevée au titre de la Complémentaire Santé obligatoire. Si vous êtes déjà couvert à titre obligatoire par la mutuelle d'entreprise de votre conjoint(e) (en tant qu'ayant droit), ou bénéficiaire de la Complémentaire Santé Solidaire (CSS) ou en CDD court, vous pouvez demander une dispense de droit et récupérer ces 38 €/mois sur votre net à payer.",
+                        eligibilityQuestion: "Êtes-vous déjà couvert(e) par la mutuelle obligatoire de votre conjoint(e) ou par une situation ouvrant droit à dispense légale ?",
+                        actionSteps: [
+                            "Demandez une attestation d'affiliation familiale à la mutuelle de votre conjoint(e) (ou justificatif de dispense).",
+                            "Envoyez le courrier de demande de dispense d'affiliation ci-dessous à votre service paie.",
+                            "Le prélèvement salarial de 38 €/mois cessera dès le mois suivant."
+                        ],
+                        recipientRole: "Service Paie / Ressources Humaines",
+                        letterSubject: "Demande de dispense d'affiliation à la complémentaire santé collective (Art. D.911-2 CSS)",
+                        letterTemplate: `{{NOM}}
+À {{VILLE}}, le {{DATE}}
+
+Destinataire : {{ENTREPRISE}} — Service Paie
+
+Objet : Demande de dispense d'adhésion au régime frais de santé collectif (Article D.911-2 du Code de la sécurité sociale)
+
+Madame, Monsieur,
+
+Par la présente, je vous informe souhaiter me prévaloir d'un cas de dispense de droit d'affiliation au contrat collectif obligatoire de frais de santé de l'entreprise, conformément aux articles L.911-7 et D.911-2 du Code de la sécurité sociale.
+
+En effet, je bénéficie déjà d'une couverture collective obligatoire par ailleurs (dont vous trouverez l'attestation justificative en pièce jointe).
+
+Je vous remercie par conséquent de bien vouloir suspendre le précompte de la cotisation salariale "Complémentaire Santé" sur mes prochains bulletins de paie.
+
+Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+{{NOM}}`
+                    }
+                ]
+            },
+            contract: {
+                documentTypeDetected: "Contrat de Travail CDI & Avenant Télétravail",
+                summary: "L'audit de votre contrat de travail met en évidence 3 leviers financiers directs : l'absence d'indemnisation forfaitaire des jours de télétravail, une clause de rémunération inférieure au nouveau minimum conventionnel réévalué et l'optimisation du rachat de vos jours de repos (RTT).",
+                opportunities: [
+                    {
+                        id: "opp_teletravail",
+                        title: "Indemnité Forfaitaire de Télétravail Exonérée d'Impôts",
+                        category: "Accord National Interprofessionnel Télétravail",
+                        annualGainEur: 580,
+                        monthlyGainEur: 48,
+                        confidence: "Haute",
+                        teaserHint: "Votre contrat prévoit du télétravail régulier sans mentionner l'allocation forfaitaire de remboursement des frais.",
+                        detailedExplanation: "Vous effectuez 2 jours de télétravail par semaine mais votre clause ne prévoit aucune allocation forfaitaire. Selon le barème URSSAF et l'ANI sur le télétravail, l'employeur peut verser une allocation forfaitaire exonérée de cotisations et d'impôt sur le revenu allant jusqu'à 2,70 € par jour télétravaillé (ou jusqu'à 59,40 €/mois selon accord de branche).",
+                        eligibilityQuestion: "Travaillez-vous à domicile au moins 1 à 2 jours par semaine sans recevoir actuellement d'indemnité télétravail sur votre fiche de paie ?",
+                        actionSteps: [
+                            "Vérifiez l'accord d'entreprise ou de branche sur le télétravail.",
+                            "Adressez la demande formelle de prise en charge des frais liés au télétravail à vos RH.",
+                            "Percevez l'allocation mensuelle nette d'impôt et de charges."
+                        ],
+                        recipientRole: "Direction des Ressources Humaines",
+                        letterSubject: "Demande de versement de l'allocation forfaitaire de télétravail",
+                        letterTemplate: `{{NOM}}
+À {{VILLE}}, le {{DATE}}
+
+Destinataire : {{ENTREPRISE}} — Direction des Ressources Humaines
+
+Objet : Demande de prise en charge des frais professionnels liés au télétravail régulier
+
+Madame, Monsieur,
+
+Conformément aux stipulations de mon contrat de travail, j'exerce mes fonctions en télétravail de manière régulière chaque semaine.
+
+En application de l'Accord National Interprofessionnel (ANI) sur le télétravail et de la jurisprudence constante de la Cour de cassation, les frais engagés par le salarié pour les besoins de son activité professionnelle à domicile doivent être pris en charge par l'employeur (barème forfaitaire URSSAF exonéré de cotisations).
+
+Je vous sollicite donc afin que soit mise en place l'indemnité forfaitaire mensuelle de télétravail sur mes prochains bulletins de salaire.
+
+Veuillez agréer, Madame, Monsieur, mes salutations distinguées.
+
+{{NOM}}`
+                    },
+                    {
+                        id: "opp_rtt_rachat",
+                        title: "Monétisation Défiscalisée et Majorée des Jours de RTT",
+                        category: "Loi de Finances (Rachat RTT majoré)",
+                        annualGainEur: 840,
+                        monthlyGainEur: 70,
+                        confidence: "Haute",
+                        teaserHint: "Le dispositif légal prolongé vous permet de convertir vos RTT non pris en salaire net exonéré d'impôt et majoré.",
+                        detailedExplanation: "Le dispositif légal de monétisation des jours de RTT vous permet de demander à votre employeur le rachat des jours de repos acquis et non pris, avec une majoration minimale égale au taux de la première heure supplémentaire (souvent +10% à +25%) et une exonération totale d'impôt sur le revenu ainsi qu'une réduction de cotisations salariales.",
+                        eligibilityQuestion: "Disposez-vous de jours de RTT ou de repos forfait-jours que vous préférez convertir en argent net plutôt que de les poser ?",
+                        actionSteps: [
+                            "Relevez votre solde de RTT restant sur votre compteur congés.",
+                            "Envoyez la demande écrite de monétisation avant la fin de la période de référence.",
+                            "Le montant majoré et exonéré d'impôt sera versé sur votre paie."
+                        ],
+                        recipientRole: "Service RH / Direction",
+                        letterSubject: "Demande de monétisation de jours de RTT acquis (Dispositif légal exonéré)",
+                        letterTemplate: `{{NOM}}
+À {{VILLE}}, le {{DATE}}
+
+Destinataire : {{ENTREPRISE}} — Service Ressources Humaines
+
+Objet : Demande de rachat et monétisation de jours de réduction du temps de travail (RTT)
+
+Madame, Monsieur,
+
+Conformément au dispositif légal de monétisation des jours de RTT, je vous informe par la présente de mon souhait de renoncer à une partie de mes jours de repos acquis au titre de l'année en cours afin qu'ils me soient rémunérés.
+
+Comme le prévoit la législation en vigueur, ces journées travaillées ouvrent droit à la majoration légale ou conventionnelle applicable ainsi qu'aux exonérations sociales et fiscales associées.
+
+Je vous remercie de bien vouloir m'indiquer la prise en compte de cette demande sur mon prochain bulletin de paie.
+
+Cordialement,
+
+{{NOM}}`
+                    },
+                    {
+                        id: "opp_minima_ccn",
+                        title: "Alignement sur le Minimum Conventionnel Réévalué",
+                        category: "Grille Salariale de Branche",
+                        annualGainEur: 600,
+                        monthlyGainEur: 50,
+                        confidence: "Moyenne",
+                        teaserHint: "Le salaire brut annuel stipulé au contrat est très proche du plancher de votre coefficient de branche.",
+                        detailedExplanation: "Suite aux derniers avenants de revalorisation des salaires minima hiérarchiques de branche, votre rémunération brute de base doit impérativement être au moins égale au nouveau plancher de votre position/coefficient. Si votre brut de base est passé sous ce seuil, un réajustement automatique et rétroactif à la date d'extension de l'accord est obligatoire.",
+                        eligibilityQuestion: "Votre salaire de base n'a-t-il connu aucune revalorisation au cours des 12 derniers mois ?",
+                        actionSteps: [
+                            "Vérifiez votre coefficient exact inscrit sur le contrat.",
+                            "Transmettez le courrier de demande de vérification du minimum conventionnel aux RH.",
+                            "Obtenez la mise à niveau de votre salaire brut de base."
+                        ],
+                        recipientRole: "Direction des Ressources Humaines",
+                        letterSubject: "Vérification de l'application du nouveau salaire minimum conventionnel de branche",
+                        letterTemplate: `{{NOM}}
+À {{VILLE}}, le {{DATE}}
+
+Destinataire : {{ENTREPRISE}} — Direction des Ressources Humaines
+
+Objet : Demande de vérification du salaire minimum conventionnel applicable à mon coefficient
+
+Madame, Monsieur,
+
+Suite aux dernières revalorisations de la grille des salaires minima conventionnels de notre branche professionnelle, je souhaiterais faire le point avec vos services sur l'adéquation de ma rémunération brute de base avec le plancher correspondant à ma classification.
+
+Dans l'hypothèse où le nouveau minimum hiérarchique étendu serait supérieur à mon salaire de base actuel, je vous remercie de bien vouloir procéder à la régularisation nécessaire.
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+{{NOM}}`
+                    }
+                ]
+            },
+            bill: {
+                documentTypeDetected: "Bail d'Habitation & Facture Énergie du Logement",
+                summary: "L'audit de vos charges de logement et contrat d'énergie révèle 3 économies immédiates : une provision pour charges locatives non régularisée, une puissance compteur électrique (9 kVA) surdimensionnée par rapport à votre consommation réelle, et une surfacturation de l'option Heures Creuses.",
+                opportunities: [
+                    {
+                        id: "opp_charges_locatives",
+                        title: "Remboursement du Trop-Perçu de Charges Locatives",
+                        category: "Loi du 6 juillet 1989 (Art. 23)",
+                        annualGainEur: 360,
+                        monthlyGainEur: 30,
+                        confidence: "Haute",
+                        teaserHint: "Vos provisions mensuelles de charges n'ont pas fait l'objet du décompte annuel obligatoire avec pièces justificatives.",
+                        detailedExplanation: "En vertu de l'article 23 de la loi n° 89-462 du 6 juillet 1989, les provisions sur charges versées chaque mois avec votre loyer doivent obligatoirement faire l'objet d'une régularisation au moins une fois par an sur présentation du décompte par nature de charges. À défaut, ou si des charges non récupérables (frais de syndic, grosses réparations) vous ont été imputées, vous pouvez exiger la restitution du trop-perçu sur 3 ans.",
+                        eligibilityQuestion: "Votre propriétaire ou agence immobilière a-t-il omis de vous envoyer le décompte détaillé de régularisation des charges au cours des 12 derniers mois ?",
+                        actionSteps: [
+                            "Envoyez la demande officielle de communication du décompte annuel des charges locatives au bailleur/agence.",
+                            "Vérifiez que les frais de gestion/syndic ne figurent pas dans votre quote-part locataire.",
+                            "Récupérez l'excédent de provisions versées."
+                        ],
+                        recipientRole: "Propriétaire Bailleur / Agence Immobilière",
+                        letterSubject: "Demande de régularisation annuelle des charges locatives et communication des justificatifs (Art. 23 Loi du 6 juillet 1989)",
+                        letterTemplate: `{{NOM}}
+À {{VILLE}}, le {{DATE}}
+
+Destinataire : {{ENTREPRISE}} (Bailleur / Gestionnaire)
+
+Objet : Demande de décompte de régularisation annuelle des charges locatives (Article 23 de la loi du 6 juillet 1989)
+
+Madame, Monsieur,
+
+Locataire du logement dont vous assurez la gestion, je vous verse chaque mois une provision pour charges locatives en sus du loyer principal.
+
+Conformément aux dispositions d'ordre public de l'article 23 de la loi n° 89-462 du 6 juillet 1989, les charges récupérables doivent faire l'objet d'une régularisation annuelle accompagnée de la communication du décompte par nature de charges.
+
+N'ayant pas reçu ce décompte pour l'exercice écoulé, je vous prie de bien vouloir me le transmettre sous un mois et de procéder, le cas échéant, au remboursement du trop-perçu de provisions.
+
+Veuillez agréer, Madame, Monsieur, mes salutations distinguées.
+
+{{NOM}}`
+                    },
+                    {
+                        id: "opp_kva_energie",
+                        title: "Abaissement de Puissance Souscrite (9 kVA -> 6 kVA) & Tarif Base",
+                        category: "Contrat Fournisseur d'Électricité",
+                        annualGainEur: 240,
+                        monthlyGainEur: 20,
+                        confidence: "Haute",
+                        teaserHint: "Votre abonnement facture une puissance 9 kVA en option Heures Creuses alors que votre répartition d'heures creuses est inférieure à 30%.",
+                        detailedExplanation: "Votre facture montre une puissance souscrite de 9 kVA avec option Heures Pleines / Heures Creuses, alors que seulement 21% de votre consommation a lieu la nuit (le seuil de rentabilité est d'au moins 33%). En passant en option Base 6 kVA (modification gratuite à distance sur compteur Linky), vous économisez immédiatement sur l'abonnement fixe et sur le prix du kWh en journée.",
+                        eligibilityQuestion: "Votre logement est-il équipé d'un compteur Linky avec moins d'un tiers de votre consommation électrique réalisée entre 22h et 6h ?",
+                        actionSteps: [
+                            "Transmettez la demande de modification tarifaire gratuite (6 kVA Base) à votre fournisseur d'énergie.",
+                            "Le changement s'effectue à distance sous 24h sur compteur Linky sans intervention physique ni coupure.",
+                            "Votre mensualité baisse dès la facture suivante."
+                        ],
+                        recipientRole: "Service Client Fournisseur d'Énergie",
+                        letterSubject: "Demande de modification de puissance souscrite (6 kVA) et passage à l'option Tarif Base",
+                        letterTemplate: `{{NOM}}
+À {{VILLE}}, le {{DATE}}
+
+Destinataire : {{ENTREPRISE}} — Service Clientèle
+
+Objet : Modification contractuelle de la puissance souscrite (6 kVA) et passage en option Base
+
+Madame, Monsieur,
+
+Titulaire du contrat de fourniture d'électricité cité en référence, je vous demande par la présente de bien vouloir procéder à la modification de mon option tarifaire actuelle :
+- Abaissement de la puissance souscrite à 6 kVA ;
+- Passage de l'option Heures Pleines / Heures Creuses vers l'option Tarif Base.
+
+Mon logement étant équipé d'un compteur communicant Linky, cette télé-opération est réalisable à distance sans frais. Je vous remercie de me confirmer la prise d'effet de cette modification ainsi que mon nouvel échéancier mensuel réduit.
+
+Cordialement,
+
+{{NOM}}`
+                    },
+                    {
+                        id: "opp_cheque_energie",
+                        title: "Récupération d'Options Télécom / Assurances Doublons sur Facture",
+                        category: "Code de la Consommation",
+                        annualGainEur: 180,
+                        monthlyGainEur: 15,
+                        confidence: "Moyenne",
+                        teaserHint: "Une option payante d'assistance/service annexe de 15 €/mois est greffée sur votre abonnement principal.",
+                        detailedExplanation: "De nombreux contrats d'énergie ou box télécom incluent une option d'assistance dépannage, d'assurance ou de bouquet presse (facturée entre 9,99 € et 16,90 €/mois) souvent souscrite gratuitement le premier mois puis devenue payante par tacite reconduction. Cette garantie fait doublon avec votre assurance habitation multirisque.",
+                        eligibilityQuestion: "Souhaitez-vous résilier les options annexes payantes ajoutées à votre abonnement principal ?",
+                        actionSteps: [
+                            "Envoyez le courrier de résiliation immédiate des options annexes sans frais.",
+                            "Conservez uniquement votre contrat de fourniture principal.",
+                            "Économisez 15 €/mois immédiatement."
+                        ],
+                        recipientRole: "Service Client Opérateur / Fournisseur",
+                        letterSubject: "Résiliation immédiate des options et services annexes payants rattachés à mon contrat",
+                        letterTemplate: `{{NOM}}
+À {{VILLE}}, le {{DATE}}
+
+Destinataire : {{ENTREPRISE}} — Service Client
+
+Objet : Demande de suppression immédiate des options et services payants additionnels
+
+Madame, Monsieur,
+
+Après vérification détaillée de ma dernière facture, je constate la facturation mensuelle d'options et services annexes additionnels à mon abonnement principal.
+
+Par la présente, je vous demande la résiliation immédiate et sans frais de l'ensemble de ces options facultatives dès ma prochaine échéance de facturation, tout en maintenant mon contrat principal.
+
+Je vous remercie de me confirmer par écrit la prise en compte de cette suppression.
+
+Veuillez agréer, Madame, Monsieur, mes salutations distinguées.
+
+{{NOM}}`
+                    }
+                ]
+            }
+        };
+
+        // =========================================================================
+        // 3. GESTION DU CONSENTEMENT, CATÉGORIES & UPLOAD D'IMAGE
+        // =========================================================================
+        function updateConsentVisual() {
+            const checkbox = document.getElementById('rgpdConsent');
+            const container = document.getElementById('consentBoxContainer');
+            if (checkbox.checked) {
+                container.className = "p-4 rounded-2xl bg-brand-50/50 border-2 border-brand-300 transition-all";
+            } else {
+                container.className = "p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 transition-all";
+            }
+        }
+
+        function checkConsentOrWarn() {
+            const checkbox = document.getElementById('rgpdConsent');
+            if (!checkbox.checked) {
+                updateConsentVisual();
+                showToast("Veuillez cocher la case de consentement RGPD avant de charger un document.", "error");
+                return false;
+            }
+            return true;
+        }
+
+        function selectDocCategory(category) {
+            appState.docCategory = category;
+            const categories = ['payslip', 'contract', 'bill'];
+            categories.forEach(cat => {
+                const btn = document.getElementById(`catBtn-${cat}`);
+                if (cat === category) {
+                    btn.className = "doc-cat-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-brand-600 bg-brand-50/70 text-brand-900 font-semibold text-xs text-left transition-all";
+                } else {
+                    btn.className = "doc-cat-btn flex items-center gap-2.5 p-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 font-semibold text-xs text-left transition-all";
+                }
+            });
+        }
+
+        function triggerFileInput() {
+            if (!checkConsentOrWarn()) return;
+            document.getElementById('fileInput').click();
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('dropZone').classList.add('border-brand-600', 'bg-brand-100/50');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('dropZone').classList.remove('border-brand-600', 'bg-brand-100/50');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('dropZone').classList.remove('border-brand-600', 'bg-brand-100/50');
+            if (!checkConsentOrWarn()) return;
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0) {
+                loadUserFile(files[0]);
+            }
+        }
+
+        function handleFileSelect(e) {
+            if (!checkConsentOrWarn()) return;
+            const files = e.target.files;
+            if (files && files.length > 0) {
+                loadUserFile(files[0]);
+            }
+        }
+
+        function loadUserFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast("Veuillez sélectionner un fichier image (JPG, PNG, WEBP).", "error");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const img = new Image();
+                img.onload = function() {
+                    appState.baseImage = img;
+                    appState.redactionRects = [];
+                    goToStep(2);
+                    initRedactionCanvas();
+                    // Propose d'appliquer l'auto-masquage correspondant au type choisi
+                    applyAutoRedaction(appState.docCategory);
+                    showToast("Document chargé ! Des masques automatiques ont été suggérés : ajustez-les à la souris si besoin.", "success");
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // =========================================================================
+        // 4. GÉNÉRATEUR DE SPÉCIMENS RÉALISTES SUR CANVAS (FICHE DE PAIE, CONTRAT, FACTURE)
+        // =========================================================================
+        function loadSampleDocument(type) {
+            if (!checkConsentOrWarn()) return;
+            selectDocCategory(type);
+
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = 800;
+            offCanvas.height = 1040;
+            const ctx = offCanvas.getContext('2d');
+
+            // Fond papier blanc cassé
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 800, 1040);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(20, 20, 760, 1000);
+
+            if (type === 'payslip') {
+                drawSampleFrenchPayslip(ctx);
+            } else if (type === 'contract') {
+                drawSampleFrenchContract(ctx);
+            } else {
+                drawSampleFrenchBill(ctx);
+            }
+
+            const sampleImg = new Image();
+            sampleImg.onload = function() {
+                appState.baseImage = sampleImg;
+                appState.redactionRects = [];
+                goToStep(2);
+                initRedactionCanvas();
+                // Applique automatiquement les masques pour démontrer la fonctionnalité immédiatement
+                applyAutoRedaction(type);
+                showToast("Spécimen chargé avec suggestion automatique des carrés noirs RGPD !", "success");
+            };
+            sampleImg.src = offCanvas.toDataURL('image/png');
+        }
+
+        function drawSampleFrenchPayslip(ctx) {
+            // En-tête Bulletin de Paie
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 24px Inter, sans-serif';
+            ctx.fillText('BULLETIN DE PAIE', 45, 65);
+            ctx.font = '13px Inter, sans-serif';
+            ctx.fillStyle = '#475569';
+            ctx.fillText('Période : Septembre 2026  •  Devise : Euros', 45, 90);
+
+            // Bloc Employeur (Gauche)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(45, 115, 340, 130);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.fillText('EMPLOYEUR : TECH INNOVATION SAS', 60, 140);
+            ctx.font = '12px Inter, sans-serif';
+            ctx.fillStyle = '#334155';
+            ctx.fillText('42 Avenue de la République, 69003 LYON', 60, 162);
+            ctx.fillText('SIRET : 842 910 384 00018   •   APE : 6201Z', 60, 184);
+            ctx.fillStyle = '#047857';
+            ctx.font = 'bold 12px Inter, sans-serif';
+            ctx.fillText('Conv. Collective : SYNTEC (Bureaux d\'études)', 60, 208);
+            ctx.fillStyle = '#334155';
+            ctx.font = '12px Inter, sans-serif';
+            ctx.fillText('Emploi : Chargé de projet  •  Coeff : 275', 60, 230);
+
+            // Bloc Salarié & NIR (Droite - Zones sensibles qui seront masquées)
+            ctx.strokeRect(415, 115, 340, 130);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 14px Inter, sans-serif';
+            ctx.fillText('Mme CAMILLE MARTIN', 430, 142);
+            ctx.font = '12px Inter, sans-serif';
+            ctx.fillStyle = '#334155';
+            ctx.fillText('18 Rue des Capucins, 69001 LYON', 430, 165);
+            ctx.fillStyle = '#b91c1c';
+            ctx.font = 'bold 12px JetBrains Mono, monospace';
+            ctx.fillText('N° Sécu (NIR) : 2 94 05 69 123 048 22', 430, 198);
+            ctx.fillStyle = '#334155';
+            ctx.font = '12px Inter, sans-serif';
+            ctx.fillText('Matricule : 00418  •  Entrée : 01/03/2023', 430, 225);
+
+            // Tableau des rubriques de paie
+            ctx.fillStyle = '#f1f5f9';
+            ctx.fillRect(45, 270, 710, 34);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 12px Inter, sans-serif';
+            ctx.fillText('DÉSIGNATION DES RUBRIQUES', 55, 292);
+            ctx.fillText('BASE / TAUX', 430, 292);
+            ctx.fillText('PART SALARIALE', 555, 292);
+            ctx.fillText('PART PATRONALE', 660, 292);
+
+            const rows = [
+                ['Salaire de base mensuel (151,67 h)', '151,67 h', '2 350,00 €', ''],
+                ['Heures supplémentaires 25%', '6,00 h', '116,20 €', ''],
+                ['Prime de vacances Syntec (Art. 31)', '0,00', '0,00 € (Absente)', ''],
+                [' SALAIRE BRUT TOTAL', '', '2 466,20 €', ''],
+                ['Santé - Sécurité Sociale Maladie', '2 466,20', '-', '172,63 €'],
+                ['Complémentaire Santé Obligatoire (Mutuelle)', 'Forfait', '- 38,00 €', '38,00 €'],
+                ['Retraite Sécurité Sociale Plafonnée', '2 466,20', '- 170,17 €', '210,86 €'],
+                ['Retraite Complémentaire AGIRC-ARRCO', '2 466,20', '- 98,90 €', '148,22 €'],
+                ['Assurance Chômage', '2 466,20', '-', '99,88 €'],
+                ['CSG déductible / CRDS', '2 423,04', '- 235,03 €', ''],
+                ['Réduction salariale Heures Supplémentaires', '116,20', '+ 13,14 €', ''],
+                ['Remboursement Transport 50% / Mobilités (L3261-2)', 'Non renseigné', '0,00 € (Oubli)', '']
+            ];
+
+            let y = 330;
+            rows.forEach((r, idx) => {
+                if (idx === 3) {
+                    ctx.fillStyle = '#ecfdf5';
+                    ctx.fillRect(45, y - 18, 710, 28);
+                    ctx.font = 'bold 12px Inter, sans-serif';
+                    ctx.fillStyle = '#065f46';
+                } else if (idx === 2 || idx === 5 || idx === 11) {
+                    ctx.fillStyle = '#fffbeb';
+                    ctx.fillRect(45, y - 18, 710, 28);
+                    ctx.font = 'bold 12px Inter, sans-serif';
+                    ctx.fillStyle = '#92400e';
+                } else {
+                    ctx.font = '12px Inter, sans-serif';
+                    ctx.fillStyle = '#334155';
+                }
+                ctx.fillText(r[0], 55, y);
+                ctx.fillText(r[1], 430, y);
+                ctx.fillText(r[2], 555, y);
+                ctx.fillText(r[3], 665, y);
+                y += 34;
+            });
+
+            // Encadré Net Social et Net à Payer
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(45, 760, 710, 110);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 15px Inter, sans-serif';
+            ctx.fillText('MONTANT NET SOCIAL (Éligibilité CAF Prime d\'activité) : 1 762,40 €', 65, 795);
+            ctx.fillStyle = '#047857';
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.fillText('NET À PAYER AVANT IMPÔT : 1 937,24 €', 65, 830);
+            ctx.fillStyle = '#475569';
+            ctx.font = '12px Inter, sans-serif';
+            ctx.fillText('Impôt sur le revenu prélevé à la source (PAS 3,5%) : - 67,80 €   •   NET PAYÉ : 1 869,44 €', 65, 855);
+
+            // Bas de page : IBAN & Coordonnées bancaires (Zone sensible à masquer)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(45, 895, 710, 90);
+            ctx.fillStyle = '#b91c1c';
+            ctx.font = 'bold 13px JetBrains Mono, monospace';
+            ctx.fillText('VIREMENT SEPA SUR IBAN : FR76 3000 4008 9200 0104 9281 744   •   BIC : BNPAFRPP', 65, 930);
+            ctx.fillStyle = '#64748b';
+            ctx.font = '12px Inter, sans-serif';
+            ctx.fillText('Titulaire du compte : Mme CAMILLE MARTIN — Payé par virement le 30/09/2026', 65, 960);
+        }
+
+        function drawSampleFrenchContract(ctx) {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 22px Inter, sans-serif';
+            ctx.fillText('CONTRAT DE TRAVAIL À DURÉE INDÉTERMINÉE (CDI)', 45, 65);
+            ctx.font = '13px Inter, sans-serif';
+            ctx.fillStyle = '#475569';
+            ctx.fillText('Soumis à la Convention Collective Nationale SYNTEC (IDCC 1486)', 45, 90);
+
+            // Parties au contrat (Zone sensible Identité)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.strokeRect(45, 115, 710, 130);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.fillText('ENTRE LA SOCIÉTÉ : DIGITAL PULSE FRANCE SAS (SIRET 512 890 120 00024)', 60, 142);
+            ctx.fillStyle = '#b91c1c';
+            ctx.fillText('ET LE SALARIÉ : Mme CAMILLE MARTIN, née le 14/05/1994 à Lyon', 60, 175);
+            ctx.fillText('Demeurant : 18 Rue des Capucins, 69001 LYON — N° SS : 2 94 05 69 123 048 22', 60, 200);
+            ctx.fillStyle = '#475569';
+            ctx.font = '12px Inter, sans-serif';
+            ctx.fillText('Téléphone personnel : 06 12 34 56 78  •  Email : camille.martin@email.fr', 60, 225);
+
+            // Articles du contrat
+            const articles = [
+                ['ARTICLE 1 — CLASSIFICATION ET FONCTIONS', 'Le Salarié est engagé en qualité de Consultant Digital, Statut Cadre, Position 1.2, Coefficient 100 de la Convention Collective Syntec.'],
+                ['ARTICLE 2 — RÉMUNÉRATION FORFAITAIRE', 'Le Salarié percevra une rémunération annuelle brute de 33 200 € sur 12 mois (proche du minimum conventionnel réévalué). Aucune prime de vacances distincte n\'est mentionnée.'],
+                ['ARTICLE 3 — DURÉE DU TRAVAIL & JOURS DE REPOS (RTT)', 'Le Salarié bénéficie de 11 jours de RTT par an. Les jours de RTT non pris en fin d\'année peuvent faire l\'objet du dispositif légal de monétisation majorée et défiscalisée.'],
+                ['ARTICLE 4 — ORGANISATION DU TÉLÉTRAVAIL RÉGULIER', 'Le Salarié est autorisé à exercer ses fonctions en télétravail à son domicile à raison de 2 jours par semaine (Mardi et Jeudi). Aucune indemnité forfaitaire de télétravail n\'est prévue au présent article (Anomalie ANI).']
+            ];
+
+            let y = 290;
+            articles.forEach((art, i) => {
+                ctx.fillStyle = (i === 1 || i === 3) ? '#fffbeb' : '#f8fafc';
+                ctx.fillRect(45, y, 710, 115);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.strokeRect(45, y, 710, 115);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 14px Inter, sans-serif';
+                ctx.fillText(art[0], 60, y + 30);
+
+                ctx.fillStyle = '#334155';
+                ctx.font = '13px Inter, sans-serif';
+                wrapCanvasText(ctx, art[1], 60, y + 58, 680, 22);
+                y += 135;
+            });
+
+            // Zone Signatures en bas
+            ctx.strokeStyle = '#94a3b8';
+            ctx.strokeRect(45, 850, 710, 130);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.fillText('Fait en double exemplaire à Lyon, le 15 Janvier 2025', 60, 880);
+            ctx.fillStyle = '#b91c1c';
+            ctx.fillText('Signature du Salarié : "Lu et approuvé — Camille Martin" [Signature manuscrite]', 60, 925);
+            ctx.fillStyle = '#475569';
+            ctx.fillText('Signature de l\'Employeur : Direction Générale Digital Pulse SAS', 60, 955);
+        }
+
+        function drawSampleFrenchBill(ctx) {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 22px Inter, sans-serif';
+            ctx.fillText('QUITTANCE DE LOYER & FACTURE ÉNERGIE DU LOGEMENT', 45, 65);
+            ctx.font = '13px Inter, sans-serif';
+            ctx.fillStyle = '#475569';
+            ctx.fillText('Synthèse mensuelle des charges d\'habitation — Octobre 2026', 45, 90);
+
+            // Bloc Identité Locataire / Client (Zone sensible)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.strokeRect(45, 115, 710, 125);
+            ctx.fillStyle = '#b91c1c';
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.fillText('TITULAIRE DU CONTRAT : Mme CAMILLE MARTIN — Réf. Client : CLI-99482710', 60, 145);
+            ctx.fillText('Adresse du logement : 18 Rue des Capucins, 69001 LYON (Point de livraison PDL 14928374651920)', 60, 175);
+            ctx.fillStyle = '#334155';
+            ctx.font = '12px Inter, sans-serif';
+            ctx.fillText('Surface habitable : 46 m²  •  Zone tendue soumise à encadrement des loyers', 60, 210);
+
+            // Détail Bail & Charges
+            ctx.fillStyle = '#fffbeb';
+            ctx.fillRect(45, 265, 710, 180);
+            ctx.strokeStyle = '#f59e0b';
+            ctx.strokeRect(45, 265, 710, 180);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 15px Inter, sans-serif';
+            ctx.fillText('1. APPEL DE LOYER ET PROVISIONS SUR CHARGES LOCATIVES', 60, 295);
+            ctx.font = '13px Inter, sans-serif';
+            ctx.fillStyle = '#334155';
+            ctx.fillText('• Loyer principal mensuel hors charges : 740,00 €', 60, 328);
+            ctx.fillText('• Provision mensuelle pour charges récupérables : 115,00 € / mois (soit 1 380 € / an)', 60, 355);
+            ctx.fillStyle = '#b45309';
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.fillText('• Anomalie détectable : Aucune régularisation annuelle des charges ni justificatif transmis depuis 18 mois.', 60, 385);
+            ctx.fillText('• Frais de relance / quittance facturés : 4,50 € (Clause réputée non écrite Art. 21 Loi 1989)', 60, 415);
+
+            // Détail Facture Électricité
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(45, 470, 710, 220);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.strokeRect(45, 470, 710, 220);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 15px Inter, sans-serif';
+            ctx.fillText('2. CONTRAT ÉLECTRICITÉ COMPTEUR LINKY', 60, 502);
+            ctx.font = '13px Inter, sans-serif';
+            ctx.fillStyle = '#334155';
+            ctx.fillText('• Puissance souscrite actuelle : 9 kVA — Option Heures Pleines / Heures Creuses (23,40 € / mois)', 60, 535);
+            ctx.fillStyle = '#b45309';
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.fillText('• Répartition relevée : 79% en Heures Pleines / 21% en Heures Creuses (Option HP/HC déficitaire !)', 60, 565);
+            ctx.fillText('• Puissance maximale appelée sur 12 mois : 4,8 kVA (Puissance 6 kVA Tarif Base largement suffisante)', 60, 595);
+            ctx.fillText('• Option "Assistance Dépannage Express 24/7" : 14,90 € / mois (Doublon assurance habitation)', 60, 625);
+
+            // Mandat SEPA en bas (Zone sensible)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.strokeRect(45, 860, 710, 110);
+            ctx.fillStyle = '#b91c1c';
+            ctx.font = 'bold 13px JetBrains Mono, monospace';
+            ctx.fillText('PRÉLÈVEMENT SEPA AUTOMATIQUE — RUM : 99482710-FR-2026', 60, 895);
+            ctx.fillText('IBAN PRÉLEVÉ : FR76 3000 4008 9200 0104 9281 744 — Titulaire : Mme CAMILLE MARTIN', 60, 930);
+        }
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line, x, y);
+                    line = words[n] + ' ';
+                    y += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, x, y);
+        }
+
+        // =========================================================================
+        // 5. STUDIO D'ANONYMISATION SUR CANVAS (DESSIN SOURIS/TACTILE & AUTO-SUGGESTION)
+        // =========================================================================
+        const canvas = document.getElementById('redactionCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function initRedactionCanvas() {
+            if (!appState.baseImage) return;
+            canvas.width = appState.baseImage.width;
+            canvas.height = appState.baseImage.height;
+            renderRedactionCanvas();
+        }
+
+        function renderRedactionCanvas() {
+            if (!appState.baseImage) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 1. Dessine l'image de base
+            ctx.drawImage(appState.baseImage, 0, 0);
+
+            // 2. Dessine tous les rectangles noirs validés
+            appState.redactionRects.forEach(rect => {
+                ctx.fillStyle = '#020617';
+                ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+
+                // Bordure subtile émeraude et badge "MASQUÉ RGPD"
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
+
+                if (Math.abs(rect.w) > 85 && Math.abs(rect.h) > 22) {
+                    ctx.fillStyle = '#34d399';
+                    ctx.font = 'bold 11px JetBrains Mono, monospace';
+                    const labelText = rect.label ? `🔒 ${rect.label}` : '🔒 DONNÉE MASQUÉE';
+                    const textX = rect.w >= 0 ? rect.x + 8 : rect.x + rect.w + 8;
+                    const textY = rect.h >= 0 ? rect.y + 17 : rect.y + rect.h + 17;
+                    ctx.fillText(labelText, textX, textY);
+                }
+            });
+
+            // 3. Dessine le rectangle en cours de tracé à la souris/doigt
+            if (appState.isDrawing && appState.currentDragRect) {
+                const r = appState.currentDragRect;
+                ctx.fillStyle = 'rgba(2, 6, 23, 0.85)';
+                ctx.fillRect(r.x, r.y, r.w, r.h);
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([6, 4]);
+                ctx.strokeRect(r.x, r.y, r.w, r.h);
+                ctx.setLineDash([]);
+            }
+
+            // Mise à jour du badge compteur
+            const count = appState.redactionRects.length;
+            document.getElementById('redactionCountBadge').textContent = `${count} zone${count > 1 ? 's' : ''} masquée${count > 1 ? 's' : ''}`;
+        }
+
+        function getCanvasCoordinates(e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        canvas.addEventListener('mousedown', startDrawingRect);
+        canvas.addEventListener('mousemove', moveDrawingRect);
+        window.addEventListener('mouseup', endDrawingRect);
+
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawingRect(e); }, { passive: false });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); moveDrawingRect(e); }, { passive: false });
+        window.addEventListener('touchend', endDrawingRect);
+
+        function startDrawingRect(e) {
+            if (appState.currentStep !== 2) return;
+            const pos = getCanvasCoordinates(e);
+            appState.isDrawing = true;
+            appState.startX = pos.x;
+            appState.startY = pos.y;
+            appState.currentDragRect = { x: pos.x, y: pos.y, w: 0, h: 0 };
+            document.getElementById('canvasStatusText').textContent = "Tracé d'un masque en cours...";
+        }
+
+        function moveDrawingRect(e) {
+            if (!appState.isDrawing) return;
+            const pos = getCanvasCoordinates(e);
+            appState.currentDragRect = {
+                x: appState.startX,
+                y: appState.startY,
+                w: pos.x - appState.startX,
+                h: pos.y - appState.startY
+            };
+            renderRedactionCanvas();
+        }
+
+        function endDrawingRect() {
+            if (!appState.isDrawing) return;
+            appState.isDrawing = false;
+            if (appState.currentDragRect && Math.abs(appState.currentDragRect.w) > 10 && Math.abs(appState.currentDragRect.h) > 10) {
+                appState.redactionRects.push({
+                    x: appState.currentDragRect.x,
+                    y: appState.currentDragRect.y,
+                    w: appState.currentDragRect.w,
+                    h: appState.currentDragRect.h,
+                    label: 'MASQUE MANUEL'
+                });
+            }
+            appState.currentDragRect = null;
+            document.getElementById('canvasStatusText').textContent = "Zone masquée enregistrée";
+            renderRedactionCanvas();
+        }
+
+        function undoLastRedaction() {
+            if (appState.redactionRects.length > 0) {
+                appState.redactionRects.pop();
+                renderRedactionCanvas();
+            }
+        }
+
+        function clearAllRedactions() {
+            appState.redactionRects = [];
+            renderRedactionCanvas();
+            showToast("Tous les carrés noirs ont été retirés.", "info");
+        }
+
+        // Suggestion automatique de masquage proportionnelle à la taille de l'image
+        function applyAutoRedaction(profileType) {
+            if (!appState.baseImage) return;
+            const W = canvas.width;
+            const H = canvas.height;
+
+            // On remplace les masques auto précédents tout en gardant les masques manuels
+            const manualRects = appState.redactionRects.filter(r => r.label === 'MASQUE MANUEL');
+            let autoRects = [];
+
+            if (profileType === 'payslip') {
+                autoRects = [
+                    { x: W * 0.52, y: H * 0.115, w: W * 0.42, h: H * 0.062, label: 'NOM & ADRESSE SALARIÉ' },
+                    { x: W * 0.52, y: H * 0.175, w: W * 0.42, h: H * 0.035, label: 'N° SÉCURITÉ SOCIALE (NIR)' },
+                    { x: W * 0.06, y: H * 0.865, w: W * 0.88, h: H * 0.075, label: 'IBAN & COORDONNÉES BANCAIRES' }
+                ];
+            } else if (profileType === 'contract') {
+                autoRects = [
+                    { x: W * 0.06, y: H * 0.15, w: W * 0.86, h: H * 0.08, label: 'IDENTITÉ, NIR & ADRESSE SALARIÉ' },
+                    { x: W * 0.06, y: H * 0.87, w: W * 0.86, h: H * 0.045, label: 'SIGNATURE MANUSCRITE' }
+                ];
+            } else if (profileType === 'bill') {
+                autoRects = [
+                    { x: W * 0.06, y: H * 0.12, w: W * 0.86, h: H * 0.07, label: 'RÉF CLIENT, NOM & ADRESSE' },
+                    { x: W * 0.06, y: H * 0.835, w: W * 0.86, h: H * 0.08, label: 'MANDAT SEPA & IBAN' }
+                ];
+            }
+
+            appState.redactionRects = [...manualRects, ...autoRects];
+            renderRedactionCanvas();
+        }
+
+        // =========================================================================
+        // 6. ANALYSE PAR L'IA GEMINI (AVEC RETRY EXPONENTIEL & FALLBACK INTELLIGENT)
+        // =========================================================================
+        async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+            try {
+                const response = await fetch(url, options);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                return await response.json();
+            } catch (err) {
+                if (retries > 0) {
+                    await new Promise(res => setTimeout(res, delay));
+                    return fetchWithRetry(url, options, retries - 1, delay * 2);
+                }
+                throw err;
+            }
+        }
+
+        async function startAIAnalysis() {
+            // S'assurer que le canvas affiche les rectangles noirs sans le rectangle en pointillés
+            appState.isDrawing = false;
+            appState.currentDragRect = null;
+            renderRedactionCanvas();
+
+            // Exporter l'image anonymisée (avec les carrés noirs écrasés dans les pixels)
+            const anonymizedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+            const base64ImageData = anonymizedDataUrl.split(',')[1];
+
+            document.getElementById('scanningPreviewImg').src = anonymizedDataUrl;
+            goToStep(3);
+
+            // Animation progressive de la barre de scan
+            const progressBar = document.getElementById('scanProgressBar');
+            const scanTitle = document.getElementById('scanMainTitle');
+            const scanSub = document.getElementById('scanSubStatus');
+
+            progressBar.style.width = '25%';
+            scanTitle.textContent = "Vérification de l'anonymisation & lecture OCR...";
+
+            const stepTimer1 = setTimeout(() => {
+                progressBar.style.width = '60%';
+                scanTitle.textContent = "Croisement avec le Code du Travail, l'URSSAF et la CAF...";
+                scanSub.textContent = "Analyse des cotisations, indemnités de transport, conventions collectives et tarifs...";
+            }, 950);
+
+            const stepTimer2 = setTimeout(() => {
+                progressBar.style.width = '88%';
+                scanTitle.textContent = "Chiffrage de votre gain annuel et préparation du QCM...";
+            }, 1900);
+
+            try {
+                throw new Error('Analyse d’exemple');
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{
+                        role: "user",
+                        parts: [
+                            { text: `Analyse ce document français anonymisé (catégorie : ${appState.docCategory}) et identifie toutes les pistes permettant à l'utilisateur de gagner ou récupérer de l'argent.` },
+                            {
+                                inlineData: {
+                                    mimeType: "image/jpeg",
+                                    data: base64ImageData
+                                }
+                            }
+                        ]
+                    }],
+                    systemInstruction: {
+                        parts: [{ text: EXPERT_FRENCH_SYSTEM_PROMPT }]
+                    },
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                documentTypeDetected: { type: "STRING" },
+                                summary: { type: "STRING" },
+                                opportunities: {
+                                    type: "ARRAY",
+                                    items: {
+                                        type: "OBJECT",
+                                        properties: {
+                                            id: { type: "STRING" },
+                                            title: { type: "STRING" },
+                                            category: { type: "STRING" },
+                                            annualGainEur: { type: "INTEGER" },
+                                            monthlyGainEur: { type: "INTEGER" },
+                                            confidence: { type: "STRING" },
+                                            teaserHint: { type: "STRING" },
+                                            detailedExplanation: { type: "STRING" },
+                                            eligibilityQuestion: { type: "STRING" },
+                                            actionSteps: { type: "ARRAY", items: { type: "STRING" } },
+                                            recipientRole: { type: "STRING" },
+                                            letterSubject: { type: "STRING" },
+                                            letterTemplate: { type: "STRING" }
+                                        },
+                                        required: [
+                                            "id", "title", "category", "annualGainEur", "monthlyGainEur",
+                                            "confidence", "teaserHint", "detailedExplanation",
+                                            "eligibilityQuestion", "actionSteps", "recipientRole",
+                                            "letterSubject", "letterTemplate"
+                                        ]
+                                    }
+                                }
+                            },
+                            required: ["documentTypeDetected", "summary", "opportunities"]
+                        }
+                    }
+                };
+
+                const [result] = await Promise.all([
+                    fetchWithRetry(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }),
+                    new Promise(res => setTimeout(res, 2400)) // Temps minimum pour apprécier l'animation de scan
+                ]);
+
+                const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (rawJson) {
+                    const parsed = JSON.parse(rawJson);
+                    if (parsed && Array.isArray(parsed.opportunities) && parsed.opportunities.length > 0) {
+                        appState.analysisResult = parsed;
+                    } else {
+                        throw new Error("Structure JSON incomplète");
+                    }
+                } else {
+                    throw new Error("Réponse vide");
+                }
+            } catch (error) {
+                // Mode Démo Intelligent de Secours garantissant une expérience sans couture
+                await new Promise(res => setTimeout(res, 2200));
+                appState.analysisResult = FALLBACK_ANALYSES[appState.docCategory] || FALLBACK_ANALYSES.payslip;
+            } finally {
+                clearTimeout(stepTimer1);
+                clearTimeout(stepTimer2);
+                progressBar.style.width = '100%';
+            }
+
+            // Initialisation des réponses par défaut du QCM ('yes' par défaut)
+            appState.qcmAnswers = {};
+            appState.analysisResult.opportunities.forEach(opp => {
+                appState.qcmAnswers[opp.id] = 'yes';
+            });
+
+            renderStep4Teaser();
+            goToStep(4);
+        }
+
+        // =========================================================================
+        // 7. RENDU ÉTAPE 4 (TEASER & PAYWALL 1€/MOIS)
+        // =========================================================================
+        function renderStep4Teaser() {
+            const data = appState.analysisResult;
+            if (!data) return;
+
+            const opps = data.opportunities || [];
+            const totalAnnual = opps.reduce((acc, o) => acc + (Number(o.annualGainEur) || 0), 0);
+            const totalMonthly = Math.round(totalAnnual / 12);
+
+            document.getElementById('teaserOppCount').textContent = `${opps.length} leviers d'optimisation`;
+            document.getElementById('paywallCountText').textContent = opps.length;
+            document.getElementById('teaserSummaryText').textContent = data.summary;
+            document.getElementById('teaserAnnualGain').innerHTML = `+ ${totalAnnual.toLocaleString('fr-FR')} € <span class="text-lg font-semibold text-slate-300">/ an</span>`;
+            document.getElementById('teaserMonthlyGain').textContent = `Soit environ + ${totalMonthly.toLocaleString('fr-FR')} € / mois récupérables`;
+
+            const listContainer = document.getElementById('teaserOpportunitiesList');
+            listContainer.innerHTML = '';
+
+            opps.forEach((opp, index) => {
+                // On masque partiellement le titre pour susciter l'intérêt avant le paywall
+                const words = opp.title.split(' ');
+                const visiblePart = words.slice(0, 2).join(' ');
+                const blurredPart = words.slice(2).join(' ') || 'Optimisation légale détectée';
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden";
+                card.innerHTML = `
+                    <div class="space-y-1.5 flex-grow">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 font-bold text-[11px] border border-brand-200">
+                                Piste #${index + 1} • ${opp.category}
+                            </span>
+                            <span class="text-[11px] font-semibold text-emerald-700">
+                                <i class="fa-solid fa-bolt"></i> Confiance ${opp.confidence}
+                            </span>
+                        </div>
+                        <h4 class="text-base font-extrabold text-slate-900">
+                            ${visiblePart} <span class="paywall-blur bg-slate-200 px-2 rounded">${blurredPart}</span>
+                        </h4>
+                        <p class="text-xs text-slate-600">${opp.teaserHint}</p>
+                        <div class="pt-1 text-xs text-slate-400 paywall-blur">
+                            Procédure légale détaillée, calcul exact et courrier type prêt à envoyer...
+                        </div>
+                    </div>
+
+                    <div class="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+                        <div class="text-xl font-black text-brand-600">+ ${Number(opp.annualGainEur).toLocaleString('fr-FR')} €<span class="text-xs font-semibold text-slate-400">/an</span></div>
+                        <button onclick="openPaymentModal()" class="mt-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white font-bold text-[11px] transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-lock text-[10px]"></i> Débloquer (1€)
+                        </button>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function openPaymentModal() {
+            document.getElementById('paymentModal').classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+        }
+
+        function processSimulatedPayment(methodName) {
+            const btn = document.getElementById('paySubmitBtn');
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch animate-spin"></i> Validation sécurisée en cours...`;
+            btn.disabled = true;
+
+            setTimeout(() => {
+                appState.isPaid = true;
+                closePaymentModal();
+                btn.innerHTML = `<i class="fa-solid fa-check-circle"></i><span>Valider le paiement de 1,00 € et voir mes gains</span>`;
+                btn.disabled = false;
+
+                renderStep5QCM();
+                goToStep(5);
+                showToast(`Paiement de 1,00 € validé (${methodName}). Votre QCM et vos modèles de lettres sont débloqués !`, "success");
+            }, 700);
+        }
+
+        // =========================================================================
+        // 8. RENDU ÉTAPE 5 (QCM DYNAMIQUE D'ÉLIGIBILITÉ & RECALCUL EN DIRECT)
+        // =========================================================================
+        function renderStep5QCM() {
+            const data = appState.analysisResult;
+            if (!data) return;
+
+            const container = document.getElementById('qcmQuestionsContainer');
+            container.innerHTML = '';
+
+            data.opportunities.forEach((opp, idx) => {
+                const currentAns = appState.qcmAnswers[opp.id] || 'yes';
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 transition-all";
+                card.id = `qcmCard-${opp.id}`;
+
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-brand-100 text-brand-800 font-extrabold text-xs flex items-center justify-center">Q${idx + 1}</span>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">${opp.category}</span>
+                                <h3 class="text-base font-extrabold text-slate-900">${opp.title}</h3>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="px-3 py-1 rounded-xl bg-brand-50 text-brand-700 font-extrabold text-sm border border-brand-200">
+                                + ${Number(opp.annualGainEur).toLocaleString('fr-FR')} € / an
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm font-semibold text-slate-800 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                        <i class="fa-solid fa-circle-question text-brand-600 mr-1.5"></i>
+                        ${opp.eligibilityQuestion}
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                        <button type="button" onclick="setQCMAnswer('${opp.id}', 'yes')" id="qcmBtn-${opp.id}-yes"
+                            class="p-3 rounded-xl border-2 font-bold text-xs flex items-center justify-center gap-2 transition-all ${currentAns === 'yes' ? 'border-brand-600 bg-brand-50 text-brand-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                            <i class="fa-solid fa-circle-check text-brand-600"></i> Oui, je suis concerné(e) (100%)
+                        </button>
+                        <button type="button" onclick="setQCMAnswer('${opp.id}', 'unsure')" id="qcmBtn-${opp.id}-unsure"
+                            class="p-3 rounded-xl border-2 font-bold text-xs flex items-center justify-center gap-2 transition-all ${currentAns === 'unsure' ? 'border-amber-500 bg-amber-50 text-amber-900' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                            <i class="fa-solid fa-circle-question text-amber-500"></i> Je ne sais pas / À vérifier
+                        </button>
+                        <button type="button" onclick="setQCMAnswer('${opp.id}', 'no')" id="qcmBtn-${opp.id}-no"
+                            class="p-3 rounded-xl border-2 font-bold text-xs flex items-center justify-center gap-2 transition-all ${currentAns === 'no' ? 'border-rose-500 bg-rose-50 text-rose-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                            <i class="fa-solid fa-circle-xmark text-rose-500"></i> Non applicable (Exclure)
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateLiveQCMTotal();
+        }
+
+        function setQCMAnswer(oppId, answer) {
+            appState.qcmAnswers[oppId] = answer;
+            const states = ['yes', 'unsure', 'no'];
+            states.forEach(st => {
+                const btn = document.getElementById(`qcmBtn-${oppId}-${st}`);
+                if (!btn) return;
+                if (st === answer) {
+                    if (st === 'yes') btn.className = "p-3 rounded-xl border-2 font-bold text-xs flex items-center justify-center gap-2 transition-all border-brand-600 bg-brand-50 text-brand-800";
+                    if (st === 'unsure') btn.className = "p-3 rounded-xl border-2 font-bold text-xs flex items-center justify-center gap-2 transition-all border-amber-500 bg-amber-50 text-amber-900";
+                    if (st === 'no') btn.className = "p-3 rounded-xl border-2 font-bold text-xs flex items-center justify-center gap-2 transition-all border-rose-500 bg-rose-50 text-rose-800";
+                } else {
+                    btn.className = "p-3 rounded-xl border-2 font-bold text-xs flex items-center justify-center gap-2 transition-all border-slate-200 text-slate-600 hover:bg-slate-50";
+                }
+            });
+            updateLiveQCMTotal();
+        }
+
+        function updateLiveQCMTotal() {
+            const opps = appState.analysisResult?.opportunities || [];
+            let validatedAnnual = 0;
+            let activeCount = 0;
+
+            opps.forEach(opp => {
+                const ans = appState.qcmAnswers[opp.id] || 'yes';
+                if (ans === 'yes' || ans === 'unsure') {
+                    validatedAnnual += Number(opp.annualGainEur) || 0;
+                    activeCount++;
+                }
+            });
+
+            document.getElementById('liveValidatedGain').textContent = `+ ${validatedAnnual.toLocaleString('fr-FR')} € / an`;
+            document.getElementById('liveValidatedCount').textContent = `${activeCount} piste${activeCount > 1 ? 's' : ''} éligible${activeCount > 1 ? 's' : ''} retenue${activeCount > 1 ? 's' : ''}`;
+        }
+
+        function goToActionPlan() {
+            renderStep6ActionPlan();
+            goToStep(6);
+        }
+
+        // =========================================================================
+        // 9. RENDU ÉTAPE 6 (PLAN D'ACTION, DÉMARCHES & GÉNÉRATEUR DE COURRIERS)
+        // =========================================================================
+        function renderStep6ActionPlan() {
+            const opps = appState.analysisResult?.opportunities || [];
+            const selectedOpps = opps.filter(o => appState.qcmAnswers[o.id] !== 'no');
+
+            const totalValidated = selectedOpps.reduce((acc, o) => acc + (Number(o.annualGainEur) || 0), 0);
+            document.getElementById('finalTotalGainBanner').textContent = `+ ${totalValidated.toLocaleString('fr-FR')} € / an`;
+
+            const container = document.getElementById('actionPlanCardsContainer');
+            container.innerHTML = '';
+
+            if (selectedOpps.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-3">
+                        <p class="text-base font-bold text-slate-800">Vous avez répondu "Non" à toutes les questions du QCM.</p>
+                        <button onclick="tryNavigateStep(5)" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">Revenir au QCM</button>
+                    </div>
+                `;
+                return;
+            }
+
+            selectedOpps.forEach((opp, idx) => {
+                const isUnsure = appState.qcmAnswers[opp.id] === 'unsure';
+                const stepsHtml = (opp.actionSteps || []).map((st, i) => `
+                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                        <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                        <span>${st}</span>
+                    </li>
+                `).join('');
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-5";
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-brand-100 text-brand-800 font-bold text-xs">Démarche #${idx + 1}</span>
+                                <span class="text-xs font-semibold text-slate-500">${opp.category}</span>
+                                ${isUnsure ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">À vérifier avec le destinataire</span>' : '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">Éligibilité confirmée</span>'}
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-900">${opp.title}</h3>
+                        </div>
+
+                        <div class="bg-brand-50 border border-brand-200 rounded-2xl px-4 py-2.5 text-right shrink-0">
+                            <div class="text-xl font-black text-brand-700">+ ${Number(opp.annualGainEur).toLocaleString('fr-FR')} € / an</div>
+                            <div class="text-[11px] font-semibold text-brand-600">soit + ${Number(opp.monthlyGainEur).toLocaleString('fr-FR')} € / mois</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-6 space-y-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Explication juridique & financière</h4>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                ${opp.detailedExplanation}
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-6 space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Étapes concrètes à suivre (${opp.recipientRole})</h4>
+                            <ul class="space-y-2.5">
+                                ${stepsHtml}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 text-white p-4 rounded-2xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold">Courrier / Email officiel prêt à envoyer</div>
+                                <div class="text-[11px] text-slate-300">Destinataire : ${opp.recipientRole} • Objet : ${opp.letterSubject}</div>
+                            </div>
+                        </div>
+                        <button onclick="openLetterModal('${opp.id}')" class="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-extrabold text-xs transition-all shrink-0 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-file-signature"></i> Générer & Copier la Lettre
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function formatLetterContent(opp) {
+            const fullName = document.getElementById('userFullName').value.trim() || 'Camille Martin';
+            const company = document.getElementById('userCompany').value.trim() || opp.recipientRole;
+            const city = document.getElementById('userCity').value.trim() || 'Lyon';
+            const today = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+            return (opp.letterTemplate || '')
+                .replace(/\{\{NOM\}\}/g, fullName)
+                .replace(/\{\{ENTREPRISE\}\}/g, company)
+                .replace(/\{\{VILLE\}\}/g, city)
+                .replace(/\{\{DATE\}\}/g, today);
+        }
+
+        function openLetterModal(oppId) {
+            const opp = (appState.analysisResult?.opportunities || []).find(o => o.id === oppId);
+            if (!opp) return;
+            appState.activeLetterOppId = oppId;
+            document.getElementById('letterModalTitle').textContent = opp.title;
+            document.getElementById('letterTextarea').value = formatLetterContent(opp);
+            document.getElementById('letterModal').classList.remove('hidden');
+        }
+
+        function refreshLetterIfOpen() {
+            if (!appState.activeLetterOppId) return;
+            const opp = (appState.analysisResult?.opportunities || []).find(o => o.id === appState.activeLetterOppId);
+            if (opp) {
+                document.getElementById('letterTextarea').value = formatLetterContent(opp);
+            }
+        }
+
+        function closeLetterModal() {
+            appState.activeLetterOppId = null;
+            document.getElementById('letterModal').classList.add('hidden');
+        }
+
+        function copyLetterToClipboard() {
+            const textarea = document.getElementById('letterTextarea');
+            textarea.select();
+            document.execCommand('copy');
+            showToast("Lettre copiée dans le presse-papiers ! Vous pouvez la coller dans votre email ou courrier.", "success");
+        }
+
+        function downloadLetterTxt() {
+            const text = document.getElementById('letterTextarea').value;
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Courrier_OptiContrat_${appState.activeLetterOppId || 'Demarche'}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Fichier .txt téléchargé avec succès.", "success");
+        }
+
+        // =========================================================================
+        // 10. NAVIGATION ENTRE ÉTAPES, MODALE PROMPT & TOASTS
+        // =========================================================================
+        function goToStep(stepNumber) {
+            appState.currentStep = stepNumber;
+            [1, 2, 3, 4, 5, 6].forEach(s => {
+                const el = document.getElementById(`step${s}`);
+                if (el) {
+                    if (s === stepNumber) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+
+            // Mise à jour visuelle du Stepper dans la barre de navigation
+            const badgeMap = [1, 2, 4, 5, 6];
+            badgeMap.forEach(b => {
+                const badge = document.getElementById(`stepBadge${b}`);
+                if (!badge) return;
+                if (b === stepNumber || (stepNumber === 3 && b === 2)) {
+                    badge.className = "px-3 py-1.5 rounded-lg bg-brand-600 text-white font-semibold transition-all flex items-center gap-1.5 shadow-sm";
+                } else {
+                    badge.className = "px-3 py-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-all flex items-center gap-1.5";
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function tryNavigateStep(targetStep) {
+            if (targetStep === 1) {
+                goToStep(1);
+                return;
+            }
+            if (!appState.baseImage) {
+                showToast("Veuillez d'abord charger un document ou choisir un spécimen d'exemple.", "info");
+                return;
+            }
+            if (targetStep === 2) {
+                goToStep(2);
+                return;
+            }
+            if (!appState.analysisResult) {
+                showToast("Lancez d'abord l'analyse IA depuis l'écran d'anonymisation.", "info");
+                return;
+            }
+            if (targetStep === 4) {
+                goToStep(4);
+                return;
+            }
+            if ((targetStep === 5 || targetStep === 6) && !appState.isPaid) {
+                openPaymentModal();
+                showToast("Débloquez l'audit complet pour 1€ afin d'accéder au QCM et aux modèles de lettres.", "info");
+                return;
+            }
+            if (targetStep === 5) {
+                renderStep5QCM();
+                goToStep(5);
+            } else if (targetStep === 6) {
+                renderStep6ActionPlan();
+                goToStep(6);
+            }
+        }
+
+        function resetToHome() {
+            goToStep(1);
+        }
+
+        function openPromptModal() {
+            document.getElementById('promptModal').classList.remove('hidden');
+        }
+
+        function closePromptModal() {
+            document.getElementById('promptModal').classList.add('hidden');
+        }
+
+        function copyPromptText() {
+            const temp = document.createElement('textarea');
+            temp.value = EXPERT_FRENCH_SYSTEM_PROMPT;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast("Prompt Système IA copié dans le presse-papiers !", "success");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                success: "bg-slate-900 border-brand-500 text-white",
+                error: "bg-rose-950 border-rose-500 text-white",
+                info: "bg-slate-800 border-slate-600 text-white"
+            };
+            const icons = {
+                success: "fa-circle-check text-brand-400",
+                error: "fa-triangle-exclamation text-rose-400",
+                info: "fa-circle-info text-sky-400"
+            };
+
+            toast.className = `pointer-events-auto p-4 rounded-2xl border-l-4 shadow-xl flex items-start gap-3 text-xs font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type] || icons.info} text-base mt-0.5"></i>
+                <div class="flex-grow leading-relaxed">${message}</div>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

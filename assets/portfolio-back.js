@@ -1,4 +1,6 @@
 (() => {
+  // Ouverte dans l'interface du portfolio : ni bouton retour ni sélecteur de thème par-dessus la démo.
+  if (window.top && window.top !== window) return;
   const existing = document.querySelector?.('[data-portfolio-back]');
   const source = new URLSearchParams(window.location.search).get('utm_source');
   const portfolio = new URL('https://je-tu-il.github.io/index.html#catalogue');

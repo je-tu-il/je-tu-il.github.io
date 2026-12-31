@@ -1,4 +1,5 @@
 (() => {
+  if (window.top && window.top !== window) return;
   const STORAGE_KEY = 'portfolio.theme.v1';
   const CUSTOM_KEY = 'portfolio.theme.custom.v1';
   const EXCLUDED = /clock\s*of\s*(our|hour)|noeuds?\s*2|nœuds?\s*2/i;

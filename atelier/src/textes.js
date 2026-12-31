@@ -1,0 +1,28 @@
+export const TEXTES = {
+  fr: {
+    titre: 'Jules Reymond : applications, jeux et outils à essayer',
+    evitement: 'Aller à la liste des projets', sections: 'Sections', navTel: 'iPhone', navPc: 'PC', navWeb: 'Borne', navTous: 'Tous les projets', navContact: 'Contact',
+    intro: 'Je développe des applications, je façonne des objets en 3D et je démonte des systèmes pour comprendre comment ils fonctionnent.',
+    commencer: 'Voir les projets',
+    telTitre: 'Dans le téléphone', telTexte: '14 applications mobiles. Choisissez-en une, elle s’ouvre sur l’écran.',
+    pcTitre: 'Sur le bureau', pcTexte: '20 outils pour ordinateur, à essayer dans un petit bureau Windows.',
+    webTitre: 'Dans la borne', webTexte: '27 sites, jeux et démonstrations qui tournent dans le navigateur.',
+    pieces: 'projets', chercher: 'Chercher un projet ou une technologie', filtrer: 'Filtrer par catégorie',
+    contactTitre: 'Une question, une idée ?', mentions: 'Mentions légales',
+    fermer: 'Fermer', plein: 'Ouvrir en grand', fiche: 'Lire la fiche', zip: 'Télécharger le code', avant: 'Précédent', apres: 'Suivant',
+    demoDe: 'Démo de ', accueilTel: 'Écran d’accueil du téléphone', agrandir: 'Agrandir la fenêtre', fermerFenetre: 'Fermer la fenêtre', projetsWeb: 'projets à essayer',
+  },
+  en: {
+    titre: 'Jules Reymond: apps, games and tools to try',
+    evitement: 'Skip to the project list', sections: 'Sections', navTel: 'iPhone', navPc: 'PC', navWeb: 'Arcade', navTous: 'All projects', navContact: 'Contact',
+    intro: 'I build apps, shape objects in 3D and take systems apart to understand how they work.',
+    commencer: 'See the projects',
+    telTitre: 'Inside the phone', telTexte: '14 mobile apps. Pick one and it opens on the screen.',
+    pcTitre: 'On the desktop', pcTexte: '20 computer tools to try in a small Windows desktop.',
+    webTitre: 'In the arcade cabinet', webTexte: '27 sites, games and demos that run in the browser.',
+    pieces: 'projects', chercher: 'Search for a project or a technology', filtrer: 'Filter by category',
+    contactTitre: 'A question, an idea?', mentions: 'Legal notice (French)',
+    fermer: 'Close', plein: 'Open full page', fiche: 'Read the details (French)', zip: 'Download the code', avant: 'Previous', apres: 'Next',
+    demoDe: 'Demo: ', accueilTel: 'Phone home screen', agrandir: 'Maximise window', fermerFenetre: 'Close window', projetsWeb: 'projects to try',
+  },
+};

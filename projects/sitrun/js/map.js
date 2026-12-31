@@ -38,17 +38,6 @@ const MapManager = (() => {
   function init(mapElementId, onRouteUpdated) {
     onRouteUpdatedCallback = onRouteUpdated;
 
-    // Fond de carte CartoDB Positron par défaut
-    const positron = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; OpenStreetMap',
-      maxZoom: 19
-    });
-
-    const darkMatter = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; OpenStreetMap',
-      maxZoom: 19
-    });
-
     const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19
@@ -65,8 +54,6 @@ const MapManager = (() => {
     });
 
     baseLayers = {
-      'Voyager (Clair)': positron,
-      'Dark (Sombre)': darkMatter,
       'OpenStreetMap': osm,
       'Satellite': satellite,
       'Topographique (Relief)': topo
@@ -76,7 +63,7 @@ const MapManager = (() => {
     map = L.map(mapElementId, {
       center: [48.8566, 2.3522],
       zoom: 13,
-      layers: [positron],
+      layers: [osm],
       zoomControl: false
     });
 
