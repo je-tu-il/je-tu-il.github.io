@@ -761,6 +761,306 @@
         "entitlements": [],
         "privacy": {}
       }
+    },
+    {
+      "name": "Quarante Questions",
+      "bundleIdentifier": "com.jetuil.quarantequestions",
+      "developerName": "Je-tu-il",
+      "subtitle": "Réussir l'examen civique",
+      "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).\n\nL'examen civique, c'est 40 questions en 45 minutes, et il faut 32 bonnes réponses.\n\nQuarante Questions vous entraîne dans ces conditions.\n\nEXAMEN BLANC\n28 questions de connaissance et 12 mises en situation, chronomètre compris, comme le jour J. À la fin : votre score et la liste de ce qu'il faut revoir.\n\nENTRAÎNEMENT PAR THÈME\nPrincipes de la République, institutions, droits et devoirs, histoire et géographie, vie en France. Chaque réponse est expliquée en une phrase. Vos erreurs reviennent en premier.\n\nMISES EN SITUATION\nUn entretien d'embauche, une garde à vue, un voisin violent : que dit la loi ?\n\nGratuit : 40 questions et un examen blanc.\nAchat unique : toutes les questions et les examens illimités. Pas d'abonnement.\n\nApp indépendante, sans lien avec l'État. Une grande partie des questions vient des listes publiées par le ministère de l'Intérieur (licence Etalab 2.0). Les réponses et les mises en situation sont rédigées par nos soins. Informations officielles : service-public.gouv.fr, fiche F39426.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/quarantequestions.png",
+      "tintColor": "#142B6B",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/QuaranteQuestions-essai.ipa",
+      "size": 313004,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/QuaranteQuestions-essai.ipa",
+          "size": 313004,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "Faux Frère",
+      "bundleIdentifier": "com.jetuil.fauxfrere",
+      "developerName": "Je-tu-il",
+      "subtitle": "Trouvez qui n'a pas le mot",
+      "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).\n\nTout le monde a le même mot. Sauf un.\n\nPassez le téléphone. Chacun lit son mot en secret. L'un de vous en a reçu un autre, tout proche, et il ne le sait pas forcément. Donnez un indice chacun votre tour. Trop précis, vous aidez le faux frère. Trop vague, on vous accuse.\n\nDE 3 À 12 JOUEURS, UN SEUL TÉLÉPHONE\nPas de compte, pas de connexion. Ça marche dans le train.\n\n8 THÈMES\nNourriture, animaux, lieux, maison, sport, métiers, fêtes et moments gênants.\n\nPOUR CORSER\nLe faux frère sans aucun mot, ou plusieurs faux frères à la fois. Les scores se gardent d'une manche à l'autre.\n\nGratuit avec publicité : 3 thèmes.\nAchat unique : les 8 thèmes, plusieurs faux frères, et plus aucune pub.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/fauxfrere.png",
+      "tintColor": "#FFCC29",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/FauxFrere-essai.ipa",
+      "size": 1774642,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/FauxFrere-essai.ipa",
+          "size": 1774642,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "Siropette",
+      "bundleIdentifier": "com.jetuil.siropette",
+      "developerName": "Je-tu-il",
+      "subtitle": "Un puzzle calme, sans chrono",
+      "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).\n\nDes sirops mélangés, des bouteilles à trier. Touchez une bouteille, puis une autre, et le sirop coule.\n\nTOUJOURS FAISABLE\nChaque niveau est résolu par l'app avant de vous être proposé. Si vous êtes bloqué, c'est qu'il y a un autre chemin.\n\nUN VRAI INDICE\nL'ampoule calcule le prochain bon coup depuis votre position, pas depuis le début.\n\nPOUR TOUS LES YEUX\nUn symbole sur chaque couleur, pour les daltoniens.\n\nSANS PRESSION\nPas de chrono, pas de vies, pas de connexion.\n\nGratuit avec publicité. Une vidéo, si vous le voulez, donne un indice ou une bouteille de plus.\nAchat unique : aucune pub, retours et indices illimités.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/siropette.png",
+      "tintColor": "#DBF2E8",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Siropette-essai.ipa",
+      "size": 1685109,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Siropette-essai.ipa",
+          "size": 1685109,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "Filaregard",
+      "bundleIdentifier": "com.jetuil.bagou",
+      "developerName": "Je-tu-il",
+      "subtitle": "Lisez en regardant l'objectif",
+      "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).\n\nVous savez ce que vous voulez dire. Jusqu'au moment où la caméra tourne.\n\nFilaregard fait défiler votre texte en haut de l'écran, près de l'objectif, pendant qu'il vous filme. Vous lisez, et on croit que vous parlez.\n\nÀ VOTRE DÉBIT\nRéglez le nombre de mots par minute. L'app affiche la durée exacte avant de filmer, et le texte finit en même temps que vous.\n\nFILMER OU SEULEMENT LIRE\nLe mode lecture affiche le texte en plein écran pour un discours ou un cours.\n\nVOS VIDÉOS RESTENT CHEZ VOUS\nElles vont dans Photos. Aucun compte, aucun envoi, aucun filigrane.\n\nGratuit : 3 textes, vidéos jusqu'à 1 minute, sans filigrane.\nFilaregard complet : durée illimitée, textes illimités et mode miroir. Abonnement mensuel ou annuel, ou achat unique.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/bagou.png",
+      "tintColor": "#FFDE1A",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Filaregard-essai.ipa",
+      "size": 297559,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Filaregard-essai.ipa",
+          "size": 297559,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "Filaregard vous filme avec la caméra avant pendant que votre texte défile.",
+          "NSMicrophoneUsageDescription": "Filaregard enregistre votre voix dans la vidéo que vous filmez.",
+          "NSPhotoLibraryAddUsageDescription": "Filaregard enregistre vos vidéos dans Photos."
+        }
+      }
+    },
+    {
+      "name": "Biboune",
+      "bundleIdentifier": "com.jetuil.biboune",
+      "developerName": "Je-tu-il",
+      "subtitle": "Tétées, dodos, couches",
+      "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).\n\nIl est 4 heures du matin. C'était quel sein, la dernière fois ?\n\nBiboune tient sur un écran : six gros boutons, un seul geste.\n\n- L'heure de la dernière tétée, en grand\n- Le côté à donner ensuite\n- Les biberons, en millilitres\n- Les siestes et les nuits, chronométrées\n- Les couches, pipi ou caca\n\nLES COURBES\nSommeil, tétées et couches, jour après jour, avec la moyenne.\n\nPOUR LE PÉDIATRE\nUn PDF des 30 derniers jours à montrer pendant la visite.\n\nPRIVÉ\nPas de compte, pas de pub. Tout reste sur votre téléphone.\n\nGratuit : un enfant et 7 jours de courbes.\nBiboune complet : 30 jours, PDF, jumeaux et fratrie. Abonnement mensuel ou annuel, ou achat unique.\n\nBiboune est un carnet et ne donne aucun avis médical.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/biboune.png",
+      "tintColor": "#FFDCCB",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Biboune-essai.ipa",
+      "size": 366699,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Biboune-essai.ipa",
+          "size": 366699,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "Mes Roulements",
+      "bundleIdentifier": "com.jetuil.roulements",
+      "developerName": "Je-tu-il",
+      "subtitle": "Postes, heures, paie estimée",
+      "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).\n\nMatin, matin, soir, soir, nuit, nuit, repos. Posez votre cycle une fois, et toute l'année se remplit.\n\nLE MOIS D'UN COUP D'ŒIL\nUne lettre et une couleur par jour. Choisissez un poste, touchez les jours : c'est posé.\n\nVOS POSTES À VOUS\nHoraires, pause, couleur. Une nuit qui finit le lendemain est bien comptée.\n\nVOS HEURES\nTotal du mois et heures de nuit, calculés tout seuls.\n\nGratuit : planning sans limite, heures et postes personnalisés.\nVersion complète (abonnement mensuel ou annuel) : cycle automatique sur un an, salaire brut estimé avec majoration de nuit, et export vers le Calendrier pour que la famille suive.\n\nPas de compte. Le salaire affiché est une estimation : seule la fiche de paie fait foi.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/roulements.png",
+      "tintColor": "#4046C0",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Roulements-essai.ipa",
+      "size": 408225,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Roulements-essai.ipa",
+          "size": 408225,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "Garde Ticket",
+      "bundleIdentifier": "com.jetuil.gardeticket",
+      "developerName": "Je-tu-il",
+      "subtitle": "Vos tickets, avant la panne",
+      "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).\n\nLe lave-linge lâche au bout de 23 mois. Il est encore garanti. Mais où est le ticket ?\n\nUNE PHOTO\nL'app lit le magasin, la date et le total. Vous ajoutez le nom de l'objet.\n\nCE QUI FINIT BIENTÔT, EN PREMIER\nChaque ticket affiche le temps de garantie restant. 24 mois par défaut, la durée légale en France pour un achat neuf chez un professionnel.\n\nLE PAPIER S'EFFACE, PAS LA PHOTO\nL'encre thermique disparaît en quelques mois. Votre copie reste.\n\nPRIVÉ\nLa lecture se fait sur le téléphone. Aucun ticket n'est envoyé.\n\nGratuit : 8 tickets.\nVersion complète (abonnement annuel ou achat unique) : tickets illimités, rappel 30 jours avant la fin, et liste PDF pour votre assurance.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/gardeticket.png",
+      "tintColor": "#CCAD85",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/GardeTicket-essai.ipa",
+      "size": 322823,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/GardeTicket-essai.ipa",
+          "size": 322823,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "Garde Ticket photographie vos tickets de caisse pour les conserver."
+        }
+      }
+    },
+    {
+      "name": "BruitPreuve",
+      "bundleIdentifier": "com.jetuil.bruitpreuve",
+      "developerName": "Je-tu-il",
+      "subtitle": "Bruits du voisin, datés",
+      "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).\n\n« Il y a du bruit tout le temps. » On vous demande : quand, combien de temps, à quel point ?\n\nBruitPreuve répond à votre place.\n\nPOSEZ LE TÉLÉPHONE\nL'app écoute et note chaque bruit au-dessus du seuil : date, heure, durée, niveau maximal.\n\nUN RAPPORT CLAIR\nUn PDF daté, avec les bruits entre 22 h et 7 h comptés à part. Pour parler au voisin, au syndic, à la mairie ou à un conciliateur.\n\nAUCUN SON ENREGISTRÉ\nL'app garde des chiffres, jamais des voix.\n\nGratuit : écoute illimitée et 3 jours d'historique.\nAchat unique : rapport PDF, historique complet et notes.\n\nÀ savoir : le micro d'un iPhone n'est pas un sonomètre homologué. Les niveaux sont des estimations. Le rapport aide à décrire une gêne, il ne remplace ni un constat ni une mesure officielle.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/bruitpreuve.png",
+      "tintColor": "#0D1F1A",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/BruitPreuve-essai.ipa",
+      "size": 269630,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/BruitPreuve-essai.ipa",
+          "size": 269630,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSMicrophoneUsageDescription": "BruitPreuve mesure le niveau sonore avec le micro. Aucun son n'est enregistré."
+        }
+      }
+    },
+    {
+      "name": "Diapazen",
+      "bundleIdentifier": "com.jetuil.diapazen",
+      "developerName": "Je-tu-il",
+      "subtitle": "Guitare, ukulélé, métronome",
+      "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).\n\nJouez une corde. L'aiguille vous dit s'il faut tendre ou détendre. C'est tout.\n\nUN ACCORDEUR QUI S'OUVRE SUR L'ACCORDEUR\nPas de cours, pas de compte, pas de questionnaire.\n\nGUITARE, BASSE, UKULÉLÉ, VIOLON\nL'app reconnaît la corde que vous jouez. Do ré mi en français, C D E en anglais.\n\nMÉTRONOME\nDe 40 à 220 battements par minute, à 2, 3, 4 ou 6 temps.\n\nSANS CONNEXION\nLe son est analysé sur le téléphone et n'est jamais enregistré.\n\nGratuit avec une bannière publicitaire.\nAchat unique : 6 accordages de plus (drop D, open G, DADGAD, demi-ton plus bas, violoncelle, mandoline), la de référence réglable et plus aucune pub.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/diapazen.png",
+      "tintColor": "#0A3D45",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Diapazen-essai.ipa",
+      "size": 1698347,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Diapazen-essai.ipa",
+          "size": 1698347,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSMicrophoneUsageDescription": "Diapazen écoute votre instrument pour l'accorder. Aucun son n'est enregistré."
+        }
+      }
+    },
+    {
+      "name": "Ma Titine",
+      "bundleIdentifier": "com.jetuil.titine",
+      "developerName": "Je-tu-il",
+      "subtitle": "Pleins, entretien, rappels",
+      "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).\n\nLa vidange, c'était quand ? Et le contrôle technique ?\n\nCE QUI ARRIVE, EN PREMIER\nVidange, pneus, freins, contrôle technique : Ma Titine compte les kilomètres et les mois, et prévient trois semaines avant une date.\n\nLA VRAIE CONSOMMATION\nNotez vos pleins. L'app calcule les litres aux 100 km de plein à plein, pas ceux de la brochure.\n\nCE QU'ELLE COÛTE\nCarburant et entretien sur un an.\n\nPOUR LA REVENTE\nUn carnet PDF daté, kilométrage compris, à donner à l'acheteur.\n\nGratuit avec publicité : une voiture, pleins et entretiens illimités, rappels.\nVersion complète (abonnement annuel ou achat unique) : toutes les voitures de la famille, carnet PDF et plus aucune pub.\n\nLes intervalles proposés sont des repères. Suivez le carnet du constructeur.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/titine.png",
+      "tintColor": "#1C4D87",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+      "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Titine-essai.ipa",
+      "size": 1797903,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Version d'essai, avant la sortie sur l'App Store. Réglages › Version d'essai : achat simulé et télécommande (éteinte au départ).",
+          "downloadURL": "https://github.com/je-tu-il/je-tu-il.github.io/releases/download/ipa-mirror/Titine-essai.ipa",
+          "size": 1797903,
+          "minOSVersion": "17.2"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
     }
   ],
   "news": [
