@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta name="robots" content="noindex">
+<script src="../demo.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SubRadar — Subscription & Bill Radar</title>
+  <link rel="icon" type="image/png" href="../../../assets/app-icons/subradar.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <img src="../../../assets/app-icons/subradar.png" alt="SubRadar" class="brand-icon" />
+        <div>
+          <div class="brand-name">SubRadar</div>
+          <div class="brand-tag" id="header-sub">Radar d’abonnements</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="pill-btn pro-pill" id="btn-pro-header">PRO</button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Toggle theme">☀️</button>
+        <button type="button" class="icon-btn flag-btn" id="btn-lang" aria-label="Switch language">🇫🇷</button>
+      </div>
+    </header>
+
+    <main class="main-content" id="main-content"></main>
+
+    <div class="ad-banner-slot" id="ad-banner-slot" hidden>
+      <span class="ad-label">Ad</span>
+      <span id="ad-banner-copy">SubRadar Pro — Zéro pub & abonnements illimités</span>
+      <button type="button" class="ad-cta" id="ad-banner-cta">Upgrade</button>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item active" data-tab="dashboard">
+        <span class="nav-ico">📡</span>
+        <span class="nav-lbl" data-i18n="nav_dashboard">Radar</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="subs">
+        <span class="nav-ico">💳</span>
+        <span class="nav-lbl" data-i18n="nav_subs">Abonnements</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="cancel">
+        <span class="nav-ico">✂️</span>
+        <span class="nav-lbl" data-i18n="nav_cancel">Résilier</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="settings">
+        <span class="nav-ico">⚙️</span>
+        <span class="nav-lbl" data-i18n="nav_settings">Réglages</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

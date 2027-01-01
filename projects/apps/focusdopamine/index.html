@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta name="robots" content="noindex">
+<script src="../demo.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C0E1A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FocusDopamine — ADHD Focus & Soundscapes</title>
+  <link rel="icon" type="image/png" href="../../../assets/app-icons/focusdopamine.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-lockup">
+        <img src="../../../assets/app-icons/focusdopamine.png" alt="FocusDopamine" class="brand-icon" />
+        <div>
+          <div class="brand-name">FocusDopamine</div>
+          <div class="brand-tag" id="header-sub">Micro-Sprints 5m & Bruit Brun</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="pill-btn pro-pill" id="btn-pro-header">PRO</button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Toggle theme">☀️</button>
+        <button type="button" class="icon-btn flag-btn" id="btn-lang" aria-label="Switch language">🇫🇷</button>
+      </div>
+    </header>
+
+    <main class="main-content" id="main-content"></main>
+
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item active" data-tab="focus">
+        <span class="nav-ico">⚡</span>
+        <span class="nav-lbl" data-i18n="nav_focus">Focus</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tasks">
+        <span class="nav-ico">✂️</span>
+        <span class="nav-lbl" data-i18n="nav_tasks">Découper</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="rescue">
+        <span class="nav-ico">🫧</span>
+        <span class="nav-lbl" data-i18n="nav_rescue">Secours</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="progress">
+        <span class="nav-ico">🔥</span>
+        <span class="nav-lbl" data-i18n="nav_progress">Progrès</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

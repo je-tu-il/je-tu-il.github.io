@@ -48,9 +48,9 @@ function openDemo(id, guided = true) {
   return {get, window, redirected};
 }
 
-test('the static and JSON catalogues contain the same 58 projects', () => {
+test('the static and JSON catalogues contain the same 71 projects', () => {
   const json = require('../data/projects.json');
-  assert.equal(projects.length, 58);
+  assert.equal(projects.length, 71);
   assert.equal(new Set(projects.map(project => project.id)).size, projects.length);
   assert.deepEqual(JSON.parse(JSON.stringify(projects)), json);
 });
@@ -146,7 +146,7 @@ test('catalogue launches each web version directly and serves its entry assets',
     const launch = new URL(context.launchUrl(project));
     assert.equal(launch.searchParams.get('utm_source'), project.runnableUrl ? 'portfolio' : null);
     if (!project.isRunnable || /^https:\/\//.test(expected)) continue;
-    const html = read(expected);
+    const html = read(expected.split('?')[0]);
     for (const [, ref] of html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)=["']([^"'<>\s]+)["']/gi)) {
       if (/^(?:https?:|data:|\/\/|#)/i.test(ref)) continue;
       const local = new URL(ref, 'https://portfolio.test/' + expected).pathname;

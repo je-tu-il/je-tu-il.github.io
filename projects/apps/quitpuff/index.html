@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<script src="../demo.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>QuitPuff — Quit Vape & Smoking</title>
+  <link rel="icon" type="image/png" href="../../../assets/app-icons/quitpuff.png" />
+  <link rel="apple-touch-icon" href="../../../assets/app-icons/quitpuff.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-cluster">
+        <img src="../../../assets/app-icons/quitpuff.png" alt="QuitPuff" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">QuitPuff</h1>
+          <span id="headerSubtitle" class="brand-sub"></span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="proPillBtn" class="pro-pill" type="button"></button>
+        <button id="langToggleBtn" class="lang-btn" type="button" aria-label="Switch language">🇫🇷</button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Tab Container -->
+    <main id="mainContent" class="main-content" role="main"></main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-item active" data-tab="dashboard" role="tab" aria-selected="true" type="button">
+        <svg viewBox="0 0 24 24" class="tab-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8Z"/></svg>
+        <span data-i18n="tab_dashboard"></span>
+      </button>
+      <button class="tab-item" data-tab="health" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" class="tab-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span data-i18n="tab_health"></span>
+      </button>
+      <button class="tab-item" data-tab="cravings" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" class="tab-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span data-i18n="tab_cravings"></span>
+      </button>
+      <button class="tab-item" data-tab="settings" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" class="tab-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="tab_settings"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Dynamic Modal Host (Onboarding, SOS Panic Rescue, Paywall, Privacy, Legal, Share Card) -->
+  <div id="modalRoot" class="modal-root hidden" aria-hidden="true"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

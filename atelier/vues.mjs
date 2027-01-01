@@ -7,7 +7,7 @@ await page.aller(base, 5000);
 await page.js("document.head.insertAdjacentHTML('beforeend','<style>.barre,.poste-texte,.poste-scene::before{display:none!important}</style>')");
 await attendre(9000);
 for (const [nom, id] of [['tel', 'telephone'], ['pc', 'ordinateur'], ['web', 'borne']]) {
-  await page.js(`(()=>{const s=document.getElementById('${id}');scrollTo({top:s.offsetTop+(s.offsetHeight-innerHeight)*.6,behavior:'instant'})})()`);
+  await page.js(`(()=>{const s=document.getElementById('${id}');scrollTo({top:s.offsetTop+(s.offsetHeight-innerHeight)*.75,behavior:'instant'})})()`);
   await attendre(2500);
   writeFileSync(`assets/atelier/vue-${nom}.webp`, await page.image('webp', 82));
 }

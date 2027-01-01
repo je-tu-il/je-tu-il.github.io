@@ -1,6 +1,6 @@
 # Portfolio de Jules Reymond
 
-Le site publié sur [je-tu-il.github.io](https://je-tu-il.github.io) : 58 projets à essayer sans quitter la page.
+Le site publié sur [je-tu-il.github.io](https://je-tu-il.github.io) : 71 projets à essayer sans quitter la page.
 
 ![Le plan de travail en 3D](og-image.png)
 
@@ -36,6 +36,7 @@ python -m http.server 4321 --bind 127.0.0.1
 | `data/vitrine.js` | Nom court, appareil, phrase et démo de chaque projet |
 | `data/planche.js` | Ordre des étiquettes dans `assets/atelier/planche.webp`, écrit par `atelier/captures.mjs` |
 | `projects/demos/` | Démos reconstituées pour les applications qui ne tournent pas dans un navigateur |
+| `projects/apps/` | Version web des applications mobiles, recopiée par `atelier/applis.mjs` |
 | `projects/<nom>/` | Démos web des autres projets |
 
 Les démos reconstituées utilisent des données fictives : aucun réseau scanné, aucun serveur contacté.

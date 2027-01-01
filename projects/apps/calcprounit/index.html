@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<script src="../demo.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="CalcProUnit — 8 Precision Calculators & 10-Category Unit Converter. 100% Offline, Ad-Free." />
+  <title>CalcProUnit</title>
+  <link rel="icon" type="image/png" href="../../../assets/app-icons/calcprounit.png" />
+  <link rel="apple-touch-icon" href="../../../assets/app-icons/calcprounit.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <img src="../../../assets/app-icons/calcprounit.png" alt="CalcProUnit" class="brand-icon" />
+        <div>
+          <h1 class="brand-title" data-i18n="appName">CalcProUnit</h1>
+          <p class="brand-sub" data-i18n="tagline">8 Calculateurs Pro · Zéro Pub</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="proHeaderBtn" class="pill-pro" type="button">
+          <span>⚡</span>
+          <span id="proHeaderLabel">PRO PACK</span>
+        </button>
+        <button id="langToggleBtn" class="lang-btn" type="button" aria-label="Switch language">🇫🇷</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: CALCULATORS HUB -->
+      <section id="tab-calculators" class="tab-panel active" role="tabpanel">
+        <!-- Horizontal Quick Switcher (Pinned Favorites First) -->
+        <div id="calcSelectorBar" class="calc-strip" role="tablist"></div>
+
+        <!-- Active Calculator Stage -->
+        <div class="card stage-card">
+          <div class="stage-head">
+            <h2 id="activeCalcTitle" class="stage-title">TVA & Marge</h2>
+            <div class="stage-actions">
+              <button id="favToggleBtn" class="icon-btn" type="button" aria-label="Toggle favorite">☆</button>
+              <button id="saveTapeBtn" class="btn-soft-sm" type="button" data-i18n="saveTape">Mémoriser</button>
+              <button id="copyResultBtn" class="btn-accent-sm" type="button" data-i18n="copyResult">Copier</button>
+              <button id="shareResultBtn" class="icon-btn" type="button" aria-label="Share">↗</button>
+            </div>
+          </div>
+
+          <div id="calcStageBody" class="calc-body"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DEDICATED UNIT CONVERTER -->
+      <section id="tab-converter" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <div class="stage-head">
+            <h2 class="stage-title">📐 <span data-i18n="calcs.converter">Unités (10)</span></h2>
+            <button id="copyConvBtn" class="btn-accent-sm" type="button" data-i18n="copyResult">Copier</button>
+          </div>
+          <div id="converterMount"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CALCULATION HISTORY TAPE -->
+      <section id="tab-history" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <div class="stage-head">
+            <h2 class="stage-title">🧾 <span data-i18n="historyTitle">Bande d’historique</span></h2>
+            <button id="clearHistoryBtn" class="btn-danger-sm" type="button" data-i18n="clearHistory">Effacer</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS -->
+      <section id="tab-settings" class="tab-panel" role="tabpanel">
+        <div class="card pro-banner-card">
+          <div class="stage-head">
+            <h2 class="stage-title">⚡ <span data-i18n="proCardTitle">Pack Finance Pro</span></h2>
+            <span id="proStatusBadge" class="status-tag" data-i18n="zeroAdsBadge">0 PUB</span>
+          </div>
+          <p id="proStatusDesc" class="card-desc"></p>
+          <div class="btn-stack">
+            <button id="settingsBuyProBtn" class="btn-primary full-w" type="button" data-i18n="buyProBtn">Débloquer à vie · 1,99 €</button>
+            <button id="restoreBtn" class="btn-secondary full-w" type="button" data-i18n="restorePurchases">Restaurer les achats</button>
+          </div>
+        </div>
+
+        <div class="card settings-card">
+          <div class="setting-row">
+            <span data-i18n="language">Langue</span>
+            <div class="btn-group">
+              <button id="setLangFr" class="chip-btn" type="button">🇫🇷 FR</button>
+              <button id="setLangEn" class="chip-btn" type="button">🇬🇧 EN</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <span data-i18n="themeLabel">Thème</span>
+            <div class="btn-group">
+              <button id="setThemeDark" class="chip-btn" type="button" data-i18n="themeDark">Sombre</button>
+              <button id="setThemeLight" class="chip-btn" type="button" data-i18n="themeLight">Clair</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <span data-i18n="currencyLabel">Devise</span>
+            <div class="btn-group">
+              <button class="chip-btn curr-btn" data-curr="€" type="button">€</button>
+              <button class="chip-btn curr-btn" data-curr="$" type="button">$</button>
+              <button class="chip-btn curr-btn" data-curr="£" type="button">£</button>
+              <button class="chip-btn curr-btn" data-curr="CHF" type="button">CHF</button>
+            </div>
+          </div>
+
+          <button id="replayOnboardingBtn" class="setting-action" type="button">
+            <span>✨ <span data-i18n="replayOnboarding">Revoir l’introduction</span></span>
+            <span class="chev">›</span>
+          </button>
+
+          <button id="openPrivacyBtn" class="setting-action" type="button">
+            <span>🛡️ <span data-i18n="privacyTerms">Confidentialité & Conditions</span></span>
+            <span class="chev">›</span>
+          </button>
+        </div>
+
+        <p class="version-foot" data-i18n="versionLabel"></p>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" role="tablist" aria-label="Primary navigation">
+      <button class="nav-btn active" data-tab="calculators" type="button">
+        <span class="nav-ico">🧮</span>
+        <span class="nav-txt" data-i18n="tabs.calculators">Calculateurs</span>
+      </button>
+      <button class="nav-btn" data-tab="converter" type="button">
+        <span class="nav-ico">📐</span>
+        <span class="nav-txt" data-i18n="tabs.converter">Unités</span>
+      </button>
+      <button class="nav-btn" data-tab="history" type="button">
+        <span class="nav-ico">🧾</span>
+        <span class="nav-txt" data-i18n="tabs.history">Historique</span>
+      </button>
+      <button class="nav-btn" data-tab="settings" type="button">
+        <span class="nav-ico">⚙️</span>
+        <span class="nav-txt" data-i18n="tabs.settings">Réglages</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 3-Card Onboarding Modal -->
+  <div id="onboardingModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet center-sheet">
+      <button id="onboardingSkipBtn" class="skip-btn" type="button" data-i18n="onboardingSkip">Passer</button>
+      <div id="onboardingIcon" class="ob-icon">🧮</div>
+      <h2 id="onboardingTitle" class="ob-title"></h2>
+      <p id="onboardingBody" class="ob-body"></p>
+      <div id="onboardingDots" class="ob-dots"></div>
+      <button id="onboardingNextBtn" class="btn-primary full-w" type="button"></button>
+    </div>
+  </div>
+
+  <!-- Pro Finance Pack Modal -->
+  <div id="proModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <button id="proCloseBtn" class="close-x" type="button" aria-label="Close">✕</button>
+      <div class="pw-badge">⚡ PRO FINANCE PACK</div>
+      <h2 class="pw-title" data-i18n="paywall.title"></h2>
+      <p class="pw-sub" data-i18n="paywall.subtitle"></p>
+      <ul class="pw-features">
+        <li>✓ <span data-i18n="paywall.feat1"></span></li>
+        <li>✓ <span data-i18n="paywall.feat2"></span></li>
+        <li>✓ <span data-i18n="paywall.feat3"></span></li>
+        <li>✓ <span data-i18n="paywall.feat4"></span></li>
+      </ul>
+      <button id="purchaseProBtn" class="btn-primary full-w" type="button" data-i18n="paywall.cta"></button>
+      <div class="pw-links">
+        <button id="pwRestoreBtn" class="link-btn" type="button" data-i18n="restorePurchases"></button>
+        <span>·</span>
+        <button id="pwLegalBtn" class="link-btn" type="button" data-i18n="privacyTerms"></button>
+      </div>
+      <p class="pw-legal" data-i18n="paywall.legal"></p>
+    </div>
+  </div>
+
+  <!-- Privacy & Terms Modal -->
+  <div id="legalModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <button id="legalCloseBtn" class="close-x" type="button" aria-label="Close">✕</button>
+      <h2 class="pw-title" data-i18n="legalModalTitle"></h2>
+      <div id="legalBody" class="legal-body"></div>
+      <button id="legalOkBtn" class="btn-primary full-w" type="button">OK</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1642,5 +1642,269 @@
     "folder": "02_APPLICATIONS_MOBILES",
     "downloadUrl": "https://github.com/je-tu-il/VoiceNod-iOS/archive/refs/heads/main.zip",
     "jacket": "assets/project-jackets/voicenod-ios.webp"
+  },
+  {
+    "id": "splittrip",
+    "title": "SplitTrip — Partage de dépenses de groupe",
+    "tagline": "Les dépenses d’un voyage partagées au centime, sans compte ni réseau.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "techStack": [
+      "JavaScript",
+      "Capacitor",
+      "HTML/CSS"
+    ],
+    "icon": "✈️",
+    "description": "Multi-voyages et neuf devises, quatre modes de partage, calcul du nombre minimal de virements pour solder le groupe, et export en PDF. Tout reste sur l’appareil.",
+    "runnableUrl": "projects/apps/splittrip/index.html",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/SplitTrip",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/SplitTrip/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "focusdopamine",
+    "title": "FocusDopamine — Micro-sprints de concentration",
+    "tagline": "Des sessions de 5 minutes, des tâches découpées et des sons générés sur l’appareil.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "techStack": [
+      "JavaScript",
+      "Capacitor",
+      "HTML/CSS",
+      "Web Audio"
+    ],
+    "icon": "⚡",
+    "description": "Minuteur de 5, 25 ou 45 minutes, découpage d’une tâche en petites étapes, bruits et pluie synthétisés en direct, et respiration guidée. Pensée pour le TDAH.",
+    "runnableUrl": "projects/apps/focusdopamine/index.html",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/FocusDopamine",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/FocusDopamine/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "sleepdrift",
+    "title": "SleepDrift — Ambiances sonores et cycles de sommeil",
+    "tagline": "Cinq ambiances à mélanger pour s’endormir, et l’heure du réveil calculée par cycles.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "techStack": [
+      "JavaScript",
+      "Capacitor",
+      "HTML/CSS",
+      "Web Audio"
+    ],
+    "icon": "🌙",
+    "description": "Pluie, vagues, vent, feu et nappe grave synthétisés en direct, minuterie avec fondu, calcul des cycles de 90 minutes et journal du matin sur 14 jours.",
+    "runnableUrl": "projects/apps/sleepdrift/index.html",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/SleepDrift",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/SleepDrift/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "doseguard",
+    "title": "DoseGuard — Suivi des prises et du stock",
+    "tagline": "Les prises de la journée à cocher, et le stock qui se décompte tout seul.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "techStack": [
+      "JavaScript",
+      "Capacitor",
+      "HTML/CSS"
+    ],
+    "icon": "💊",
+    "description": "Un carnet de prises pour soi, un proche ou un animal : horaires, rappels, jours de stock restants et suivi sur 30 jours. Ne remplace pas un avis médical.",
+    "runnableUrl": "projects/apps/doseguard/index.html",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/DoseGuard",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/DoseGuard/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "calcprounit",
+    "title": "CalcProUnit — Huit calculateurs et un convertisseur",
+    "tagline": "TVA, prêt, intérêts, trajet, allure de course et unités, sans connexion.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "techStack": [
+      "JavaScript",
+      "Capacitor",
+      "HTML/CSS"
+    ],
+    "icon": "🧮",
+    "description": "Huit calculateurs (TVA et marge, prêt immobilier, intérêts composés, coût d’un trajet, remises, course à pied, recettes) et un convertisseur de dix catégories d’unités.",
+    "runnableUrl": "projects/apps/calcprounit/index.html",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/CalcProUnit",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/CalcProUnit/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "cleanswipe",
+    "title": "CleanSwipe — Tri de photos par glissement",
+    "tagline": "On glisse à gauche pour jeter, à droite pour garder.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "techStack": [
+      "JavaScript",
+      "Capacitor",
+      "HTML/CSS",
+      "Canvas"
+    ],
+    "icon": "🧹",
+    "description": "Tri de photos d’un geste, avec corbeille à revoir avant de supprimer, compression d’images et retrait des données de localisation. Aucun envoi sur un serveur.",
+    "runnableUrl": "projects/apps/cleanswipe/index.html",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/CleanSwipe",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/CleanSwipe/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "macrosnap",
+    "title": "MacroSnap — Calories et macronutriments hors-ligne",
+    "tagline": "Un carnet alimentaire avec sa propre base d’aliments, sans connexion.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "techStack": [
+      "JavaScript",
+      "Capacitor",
+      "HTML/CSS"
+    ],
+    "icon": "🥗",
+    "description": "Objectif calculé avec la formule de Mifflin-St Jeor, 126 aliments en français et en anglais, repas favoris, suivi de l’eau et courbe de poids sur 14 jours.",
+    "runnableUrl": "projects/apps/macrosnap/index.html",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/MacroSnap",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/MacroSnap/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "factureflash",
+    "title": "FactureFlash — Factures et devis sur mobile",
+    "tagline": "Factures et devis en PDF, signés au doigt, sans connexion.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "techStack": [
+      "JavaScript",
+      "Capacitor",
+      "HTML/CSS",
+      "PDF"
+    ],
+    "icon": "🧾",
+    "description": "Carnet de clients, devis transformé en facture, TVA à plusieurs taux, suivi des impayés, signature au doigt et fichier PDF fabriqué directement dans l’app.",
+    "runnableUrl": "projects/apps/factureflash/index.html",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/FactureFlash",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/FactureFlash/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "subradar",
+    "title": "SubRadar — Suivi des abonnements",
+    "tagline": "Ce que coûtent vraiment les abonnements, et la lettre pour les arrêter.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "techStack": [
+      "JavaScript",
+      "Capacitor",
+      "HTML/CSS"
+    ],
+    "icon": "📡",
+    "description": "Dépense par jour, mois et année, répartition par catégorie, prochains prélèvements, doublons repérés et lettres de résiliation en français ou en anglais. Aucune connexion bancaire.",
+    "runnableUrl": "projects/apps/subradar/index.html",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/SubRadar",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/SubRadar/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "quitpuff",
+    "title": "QuitPuff — Arrêter la vape et le tabac",
+    "tagline": "Un compteur, un exercice de 60 secondes quand l’envie monte et un plan de réduction.",
+    "category": "mobile",
+    "categoryLabel": "Applications Mobiles",
+    "status": "Prototype",
+    "techStack": [
+      "JavaScript",
+      "Capacitor",
+      "HTML/CSS"
+    ],
+    "icon": "🌬️",
+    "description": "Temps sans nicotine et argent économisé en direct, respiration guidée, journal des envies par déclencheur et réduction progressive jour après jour.",
+    "runnableUrl": "projects/apps/quitpuff/index.html",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/QuitPuff",
+    "folder": "02_APPLICATIONS_MOBILES",
+    "downloadUrl": "https://github.com/je-tu-il/QuitPuff/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "crystalrush",
+    "title": "CrystalRush — Simulateur de minage Roblox",
+    "tagline": "Cinq îles flottantes à miner, 16 pets à faire éclore.",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
+    "status": "Prototype",
+    "techStack": [
+      "Luau",
+      "Roblox Studio",
+      "Rojo"
+    ],
+    "icon": "💎",
+    "description": "Jeu Roblox en Luau, organisé avec Rojo : combos de minage, cinq îles à débloquer, œufs, fusion de pets, quêtes et classement. La démo du portfolio en est une adaptation 2D.",
+    "runnableUrl": "projects/demos/index.html?d=crystalrush",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/CrystalRush",
+    "folder": "03_WEB_ET_JEUX",
+    "downloadUrl": "https://github.com/je-tu-il/CrystalRush/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "starbastion",
+    "title": "StarBastionTD — Tower defense Roblox",
+    "tagline": "Six tours, deux cartes et 15 vagues avant le mode infini.",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
+    "status": "Prototype",
+    "techStack": [
+      "Luau",
+      "Roblox Studio",
+      "Rojo"
+    ],
+    "icon": "🛰️",
+    "description": "Jeu Roblox en Luau, organisé avec Rojo : six tours à améliorer, traits à tirer au sort, trois difficultés, frappe orbitale et mode infini. La démo du portfolio en est une adaptation 2D.",
+    "runnableUrl": "projects/demos/index.html?d=starbastion",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/StarBastionTD",
+    "folder": "03_WEB_ET_JEUX",
+    "downloadUrl": "https://github.com/je-tu-il/StarBastionTD/archive/refs/heads/main.zip"
+  },
+  {
+    "id": "tidebound",
+    "title": "TideBound — Jeu de pêche Roblox",
+    "tagline": "Vingt poissons à remonter à la barre de tension, dans quatre lieux.",
+    "category": "games",
+    "categoryLabel": "Web, Jeux & Démos",
+    "status": "Prototype",
+    "techStack": [
+      "Luau",
+      "Roblox Studio",
+      "Rojo"
+    ],
+    "icon": "🎣",
+    "description": "Jeu Roblox en Luau, organisé avec Rojo : pêche à la barre de tension, météo qui change la chance, six cannes, bestiaire et quêtes. La démo du portfolio en est une adaptation 2D.",
+    "runnableUrl": "projects/demos/index.html?d=tidebound",
+    "isRunnable": true,
+    "githubUrl": "https://github.com/je-tu-il/TideBound",
+    "folder": "03_WEB_ET_JEUX",
+    "downloadUrl": "https://github.com/je-tu-il/TideBound/archive/refs/heads/main.zip"
   }
 ]

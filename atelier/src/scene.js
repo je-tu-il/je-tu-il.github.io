@@ -9,8 +9,9 @@ import {creerDecor} from './decor.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const FOND = '#0a2f2c';
 export const POSTES = {tel: V(-72, 0, -30), pc: V(0, 0, -34), web: V(78, 0, -34)};
-// Présentoirs : colonnes, largeur et centre à l'écran (fractions de la fenêtre, appareil ouvert).
-const PRESENTOIRS = {tel: {col: 7, l: .5, u: .715}, pc: {col: 9, l: .55, u: .69}, web: {col: 9, l: .55, u: .7}};
+// Présentoirs : colonnes, puis largeur et centre à l'écran quand ils sont posés sur l'établi (fractions de la fenêtre).
+const PRESENTOIRS = {tel: {col: 12, l: .56, u: .7}, pc: {col: 9, l: .52, u: .69}, web: {col: 15, l: .6, u: .68}};
+const ORDRE = ['tel', 'pc', 'web'];
 
 // Ombres douces en 5 lectures au lieu de 17, tournées d'un pixel à l'autre : même rendu, bien moins de travail pour la carte graphique.
 THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/shadow = \(\s*texture2DCompare\( shadowMap, shadowCoord\.xy \+ vec2\( dx0, dy0 \)[\s\S]*?\* \( 1\.0 \/ 17\.0 \);/, `
@@ -141,7 +142,7 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
 
   // Un projet = une pièce sur un présentoir incliné face à la caméra : tuile d'app, disquette ou cartouche.
   const atlas = new THREE.Texture(planche); atlas.colorSpace = THREE.SRGBColorSpace; atlas.anisotropy = 4; atlas.needsUpdate = true;
-  const N = 8, pieces = [];
+  const N = 9, pieces = [];
   const formes = {
     tel: {corps: plaque(4.3, 4.3, 1, .7, null, .1), t: [4.3, 4.3], face: [4, 4], avant: .36, couleurs: ['#f1efe4']},
     pc: {corps: plaque(6, 6, .25, .5, null, .08), t: [6, 6], face: [4.9, 4.9], avant: .26, couleurs: ['#17191a', '#ffd23e', '#ff6a1f', '#dcdad2', '#2b6f8f']},
@@ -167,7 +168,7 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
       const n = cases(p.id); rects[i * 2] = n % N; rects[i * 2 + 1] = N - 1 - Math.floor(n / N);
       corps.setColorAt(i, new THREE.Color(f.couleurs[(i * 7 + (i / 3 | 0)) % f.couleurs.length]));
       const r = Math.floor(i / col), c = i % col;
-      pieces.push({projet: p, type, i, corps, faces, groupe: g, f, pas, home: V((c - (col - 1) / 2) * pas[0], H - .45 - (r + .5) * pas[1] + .14, f.avant * .2), leve: 0, cible: 0, vol: 0, grave: 0, tour: Math.sin(i * 12.9)});
+      pieces.push({projet: p, type, i, r, rangs, corps, faces, groupe: g, f, pas, home: V((c - (col - 1) / 2) * pas[0], H - .45 - (r + .5) * pas[1] + .14, f.avant * .2), leve: 0, cible: 0, vol: 0, grave: 0, tour: Math.sin(i * 12.9)});
     });
     geoFace.setAttribute('aCase', new THREE.InstancedBufferAttribute(rects, 2));
     corps.castShadow = corps.receiveShadow = true;
@@ -177,12 +178,18 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
   const parId = new Map(pieces.map(p => [p.projet.id, p]));
   const e1 = new THREE.Euler(), q1 = new THREE.Quaternion(), un = V(1, 1, 1), haut = V(0, 0, 0), dec = V(0, 0, 0), but = V(0, 0, 0);
   /** La pièce visée avance et grossit sur place : son centre ne bouge pas, la souris reste dessus. */
+  let horloge = 0;
   function placer(p) {
     const k = doux(p.leve), v = doux(p.vol), ap = p.grave;
     let s = 1 + k * .13;
     haut.copy(p.home); haut.z += k * 1.1;
     e1.set(0, 0, 0);
-    if (ap) { haut.z += ap * (5 + 4 * Math.sin(p.i * 2.4)); haut.y += ap * (4 + 3 * Math.cos(p.i * 1.7)); haut.x += ap * p.tour * 4; e1.set(ap * p.tour * 2, ap * Math.cos(p.i) * 2, ap * p.tour); }
+    // Sans gravité : chaque pièce dérive près de sa case, et se redresse quand on la désigne.
+    if (ap) {
+      const d = horloge / 1000, i = p.i, [u, v2] = p.pas, a = ap * (1 - .85 * k);
+      haut.x += ap * u * (.2 * p.tour + .07 * Math.sin(d * .5 + i)); haut.y += ap * v2 * (.3 + .4 * (p.rangs - 1 - p.r) + .42 * Math.cos(i * 2.9) + .12 * Math.sin(d * .7 + i * 2.1)); haut.z += ap * (2.4 + 1.9 * Math.sin(i * 2.4) + k * 3);
+      e1.set(a * (.36 * p.tour + .14 * Math.sin(d * .6 + i)), a * (.38 * Math.cos(i * 1.3) + .18 * Math.sin(d * .45 + i * 3)), a * (.3 * Math.sin(i * 5.1) + .16 * Math.cos(d * .5 + i)));
+    }
     if (v) { but.copy(fente[p.type]); p.groupe.worldToLocal(appareils[p.type].groupe.localToWorld(but)); haut.lerp(but, v); haut.y += Math.sin(v * Math.PI) * 7; s *= (1 - .8 * v) / (1 + 0 * v); e1.y += v * Math.PI * 2; if (p.vol > .97) s = .0001; }
     q1.setFromEuler(e1); un.setScalar(s);
     p.corps.setMatrixAt(p.i, M4.compose(haut, q1, un));
@@ -201,6 +208,11 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     if (!url) return poser(type, veilles[type]);
     if (captures.has(url)) return poser(type, captures.get(url));
     chargeur.load(url, img => {
+      if (type === 'tel') {
+        // La capture commence sous la barre d'état : on la descend, et sa couleur du haut remplit la bande.
+        const c = document.createElement('canvas'), x = c.getContext('2d'), b = Math.round(img.height * .057); c.width = img.width; c.height = img.height;
+        x.drawImage(img, 8, img.height - 3, 1, 1, 0, 0, c.width, c.height); x.drawImage(img, 0, -b); img = c;
+      }
       const t = new THREE.Texture(img); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; captures.set(url, t);
       const [l, h] = appareils[type].ecran.userData.taille, rI = img.width / img.height, rE = l / h;
       if (rI > rE) { t.repeat.x = rE / rI; t.offset.x = (1 - t.repeat.x) / 2; } else { t.repeat.y = rI / rE; t.offset.y = 1 - t.repeat.y; }
@@ -218,13 +230,13 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     });
     veilles.pc = toile(1600, 1000, (c, l, h) => {
       c.fillStyle = '#2b6f8f'; c.fillRect(0, 0, l, h); c.fillStyle = '#ffd23e'; c.beginPath(); c.arc(l * .72, h * .95, 380, 0, 7); c.fill(); c.fillStyle = '#ff6a1f'; c.fillRect(0, h * .78, l, h * .22);
-      de('pc').forEach((p, i) => { const x = 40 + Math.floor(i / 5) * 160, y = 34 + i % 5 * 178; cellule(c, p, x + 20, y, 100); c.textAlign = 'center'; c.font = '600 21px "Instrument Sans", sans-serif'; c.fillStyle = '#fff'; c.fillText(p.nom, x + 70, y + 130); });
+      de('pc').forEach((p, i) => { const x = 40 + Math.floor(i / 5) * 160, y = 34 + i % 5 * 178; cellule(c, p, x + 20, y, 100); c.textAlign = 'center'; c.font = '600 21px "Instrument Sans", sans-serif'; c.fillStyle = '#fff'; c.fillText(p.nom, x + 70, y + 130, 150); });
       c.fillStyle = '#f1f4f2'; c.fillRect(0, h - 62, l, 62); c.fillStyle = '#2b6f8f'; for (const [x, y] of [[0, 0], [17, 0], [0, 17], [17, 17]]) c.fillRect(l / 2 - 16 + x, h - 47 + y, 15, 15);
     });
     veilles.web = toile(1200, 832, (c, l, h) => {
       c.fillStyle = '#0b2a24'; c.fillRect(0, 0, l, h); c.textAlign = 'center';
       c.fillStyle = '#ffd23e'; c.font = '900 150px Anybody, sans-serif'; c.fillText(de('web').length, l / 2, 250); c.fillStyle = '#fffdf2'; c.font = '800 74px Anybody, sans-serif'; c.fillText(txt.projetsWeb, l / 2, 350);
-      de('web').forEach((p, i) => cellule(c, p, 78 + i % 9 * 118, 440 + Math.floor(i / 9) * 118, 104));
+      de('web').forEach((p, i) => cellule(c, p, 76 + i % 10 * 106, 440 + Math.floor(i / 10) * 106, 96));
       c.fillStyle = '#00000030'; for (let y = 0; y < h; y += 6) c.fillRect(0, y, l, 2);
     });
     for (const t of Object.keys(veilles)) if (!appareils[t].voulu) poser(t, veilles[t]);
@@ -247,18 +259,18 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     const {tel, pc, web} = POSTES;
     return {
       ouverture: plan(O, [0, 92, 196], [0, 12, 0], 33, 0, 0, 125, [0, 0, 6]), survol: plan(O, [0, 150, 200], [0, 0, -20], 38, 0, .16, 135, [0, 0, 0]),
-      telFerme: plan(tel, [10, 32, 66], [7, 4, 2], 33, .19, .06, 34, [8, 0, 8]), tel: plan(tel, [34, 19, 52], [3, 7.6, -1], 34, .2, .13, 36, [10, 0, 8]),
-      pcFerme: plan(pc, [-10, 42, 112], [3, 9, 4], 33, .17, .06, 50), pc: plan(pc, [32, 40, 114], [6, 12, 2], 35, .19, .1, 52, [8, 0, 12]),
-      webFerme: plan(web, [-8, 44, 112], [0, 16, 2], 33, .17, .06, 48), web: plan(web, [42, 38, 108], [0, 19, 0], 36, .19, .1, 50, [6, 0, 12]),
+      telFerme: plan(tel, [10, 32, 66], [7, 4, 2], 33, .19, .06, 34, [8, 0, 8]), tel: plan(tel, [25, 16, 40], [1, 8.6, -1], 34, .09, .05, 36, [10, 0, 8]),
+      pcFerme: plan(pc, [-10, 42, 112], [3, 9, 4], 33, .17, .06, 50), pc: plan(pc, [28, 34, 94], [4, 13, 2], 35, .13, .06, 52, [8, 0, 12]),
+      webFerme: plan(web, [-8, 44, 112], [0, 16, 2], 33, .17, .06, 48), web: plan(web, [34, 34, 88], [0, 20, 0], 36, .13, .05, 50, [6, 0, 12]),
     };
   };
   // Chaque présentoir est posé là où il tombe bien à l'écran quand l'appareil est ouvert, et tourné vers la caméra.
-  const PP = PAYSAGE();
+  const SOL = {tel: plan(POSTES.tel, [34, 19, 52], [3, 7.6, -1], 34, .2, .13), pc: plan(POSTES.pc, [32, 40, 114], [6, 12, 2], 35, .19, .1), web: plan(POSTES.web, [42, 38, 108], [0, 19, 0], 36, .19, .1)};
   for (const [type, {l, u}] of Object.entries(PRESENTOIRS)) {
-    const {g, L} = groupes[type], p = PP[type], av = p.l.clone().sub(p.p).normalize(), dr = av.clone().cross(V(0, 1, 0)).normalize(), ht = dr.clone().cross(av), th = Math.tan(p.fov * Math.PI / 360);
+    const {g, L} = groupes[type], p = SOL[type], av = p.l.clone().sub(p.p).normalize(), dr = av.clone().cross(V(0, 1, 0)).normalize(), ht = dr.clone().cross(av), th = Math.tan(p.fov * Math.PI / 360);
     const d = av.clone().addScaledVector(dr, (2 * (u - p.dx) - 1) * th * 1.6).addScaledVector(ht, (1 - 2 * (.965 + p.dy)) * th), t = -p.p.y / d.y;
     g.position.copy(p.p).addScaledVector(d, t); g.scale.setScalar(2 * th * 1.6 * t * l / L);
-    g.rotation.set(-.5, Math.atan2(p.p.x - g.position.x, p.p.z - g.position.z), 0, 'YXZ'); g.userData.y = g.position.y; g.updateMatrixWorld(true);
+    g.rotation.set(-.5, Math.atan2(p.p.x - g.position.x, p.p.z - g.position.z), 0, 'YXZ'); g.userData.sol = {p: g.position.clone(), q: g.quaternion.clone(), s: g.scale.x}; g.updateMatrixWorld(true);
   }
   pieces.forEach(placer);
   let P = plans();
@@ -274,8 +286,49 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     return {p: c0.clone().addScaledVector(n0, d), l: c0.clone(), fov, dx: (r.left + r.width / 2) / larg - .5, dy: .5 - (r.top + r.height / 2) / haute, exact: n0.clone()};
   }
 
+  // Le plan de travail de chaque poste : l'appareil refermé, de face, aussi grand que possible, et son présentoir centré dessous.
+  function poserTel(L) {
+    const tel = appareils.tel.groupe;
+    tel.position.set(POSTES.tel.x - 2, melange(.62, 9.6, L), POSTES.tel.z + 1);
+    tel.rotation.set(melange(-Math.PI / 2, -.1, L), melange(0, -.38, L), melange(.22, 0, L), 'YXZ');
+  }
+  function plansDeFace() {
+    poserTel(1);
+    for (const type of ORDRE) {
+      appareils[type].eclater(0); appareils[type].groupe.updateMatrixWorld(true);
+      const [lE, hE] = appareils[type].ecran.userData.taille, r = lE / hE, {g, L, H, pas, col} = groupes[type], pos = POSTES[type];
+      let R, c = 0;
+      if (portrait) {
+        const l = type === 'tel' ? Math.min(larg * .74, haute * .86 * r) : Math.min(larg * (type === 'pc' ? .93 : .8), haute * .4 * r), h = l / r, y = type === 'tel' ? 84 : Math.max(type === 'pc' ? 84 : 112, haute * .3 - h / 2);
+        R = {left: larg > haute ? larg * .72 - l / 2 : (larg - l) / 2, top: larg > haute ? 64 : y, width: l, height: h};
+      } else {
+        // Une case mesure une fraction de la hauteur ; le présentoir ne dépasse jamais la largeur de la fenêtre.
+        c = Math.min(haute * (type === 'tel' ? .072 : .078) * (type === 'web' ? .8 : 1), larg * .9 / (L / pas[0]), 84);
+        const bas = H / pas[0] * c + 20, haut = type === 'web' ? 104 : type === 'pc' ? 80 : 64, marge = Math.max(18, larg * .034), texte = Math.max(190, Math.min(290, larg * .215));
+        const libre = haute - haut - bas - (type === 'tel' ? 26 : 34), droite = larg - marge * .7, gauche = marge + texte + (type === 'tel' ? 0 : 22);
+        const h = Math.min(libre, (droite - gauche) / r), l = h * r, x = type === 'tel' ? Math.max(gauche, (larg - l) / 2) : Math.min(Math.max(gauche, (larg - l) / 2), droite - l);
+        R = {left: x, top: haut + (libre - h) / 2, width: l, height: h};
+      }
+      const f = planFace(type, R); f.c = pos.clone().add(V(type === 'tel' ? -4 : 0, 0, 12)); f.rayon = type === 'tel' ? 36 : 52; P[type + 'Face'] = f;
+      if (portrait) continue;
+      const th = Math.tan(f.fov * Math.PI / 360), dz = f.p.distanceTo(f.l) * .5, u = 2 * th * dz / haute, s = c * u / pas[0], dr = V(1, 0, 0).applyQuaternion(q0), ht = V(0, 1, 0).applyQuaternion(q0), y = haute - 14;
+      g.userData.face = {
+        p: f.p.clone().addScaledVector(n0, -dz).addScaledVector(dr, (larg * (.5 - .5 - f.dx)) * u).addScaledVector(ht, (haute * (.5 - f.dy) - y) * u),
+        q: q0.clone().multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), -.1)), s, H: H * s,
+      };
+    }
+  }
+  const montee = V(0, 0, 0);
+  /** Le présentoir va de l'établi (0) au premier plan (1) ; il descend hors du cadre quand une démo s'ouvre. */
+  function tendre(type, k, sortie) {
+    const {g} = groupes[type], {sol, face, cle} = g.userData, n = k.toFixed(4) + sortie.toFixed(4) + (face?.s ?? 0); if (!face || n === cle) return false;
+    g.userData.cle = n; g.position.lerpVectors(sol.p, face.p, k); g.position.y += Math.sin(k * Math.PI) * 4; g.quaternion.slerpQuaternions(sol.q, face.q, k); g.scale.setScalar(melange(sol.s, face.s, k));
+    if (sortie) g.position.addScaledVector(montee.set(0, 1, 0).applyQuaternion(g.quaternion), -sortie * face.H * 1.5);
+    g.updateMatrixWorld(true); return true;
+  }
+
   // État piloté de l'extérieur.
-  const etat = {chemin: [{plan: 'ouverture', y: 0}], y: 0, yCible: 0, demonte: {tel: 0, pc: 0, web: 0}, leve: 0, entree: 1, focus: null, foc: 0, focCible: 0, souris: [0, 0], s: [0, 0], survole: null, actif: true, nuit: 0, nuitCible: 0, grave: 0};
+  const etat = {chemin: [{plan: 'ouverture', y: 0}], y: 0, yCible: 0, demonte: {tel: 0, pc: 0, web: 0}, face: {tel: 0, pc: 0, web: 0}, leve: 0, entree: 1, focus: null, foc: 0, focCible: 0, souris: [0, 0], s: [0, 0], survole: null, actif: true, nuit: 0, nuitCible: 0, grave: 0, graveCible: 0};
   let enMarche = false, dernier = 0, eveil = 0;
   function demander(duree = 900) { eveil = Math.max(eveil, performance.now() + duree); if (!enMarche && etat.actif) { enMarche = true; dernier = performance.now(); requestAnimationFrame(image); } }
 
@@ -290,8 +343,11 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     vues = lentes = 0;
   }
 
+  let derive = false, moitie = false;
   function image(t) {
-    if (t > dernier) mesurer(t - dernier);
+    // Quand seules les pièces dérivent, une image sur deux suffit.
+    if (derive && t >= eveil && (moitie = !moitie)) return void requestAnimationFrame(image);
+    if (t > dernier && !derive) mesurer(t - dernier);
     const dt = Math.max(0, Math.min(.05, (t - dernier) / 1000)); dernier = t;
     if (!etat.actif) { enMarche = false; return; }
     const suivre = (a, b, v) => reduit ? b : Math.abs(b - a) < 1e-4 ? b : a + (b - a) * (1 - Math.exp(-v * dt));
@@ -308,44 +364,43 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     if (reduit) k = Math.round(k);
     k = doux(k);
     entre(P[A.plan], P[B.plan], k, courant);
-    for (const type of ['tel', 'pc', 'web']) etat.demonte[type] = melange(A.ouvert === type ? 1 : 0, B.ouvert === type ? 1 : 0, k);
-    const lev = n => n === 'telFerme' ? .35 : n === 'tel' ? 1 : n === 'pcFerme' ? .5 : 0;
+    for (const type of ['tel', 'pc', 'web']) { etat.demonte[type] = melange(A.ouvert === type ? 1 : 0, B.ouvert === type ? 1 : 0, k); etat.face[type] = melange(A.face === type ? 1 : 0, B.face === type ? 1 : 0, k); }
+    const lev = n => n === 'telFerme' ? .35 : n === 'tel' || n === 'telFace' ? 1 : n === 'pcFerme' ? .5 : 0;
     etat.leve = melange(lev(A.plan), lev(B.plan), k);
 
     const f = doux(etat.foc), type = etat.focus?.type;
-    const tel = appareils.tel.groupe, L = Math.max(doux(etat.leve), type === 'tel' ? f : 0);
-    tel.position.set(POSTES.tel.x - 2, melange(.62, 9.6, L), POSTES.tel.z + 1);
-    tel.rotation.set(melange(-Math.PI / 2, -.1, L), melange(0, type === 'tel' ? melange(-.38, 0, f) : -.38, L), melange(.22, 0, L));
+    poserTel(Math.max(doux(etat.leve), type === 'tel' ? f : 0));
     let change = false;
     for (const t2 of ['tel', 'pc', 'web']) change = appareils[t2].eclater(etat.demonte[t2] * (type === t2 ? 1 - f : 1)) || change;
     if (!reduit) for (const h of appareils.pc.helices) h.rotation.z -= dt * 7 * etat.demonte.pc * 1.4;
     const morse = Math.floor(t / 240);
     appareils.pc.leds.forEach((l, j) => l.material.emissiveIntensity = reduit ? 1.4 : (morse + j) % 3 ? .1 : 2.6);
 
-    if (etat.grave) etat.grave = Math.max(0, etat.grave - dt / 7);
-    const ap = etat.grave ? doux(Math.min(1, (1 - etat.grave) * 6)) * doux(Math.min(1, etat.grave * 5)) : 0;
+    // Une fois coupée, la gravité ne revient qu'en rechargeant la page.
+    horloge = t; const vole = etat.grave !== etat.graveCible; if (vole) { etat.grave = borne(etat.grave + dt / 1.6); change = true; }
+    const ap = doux(etat.grave);
     if (!portrait) for (const p of pieces) {
       p.cible = etat.survole === p.projet.id && !etat.focus ? 1 : 0;
       const vol = etat.focus?.id === p.projet.id && !reduit ? borne(etat.foc * 1.7) : 0;
-      if (p.leve !== p.cible || p.vol !== vol || p.grave !== ap) { p.leve = reduit ? p.cible : borne(p.leve + Math.sign(p.cible - p.leve) * dt * 8); p.vol = vol; p.grave = ap; placer(p); demander(300); change = true; }
+      if (ap && p.leve === p.cible && p.vol === vol && p.grave === ap) { if (etat.face[p.type] > .01 || etat.y < haute) placer(p); } else if (p.leve !== p.cible || p.vol !== vol || p.grave !== ap) { p.leve = reduit ? p.cible : borne(p.leve + Math.sign(p.cible - p.leve) * dt * 8); p.vol = vol; p.grave = ap; placer(p); demander(300); change = true; }
     }
-    if (type && !portrait) for (const [t2, {g}] of Object.entries(groupes)) { const y = t2 === type ? -borne(f * 2.4 - 1.3) * 26 : 0; if (g.position.y !== g.userData.y + y) { g.position.y = g.userData.y + y; change = true; } }
+    if (!portrait) for (const t2 of ORDRE) change = tendre(t2, doux(type === t2 ? Math.max(etat.face[t2], f) : etat.face[t2]), t2 === type ? borne(f * 2.4 - 1.1) : 0) || change;
     const vif = decor.animer(t, dt, etat.nuit, reduit) || ap > 0;
     if (etat.nuit !== etat.nuitCible) { etat.nuit = reduit ? etat.nuitCible : borne(etat.nuit + Math.sign(etat.nuitCible - etat.nuit) * dt * 3.5); demander(200); }
     lampe.intensity = 3.3 * (1 - .9 * etat.nuit); ciel.intensity = 1.1 - .6 * etat.nuit; for (const m of metaux) m.color.copy(m.userData.jour).multiplyScalar(1 - .72 * etat.nuit); scene.fog.color.copy(teinteJour).lerp(teinteNuit, etat.nuit); scene.background.copy(scene.fog.color);
     // Entrée : les lettres tombent et se posent, une à une.
-    if (nomActif && (etat.entree < 1 || sauts.size || ap || nomSale)) {
-      change = true; nomSale = etat.entree < 1 || sauts.size > 0 || ap > 0;
+    if (nomActif && (etat.entree < 1 || sauts.size || ap && etat.y < haute * 1.6 || nomSale)) {
+      change ||= etat.entree < 1 || sauts.size > 0 || vole || !ap; nomSale = etat.entree < 1 || sauts.size > 0;
       for (const rang of nomActif.children) for (const m of rang.children) {
         const e = borne((etat.entree * 1.7 - m.userData.retard) / .7), z = 1 - e, j = sauts.has(m) ? borne((t - sauts.get(m)) / 800) : 0; if (j >= 1) sauts.delete(m);
-        m.position.z = z * z * 46 + Math.sin(j * Math.PI) * (reduit ? 0 : 16) + ap * (10 + 8 * Math.sin(m.position.x)); m.rotation.x = z * z * .5 + ap * .5 * Math.sin(m.position.x * 3);
+        const d = t / 1000, w = m.position.x; m.position.z = z * z * 46 + Math.sin(j * Math.PI) * (reduit ? 0 : 16) + ap * (11 + 7 * Math.sin(w) + 1.6 * Math.sin(d * .8 + w)); m.rotation.x = z * z * .5 + ap * (.45 * Math.sin(w * 3) + .12 * Math.sin(d * .6 + w)); m.rotation.y = ap * .16 * Math.sin(d * .5 + w * 2);
       }
     }
 
     if (f && etat.focus) { scene.updateMatrixWorld(); entre(courant, planFace(type, etat.focus.rect), f, courant); }
     camera.fov = courant.fov; camera.aspect = larg / haute;
     camera.position.copy(courant.p);
-    const pa = (1 - f) * (reduit ? 0 : 1 - .9 * Math.max(...Object.values(etat.demonte))), dist = courant.p.distanceTo(courant.l);
+    const pa = (1 - f) * (reduit ? 0 : 1 - .9 * Math.max(...Object.values(etat.demonte), ...Object.values(etat.face))), dist = courant.p.distanceTo(courant.l);
     camera.position.x += etat.s[0] * dist * .035 * pa; camera.position.y -= etat.s[1] * dist * .022 * pa;
     camera.up.set(0, 1, 0); camera.lookAt(courant.l);
     if (f > .999) camera.quaternion.copy(q0);
@@ -361,21 +416,23 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     rendu.render(scene, camera);
     etat.apresImage?.(t);
 
-    const bouge = sale || vif || sauts.size || Math.abs(etat.y - etat.yCible) > .2 || etat.entree < 1 || (etat.foc !== etat.focCible) || Math.abs(etat.s[0] - etat.souris[0]) + Math.abs(etat.s[1] - etat.souris[1]) > .002;
+    const bouge = sale || sauts.size || Math.abs(etat.y - etat.yCible) > .2 || etat.entree < 1 || (etat.foc !== etat.focCible) || Math.abs(etat.s[0] - etat.souris[0]) + Math.abs(etat.s[1] - etat.souris[1]) > .002;
     if (etat.foc === etat.focCible) etat.finFocus?.();
-    if (bouge || t < eveil) requestAnimationFrame(image); else enMarche = false;
+    derive = vif && !bouge && t >= eveil;
+    if (bouge || vif || t < eveil) requestAnimationFrame(image); else enMarche = false;
   }
 
   let nomActif, nomSale = true, sale = true, pair = 0;
   const sauts = new Map(), ombre = V(0, 0, 0), teinteJour = new THREE.Color(FOND), teinteNuit = new THREE.Color('#050d16');
   function dimensionner() {
-    larg = innerWidth; haute = canvas.clientHeight || innerHeight; portrait = larg / haute < .85;
+    larg = innerWidth; haute = canvas.clientHeight || innerHeight; portrait = larg / haute < .85 || larg <= 820;
     rendu.setSize(larg, haute, false); P = plans();
     for (const g of nom.children) g.visible = false;
     nomActif = composer(portrait ? 'etroit' : 'large'); nomActif.visible = true;
     // Le nom et les trois appareils tiennent dans la largeur, quel que soit le format.
     if (!portrait) for (const n in P) P[n].fov = borne(P[n].fov * Math.max(1, 1.6 / (larg / haute)), 30, 52);
-    for (const {g} of Object.values(groupes)) g.visible = !portrait;
+    plansDeFace();
+    for (const {g} of Object.values(groupes)) { g.visible = !portrait; g.userData.cle = ''; }
     decor.cadrer(portrait);
     sale = nomSale = true;
     demander();
@@ -389,6 +446,16 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     if (portrait) return null;
     lancerRayon(x, y);
     const a = etat.survole && parId.get(etat.survole);
+    if (etat.grave) {
+      // Les pièces flottent : on vise leur place du moment, la plus proche d'abord, avec un peu de marge.
+      let mieux = null, loin = 1e9;
+      for (const p of pieces) {
+        p.corps.getMatrixAt(p.i, M4); inv.multiplyMatrices(p.groupe.matrixWorld, M4); const ech = inv.getMaxScaleOnAxis(); rL.copy(rayon.ray).applyMatrix4(inv.invert()); plat.constant = -p.f.avant;
+        if (!rL.intersectPlane(plat, coup) || Math.abs(coup.x) > p.f.t[0] * .56 || Math.abs(coup.y) > p.f.t[1] * .56) continue;
+        const d = coup.distanceTo(rL.origin) * ech * (p === a ? .8 : 1); if (d < loin) { loin = d; mieux = p; }
+      }
+      return mieux?.projet.id ?? null;
+    }
     if (a && toucher(a.type, a.home.z + 1.1 + a.f.avant) && Math.abs(coup.x - a.home.x) < a.f.t[0] * .565 && Math.abs(coup.y - a.home.y) < a.f.t[1] * .565) return a.projet.id;
     for (const [type, {H, pas, col, liste}] of Object.entries(groupes)) {
       if (!toucher(type, .4)) continue;
@@ -407,12 +474,16 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
   function saluer() { if (reduit) return; let i = 0; const t = performance.now() + 250; for (const rang of nomActif.children) for (const m of rang.children) sauts.set(m, t + i++ * 55); demander(1800); }
   function jouer({nom, objet}) {
     const t = performance.now();
-    if (nom === 'lettres') sauts.set(objet, t); else if (nom === 'lampe' || nom === 'neon') etat.nuitCible = etat.nuitCible ? 0 : 1; else if (nom === 'code') etat.grave = reduit ? 0 : 1; else decor.jouer(nom, t);
+    if (nom === 'lettres') sauts.set(objet, t); else if (nom === 'lampe' || nom === 'neon') etat.nuitCible = etat.nuitCible ? 0 : 1; else if (nom === 'code') etat.graveCible = reduit ? 0 : 1; else decor.jouer(nom, t);
     demander(nom === 'imprimante' ? 4600 : 1700);
   }
   /** Cadre à l'écran de la pièce : haut, bas et milieu. */
   function cadreDe(id) {
     const p = parId.get(id); if (!p || portrait) return null;
+    if (etat.grave) {
+      p.corps.getMatrixAt(p.i, M4); const c = V(0, 0, p.f.avant).applyMatrix4(M4), h = p.f.t[1] * .57, [a, b] = [1, -1].map(s => c.clone().add(V(0, s * h, 0)).applyMatrix4(p.groupe.matrixWorld).project(camera)), haut = (1 - a.y) / 2 * haute;
+      return {x: (a.x + b.x + 2) / 4 * larg, haut, bas: (1 - b.y) / 2 * haute, meuble: haut};
+    }
     const {H} = groupes[p.type], m = V(0, H + .6, 0).applyMatrix4(p.groupe.matrixWorld).project(camera), a = V(p.home.x, p.home.y + p.f.t[1] * .57, p.home.z + 1.4).applyMatrix4(p.groupe.matrixWorld).project(camera), b = V(p.home.x, p.home.y - p.f.t[1] * .57, p.home.z + 1.4).applyMatrix4(p.groupe.matrixWorld).project(camera);
     return {x: (a.x + 1) / 2 * larg, haut: (1 - a.y) / 2 * haute, bas: (1 - b.y) / 2 * haute, meuble: (1 - m.y) / 2 * haute};
   }

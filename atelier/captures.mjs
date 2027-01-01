@@ -17,9 +17,9 @@ for (const p of w.PROJECTS_DATA) {
   console.log(v.nom, page.erreurs.slice(0, 3).join(' | '));
   await page.fermer();
 }
-const page = await nav.page(2048, 2048);
+const page = await nav.page(2304, 2304);
 await page.aller(base + 'atelier/planche.html', 3500);
-writeFileSync('assets/atelier/planche.webp', await page.image('webp', 84, {x: 0, y: 0, width: 2048, height: 2048}));
+writeFileSync('assets/atelier/planche.webp', await page.image('webp', 84, {x: 0, y: 0, width: 2304, height: 2304}));
 // L'ordre des cases voyage avec l'image : retirer un projet ne décale plus les autres étiquettes.
 writeFileSync('data/planche.js', 'window.PLANCHE = ' + JSON.stringify(await page.js('ORDRE'), null, 1) + ';\n');
 await nav.fin(); process.exit(0);

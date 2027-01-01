@@ -61,6 +61,7 @@ function surprise(s) {
   trouvees.push(nom); try { localStorage.setItem('surprises', JSON.stringify(trouvees)); } catch {}
   const t = TEXTES[langue], b = $('#surprise'); $('b', b).textContent = t['s_' + nom];
   $('span', b).textContent = trouvees.length === SURPRISES.length ? t.surprisesToutes : t.surprises.replace('{a}', trouvees.length).replace('{b}', SURPRISES.length);
+  if (trouvees.length === SURPRISES.length) scene.jouer({nom: 'code'});
   b.classList.add('visible'); clearTimeout(minuterie); minuterie = setTimeout(() => b.classList.remove('visible'), 4200);
 }
 function coin() {
@@ -75,7 +76,7 @@ let rang = 0;
 addEventListener('keydown', e => { rang = e.key === CODE[rang] ? rang + 1 : e.key === CODE[0] ? (rang === 2 ? 2 : 1) : 0; if (rang === CODE.length) { rang = 0; if (scene && !ouvert) surprise({nom: 'code'}); } });
 
 /* ---------- Tiroirs : les projets de chaque appareil ---------- */
-const caseDe = p => `${p.case % 8 / 7 * 100}% ${Math.floor(p.case / 8) / 7 * 100}%`;
+const caseDe = p => `${p.case % 9 / 8 * 100}% ${Math.floor(p.case / 9) / 8 * 100}%`;
 for (const liste of $$('[data-tiroir]')) {
   for (const p of projets.filter(p => p.appareil === liste.dataset.tiroir)) {
     const li = document.createElement('li'), b = document.createElement('button');
@@ -116,7 +117,7 @@ function icone(p) {
 function navigateur(p) {
   const f = creer('iframe');
   f.title = TEXTES[langue].demoDe + p.nom; f.allow = 'microphone; camera; fullscreen; clipboard-write; usb; accelerometer; gyroscope';
-  f.src = adresse(p) + (adresse(p).startsWith('projects/demos/') ? `&lang=${langue}` : '');
+  f.src = adresse(p) + (adresse(p).startsWith('projects/demos/') ? `&lang=${langue}` : adresse(p).startsWith('projects/apps/') ? `?lang=${langue}` : '');
   f.addEventListener('load', () => { try { f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) fermer(); }); } catch {} });
   return f;
 }
@@ -136,7 +137,7 @@ function installer(p) {
     bureau.append(...projets.filter(q => q.appareil === 'tel').map(icone));
     const f = navigateur(p); corps.append(f, bureau); tel.append(etat, corps, bas);
     // La barre d'état prend la couleur de l'application.
-    f.addEventListener('load', () => { try { const s = f.contentWindow.getComputedStyle(f.contentDocument.body), c = s.backgroundColor; if (!/, 0\)$/.test(c)) { tel.style.background = c; const [a, b, d] = c.match(/[\d.]+/g).map(Number); tel.style.color = a * .3 + b * .59 + d * .11 < 130 ? '#fff' : '#111'; } } catch {} });
+    f.addEventListener('load', () => { try { const d0 = f.contentDocument, c = [d0.body, d0.documentElement].map(e => f.contentWindow.getComputedStyle(e)).map(s => /, 0\)$/.test(s.backgroundColor) ? s.backgroundImage.match(/rgb\([^)]+\)/g)?.pop() : s.backgroundColor).find(Boolean) || 'rgba(0, 0, 0, 0)'; if (!/, 0\)$/.test(c)) { tel.style.background = c; const [a, b, d] = c.match(/[\d.]+/g).map(Number); tel.style.color = a * .3 + b * .59 + d * .11 < 130 ? '#fff' : '#111'; } } catch {} });
   } else if (p.appareil === 'pc' && !etroit()) {
     const b = poser(creer('div', 'bureau')), ic = creer('div', 'bureau-icones'), barre = creer('div', 'tache'), heure = creer('time');
     ic.append(...projets.filter(q => q.appareil === 'pc').map(icone));
@@ -216,11 +217,13 @@ addEventListener('popstate', () => { const id = new URLSearchParams(location.sea
 const postes = $$('.poste'), catalogue = $('#catalogue'), contact = $('#contact'), barre = $('.barre');
 function tracer() {
   if (!scene) return;
+  racine.classList.toggle('presentoirs', !etroit() && innerWidth / innerHeight >= .85);
   scene.dimensionner();
   const H = innerHeight, chemin = [{plan: 'ouverture', y: 0}, {plan: 'ouverture', y: H * .12}];
   for (const s of postes) {
     const t = s.dataset.poste, y = s.offsetTop, h = s.offsetHeight - H;
-    chemin.push({plan: t + 'Ferme', y: y + h * .06}, {plan: t, y: y + h * .42, ouvert: t}, {plan: t, y: y + h * .84, ouvert: t});
+    // L'appareil se démonte au passage, puis se referme de face, en grand, pour le choix.
+    chemin.push({plan: t + 'Ferme', y: y + h * .04}, {plan: t, y: y + h * .27, ouvert: t}, {plan: t, y: y + h * .33, ouvert: t}, {plan: t + 'Face', y: y + h * .6, face: t}, {plan: t + 'Face', y: y + h * .97, face: t});
   }
   const c = catalogue.offsetTop;
   chemin.push({plan: 'webFerme', y: c}, {plan: 'survol', y: c + H * 1.2}, {plan: 'survol', y: racine.scrollHeight});
@@ -228,7 +231,7 @@ function tracer() {
 }
 function suivre() {
   const y = scrollY, H = innerHeight;
-  for (const s of postes) { const h = s.offsetHeight - H, d = y - s.offsetTop; s.classList.toggle('arrive', d > h * .16 && d < h * .93); }
+  for (const s of postes) { const h = s.offsetHeight - H, d = y - s.offsetTop; s.classList.toggle('arrive', d > h * .16 && d < h * .98); }
   const c = catalogue.getBoundingClientRect();
   barre.classList.toggle('claire', c.top < 40 && c.bottom > 40);
   const id = contact.getBoundingClientRect().top < H / 2 ? 'contact' : c.top < H / 2 ? 'catalogue' : postes.filter(s => s.getBoundingClientRect().top < H / 2).pop()?.id;
@@ -240,7 +243,7 @@ addEventListener('scroll', suivre, {passive: true});
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a[href^="#"]'), s = a && $(a.hash || '#haut'); if (!s) return;
   e.preventDefault();
-  const cible = s.classList.contains('poste') && scene ? s.offsetTop + (s.offsetHeight - innerHeight) * .5 : s === catalogue ? s.offsetTop : s.offsetTop;
+  const cible = s.classList.contains('poste') && scene ? s.offsetTop + (s.offsetHeight - innerHeight) * .75 : s.offsetTop;
   scrollTo({top: cible, behavior: reduit || Math.abs(cible - scrollY) > innerHeight * 6 ? 'auto' : 'smooth'});
   if (location.protocol !== 'file:') history.replaceState(history.state, '', a.hash);
   // Au clavier, la touche Tab continue dans la section atteinte.
@@ -265,7 +268,7 @@ async function demarrer() {
   else if (location.hash.length > 1) $(`a[href="${CSS.escape(location.hash).replace('\\#', '#')}"]`)?.click();
   try {
     if (location.protocol === 'file:' || p.has('sans3d')) throw new Error('3D désactivée');
-    const planche = new Image(); planche.src = 'assets/atelier/planche.webp';
+    const planche = new Image(); planche.src = 'assets/atelier/planche.webp?v=3';
     await Promise.all([planche.decode(), document.fonts.load('900 40px Anybody'), document.fonts.load('600 20px "Instrument Sans"')]);
     // La carte graphique peut mettre plusieurs secondes à préparer les matières : la page simple sert en attendant.
     const prete = creerScene({canvas: $('#scene'), projets, planche, cases: id => parId.get(id).case, reduit, mobile: etroit(), definition: +lire('definition'), surDefinition: d => { try { sessionStorage.setItem('definition', d); } catch {} }});
@@ -275,7 +278,7 @@ async function demarrer() {
     const la = [$('#haut'), ...postes, catalogue, contact].filter(s => s.getBoundingClientRect().top < innerHeight / 2).pop() ?? $('#haut'), ecart = scrollY - la.offsetTop;
     scene = prete; if (langue !== parlee) scene.dessinerVeilles(TEXTES[langue]);
     racine.classList.add('en-3d');
-    if (scrollY > 40) scrollTo({top: la.offsetTop + (la.classList.contains('poste') ? (la.offsetHeight - innerHeight) * .5 : ecart), behavior: 'instant'});
+    if (scrollY > 40) scrollTo({top: la.offsetTop + (la.classList.contains('poste') ? (la.offsetHeight - innerHeight) * .75 : ecart), behavior: 'instant'});
     tracer(); scene.etat.y = scrollY; if (scrollY < innerHeight / 2) scene.saluer();
     let l = innerWidth;
     addEventListener('resize', () => { if (etroit() && innerWidth === l) return; l = innerWidth; tracer(); if (ouvert) { const r = installer(ouvert); scene.recadrer(r); } });

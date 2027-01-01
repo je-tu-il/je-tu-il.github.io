@@ -6,5 +6,8 @@
   "scanall-scanner-r-seau-audit-logiciel-windows": "actions.lancer();attendre=()=>Promise.resolve()",
   "ledcheat-pro-contr-leur-clavier-led-polyvalent": "led(true)",
   "d-mineur-ultime-web-minesweeper-global": "document.querySelectorAll('.gr button')[40].click()",
-  "lecture-rapide-demo": "i=9;voir()"
+  "lecture-rapide-demo": "i=9;voir()",
+  "tidebound": "tMeteo=99;pois=P[0][3];barre=.42;jauge=.62;canne=2;or=1240;passer('lutte');avancer=dt=>{t+=dt;pp=.55};affiche()",
+  "starbastion": "actions.jouer({dataset:{v:0}});or=9999;for(const [x,y,i,n] of [[-34,-38,0,3],[-10,-20,1,2],[-34,-6,2,3],[0,6,3,2],[36,6,0,2],[12,-36,5,2],[52,-20,2,2],[-64,-30,4,1],[36,-42,3,1]])tours.push({x,y,i,n,c:100,r:0,a:0});or=640;vague=8;actions.vague();file=[];[['a',60],['g',92],['a',110],['a',140],['g',165],['b',200],['a',48],['g',225],['a',25]].forEach(([k,d])=>ennemis.push({k,d,v:E[k][1]*.7,x:0,y:0,lent:0,f:0,coup:0}));for(const e of ennemis)e.v*=3;choix=2;hud()",
+  "crystalrush": "or=3480;gem=212;pioche=1;pets=[3,2,0];noeuds.forEach((n,i)=>{n.k=['quartz','emerald','gold','quartz','emerald','gold','emerald','quartz'][i];n.v=Q[n.k][1]});for(const i of [1,5])noeuds[i].v*=.6;hud();iles();combo=9;tCombo=3;avancer=dt=>{t+=dt};"
 }
