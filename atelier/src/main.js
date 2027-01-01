@@ -7,7 +7,8 @@ const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const etroit = () => matchMedia('(max-width: 820px)').matches;
 const projets = (window.PROJECTS_DATA || []).filter(p => window.VITRINE[p.id]).map(p => ({...p, ...window.VITRINE[p.id]}));
 const ordre = Object.keys(window.VITRINE);
-projets.sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id)).forEach((p, i) => { p.case = i; });
+projets.sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id)).forEach(p => { p.case = Math.max(0, window.PLANCHE.indexOf(p.id)); });
+const NOMBRES = {total: projets.length}; for (const p of projets) NOMBRES[p.appareil] = (NOMBRES[p.appareil] || 0) + 1;
 const parId = new Map(projets.map(p => [p.id, p]));
 const capture = p => `assets/captures/${p.id}.webp`;
 const adresse = p => p.demo || p.runnableUrl;
@@ -24,13 +25,54 @@ function traduire(l) {
   langue = window.LANGUE = l;
   const t = TEXTES[l];
   racine.lang = l; document.title = t.titre;
-  for (const e of $$('[data-t]')) e.textContent = t[e.dataset.t];
+  for (const e of $$('[data-t]')) e.textContent = t[e.dataset.t].replace(/\{(\w+)\}/, (_, k) => NOMBRES[k]);
   for (const e of $$('[data-t-aria]')) e.setAttribute('aria-label', t[e.dataset.tAria]);
   const b = $('#langue'); b.textContent = l === 'fr' ? 'English' : 'Français'; b.lang = l === 'fr' ? 'en' : 'fr';
   document.dispatchEvent(new CustomEvent('langue', {detail: l}));
   scene?.dessinerVeilles(t);
   if (ouvert) remplirFiche(ouvert);
 }
+
+/* ---------- Le projet désigné : sur le présentoir ou dans la liste, c'est le même ---------- */
+const etiquette = $('#etiquette');
+let vise = null;
+function designer(id) {
+  if (id === vise) return;
+  const avant = parId.get(vise), p = parId.get(id); vise = id;
+  if (avant) { $(`.tiroir [data-projet="${avant.id}"]`)?.classList.remove('vise'); if (avant.appareil !== p?.appareil) scene?.montrer(avant.appareil, null); }
+  scene?.survoler(id);
+  if (p) { $(`.tiroir [data-projet="${id}"]`)?.classList.add('vise'); scene?.montrer(p.appareil, capture(p)); $('b', etiquette).textContent = p.nom; $('span', etiquette).textContent = p[langue]; }
+  placerEtiquette();
+}
+function placerEtiquette() {
+  const c = vise && !ouvert && scene?.cadreDe(vise);
+  etiquette.classList.toggle('visible', !!c); if (!c) return;
+  const l = etiquette.offsetWidth, h = etiquette.offsetHeight, x = Math.min(innerWidth - l - 12, Math.max(12, c.x - l / 2)), y = c.meuble - h - 18;
+  etiquette.style.transform = `translate(${x | 0}px, ${Math.max(64, y) | 0}px)`;
+}
+
+/* ---------- Surprises cachées dans l'atelier ---------- */
+const SURPRISES = ['canard', 'lampe', 'imprimante', 'cube', 'lettres', 'code'];
+let trouvees = []; try { trouvees = JSON.parse(localStorage.getItem('surprises') || '[]').filter(s => SURPRISES.includes(s)); } catch {}
+let minuterie;
+function surprise(s) {
+  scene.jouer(s); if (s.nom === 'canard') coin();
+  const nom = s.nom === 'neon' ? 'lampe' : s.nom; if (trouvees.includes(nom)) return;
+  trouvees.push(nom); try { localStorage.setItem('surprises', JSON.stringify(trouvees)); } catch {}
+  const t = TEXTES[langue], b = $('#surprise'); $('b', b).textContent = t['s_' + nom];
+  $('span', b).textContent = trouvees.length === SURPRISES.length ? t.surprisesToutes : t.surprises.replace('{a}', trouvees.length).replace('{b}', SURPRISES.length);
+  b.classList.add('visible'); clearTimeout(minuterie); minuterie = setTimeout(() => b.classList.remove('visible'), 4200);
+}
+function coin() {
+  try {
+    const a = coin.a ||= new AudioContext(), t = a.currentTime, o = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(); a.resume();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(430, t); o.frequency.exponentialRampToValueAtTime(250, t + .16); f.type = 'bandpass'; f.frequency.value = 1150; f.Q.value = 3;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2); o.connect(f).connect(g).connect(a.destination); o.start(t); o.stop(t + .22);
+  } catch {}
+}
+const CODE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+let rang = 0;
+addEventListener('keydown', e => { rang = e.key === CODE[rang] ? rang + 1 : e.key === CODE[0] ? (rang === 2 ? 2 : 1) : 0; if (rang === CODE.length) { rang = 0; if (scene && !ouvert) surprise({nom: 'code'}); } });
 
 /* ---------- Tiroirs : les projets de chaque appareil ---------- */
 const caseDe = p => `${p.case % 8 / 7 * 100}% ${Math.floor(p.case / 8) / 7 * 100}%`;
@@ -40,8 +82,7 @@ for (const liste of $$('[data-tiroir]')) {
     b.type = 'button'; b.dataset.projet = p.id;
     const i = document.createElement('i'); i.style.backgroundPosition = caseDe(p); b.append(i);
     b.append(p.nom); li.append(b); liste.append(li);
-    const viser = () => { if (!ouvert && !etroit()) { scene?.survoler(p.id); scene?.montrer(p.appareil, capture(p)); } };
-    const lacher = () => { if (!ouvert) { scene?.survoler(null); scene?.montrer(p.appareil, null); } };
+    const viser = () => { if (!ouvert && !etroit()) designer(p.id); }, lacher = () => { if (!ouvert && vise === p.id) designer(null); };
     b.addEventListener('pointerenter', viser); b.addEventListener('focus', viser);
     b.addEventListener('pointerleave', lacher); b.addEventListener('blur', lacher);
   }
@@ -136,10 +177,11 @@ function ouvrir(id, source, sansHistorique) {
   if (ouvert) return changer(id);
   ouvert = p; retour = source || document.activeElement;
   if (!sansHistorique) { noterAdresse(id); parHistorique = true; }
+  designer(null); racine.style.cursor = '';
   remplirFiche(p); demo.showModal(); racine.classList.add('demo-ouverte'); $('#demoFermer').focus();
   const afficher = () => { if (ouvert !== p) return; installer(p); demo.classList.add('demo-prete'); };
   if (!scene) return afficher();
-  scene.activer(true); scene.survoler(null); scene.montrer(p.appareil, capture(p));
+  scene.activer(true); scene.montrer(p.appareil, capture(p));
   if (p.appareil === 'web') scene.ecrireTitre(p.nom);
   scene.plonger(p.appareil, id, etroit() ? {left: 0, top: innerHeight * .2, width: innerWidth, height: innerWidth / RAPPORT[p.appareil]} : cadre(p.appareil), afficher);
 }
@@ -213,6 +255,7 @@ addEventListener('keydown', e => {
 $('#langue').addEventListener('click', () => { const l = langue === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('langue', l); } catch {} traduire(l); });
 
 /* ---------- Démarrage ---------- */
+const lire = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
 async function demarrer() {
   traduire(choisirLangue());
   const p = new URLSearchParams(location.search);
@@ -225,36 +268,36 @@ async function demarrer() {
     const planche = new Image(); planche.src = 'assets/atelier/planche.webp';
     await Promise.all([planche.decode(), document.fonts.load('900 40px Anybody'), document.fonts.load('600 20px "Instrument Sans"')]);
     // La carte graphique peut mettre plusieurs secondes à préparer les matières : la page simple sert en attendant.
-    const prete = creerScene({canvas: $('#scene'), projets, planche, reduit, mobile: etroit()});
-    prete.dessinerVeilles(TEXTES[langue]); prete.ecrireTitre('JE-TU-IL');
+    const prete = creerScene({canvas: $('#scene'), projets, planche, cases: id => parId.get(id).case, reduit, mobile: etroit(), definition: +lire('definition'), surDefinition: d => { try { sessionStorage.setItem('definition', d); } catch {} }});
+    const parlee = langue; prete.dessinerVeilles(TEXTES[langue]); prete.ecrireTitre('JE-TU-IL');
     await prete.preparer();
     while (ouvert) await new Promise(r => setTimeout(r, 300));
     const la = [$('#haut'), ...postes, catalogue, contact].filter(s => s.getBoundingClientRect().top < innerHeight / 2).pop() ?? $('#haut'), ecart = scrollY - la.offsetTop;
-    scene = prete; scene.dessinerVeilles(TEXTES[langue]);
+    scene = prete; if (langue !== parlee) scene.dessinerVeilles(TEXTES[langue]);
     racine.classList.add('en-3d');
     if (scrollY > 40) scrollTo({top: la.offsetTop + (la.classList.contains('poste') ? (la.offsetHeight - innerHeight) * .5 : ecart), behavior: 'instant'});
-    tracer(); scene.etat.y = scrollY;
+    tracer(); scene.etat.y = scrollY; if (scrollY < innerHeight / 2) scene.saluer();
     let l = innerWidth;
     addEventListener('resize', () => { if (etroit() && innerWidth === l) return; l = innerWidth; tracer(); if (ouvert) { const r = installer(ouvert); scene.recadrer(r); } });
     new ResizeObserver(() => tracer()).observe(catalogue);
     if (matchMedia('(hover: hover)').matches) {
-      let vu = null;
-      addEventListener('pointermove', e => {
-        if (ouvert) return;
-        scene.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
-        const id = e.target === document.body || e.target.closest?.('main') && !e.target.closest('button, a, .nomenclature, .contact') ? scene.viser(e.clientX, e.clientY) : null;
-        if (id !== vu) {
-          if (vu) { scene.montrer(parId.get(vu).appareil, null); $(`.tiroir [data-projet="${vu}"]`)?.classList.remove('vise'); }
-          if (!e.target.closest?.('.tiroir')) scene.survoler(id);
-          if (id) { scene.montrer(parId.get(id).appareil, capture(parId.get(id))); $(`.tiroir [data-projet="${id}"]`)?.classList.add('vise'); }
-          racine.style.cursor = id ? 'pointer' : ''; vu = id;
-        }
-      }, {passive: true});
+      let x = -1, y = -1, cible = null, dernier = 0, surPiece = false;
+      const libre = () => cible === document.body || cible?.closest?.('main') && !cible.closest('button, a, .nomenclature, .contact li');
+      const regarder = () => {
+        if (ouvert || cible?.closest?.('.tiroir')) return;
+        const id = libre() ? scene.viser(x, y) : null;
+        if (id || surPiece) designer(id);
+        surPiece = !!id; racine.style.cursor = id || libre() && scene.fouiller(x, y) ? 'pointer' : '';
+      };
+      addEventListener('pointermove', e => { if (ouvert) return; x = e.clientX; y = e.clientY; cible = e.target; scene.pointer(x / innerWidth * 2 - 1, y / innerHeight * 2 - 1); regarder(); }, {passive: true});
+      // Quand la scène bouge sous une souris immobile, la visée suit.
+      scene.etat.apresImage = t => { if (ouvert) return; if (x >= 0 && t - dernier > 90) { dernier = t; cible = document.elementFromPoint(x, y); regarder(); } placerEtiquette(); };
+      document.documentElement.addEventListener('pointerleave', () => { x = -1; designer(null); });
     }
-    addEventListener('click', e => { if (ouvert || e.target.closest?.('a, button, input, dialog, .nomenclature')) return; const id = scene.viser(e.clientX, e.clientY); if (id) ouvrir(id, $(`.tiroir [data-projet="${id}"]`)); });
-    $('#scene').addEventListener('webglcontextlost', () => { racine.classList.remove('en-3d'); scene = null; });
+    addEventListener('click', e => { if (ouvert || e.target.closest?.('a, button, input, dialog, .nomenclature')) return; const id = scene.viser(e.clientX, e.clientY); if (id) return ouvrir(id, $(`.tiroir [data-projet="${id}"]`)); const s = scene.fouiller(e.clientX, e.clientY); if (s) surprise(s); });
+    $('#scene').addEventListener('webglcontextlost', () => { racine.classList.remove('en-3d'); racine.classList.add('sans-3d'); scene = null; });
   } catch (e) {
-    scene = null; racine.classList.remove('en-3d');
+    scene = null; racine.classList.remove('en-3d'); racine.classList.add('sans-3d');
     if (!/désactivée/.test(e.message)) console.warn('Affichage sans 3D :', e.message);
   }
   window.ATELIER.scene = scene;

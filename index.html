@@ -4,23 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jules Reymond : applications, jeux et outils à essayer</title>
-  <meta name="description" content="Portfolio de Jules Reymond (Je-tu-il). 61 projets à essayer dans la page : applications mobiles, outils Windows, sites et jeux.">
+  <meta name="description" content="Portfolio de Jules Reymond (Je-tu-il). 58 projets à essayer dans la page : applications mobiles, outils Windows, sites et jeux.">
   <meta name="theme-color" content="#0a3a30">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="canonical" href="https://je-tu-il.github.io/">
   <meta property="og:title" content="Jules Reymond : applications, jeux et outils à essayer">
-  <meta property="og:description" content="61 projets à essayer dans la page : applications mobiles, outils Windows, sites et jeux.">
+  <meta property="og:description" content="58 projets à essayer dans la page : applications mobiles, outils Windows, sites et jeux.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://je-tu-il.github.io/">
   <meta property="og:image" content="https://je-tu-il.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/atelier/atelier.css?v=1">
+  <link rel="stylesheet" href="assets/atelier/atelier.css?v=2">
   <script>document.documentElement.classList.add('js');</script>
-  <script defer src="data/projects.js?v=20261231"></script>
-  <script defer src="data/vitrine.js?v=1"></script>
+  <script defer src="data/projects.js?v=20270101"></script>
+  <script defer src="data/vitrine.js?v=2"></script>
+  <script defer src="data/planche.js?v=2"></script>
   <script defer src="main.js?v=atelier-10"></script>
-  <script defer src="assets/atelier/app.js?v=1"></script>
+  <script defer src="assets/atelier/app.js?v=2"></script>
 </head>
 <body>
   <a class="evitement" href="#catalogue" data-t="evitement">Aller à la liste des projets</a>
@@ -40,6 +41,7 @@
 
   <main>
     <section class="ouverture" id="haut" data-plan="ouverture">
+      <picture class="affiche"><source media="(max-aspect-ratio: 17/20)" srcset="assets/atelier/ouverture-haute.webp"><img src="assets/atelier/ouverture.webp" width="1600" height="1000" alt="" fetchpriority="high"></picture>
       <h1><span>Jules</span> <span>Reymond</span></h1>
       <div class="ouverture-texte">
         <p data-t="intro">Je développe des applications, je façonne des objets en 3D et je démonte des systèmes pour comprendre comment ils fonctionnent.</p>
@@ -52,7 +54,7 @@
         <img class="repli" src="assets/atelier/vue-tel.webp" width="1200" height="800" alt="" loading="lazy">
         <div class="poste-texte">
           <h2 data-t="telTitre">Dans le téléphone</h2>
-          <p data-t="telTexte">14 applications mobiles. Choisissez-en une, elle s’ouvre sur l’écran.</p>
+          <p data-t="telTexte">13 applications mobiles. Choisissez-en une, elle s’ouvre sur l’écran.</p>
           <ul class="tiroir" data-tiroir="tel"></ul>
         </div>
       </div>
@@ -63,7 +65,7 @@
         <img class="repli" src="assets/atelier/vue-pc.webp" width="1200" height="800" alt="" loading="lazy">
         <div class="poste-texte">
           <h2 data-t="pcTitre">Sur le bureau</h2>
-          <p data-t="pcTexte">20 outils pour ordinateur, à essayer dans un petit bureau Windows.</p>
+          <p data-t="pcTexte">18 outils pour ordinateur, à essayer dans un petit bureau Windows.</p>
           <ul class="tiroir" data-tiroir="pc"></ul>
         </div>
       </div>
@@ -82,7 +84,7 @@
 
     <section class="nomenclature" id="catalogue">
       <div class="nomenclature-tete">
-        <h2><span data-project-total>61</span> <span data-t="pieces">projets</span></h2>
+        <h2><span data-project-total>58</span> <span data-t="pieces">projets</span></h2>
         <div class="recherche">
           <label for="mainSearchInput" data-t="chercher">Chercher un projet ou une technologie</label>
           <input id="mainSearchInput" type="search" autocomplete="off" spellcheck="false">
@@ -106,6 +108,9 @@
       <footer><a href="mentions-legales.html" data-t="mentions">Mentions légales</a></footer>
     </section>
   </main>
+
+  <div id="etiquette" aria-hidden="true"><b></b><span></span></div>
+  <div id="surprise" role="status"><b></b><span></span></div>
 
   <dialog id="demo" aria-labelledby="demoNom">
     <div class="demo-fiche">

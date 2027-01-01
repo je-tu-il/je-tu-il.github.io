@@ -4,7 +4,7 @@ import {Appareil, boite, circuit, cylindre, ecran, maille, matiere, plaque, toil
 function ventilateur(r, couleur = '#1c1f20') {
   const g = new THREE.Group(), m = matiere(couleur, .5, .1);
   maille(plaque(r * 2.1, r * 2.1, .4, .6, [r * 1.96, r * 1.96, r * .97]), m, 0, 0, 0, g);
-  const helice = new THREE.Group(); g.add(helice);
+  const helice = new THREE.Group(); helice.userData.libre = true; g.add(helice);
   const axe = maille(cylindre(r * .32, .5), m, 0, 0, 0, helice); axe.rotation.x = Math.PI / 2;
   for (let i = 0; i < 9; i++) {
     const bras = new THREE.Group(); bras.rotation.z = i / 9 * Math.PI * 2; helice.add(bras);
@@ -27,7 +27,7 @@ export function creerPC() {
   const diffuseur = maille(boite(L, H, .16, .05), matiere('#f3f6f4', .7, 0, {emissive: '#c9dcd8', emissiveIntensity: .35}), -6, y, .3);
   a.piece(diffuseur, [.8, .6, 1.2], .08);
   const alim = new THREE.Group(); alim.position.set(-6, y, -.1);
-  maille(boite(15, 9, .2, .06), new THREE.MeshStandardMaterial({map: circuit(15, 9, '#1d5a3c', 91), roughness: .5}), 0, 0, 0, alim);
+  maille(boite(15, 9, .2, .06), new THREE.MeshLambertMaterial({map: circuit(15, 9, '#1d5a3c', 91)}), 0, 0, 0, alim);
   for (const [x, yy, r, h] of [[-5, 2, .8, 1.1], [-3, 2.3, .6, .9], [3.5, -2, .9, 1.1]]) { const c = maille(cylindre(r, h), noir, x, yy, -h / 2, alim); c.rotation.x = Math.PI / 2; }
   maille(boite(3, 2.4, .5), acier, 2, 1.6, -.3, alim);
   a.piece(alim, [1.6, 2.6, -4.4], .14);
@@ -42,10 +42,10 @@ export function creerPC() {
   const clavier = new THREE.Group(); clavier.position.set(-6, .7, 11);
   maille(boite(25, 1, 8.4, .3), coque, 0, 0, 0, clavier);
   const touches = new THREE.Group(); clavier.add(touches);
-  const n = 15 * 5, geo = boite(1.28, .6, 1.24, .14), T = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({roughness: .6}), n), M = new THREE.Matrix4(), C = new THREE.Color();
+  const n = 15 * 5, geo = boite(1.28, .6, 1.24, .14), T = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({}), n), M = new THREE.Matrix4(), C = new THREE.Color();
   for (let i = 0; i < n; i++) { const r = Math.floor(i / 15), k = i % 15; T.setMatrixAt(i, M.makeTranslation(-10.7 + k * 1.44, .75, -2.4 + r * 1.42)); T.setColorAt(i, C.set(i === 0 || i === 59 ? '#ff6a1f' : (k > 12 || (k < 1 && r)) ? '#a9b5ac' : '#f3f1ea')); }
   T.castShadow = T.receiveShadow = true; touches.add(T);
-  const leds = [0, 1, 2].map(i => { const l = maille(boite(.5, .12, .22, .05), new THREE.MeshStandardMaterial({color: '#0d3a1f', emissive: '#53ff8a', emissiveIntensity: 0}), 10.2, .52, -3.7 + i * .5, clavier); l.castShadow = false; return l; });
+  const leds = [0, 1, 2].map(i => { const l = maille(boite(.5, .12, .22, .05), new THREE.MeshLambertMaterial({color: '#0d3a1f', emissive: '#53ff8a', emissiveIntensity: 0}), 10.2, .52, -3.7 + i * .5, clavier); l.castShadow = false; l.userData.libre = true; return l; });
   a.piece(clavier, [0, 0, 2.6]);
 
   // Tour ouverte, côté vitré vers la caméra.
@@ -56,7 +56,7 @@ export function creerPC() {
   maille(boite(.4, HT, P, .12), tole, -W / 2, 0, 0, caisse);
   a.piece(caisse, [0, 0, -2.6]);
   const mere = new THREE.Group(); mere.position.set(X - 2, HT / 2 + 2.4, -P / 2 + .6);
-  maille(boite(14, 15, .24, .06), new THREE.MeshStandardMaterial({map: circuit(14, 15, '#17324a', 31), roughness: .5}), 0, 0, 0, mere);
+  maille(boite(14, 15, .24, .06), new THREE.MeshLambertMaterial({map: circuit(14, 15, '#17324a', 31)}), 0, 0, 0, mere);
   maille(boite(3.4, 3.4, .3, .06), acier, -.5, 3, .3, mere); maille(boite(12, .7, .5, .06), noir, 0, -2.4, .3, mere); maille(boite(12, .7, .5, .06), noir, 0, -5.4, .3, mere);
   maille(boite(2, 6, 1.4, .2), acier, -5.6, 3.4, .7, mere);
   a.piece(mere, [0, .6, 0], .1);
@@ -74,15 +74,15 @@ export function creerPC() {
   a.piece(gpu, [1.4, -.8, 9.5], .16);
   const bloc = new THREE.Group(); bloc.position.set(X - 4, 4.2, -.2);
   maille(boite(11, 5.6, 7.6, .25), noir, 0, 0, 0, bloc);
-  const et = new THREE.Mesh(new THREE.PlaneGeometry(7, 3.6), new THREE.MeshStandardMaterial({roughness: .8, map: toile(420, 216, (c, l, h) => { c.fillStyle = '#ff6a1f'; c.fillRect(0, 0, l, h); c.fillStyle = '#17191a'; c.font = '800 74px Anybody, sans-serif'; c.fillText('230 V~', 24, 100); c.font = '26px sans-serif'; c.fillText('Débrancher avant d’ouvrir', 26, 158); })}));
+  const et = new THREE.Mesh(new THREE.PlaneGeometry(7, 3.6), new THREE.MeshLambertMaterial({map: toile(420, 216, (c, l, h) => { c.fillStyle = '#ff6a1f'; c.fillRect(0, 0, l, h); c.fillStyle = '#17191a'; c.font = '800 74px Anybody, sans-serif'; c.fillText('230 V~', 24, 100); c.font = '26px sans-serif'; c.fillText('Débrancher avant d’ouvrir', 26, 158); })}));
   et.position.set(0, 0, 3.82); bloc.add(et);
   a.piece(bloc, [-1, 0, 7.2], .26);
   const avant = new THREE.Group(); avant.position.set(X + W / 2, HT / 2 + .5, 0); avant.rotation.y = Math.PI / 2;
   maille(plaque(P, HT, .3, .4, null, .08), tole, 0, 0, 0, avant);
   const va = [-5.4, 0, 5.4].map(yy => { const v = ventilateur(2.3); v.position.set(0, yy, -.8); avant.add(v); return v; });
   a.piece(avant, [6.4, 0, 0], .06);
-  const vitre = new THREE.Mesh(boite(W - .2, HT - .2, .2, .08), new THREE.MeshStandardMaterial({color: '#cfe4e0', roughness: .05, transparent: true, opacity: .14, depthWrite: false}));
+  const vitre = new THREE.Mesh(boite(W - .2, HT - .2, .2, .08), new THREE.MeshLambertMaterial({color: '#cfe4e0', transparent: true, opacity: .14, depthWrite: false}));
   vitre.position.set(X, HT / 2 + .5, P / 2);
   a.piece(vitre, [3, 0, 14.5]);
-  return Object.assign(a, {ecran: e, leds, helices: [vr, ...vg, ...va].map(v => v.userData.helice), clavier});
+  return Object.assign(a.alleger(), {ecran: e, leds, helices: [vr, ...vg, ...va].map(v => v.userData.helice), clavier});
 }

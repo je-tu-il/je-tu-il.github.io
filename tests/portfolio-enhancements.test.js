@@ -11,8 +11,8 @@ const projects = require('../data/projects.json');
 const readmes = require('../data/readmes.json');
 const renderMarkdown = require('../data/markdown-renderer.js');
 
-test('all 61 projects have valid githubUrl and downloadUrl', () => {
-  assert.equal(projects.length, 61);
+test('all 58 projects have valid githubUrl and downloadUrl', () => {
+  assert.equal(projects.length, 58);
   for (const p of projects) {
     assert.ok(p.githubUrl && p.githubUrl.startsWith('https://github.com/je-tu-il/'), `Project ${p.id} missing githubUrl`);
     assert.ok(p.downloadUrl && p.downloadUrl.endsWith('/archive/refs/heads/main.zip'), `Project ${p.id} missing downloadUrl`);
@@ -20,9 +20,9 @@ test('all 61 projects have valid githubUrl and downloadUrl', () => {
   }
 });
 
-test('all 61 projects have complete markdown README.md', () => {
+test('all 58 projects have complete markdown README.md', () => {
   const ids = Object.keys(readmes);
-  assert.equal(ids.length, 61);
+  assert.equal(ids.length, 58);
   for (const p of projects) {
     const md = readmes[p.id];
     assert.ok(md && md.length > 30, `Project ${p.id} has empty or missing README`);
@@ -113,4 +113,10 @@ test('catalogue groups the projects and combines category and accent-insensitive
   search.value = '';
   search.events.input();
   assert.equal(visible().length, projects.filter(project => project.runnableUrl).length);
+});
+
+test('every showcased project has its own label in the atlas', () => {
+  const window = {};
+  for (const file of ['data/vitrine.js', 'data/planche.js']) new Function('window', fs.readFileSync(path.join(__dirname, '..', file), 'utf8'))(window);
+  for (const id of Object.keys(window.VITRINE)) assert.ok(window.PLANCHE.includes(id), id + ' : relancer node atelier/captures.mjs');
 });

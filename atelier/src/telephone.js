@@ -7,7 +7,7 @@ export function creerTelephone() {
   const titane = matiere('#b9b3a8', .32, .95), noir = matiere('#111314', .55, .2), acier = matiere('#cfd2d1', .28, 1);
 
   const verre = new THREE.Mesh(plaque(L - .12, H - .12, 1.12, .09, null, .03),
-    new THREE.MeshStandardMaterial({color: '#dfeef0', roughness: .04, transparent: true, opacity: .13, depthWrite: false}));
+    new THREE.MeshLambertMaterial({color: '#dfeef0', transparent: true, opacity: .13, depthWrite: false}));
   verre.position.z = .43;
   a.piece(verre, [0, 0, 5.4]);
 
@@ -28,7 +28,7 @@ export function creerTelephone() {
 
   const batterie = new THREE.Group(); batterie.position.set(-1.05, -1.3, -.02);
   maille(boite(3.7, 8.6, .34, .18), noir, 0, 0, 0, batterie);
-  const etiq = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 7.6), new THREE.MeshStandardMaterial({roughness: .8, map: toile(310, 760, (c, l, h) => {
+  const etiq = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 7.6), new THREE.MeshLambertMaterial({map: toile(310, 760, (c, l, h) => {
     c.fillStyle = '#17191a'; c.fillRect(0, 0, l, h); c.fillStyle = '#e9e6dc'; c.font = '700 62px Anybody, sans-serif'; c.fillText('Li-ion', 24, 92);
     c.font = '22px sans-serif'; ['Rechargeable', 'Ne pas percer', 'Ne pas jeter au feu'].forEach((s, i) => c.fillText(s, 26, 150 + i * 34));
     c.strokeStyle = '#e9e6dc'; c.lineWidth = 5; c.strokeRect(26, 620, 90, 90); c.beginPath(); c.moveTo(26, 620); c.lineTo(116, 710); c.stroke();
@@ -38,7 +38,7 @@ export function creerTelephone() {
   a.piece(batterie, [-1.6, -.4, -5.2], .1);
 
   const carte = new THREE.Group(); carte.position.set(2.05, 1.1, -.02);
-  maille(boite(2.1, 9.6, .16, .06), new THREE.MeshStandardMaterial({map: circuit(2.1, 9.6, '#143b34'), roughness: .5}), 0, 0, 0, carte);
+  maille(boite(2.1, 9.6, .16, .06), new THREE.MeshLambertMaterial({map: circuit(2.1, 9.6, '#143b34')}), 0, 0, 0, carte);
   for (const [x, y, l, h] of [[0, 2.6, 1.5, 1.5], [-.2, .6, 1.2, 1.3], [.1, -1.3, 1.4, .9], [-.3, -3, .9, 1.4]]) for (const z of [.13, -.13]) maille(boite(l, h, .13, .05), y > 2 ? noir : acier, x, y, z, carte);
   a.piece(carte, [3.2, 1, -8.4], .16);
 
@@ -46,7 +46,7 @@ export function creerTelephone() {
   maille(boite(3, 3, .4, .3), noir, 0, 0, 0, photo);
   for (const [x, y] of [[-.68, .68], [-.68, -.68], [.68, 0]]) {
     const o = maille(cylindre(.6, .5), acier, x, y, -.2, photo); o.rotation.x = Math.PI / 2;
-    const v = maille(cylindre(.46, .52), new THREE.MeshStandardMaterial({color: '#0b1522', roughness: .05}), x, y, -.22, photo); v.rotation.x = Math.PI / 2;
+    const v = maille(cylindre(.46, .52), new THREE.MeshLambertMaterial({color: '#0b1522'}), x, y, -.22, photo); v.rotation.x = Math.PI / 2;
     const v2 = maille(cylindre(.42, .5), acier, x, y, .1, photo); v2.rotation.x = Math.PI / 2;
   }
   a.piece(photo, [-.4, 2.4, -9.6], .22);
@@ -64,5 +64,5 @@ export function creerTelephone() {
   for (const [x, y] of [[-3.1, 7], [3.1, 7], [-3.1, -7], [3.1, -7]]) {
     const v = maille(cylindre(.1, .5, 12), acier, x, y, 0); v.rotation.x = Math.PI / 2; a.piece(v, [0, 0, 4.4], .3); vis.push(v);
   }
-  return Object.assign(a, {ecran: e, visee: new THREE.Vector3(0, 0, 0)});
+  return Object.assign(a.alleger(), {ecran: e, visee: new THREE.Vector3(0, 0, 0)});
 }

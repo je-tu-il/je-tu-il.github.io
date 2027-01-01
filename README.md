@@ -1,16 +1,17 @@
 # Portfolio de Jules Reymond
 
-Le site publié sur [je-tu-il.github.io](https://je-tu-il.github.io) : 61 projets à essayer sans quitter la page.
+Le site publié sur [je-tu-il.github.io](https://je-tu-il.github.io) : 58 projets à essayer sans quitter la page.
 
 ![Le plan de travail en 3D](og-image.png)
 
-Un plan de travail en 3D porte trois appareils qui se démontent au défilement : un iPhone, un PC et une borne d'arcade. Chaque projet est une pièce posée devant son appareil. Un clic fait plonger la caméra dans l'écran, où la démo s'ouvre et se manipule.
+Un plan de travail en 3D porte trois appareils qui se démontent au défilement : un iPhone, un PC et une borne d'arcade. Chaque projet est une pièce rangée sur le présentoir de son appareil. Un clic fait plonger la caméra dans l'écran, où la démo s'ouvre et se manipule.
 
 | Téléphone | Ordinateur | Borne |
 |---|---|---|
 | ![](assets/atelier/vue-tel.webp) | ![](assets/atelier/vue-pc.webp) | ![](assets/atelier/vue-web.webp) |
 
 - Français et anglais, selon la langue du navigateur ou `?lang=fr` / `?lang=en`.
+- Six surprises cachées dans l'atelier.
 - Recherche (`/` ou `Ctrl+K`) et filtres par catégorie.
 - Lien direct vers une démo : `?projet=<identifiant>`.
 - Sans WebGL, la page simple garde toutes les démos. `?sans3d` force cet affichage.
@@ -33,6 +34,7 @@ python -m http.server 4321 --bind 127.0.0.1
 | `assets/atelier/` | Fichiers construits, styles et images de l'atelier |
 | `data/projects.json`, `.js` | Projets publics |
 | `data/vitrine.js` | Nom court, appareil, phrase et démo de chaque projet |
+| `data/planche.js` | Ordre des étiquettes dans `assets/atelier/planche.webp`, écrit par `atelier/captures.mjs` |
 | `projects/demos/` | Démos reconstituées pour les applications qui ne tournent pas dans un navigateur |
 | `projects/<nom>/` | Démos web des autres projets |
 

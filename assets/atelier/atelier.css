@@ -35,7 +35,8 @@ h1, h2 { font-family: var(--titre); font-weight: 850; font-stretch: 125%; line-h
 .marque { font: 800 1.05rem/1 var(--titre); font-stretch: 120%; }
 .langue { border: 0; background: var(--encre); color: var(--nuit); border-radius: 99px; padding: .5rem .95rem; font-weight: 650; }
 .langue:hover { background: var(--jaune); }
-html:not(.en-3d) .barre:not(.claire) { background: var(--fond); }
+html.sans-3d .barre:not(.claire) { background: var(--fond); }
+html:not(.en-3d):not(.sans-3d) .barre:not(.claire) { background: linear-gradient(#0a2f2cf2 40%, #0a2f2c99); }
 .barre.claire { background: var(--papier); color: var(--nuit); }
 .barre.claire .langue { background: var(--nuit); color: var(--papier); }
 
@@ -43,7 +44,15 @@ main { position: relative; }
 main > section:focus { outline: 0; }
 .ouverture { height: 100svh; min-height: 34rem; padding: 0 var(--marge) clamp(1.4rem, 4vh, 3rem); display: flex; flex-direction: column; justify-content: flex-end; }
 .ouverture h1 { font-size: clamp(3.4rem, 12.5vw, 12rem); margin-bottom: auto; padding-top: 20vh; color: var(--orange); }
-.en-3d .ouverture h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.en-3d .ouverture h1, .js:not(.sans-3d) .ouverture h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* L'affiche est la première image de la scène : elle tient la place pendant que la carte graphique se prépare. */
+.affiche { display: none; }
+.ouverture { position: relative; z-index: 0; }
+.js:not(.sans-3d) .affiche { display: block; position: absolute; z-index: -1; inset: 0; }
+.affiche img { width: 100%; height: 100%; object-fit: cover; }
+.en-3d .ouverture .affiche { visibility: hidden; opacity: 0; transition: opacity .6s .15s, visibility .8s; }
+.ouverture::after { content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: 15rem; background: linear-gradient(#0a2f2c00, #0a2f2cd0); pointer-events: none; }
+.sans-3d .ouverture::after { display: none; }
 .ouverture-texte { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
 .ouverture-texte p { max-width: 38ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.4; text-wrap: pretty; }
 .bouton { flex: none; display: inline-flex; align-items: center; min-height: 3.2rem; padding: 0 1.5rem; background: var(--jaune); color: var(--nuit); font-weight: 700; text-decoration: none; border-radius: 99px; transition: background .2s, transform .3s var(--sortie); }
@@ -58,17 +67,17 @@ main > section:focus { outline: 0; }
 .poste p { margin: 1rem 0 1.4rem; max-width: 34ch; font-size: 1.12rem; line-height: 1.4; }
 .en-3d .poste-texte { opacity: 0; visibility: hidden; transform: translateY(1.4rem); transition: opacity .35s, transform .7s var(--sortie), visibility .35s; }
 .en-3d .poste.arrive .poste-texte { opacity: 1; visibility: visible; transform: none; transition: opacity .35s, transform .7s var(--sortie), visibility 0s; }
-.en-3d .barre:not(.claire)::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -2.2rem; background: linear-gradient(#0a3a30d9, #0a3a3000); pointer-events: none; }
-.en-3d .poste-scene::before { content: ''; position: absolute; inset: 0 52% 0 0; background: linear-gradient(90deg, #0a3a30e6 35%, #0a3a3000); opacity: 0; transition: opacity .5s; }
+.en-3d .barre:not(.claire)::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -2.2rem; background: linear-gradient(#0a2f2cf2 20%, #0a2f2c00); pointer-events: none; }
+.en-3d .poste-scene::before { content: ''; position: absolute; inset: 0 52% 0 0; background: linear-gradient(90deg, #0a2f2cf2 45%, #0a2f2c00); opacity: 0; transition: opacity .5s; }
 .en-3d .arrive .poste-scene::before { opacity: 1; }
 .en-3d .poste-texte { position: relative; }
 .en-3d .repli { display: none; }
 .repli { width: 100%; height: auto; border-radius: 12px; }
 html:not(.en-3d) .poste-scene { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; padding: 4rem var(--marge); }
 html:not(.en-3d) .poste-texte { width: auto; }
-.tiroir { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.2rem; }
-.tiroir button { width: 100%; min-height: 2.25rem; padding: .2rem 0; border: 0; background: none; text-align: left; font-weight: 600; line-height: 1.2; transition: color .15s, translate .3s var(--sortie); }
-.tiroir button:hover, .tiroir button.vise { color: var(--jaune); translate: .35rem 0; }
+.tiroir { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .4rem; margin-inline: -.7rem; }
+.tiroir button { width: 100%; min-height: 2.25rem; padding: .25rem .7rem; border: 0; border-radius: 8px; background: none; text-align: left; font-weight: 600; line-height: 1.2; }
+.tiroir button:hover, .tiroir button.vise { background: var(--jaune); color: var(--nuit); }
 .tiroir i { display: none; }
 
 .nomenclature { position: relative; z-index: 2; background: var(--papier); color: var(--nuit); padding: clamp(5rem, 10vw, 8rem) var(--marge); border-radius: 18px 18px 0 0; }
@@ -105,6 +114,16 @@ html:not(.en-3d) .poste-texte { width: auto; }
 .contact a:hover { color: var(--jaune); }
 .contact footer { font-size: .95rem; color: var(--doux); }
 .en-3d .contact { background: linear-gradient(#0a3a3000 30%, #0a3a30e0 78%); }
+
+/* Le nom de la pièce désignée, et les surprises. */
+#etiquette, #surprise { position: fixed; z-index: 5; pointer-events: none; opacity: 0; display: grid; gap: .15rem; }
+#etiquette { left: 0; top: 0; width: max-content; max-width: 19rem; padding: .6rem .9rem .7rem; border-radius: 10px; background: var(--papier); color: var(--nuit); font-size: .95rem; line-height: 1.3; transition: opacity .12s; }
+#etiquette b { font: 800 1.1rem/1.1 var(--titre); font-stretch: 108%; }
+#etiquette.visible, #surprise.visible { opacity: 1; }
+#surprise { left: 50%; top: 5rem; translate: -50% -1rem; padding: .8rem 1.3rem; border-radius: 12px; background: var(--jaune); color: var(--nuit); text-align: center; transition: opacity .25s, translate .5s var(--sortie); }
+#surprise.visible { translate: -50% 0; }
+#surprise b { font: 800 1.15rem/1.15 var(--titre); font-stretch: 108%; }
+@media (max-width: 820px) { #etiquette { display: none; } #surprise { width: max-content; max-width: 90vw; } }
 
 /* La démo : la fiche à gauche, l'appareil à droite. */
 #demo { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--encre); overflow: hidden; }
@@ -181,11 +200,11 @@ html:not(.en-3d) .demo-ecran { box-shadow: 0 0 0 10px #17191a, 0 24px 60px #0008
   .poste p { margin: .5rem 0 .9rem; font-size: 1.05rem; }
   .en-3d .poste-scene::before { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(#0a3a3000, #0a3a30f2 42%); }
   .poste-texte { position: relative; }
-  .tiroir { display: flex; gap: .7rem; overflow-x: auto; padding-inline: var(--marge); scroll-snap-type: x proximity; scroll-padding-inline: var(--marge); scrollbar-width: none; }
+  .tiroir { display: flex; gap: .7rem; margin-inline: 0; overflow-x: auto; padding-inline: var(--marge); scroll-snap-type: x proximity; scroll-padding-inline: var(--marge); scrollbar-width: none; }
   .tiroir li { flex: none; width: 6.8rem; scroll-snap-align: start; }
-  .tiroir button { display: grid; gap: .5rem; align-content: start; font-size: .95rem; overflow-wrap: anywhere; }
+  .tiroir button { display: grid; gap: .5rem; padding: .2rem 0; align-content: start; font-size: .95rem; overflow-wrap: anywhere; }
   .tiroir i { display: block; width: 6.8rem; height: 6.8rem; border-radius: 14px; background: url('planche.webp') 0 0 / 800% 800%; }
-  .tiroir button:hover { translate: none; }
+  .tiroir button:hover { background: none; color: inherit; }
   html:not(.en-3d) .poste-scene { grid-template-columns: minmax(0, 1fr); padding: 2.5rem 0; gap: 1.4rem; }
   html:not(.en-3d) .repli { border-radius: 0; }
   .nomenclature-tete, .project-list { grid-template-columns: 1fr; }
@@ -210,8 +229,9 @@ html:not(.en-3d) .demo-ecran { box-shadow: 0 0 0 10px #17191a, 0 24px 60px #0008
   .marque { font-size: .8rem; }
   .langue { font-size: .92rem; padding: .5rem .7rem; }
 }
-@media (max-height: 760px) and (min-width: 821px) {
-  .tiroir button { min-height: 1.95rem; font-size: 1rem; }
+@media (max-height: 820px) and (min-width: 821px) {
+  .poste h2 { font-size: clamp(2rem, 3.4vw, 3.2rem); }
+  .tiroir button { min-height: 1.85rem; padding-block: .15rem; font-size: 1rem; }
   .poste p { margin: .6rem 0 .8rem; }
 }
 @media (prefers-reduced-motion: reduce) {

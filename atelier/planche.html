@@ -16,5 +16,6 @@ Object.entries(VITRINE).forEach(([id,v],i)=>{const d=document.createElement('div
  if(v.appareil==='tel'){d.className='tel';if(ic[v.nom])d.innerHTML=`<img src="../assets/app-icons/${ic[v.nom]}.png">`;else if(v.nom==='NoTime'){d.className='pts';d.style.background='#111';d.innerHTML='<i></i>'.repeat(81)}else{d.className='gros';d.textContent=v.nom}}
  else{d.className='et';d.innerHTML=`<img src="../assets/captures/${id}.webp"><b>${v.nom}</b>`}
  document.body.append(d)});
+window.ORDRE=Object.keys(VITRINE);
 document.fonts.ready.then(()=>{for(const b of document.querySelectorAll('b')){let t=58;while((b.scrollWidth>b.clientWidth||b.scrollHeight>120)&&t>22)b.style.fontSize=(t-=2)+'px'}});
 </script>
