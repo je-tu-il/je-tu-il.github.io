@@ -17,18 +17,18 @@
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/nousdeux.png",
       "tintColor": "#E11D48",
       "version": "1.0.2",
-      "versionDate": "2026-12-23",
+      "versionDate": "2026-12-31",
       "versionDescription": "Archive iOS v1.0.2 pour installation hors App Store.",
       "downloadURL": "https://github.com/je-tu-il/NousDeux/releases/download/v1.0.2/NousDeux.ipa",
-      "size": 33969270,
+      "size": 33606444,
       "versions": [
         {
           "version": "1.0.2",
           "buildNumber": "1",
-          "date": "2026-12-23",
+          "date": "2026-12-31",
           "localizedDescription": "Archive iOS v1.0.2 pour installation hors App Store.",
           "downloadURL": "https://github.com/je-tu-il/NousDeux/releases/download/v1.0.2/NousDeux.ipa",
-          "size": 33969270,
+          "size": 33606444,
           "minOSVersion": "16.4"
         },
         {
@@ -44,10 +44,10 @@
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSCameraUsageDescription": "NousDeux a besoin d'acc�der � votre appareil photo pour vous prendre en photo pour votre profil.",
+          "NSCameraUsageDescription": "NousDeux a besoin d'accéder à votre appareil photo pour vous prendre en photo pour votre profil.",
           "NSFaceIDUsageDescription": "Allow NousDeux to access your Face ID biometric data.",
-          "NSPhotoLibraryUsageDescription": "NousDeux a besoin d'acc�der � vos photos pour vous permettre de choisir une photo de profil.",
-          "NSUserTrackingUsageDescription": "Cette autorisation permet d'afficher des annonces personnalis�es."
+          "NSPhotoLibraryUsageDescription": "NousDeux a besoin d'accéder à vos photos pour vous permettre de choisir une photo de profil.",
+          "NSUserTrackingUsageDescription": "Cette autorisation permet d'afficher des annonces personnalisées."
         }
       }
     },
@@ -82,34 +82,25 @@
     },
     {
       "name": "PassApp",
-      "bundleIdentifier": "com.passapp.ios",
+      "bundleIdentifier": "com.jetuil.passapp",
       "developerName": "Je-tu-il",
       "subtitle": "Mots de passe, codes et fichiers",
       "localizedDescription": "Un coffre chiffré sur l'appareil pour les mots de passe, les codes à usage unique, les notes et les fichiers. Ouverture avec Face ID. Version Windows sur la même page GitHub.",
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/passapp.png",
       "tintColor": "#7C3AED",
-      "version": "0.2.0",
-      "versionDate": "2026-12-24",
-      "versionDescription": "Coffre refait : codes, fichiers chiffrés et champs libres.",
-      "downloadURL": "https://github.com/je-tu-il/PassApp/releases/download/v0.2.0/PassApp-AltStore.ipa",
-      "size": 904468,
+      "version": "1.0.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "Export chiffré du coffre et interface français/anglais. Nouvel identifiant : l'app s'installe à côté de l'ancienne, sans reprendre ses données. Exportez votre coffre avant de supprimer l'ancienne.",
+      "downloadURL": "https://github.com/je-tu-il/PassApp/releases/download/v1.0.0/PassApp-AltStore.ipa",
+      "size": 945099,
       "versions": [
         {
-          "version": "0.2.0",
-          "buildNumber": "1",
-          "date": "2026-12-24",
-          "localizedDescription": "Coffre refait : codes, fichiers chiffrés et champs libres.",
-          "downloadURL": "https://github.com/je-tu-il/PassApp/releases/download/v0.2.0/PassApp-AltStore.ipa",
-          "size": 904468,
-          "minOSVersion": "17.0"
-        },
-        {
-          "version": "0.2.0",
-          "buildNumber": "1",
-          "date": "2026-12-24",
-          "localizedDescription": "Release v0.1.0 publiée sur GitHub.",
-          "downloadURL": "https://github.com/je-tu-il/PassApp/releases/download/v0.1.0/PassApp-AltStore.ipa",
-          "size": 904468,
+          "version": "1.0.0",
+          "buildNumber": "2",
+          "date": "2026-12-31",
+          "localizedDescription": "Export chiffré du coffre et interface français/anglais. Nouvel identifiant : l'app s'installe à côté de l'ancienne, sans reprendre ses données. Exportez votre coffre avant de supprimer l'ancienne.",
+          "downloadURL": "https://github.com/je-tu-il/PassApp/releases/download/v1.0.0/PassApp-AltStore.ipa",
+          "size": 945099,
           "minOSVersion": "17.0"
         }
       ],
@@ -189,25 +180,25 @@
     },
     {
       "name": "StackLaunch",
-      "bundleIdentifier": "app.rork.7xhlz1b8jysl5d26x7cks",
+      "bundleIdentifier": "com.jetuil.stacklaunch",
       "developerName": "Je-tu-il",
       "subtitle": "Un écran d'accueil plus simple",
       "localizedDescription": "Remplace les rangées d'icônes par des piles de widgets qui lancent tes apps.",
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/stacklaunch.png",
       "tintColor": "#0EA5E9",
-      "version": "1.0.0",
-      "versionDate": "2026-11-26",
-      "versionDescription": "Version 1.0.0 — Build iOS officiel (Dump-phone).",
-      "downloadURL": "https://github.com/je-tu-il/Dump-phone/releases/download/v1.0.0/StackLaunch-unsigned.ipa",
-      "size": 3906408,
+      "version": "1.1.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "Version 1.1.0. Nouvel identifiant : l'app s'installe à côté de l'ancienne, sans reprendre ses données.",
+      "downloadURL": "https://github.com/je-tu-il/Dump-phone/releases/download/v1.1.0/StackLaunch-unsigned.ipa",
+      "size": 4014110,
       "versions": [
         {
-          "version": "1.0.0",
-          "buildNumber": "1",
-          "date": "2026-11-26",
-          "localizedDescription": "Version 1.0.0 — Build iOS officiel (Dump-phone).",
-          "downloadURL": "https://github.com/je-tu-il/Dump-phone/releases/download/v1.0.0/StackLaunch-unsigned.ipa",
-          "size": 3906408,
+          "version": "1.1.0",
+          "buildNumber": "2",
+          "date": "2026-12-31",
+          "localizedDescription": "Version 1.1.0. Nouvel identifiant : l'app s'installe à côté de l'ancienne, sans reprendre ses données.",
+          "downloadURL": "https://github.com/je-tu-il/Dump-phone/releases/download/v1.1.0/StackLaunch-unsigned.ipa",
+          "size": 4014110,
           "minOSVersion": "18.0"
         }
       ],
@@ -218,82 +209,64 @@
     },
     {
       "name": "OffGrid",
-      "bundleIdentifier": "app.rork.0zemcy1np27l69gshy43f",
+      "bundleIdentifier": "com.jetuil.offgrid",
       "developerName": "Je-tu-il",
       "subtitle": "Moins de téléphone, à deux",
       "localizedDescription": "Compte le temps passé dans les apps que tu choisis et te propose une pause quand la limite approche. Un partenaire peut t'accorder un peu plus de temps.",
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/offgrid.png",
       "tintColor": "#2DD4BF",
-      "version": "1.0.0",
-      "versionDate": "2026-12-24",
-      "versionDescription": "Une seule automatisation à créer, partenaire relié par un lien.",
-      "downloadURL": "https://github.com/je-tu-il/Guardian-Phone/releases/download/v1.0.0/OffGrid.ipa",
-      "size": 4278477,
+      "version": "1.1.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "Version 1.1.0. Nouvel identifiant : l'app s'installe à côté de l'ancienne, sans reprendre ses données.",
+      "downloadURL": "https://github.com/je-tu-il/Guardian-Phone/releases/download/v1.1.0/OffGrid.ipa",
+      "size": 4360506,
       "versions": [
         {
-          "version": "1.0.0",
-          "buildNumber": "1",
-          "date": "2026-12-24",
-          "localizedDescription": "Une seule automatisation à créer, partenaire relié par un lien.",
-          "downloadURL": "https://github.com/je-tu-il/Guardian-Phone/releases/download/v1.0.0/OffGrid.ipa",
-          "size": 4278477,
+          "version": "1.1.0",
+          "buildNumber": "2",
+          "date": "2026-12-31",
+          "localizedDescription": "Version 1.1.0. Nouvel identifiant : l'app s'installe à côté de l'ancienne, sans reprendre ses données.",
+          "downloadURL": "https://github.com/je-tu-il/Guardian-Phone/releases/download/v1.1.0/OffGrid.ipa",
+          "size": 4360506,
           "minOSVersion": "18.0"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSHealthShareUsageDescription": "OffGrid lit ton sommeil pour afficher ta dernière nuit."
+          "NSHealthShareUsageDescription": "OffGrid lit ton sommeil pour afficher ta dernière nuit et le comparer à ton temps d'écran. Ces données restent strictement sur ton appareil."
         }
       }
     },
     {
       "name": "FingerPick",
-      "bundleIdentifier": "app.rork.jwxtoksic5sc4dum5m3gk",
+      "bundleIdentifier": "com.jetuil.fingerpick",
       "developerName": "Je-tu-il",
       "subtitle": "Qui commence, et qui gagne",
       "localizedDescription": "Posez les doigts pour tirer le premier joueur, ou lancez la roue. Les feuilles de score calculent les points de nombreux jeux de société.",
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/fingerpick.png",
       "tintColor": "#F59E0B",
-      "version": "1.1.0",
-      "versionDate": "2026-12-24",
-      "versionDescription": "Un thème par jeu, scores calculés, tarot, belote et compteurs de vie.",
-      "downloadURL": "https://github.com/je-tu-il/StarterPlayer/releases/download/v1.1.0/fingerpick.ipa",
-      "size": 5335261,
+      "version": "1.2.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "Version 1.2.0. Nouvel identifiant : l'app s'installe à côté de l'ancienne, sans reprendre ses données.",
+      "downloadURL": "https://github.com/je-tu-il/StarterPlayer/releases/download/v1.2.0/fingerpick.ipa",
+      "size": 5415600,
       "versions": [
         {
-          "version": "1.1.0",
-          "buildNumber": "3",
-          "date": "2026-12-24",
-          "localizedDescription": "Un thème par jeu, scores calculés, tarot, belote et compteurs de vie.",
-          "downloadURL": "https://github.com/je-tu-il/StarterPlayer/releases/download/v1.1.0/fingerpick.ipa",
-          "size": 5335261,
-          "minOSVersion": "18.0"
-        },
-        {
-          "version": "1.0.1",
-          "buildNumber": "2",
-          "date": "2026-12-24",
-          "localizedDescription": "Archive iOS v1.0.1 pour installation hors App Store.",
-          "downloadURL": "https://github.com/je-tu-il/StarterPlayer/releases/download/v1.0.1/fingerpick.ipa",
-          "size": 5218181,
-          "minOSVersion": "18.0"
-        },
-        {
-          "version": "1.0.0",
-          "buildNumber": "1",
-          "date": "2026-11-20",
-          "localizedDescription": "Release v1.0.0 publiée sur GitHub.",
-          "downloadURL": "https://github.com/je-tu-il/StarterPlayer/releases/download/v1.0.0/fingerpick.ipa",
-          "size": 5045832,
+          "version": "1.2.0",
+          "buildNumber": "4",
+          "date": "2026-12-31",
+          "localizedDescription": "Version 1.2.0. Nouvel identifiant : l'app s'installe à côté de l'ancienne, sans reprendre ses données.",
+          "downloadURL": "https://github.com/je-tu-il/StarterPlayer/releases/download/v1.2.0/fingerpick.ipa",
+          "size": 5415600,
           "minOSVersion": "18.0"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSMicrophoneUsageDescription": "Le microphone permet d'enregistrer les prenoms des joueurs a la voix.",
-          "NSSpeechRecognitionUsageDescription": "La reconnaissance vocale permet de reconnaitre les prenoms des joueurs automatiquement."
+          "NSMicrophoneUsageDescription": "Le microphone permet d'enregistrer les prénoms des joueurs à la voix.",
+          "NSSpeechRecognitionUsageDescription": "La reconnaissance vocale permet de reconnaître les prénoms des joueurs automatiquement."
         }
       }
     },
@@ -305,19 +278,19 @@
       "localizedDescription": "Trouve les promos, bons et remboursements qui se cumulent sur un même produit, et renvoie vers chaque offre.",
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/bonplan.png",
       "tintColor": "#F59E0B",
-      "version": "1.1.0",
-      "versionDate": "2026-12-24",
+      "version": "1.2.0",
+      "versionDate": "2026-12-31",
       "versionDescription": "Offres des autres applications, 66 cumuls et nouveau logo.",
       "downloadURL": "https://github.com/je-tu-il/Bonplan/releases/download/mobile-latest/Bonplan.ipa",
-      "size": 1904173,
+      "size": 1913188,
       "versions": [
         {
-          "version": "1.1.0",
-          "buildNumber": "2",
-          "date": "2026-12-24",
+          "version": "1.2.0",
+          "buildNumber": "3",
+          "date": "2026-12-31",
           "localizedDescription": "Offres des autres applications, 66 cumuls et nouveau logo.",
           "downloadURL": "https://github.com/je-tu-il/Bonplan/releases/download/mobile-latest/Bonplan.ipa",
-          "size": 1904173,
+          "size": 1913188,
           "minOSVersion": "14.0"
         }
       ],
@@ -337,61 +310,56 @@
       "localizedDescription": "Importe une conversation et vois qui a envenimé la discussion, phrases à l'appui. Tout est analysé dans le téléphone.",
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/chatverdict.png",
       "tintColor": "#6366F1",
-      "version": "1.1.0",
-      "versionDate": "2026-12-24",
+      "version": "1.2.0",
+      "versionDate": "2026-12-31",
       "versionDescription": "Petit modèle d'IA dans l'app, hors ligne, et nouveau logo.",
       "downloadURL": "https://github.com/je-tu-il/ChatVerdict/releases/download/mobile-latest/ChatVerdict.ipa",
-      "size": 6179510,
+      "size": 6200452,
       "versions": [
         {
-          "version": "1.1.0",
-          "buildNumber": "2",
-          "date": "2026-12-24",
+          "version": "1.2.0",
+          "buildNumber": "3",
+          "date": "2026-12-31",
           "localizedDescription": "Petit modèle d'IA dans l'app, hors ligne, et nouveau logo.",
           "downloadURL": "https://github.com/je-tu-il/ChatVerdict/releases/download/mobile-latest/ChatVerdict.ipa",
-          "size": 6179510,
+          "size": 6200452,
           "minOSVersion": "14.0"
         }
       ],
       "appPermissions": {
         "entitlements": [],
-        "privacy": {
-          "NSCameraUsageDescription": "Pour photographier une conversation."
-        }
+        "privacy": {}
       }
     },
     {
       "name": "PactPay",
-      "bundleIdentifier": "com.jetuil.commitmentpenalty",
+      "bundleIdentifier": "com.jetuil.pactpay",
       "developerName": "Je-tu-il",
       "subtitle": "Tiens ta promesse, ou paie",
       "localizedDescription": "Fixe un engagement et une mise, puis prouve que tu l'as tenu par une photo ou ta position. Prototype : aucun argent n'est débité.",
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/pactpay.png",
       "tintColor": "#EF4444",
-      "version": "1.1.0",
-      "versionDate": "2026-12-24",
-      "versionDescription": "Nouveau nom et nouveau logo.",
-      "downloadURL": "https://github.com/je-tu-il/Commitment_Penalty_Demo/releases/download/mobile-latest/Commitment_Penalty_Demo.ipa",
-      "size": 2516480,
+      "version": "1.2.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "Version 1.2.0. Nouvel identifiant : l'app s'installe à côté de l'ancienne, sans reprendre ses données.",
+      "downloadURL": "https://github.com/je-tu-il/Commitment_Penalty_Demo/releases/download/mobile-latest/PactPay.ipa",
+      "size": 2528248,
       "versions": [
         {
-          "version": "1.1.0",
-          "buildNumber": "2",
-          "date": "2026-12-24",
-          "localizedDescription": "Nouveau nom et nouveau logo.",
-          "downloadURL": "https://github.com/je-tu-il/Commitment_Penalty_Demo/releases/download/mobile-latest/Commitment_Penalty_Demo.ipa",
-          "size": 2516480,
+          "version": "1.2.0",
+          "buildNumber": "3",
+          "date": "2026-12-31",
+          "localizedDescription": "Version 1.2.0. Nouvel identifiant : l'app s'installe à côté de l'ancienne, sans reprendre ses données.",
+          "downloadURL": "https://github.com/je-tu-il/Commitment_Penalty_Demo/releases/download/mobile-latest/PactPay.ipa",
+          "size": 2528248,
           "minOSVersion": "14.0"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSCameraUsageDescription": "La photo prouve que ton engagement est tenu.",
-          "NSLocationAlwaysAndWhenInUseUsageDescription": "La position prouve que tu es au lieu prévu.",
-          "NSLocationWhenInUseUsageDescription": "La position prouve que tu es au lieu prévu.",
-          "NSPhotoLibraryAddUsageDescription": "PactPay n’ajoute rien à ta galerie.",
-          "NSPhotoLibraryUsageDescription": "PactPay ne lit pas ta galerie."
+          "NSCameraUsageDescription": "Capture live photo dares to prove your habit pact.",
+          "NSLocationWhenInUseUsageDescription": "Verify you are within 150 m of your chosen spot for GPS habit check-ins."
         }
       }
     },
@@ -403,43 +371,52 @@
       "localizedDescription": "Imprime tes contacts sur une feuille à plier dans ton portefeuille, pour le jour où le téléphone est perdu ou vide. Rien ne quitte l'appareil.",
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/lostcall.png",
       "tintColor": "#10B981",
-      "version": "1.1.0",
-      "versionDate": "2026-12-24",
+      "version": "1.3.0",
+      "versionDate": "2027-01-01",
       "versionDescription": "Nouveau logo.",
       "downloadURL": "https://github.com/je-tu-il/LostCall/releases/download/mobile-latest/LostCall.ipa",
-      "size": 1793947,
+      "size": 1808728,
       "versions": [
         {
-          "version": "1.1.0",
-          "buildNumber": "2",
-          "date": "2026-12-24",
+          "version": "1.3.0",
+          "buildNumber": "4",
+          "date": "2027-01-01",
           "localizedDescription": "Nouveau logo.",
           "downloadURL": "https://github.com/je-tu-il/LostCall/releases/download/mobile-latest/LostCall.ipa",
-          "size": 1793947,
+          "size": 1808728,
           "minOSVersion": "14.0"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSContactsUsageDescription": "LostCall lit tes contacts pour les imprimer. Rien n’est envoyé."
+          "NSContactsUsageDescription": "LostCall lit tes contacts uniquement pour les imprimer hors-ligne. Aucune donnee envoyee. / LostCall reads your contacts strictly on-device to generate your printable PDF. Nothing is ever uploaded."
         }
       }
     },
     {
-      "name": "BrickVault",
+      "name": "StudShelf",
       "bundleIdentifier": "fr.jules.brickvault",
       "developerName": "Je-tu-il",
       "subtitle": "Vos sets LEGO et leurs pièces manquantes",
       "localizedDescription": "Notez les pièces qui manquent, set par set, et suivez le livret de montage. Tout reste dans le téléphone ; une famille peut relier ses téléphones par un QR code. Logiciel libre (AGPL), non lié au groupe LEGO.",
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/brickvault.png",
       "tintColor": "#FFB800",
-      "version": "1.0.0",
-      "versionDate": "2026-12-24",
-      "versionDescription": "Première version sans ordinateur : catalogue, livrets et famille dans le téléphone.",
-      "downloadURL": "https://github.com/je-tu-il/lego-inventory/releases/download/mobile-latest/BrickVault.ipa",
-      "size": 24583459,
+      "version": "1.1.0",
+      "versionDate": "2026-12-31",
+      "versionDescription": "L'app s'appelle maintenant StudShelf.",
+      "downloadURL": "https://github.com/je-tu-il/lego-inventory/releases/download/mobile-latest/StudShelf.ipa",
+      "size": 24618689,
       "versions": [
+        {
+          "version": "1.1.0",
+          "buildNumber": "2",
+          "date": "2026-12-31",
+          "localizedDescription": "L'app s'appelle maintenant StudShelf.",
+          "downloadURL": "https://github.com/je-tu-il/lego-inventory/releases/download/mobile-latest/StudShelf.ipa",
+          "size": 24618689,
+          "minOSVersion": "14.0"
+        },
         {
           "version": "1.0.0",
           "buildNumber": "1",
@@ -453,9 +430,9 @@
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSCameraUsageDescription": "Pour photographier les pièces, le livret ou le QR code de la famille.",
-          "NSLocalNetworkUsageDescription": "Pour échanger tes sets avec les téléphones de ta famille et reprendre ceux de ton ordinateur.",
-          "NSPhotoLibraryUsageDescription": "Pour choisir une photo de tes pièces."
+          "NSCameraUsageDescription": "Photograph building bricks, manuals, or your family pairing QR code.",
+          "NSLocalNetworkUsageDescription": "Sync brick sets directly with family devices or import from your local PC on the same Wi-Fi.",
+          "NSPhotoLibraryUsageDescription": "Choose a brick pile photo from your library to locate missing pieces."
         }
       }
     },
@@ -467,32 +444,322 @@
       "localizedDescription": "Un hochement de tête avec des lunettes Ray-Ban Meta, vous parlez, et la note part dans Obsidian, Rappels ou un fichier. Fonctionne aussi sans lunettes, avec un bouton. Échecs contre Stockfish inclus. La détection du hochement est expérimentale. Logiciel libre (GPLv3), non lié à Meta.",
       "iconURL": "https://je-tu-il.github.io/assets/app-icons/voicenod.png",
       "tintColor": "#2563EB",
-      "version": "1.0.0",
-      "versionDate": "2026-12-25",
+      "version": "1.1.0",
+      "versionDate": "2026-12-31",
       "versionDescription": "Première version : dictée vers Obsidian, lunettes Ray-Ban Meta et échecs.",
       "downloadURL": "https://github.com/je-tu-il/VoiceNod-iOS/releases/download/latest/VoiceNod.ipa",
-      "size": 3455272,
+      "size": 298665,
       "versions": [
         {
-          "version": "1.0.0",
-          "buildNumber": "1",
-          "date": "2026-12-25",
+          "version": "1.1.0",
+          "buildNumber": "2",
+          "date": "2026-12-31",
           "localizedDescription": "Première version : dictée vers Obsidian, lunettes Ray-Ban Meta et échecs.",
           "downloadURL": "https://github.com/je-tu-il/VoiceNod-iOS/releases/download/latest/VoiceNod.ipa",
-          "size": 3455272,
+          "size": 298665,
           "minOSVersion": "17.2"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSBluetoothAlwaysUsageDescription": "VoiceNod se connecte à vos lunettes Meta pour détecter les hochements de tête.",
-          "NSCameraUsageDescription": "Pour photographier un échiquier à analyser.",
-          "NSLocalNetworkUsageDescription": "Permet de joindre les lunettes sur le réseau local.",
           "NSMicrophoneUsageDescription": "VoiceNod enregistre votre voix pendant la dictée.",
+          "NSMotionUsageDescription": "VoiceNod détecte vos hochements de tête via vos écouteurs ou accessoires audio compatibles pour démarrer et arrêter la dictée mains libres.",
           "NSRemindersFullAccessUsageDescription": "VoiceNod ajoute vos dictées à l'app Rappels.",
           "NSSpeechRecognitionUsageDescription": "VoiceNod transforme votre dictée en texte."
         }
+      }
+    },
+    {
+      "name": "SplitTrip",
+      "bundleIdentifier": "com.jetuil.splittrip",
+      "developerName": "Je-tu-il",
+      "subtitle": "Partager les frais de voyage",
+      "localizedDescription": "Notez les dépenses du groupe, voyez qui doit combien à qui et exportez le résumé en PDF. Fonctionne hors ligne.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/splittrip.png",
+      "tintColor": "#0EA5E9",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Première version.",
+      "downloadURL": "https://github.com/je-tu-il/SplitTrip/releases/download/mobile-latest/SplitTrip.ipa",
+      "size": 876357,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://github.com/je-tu-il/SplitTrip/releases/download/mobile-latest/SplitTrip.ipa",
+          "size": 876357,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "FocusDopamine",
+      "bundleIdentifier": "com.jetuil.focusdopamine",
+      "developerName": "Je-tu-il",
+      "subtitle": "Des sessions courtes pour se concentrer",
+      "localizedDescription": "Minuteur par petites étapes, sons d'ambiance et exercice de respiration. Fonctionne hors ligne.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/focusdopamine.png",
+      "tintColor": "#8B5CF6",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Première version.",
+      "downloadURL": "https://github.com/je-tu-il/FocusDopamine/releases/download/mobile-latest/FocusDopamine.ipa",
+      "size": 1018218,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://github.com/je-tu-il/FocusDopamine/releases/download/mobile-latest/FocusDopamine.ipa",
+          "size": 1018218,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "SleepDrift",
+      "bundleIdentifier": "com.jetuil.sleepdrift",
+      "developerName": "Je-tu-il",
+      "subtitle": "Sons pour s'endormir",
+      "localizedDescription": "Mélangez des sons d'ambiance et réglez l'arrêt automatique.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/sleepdrift.png",
+      "tintColor": "#4F46E5",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Première version.",
+      "downloadURL": "https://github.com/je-tu-il/SleepDrift/releases/download/mobile-latest/SleepDrift.ipa",
+      "size": 902258,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://github.com/je-tu-il/SleepDrift/releases/download/mobile-latest/SleepDrift.ipa",
+          "size": 902258,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "DoseGuard",
+      "bundleIdentifier": "com.jetuil.doseguard",
+      "developerName": "Je-tu-il",
+      "subtitle": "Carnet de prises",
+      "localizedDescription": "Notez vos prises et votre stock. Attention : l'app n'envoie pas de rappel. Ne comptez pas sur elle pour penser à un traitement.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/doseguard.png",
+      "tintColor": "#10B981",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Première version.",
+      "downloadURL": "https://github.com/je-tu-il/DoseGuard/releases/download/mobile-latest/DoseGuard.ipa",
+      "size": 905859,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://github.com/je-tu-il/DoseGuard/releases/download/mobile-latest/DoseGuard.ipa",
+          "size": 905859,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "CalcProUnit",
+      "bundleIdentifier": "com.jetuil.calcprounit",
+      "developerName": "Je-tu-il",
+      "subtitle": "Calculatrice et conversions",
+      "localizedDescription": "Calculs et conversions d'unités, hors ligne.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/calcprounit.png",
+      "tintColor": "#F97316",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Première version.",
+      "downloadURL": "https://github.com/je-tu-il/CalcProUnit/releases/download/mobile-latest/CalcProUnit.ipa",
+      "size": 912027,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://github.com/je-tu-il/CalcProUnit/releases/download/mobile-latest/CalcProUnit.ipa",
+          "size": 912027,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "CleanSwipe",
+      "bundleIdentifier": "com.jetuil.cleanswipe",
+      "developerName": "Je-tu-il",
+      "subtitle": "Trier ses photos d'un geste",
+      "localizedDescription": "Triez des photos en balayant. L'app ne peut pas supprimer de photos de votre photothèque.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/cleanswipe.png",
+      "tintColor": "#EC4899",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Première version.",
+      "downloadURL": "https://github.com/je-tu-il/CleanSwipe/releases/download/mobile-latest/CleanSwipe.ipa",
+      "size": 950925,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://github.com/je-tu-il/CleanSwipe/releases/download/mobile-latest/CleanSwipe.ipa",
+          "size": 950925,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSPhotoLibraryUsageDescription": "CleanSwipe accede a vos photos localement pour les trier et reduire leur taille sans rien envoyer en ligne."
+        }
+      }
+    },
+    {
+      "name": "MacroSnap",
+      "bundleIdentifier": "com.jetuil.macrosnap",
+      "developerName": "Je-tu-il",
+      "subtitle": "Suivi des repas",
+      "localizedDescription": "Notez vos repas, calories et nutriments.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/macrosnap.png",
+      "tintColor": "#22C55E",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Première version.",
+      "downloadURL": "https://github.com/je-tu-il/MacroSnap/releases/download/mobile-latest/MacroSnap.ipa",
+      "size": 981874,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://github.com/je-tu-il/MacroSnap/releases/download/mobile-latest/MacroSnap.ipa",
+          "size": 981874,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "FactureFlash",
+      "bundleIdentifier": "com.jetuil.factureflash",
+      "developerName": "Je-tu-il",
+      "subtitle": "Devis et factures",
+      "localizedDescription": "Créez devis et factures en PDF depuis votre téléphone.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/factureflash.png",
+      "tintColor": "#2563EB",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Première version.",
+      "downloadURL": "https://github.com/je-tu-il/FactureFlash/releases/download/mobile-latest/FactureFlash.ipa",
+      "size": 871489,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://github.com/je-tu-il/FactureFlash/releases/download/mobile-latest/FactureFlash.ipa",
+          "size": 871489,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "SubRadar",
+      "bundleIdentifier": "com.jetuil.subradar",
+      "developerName": "Je-tu-il",
+      "subtitle": "Suivi des abonnements",
+      "localizedDescription": "Listez vos abonnements et voyez ce qu'ils coûtent par mois et par an.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/subradar.png",
+      "tintColor": "#F43F5E",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Première version.",
+      "downloadURL": "https://github.com/je-tu-il/SubRadar/releases/download/mobile-latest/SubRadar.ipa",
+      "size": 1026477,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://github.com/je-tu-il/SubRadar/releases/download/mobile-latest/SubRadar.ipa",
+          "size": 1026477,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "QuitPuff",
+      "bundleIdentifier": "com.jetuil.quitpuff",
+      "developerName": "Je-tu-il",
+      "subtitle": "Arrêter la vape ou le tabac",
+      "localizedDescription": "Suivez les jours sans nicotine et l'argent économisé.",
+      "iconURL": "https://je-tu-il.github.io/assets/app-icons/quitpuff.png",
+      "tintColor": "#14B8A6",
+      "version": "1.0.0",
+      "versionDate": "2027-01-01",
+      "versionDescription": "Première version.",
+      "downloadURL": "https://github.com/je-tu-il/QuitPuff/releases/download/mobile-latest/QuitPuff.ipa",
+      "size": 972514,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildNumber": "1",
+          "date": "2027-01-01",
+          "localizedDescription": "Première version.",
+          "downloadURL": "https://github.com/je-tu-il/QuitPuff/releases/download/mobile-latest/QuitPuff.ipa",
+          "size": 972514,
+          "minOSVersion": "14.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
       }
     }
   ],
