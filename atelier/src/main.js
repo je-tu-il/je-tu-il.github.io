@@ -1,10 +1,11 @@
 import {creerScene} from './scene.js';
 import {TEXTES} from './textes.js';
+import {BASE, RAPPORT, creerEcran, heure, navigateur} from './ecrans.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const racine = document.documentElement;
 const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const etroit = () => matchMedia('(max-width: 820px)').matches;
+const etroit = () => matchMedia('(max-width: 820px), (max-aspect-ratio: 17/20)').matches;
 const projets = (window.PROJECTS_DATA || []).filter(p => window.VITRINE[p.id]).map(p => ({...p, ...window.VITRINE[p.id]}));
 const ordre = Object.keys(window.VITRINE);
 projets.sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id)).forEach(p => { p.case = Math.max(0, window.PLANCHE.indexOf(p.id)); });
@@ -13,6 +14,7 @@ const parId = new Map(projets.map(p => [p.id, p]));
 const capture = p => `assets/captures/${p.id}.webp`;
 const adresse = p => p.demo || p.runnableUrl;
 let scene = null, langue = 'fr';
+const ecrans = {}; // les trois écrans vivants, posés derrière l'image de la scène
 
 /* ---------- Langue : celle de l'adresse, puis le choix gardé, puis celle du navigateur ---------- */
 function choisirLangue() {
@@ -29,7 +31,7 @@ function traduire(l) {
   for (const e of $$('[data-t-aria]')) e.setAttribute('aria-label', t[e.dataset.tAria]);
   const b = $('#langue'); b.textContent = l === 'fr' ? 'English' : 'Français'; b.lang = l === 'fr' ? 'en' : 'fr';
   document.dispatchEvent(new CustomEvent('langue', {detail: l}));
-  scene?.dessinerVeilles(t);
+  scene?.dessinerVeilles(t, heure(l)); for (const e of Object.values(ecrans)) { e.actualiser(); panneau(e.type); }
   if (ouvert) remplirFiche(ouvert);
 }
 
@@ -39,11 +41,13 @@ let vise = null;
 function designer(id) {
   if (id === vise) return;
   const avant = parId.get(vise), p = parId.get(id); vise = id;
-  if (avant) { $(`.tiroir [data-projet="${avant.id}"]`)?.classList.remove('vise'); if (avant.appareil !== p?.appareil) scene?.montrer(avant.appareil, null); }
+  if (avant) { $(`.tiroir [data-projet="${avant.id}"]`)?.classList.remove('vise'); if (avant.appareil !== p?.appareil) apercevoir(avant.appareil, null); }
   scene?.survoler(id);
-  if (p) { $(`.tiroir [data-projet="${id}"]`)?.classList.add('vise'); scene?.montrer(p.appareil, capture(p)); $('b', etiquette).textContent = p.nom; $('span', etiquette).textContent = p[langue]; }
+  if (p) { $(`.tiroir [data-projet="${id}"]`)?.classList.add('vise'); apercevoir(p.appareil, p); $('b', etiquette).textContent = p.nom; $('span', etiquette).textContent = p[langue]; }
   placerEtiquette();
 }
+/** Survoler une pièce montre sa capture sur l'écran, sauf si une application y tourne déjà. */
+const apercevoir = (type, p) => { const a = ecrans[type]?.devant || p; scene?.montrer(type, a ? capture(a) : null); };
 function placerEtiquette() {
   const c = vise && !ouvert && scene?.cadreDe(vise);
   etiquette.classList.toggle('visible', !!c); if (!c) return;
@@ -61,9 +65,16 @@ function surprise(s) {
   trouvees.push(nom); try { localStorage.setItem('surprises', JSON.stringify(trouvees)); } catch {}
   const t = TEXTES[langue], b = $('#surprise'); $('b', b).textContent = t['s_' + nom];
   $('span', b).textContent = trouvees.length === SURPRISES.length ? t.surprisesToutes : t.surprises.replace('{a}', trouvees.length).replace('{b}', SURPRISES.length);
-  if (trouvees.length === SURPRISES.length) scene.jouer({nom: 'code'});
+  const gagne = nom === 'code' || trouvees.length === SURPRISES.length;
+  if (gagne) { scene.jouer({nom: 'code'}); $('span', b).textContent += ' ' + t.graviteGagnee; montrerGravite(); }
+  // Sans clavier, pas de code à taper : les cinq autres surprises suffisent.
+  else if (trouvees.length === 5 && !matchMedia('(hover: hover)').matches) setTimeout(() => scene && surprise({nom: 'code'}), 3200);
   b.classList.add('visible'); clearTimeout(minuterie); minuterie = setTimeout(() => b.classList.remove('visible'), 4200);
 }
+/* L'interrupteur gagné avec la surprise de la gravité : il reste d'une visite à l'autre, mais la page s'ouvre toujours les pieds sur terre. */
+const gravite = $('#gravite');
+function montrerGravite() { gravite.hidden = !scene || !trouvees.includes('code'); gravite.setAttribute('aria-checked', String(!scene?.etat.graveCible)); }
+gravite.addEventListener('click', () => { if (!scene) return; scene.jouer({nom: 'code', objet: scene.etat.graveCible ? 0 : 1}); montrerGravite(); });
 function coin() {
   try {
     const a = coin.a ||= new AudioContext(), t = a.currentTime, o = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(); a.resume();
@@ -91,17 +102,12 @@ for (const liste of $$('[data-tiroir]')) {
 document.addEventListener('click', e => {
   const c = e.target.closest?.('[data-projet]');
   if (!c || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-  e.preventDefault(); ouvrir(c.dataset.projet, c);
+  e.preventDefault(); ouvrir(c.dataset.projet, c, false, !e.detail);
 });
 
 /* ---------- La démo dans son appareil ---------- */
 const demo = $('#demo'), zone = $('#demoEcran');
 let ouvert = null, retour = null, parHistorique = false;
-const RAPPORT = {tel: 6.84 / 14.74, pc: 31 / 19.4, web: 17.6 / 12.2};
-const creer = (balise, classe, texte) => { const e = document.createElement(balise); if (classe) e.className = classe; if (texte) e.textContent = texte; if (balise === 'button') e.type = 'button'; return e; };
-const CROIX = 'M5 5l14 14M19 5L5 19', CARRE = 'M6 6h12v12H6z';
-const svg = d => `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
-
 function cadre(type) {
   if (etroit()) return {left: 0, top: 58, width: innerWidth, height: innerHeight - 58};
   const g = parseFloat(getComputedStyle($('.demo-fiche')).left) + 280 + 56, m = type === 'tel' ? 44 : type === 'pc' ? 54 : 70;
@@ -109,58 +115,18 @@ function cadre(type) {
   const height = Math.min(h, l / r), width = height * r;
   return {left: g + (l - width) / 2, top: (innerHeight - height) / 2, width, height};
 }
-function icone(p) {
-  const b = creer('button', 'icone'), i = creer('i');
-  i.style.backgroundPosition = caseDe(p);
-  b.append(i, p.nom); b.addEventListener('click', () => changer(p.id)); return b;
-}
-function navigateur(p) {
-  const f = creer('iframe');
-  f.title = TEXTES[langue].demoDe + p.nom; f.allow = 'microphone; camera; fullscreen; clipboard-write; usb; accelerometer; gyroscope';
-  f.src = adresse(p) + (adresse(p).startsWith('projects/demos/') ? `&lang=${langue}` : adresse(p).startsWith('projects/apps/') ? `?lang=${langue}` : '');
-  f.addEventListener('load', () => { try { f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) fermer(); }); } catch {} });
-  return f;
-}
+let ecranDemo = null;
+const contexte = (lancer, quand, echap) => ({projets, adresse, caseDe, langue: () => langue, t: () => TEXTES[langue], lancer, quand, echap});
 function installer(p) {
-  const r = cadre(p.appareil), t = TEXTES[langue];
+  const r = cadre(p.appareil);
   zone.dataset.type = p.appareil;
   Object.assign(zone.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
-  zone.replaceChildren();
-  const base = etroit() ? r.width : {tel: 390, pc: 1240, web: 1180}[p.appareil], k = r.width / base, H = r.height / k;
-  const poser = e => { Object.assign(e.style, {width: base + 'px', height: H + 'px', transform: k === 1 ? '' : `scale(${k})`}); zone.append(e); return e; };
-  if (p.appareil === 'tel' && !etroit()) {
-    const tel = poser(creer('div', 'tel')), etat = creer('div', 'tel-etat'), corps = creer('div', 'tel-corps'), bas = creer('button', 'tel-accueil'), bureau = creer('div', 'tel-bureau');
-    etat.append(creer('span', '', new Date().toLocaleTimeString(langue, {hour: '2-digit', minute: '2-digit', hour12: false})));
-    etat.insertAdjacentHTML('beforeend', '<svg width="26" height="13" viewBox="0 0 26 13" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="9" rx="2" fill="currentColor"/><path d="M24 4.5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>');
-    bas.setAttribute('aria-label', t.accueilTel);
-    bas.addEventListener('click', () => { tel.classList.toggle('au-bureau'); if (tel.classList.contains('au-bureau')) $('.icone', bureau).focus(); });
-    bureau.append(...projets.filter(q => q.appareil === 'tel').map(icone));
-    const f = navigateur(p); corps.append(f, bureau); tel.append(etat, corps, bas);
-    // La barre d'état prend la couleur de l'application.
-    f.addEventListener('load', () => { try { const d0 = f.contentDocument, c = [d0.body, d0.documentElement].map(e => f.contentWindow.getComputedStyle(e)).map(s => /, 0\)$/.test(s.backgroundColor) ? s.backgroundImage.match(/rgb\([^)]+\)/g)?.pop() : s.backgroundColor).find(Boolean) || 'rgba(0, 0, 0, 0)'; if (!/, 0\)$/.test(c)) { tel.style.background = c; const [a, b, d] = c.match(/[\d.]+/g).map(Number); tel.style.color = a * .3 + b * .59 + d * .11 < 130 ? '#fff' : '#111'; } } catch {} });
-  } else if (p.appareil === 'pc' && !etroit()) {
-    const b = poser(creer('div', 'bureau')), ic = creer('div', 'bureau-icones'), barre = creer('div', 'tache'), heure = creer('time');
-    ic.append(...projets.filter(q => q.appareil === 'pc').map(icone));
-    const w = creer('div', 'fenetre'), tete = creer('div', 'fenetre-titre'), corps = creer('div', 'fenetre-corps');
-    Object.assign(w.style, {left: '172px', top: '22px', width: base - 200 + 'px', height: H - 92 + 'px'});
-    const max = creer('button'), ferme = creer('button'); max.innerHTML = svg(CARRE); ferme.innerHTML = svg(CROIX);
-    max.setAttribute('aria-label', t.agrandir); ferme.setAttribute('aria-label', t.fermerFenetre);
-    tete.append(creer('span', '', p.nom), max, ferme); corps.append(navigateur(p)); w.append(tete, corps);
-    max.addEventListener('click', () => w.classList.toggle('plein'));
-    const tache = creer('button', 'actif'), i = icone(p).firstChild; tache.append(i); tache.setAttribute('aria-label', p.nom);
-    ferme.addEventListener('click', () => { w.hidden = true; tache.classList.remove('actif'); tache.focus(); });
-    tache.addEventListener('click', () => { w.hidden = !w.hidden; tache.classList.toggle('actif', !w.hidden); });
-    tete.addEventListener('pointerdown', e => {
-      if (e.target.closest('button') || w.classList.contains('plein')) return;
-      const x = e.clientX / k - w.offsetLeft, y = e.clientY / k - w.offsetTop; tete.setPointerCapture(e.pointerId); corps.style.pointerEvents = 'none';
-      const bouger = m => { w.style.left = Math.max(80 - w.offsetWidth, Math.min(base - 80, m.clientX / k - x)) + 'px'; w.style.top = Math.max(0, Math.min(H - 90, m.clientY / k - y)) + 'px'; };
-      tete.addEventListener('pointermove', bouger); tete.addEventListener('lostpointercapture', () => { tete.removeEventListener('pointermove', bouger); corps.style.pointerEvents = ''; }, {once: true});
-    });
-    const d = new Date(); heure.append(d.toLocaleTimeString(langue, {hour: '2-digit', minute: '2-digit'}), creer('br'), d.toLocaleDateString(langue));
-    barre.append(tache, heure); b.append(ic, w, barre);
-  } else poser(navigateur(p));
+  if (etroit()) { ecranDemo = null; zone.replaceChildren(navigateur(p, contexte(changer, null, fermer))); return r; }
+  if (ecranDemo?.type !== p.appareil || !ecranDemo.el.isConnected) { ecranDemo = creerEcran(p.appareil, contexte(changer, () => {}, fermer)); zone.replaceChildren(ecranDemo.el); }
+  ecranDemo.caler({left: 0, top: 0, width: r.width}); ecranDemo.ouvrir(p);
   return r;
 }
+const vider = () => { ecranDemo = null; zone.replaceChildren(); };
 function remplirFiche(p) {
   const mot = Math.max(...p.nom.split(/[\s-]/).map(m => m.length));
   $('#demoNom').textContent = p.nom; $('#demoNom').style.setProperty('--corps', Math.min(2.5, 19.5 / mot).toFixed(2) + 'rem'); $('#demoPhrase').textContent = p[langue]; $('#demoTechno').textContent = p.techStack.join(', ');
@@ -173,8 +139,10 @@ function noterAdresse(id, remplacer) {
   id ? u.searchParams.set('projet', id) : u.searchParams.delete('projet');
   history[remplacer ? 'replaceState' : 'pushState']({projet: id}, '', u);
 }
-function ouvrir(id, source, sansHistorique) {
+const enPlace = () => scene && racine.classList.contains('presentoirs');
+function ouvrir(id, source, sansHistorique, clavier) {
   const p = parId.get(id); if (!p) return;
+  if (!ouvert && enPlace()) return lancer(p, source, clavier);
   if (ouvert) return changer(id);
   ouvert = p; retour = source || document.activeElement;
   if (!sansHistorique) { noterAdresse(id); parHistorique = true; }
@@ -184,20 +152,21 @@ function ouvrir(id, source, sansHistorique) {
   if (!scene) return afficher();
   scene.activer(true); scene.montrer(p.appareil, capture(p));
   if (p.appareil === 'web') scene.ecrireTitre(p.nom);
-  scene.plonger(p.appareil, id, etroit() ? {left: 0, top: innerHeight * .2, width: innerWidth, height: innerWidth / RAPPORT[p.appareil]} : cadre(p.appareil), afficher);
+  scene.plonger(p.appareil, etroit() ? {left: 0, top: innerHeight * .2, width: innerWidth, height: innerWidth / RAPPORT[p.appareil]} : cadre(p.appareil), afficher);
 }
 function changer(id) {
-  const p = parId.get(id); if (!p || p === ouvert && demo.classList.contains('demo-prete') && !$('.au-bureau', zone) && !$('.fenetre[hidden]', zone)) return;
+  const p = parId.get(id); if (!p) return;
+  if (p === ouvert && demo.classList.contains('demo-prete')) return void ecranDemo?.ouvrir(p);
   const avant = ouvert; ouvert = p; remplirFiche(p); noterAdresse(id, true);
   if (scene && avant.appareil !== p.appareil) {
-    demo.classList.remove('demo-prete'); zone.replaceChildren();
-    scene.remonter(() => { scene.montrer(avant.appareil, null); scene.montrer(p.appareil, capture(p)); if (p.appareil === 'web') scene.ecrireTitre(p.nom); scene.plonger(p.appareil, p.id, cadre(p.appareil), () => { if (ouvert === p) { installer(p); demo.classList.add('demo-prete'); } }); });
+    demo.classList.remove('demo-prete'); vider();
+    scene.remonter(() => { scene.montrer(avant.appareil, null); scene.montrer(p.appareil, capture(p)); if (p.appareil === 'web') scene.ecrireTitre(p.nom); scene.plonger(p.appareil, cadre(p.appareil), () => { if (ouvert === p) { installer(p); demo.classList.add('demo-prete'); } }); });
   } else { scene?.montrer(p.appareil, capture(p)); if (p.appareil === 'web') scene?.ecrireTitre(p.nom); installer(p); demo.classList.add('demo-prete'); }
 }
 function fermer(depuisHistorique) {
   if (!ouvert) return;
   const p = ouvert, y = scrollY; ouvert = null;
-  demo.classList.remove('demo-prete'); zone.replaceChildren(); racine.classList.remove('demo-ouverte'); demo.close();
+  demo.classList.remove('demo-prete'); vider(); racine.classList.remove('demo-ouverte'); demo.close();
   if (depuisHistorique !== true) { if (parHistorique) history.back(); else noterAdresse(null, true); }
   parHistorique = false;
   // Revenir en arrière dans l'historique ramène le navigateur à l'ancre de l'adresse : on rétablit la position et le focus.
@@ -211,7 +180,84 @@ $('#demoFermer').addEventListener('click', fermer);
 $('#demoAvant').addEventListener('click', () => voisin(-1));
 $('#demoApres').addEventListener('click', () => voisin(1));
 demo.addEventListener('cancel', e => { e.preventDefault(); fermer(); });
-addEventListener('popstate', () => { const id = new URLSearchParams(location.search).get('projet'); if (!id) fermer(true); else if (!ouvert) ouvrir(id, null, true); });
+addEventListener('popstate', () => { const id = new URLSearchParams(location.search).get('projet'); if (!id) fermer(true); else if (!ouvert && !scene) ouvrir(id, null, true); });
+
+/* ---------- Une application dans son appareil : rien d'autre ne change à l'écran ---------- */
+let agrandi = null, depart = null;
+const poste = type => $(`.poste[data-poste="${type}"]`);
+const faceDe = type => { const s = poste(type); return s.offsetTop + (s.offsetHeight - innerHeight) * .75; };
+const devantNous = type => scene?.etat.face[type] > .9 && scrollY >= poste(type).offsetTop + (poste(type).offsetHeight - innerHeight) * .6;
+function lancer(p, source, clavier) {
+  const type = p.appareil;
+  if (!devantNous(type)) { depart = source?.closest?.('#catalogue') ? {y: scrollY, source, type} : null; scrollTo({top: faceDe(type), behavior: 'instant'}); suivre(); }
+  designer(null); ecrans[type].ouvrir(p);
+  if (clavier) $('.appli-fermer', poste(type)).focus({preventScroll: true});
+}
+function fermerApp(type, clavier) {
+  if (agrandi) agrandir(null);
+  const p = ecrans[type].devant; ecrans[type].fermer();
+  // Parti de la liste complète, on y revient.
+  if (depart?.type === type && !ecrans[type].devant) { const {y, source} = depart; depart = null; scrollTo({top: y, behavior: 'instant'}); source.focus({preventScroll: true}); }
+  else if (clavier && p && !ecrans[type].devant) $(`.tiroir [data-projet="${p.id}"]`)?.focus({preventScroll: true});
+}
+function agrandir(type) {
+  if (type === agrandi) return;
+  agrandi = type; racine.classList.toggle('agrandi', !!type); if (type) { const r = cadreGrand(type); agrandir.y = scrollY; scene.plonger(type, r); } else scene.remonter();
+  for (const t in ecrans) panneau(t);
+}
+function cadreGrand(type) {
+  const texte = $('.poste-texte', poste(type)).getBoundingClientRect(), g = texte.right + 24, l = innerWidth - 58 - g, h = innerHeight - 84 - (type === 'tel' ? 22 : type === 'pc' ? 44 : 60), width = Math.min(l, h * RAPPORT[type]), height = width / RAPPORT[type];
+  return {left: g + (l - width) / 2, top: 74 + (h - height) / 2, width, height};
+}
+/** À la place du titre de la section : ce qu'est l'application ouverte, ses liens, de quoi l'agrandir ou la fermer. */
+function panneau(type) {
+  const p = ecrans[type].devant, s = poste(type), a = $('.appli', s), t = TEXTES[langue];
+  s.classList.toggle('lancee', !!p); a.hidden = !p; if (!p) return;
+  const nom = $('h3', a), mot = Math.max(...p.nom.split(/[\s-]/).map(m => m.length)); nom.textContent = p.nom; nom.style.setProperty('--corps', Math.min(2.1, 17 / mot).toFixed(2) + 'rem');
+  $('.appli-phrase', a).textContent = p[langue]; $('.appli-techno', a).textContent = p.techStack.join(', ');
+  const [plein, fiche, git, zip] = $$('.appli-liens a', a); plein.href = adresse(p); fiche.href = 'projects/project.html?id=' + encodeURIComponent(p.id); git.href = p.githubUrl; zip.href = p.downloadUrl;
+  plein.textContent = t.plein; fiche.textContent = t.fiche; zip.textContent = t.zip; $('.appli-fermer', a).textContent = t.fermerApp; $('.appli-grand', a).textContent = agrandi === type ? t.petit : t.grand;
+}
+function changement(type) {
+  const e = ecrans[type], p = e.devant;
+  if (!p && agrandi === type) agrandir(null);
+  panneau(type); scene.montrer(type, p ? capture(p) : null); if (type === 'web') scene.ecrireTitre(p ? p.nom : 'JE-TU-IL');
+  scene.sortir(Object.values(ecrans).flatMap(e => e.ouverts));
+  for (const b of $$('.tiroir button', poste(type))) b.toggleAttribute('aria-current', e.ouverts.includes(b.dataset.projet));
+  if (!ouvert) noterAdresse(p?.id, true);
+}
+function poserEcrans() {
+  for (const s of postes) {
+    const type = s.dataset.poste, e = ecrans[type] = creerEcran(type, contexte((id, b) => ouvrir(id, b), () => changement(type), () => agrandi ? agrandir(null) : fermerApp(type)));
+    e.caler({left: 0, top: 64, width: innerWidth * (type === 'tel' ? .2 : .6)}); e.el.inert = true; $('#ecrans').append(e.el);
+    const a = document.createElement('div'); a.className = 'appli'; a.hidden = true;
+    a.innerHTML = '<h3></h3><p class="appli-phrase"></p><p class="appli-techno"></p><div class="appli-gestes"><button type="button" class="appli-grand"></button><button type="button" class="appli-fermer"></button></div><ul class="appli-liens"><li><a target="_blank" rel="noopener"></a></li><li><a></a></li><li><a rel="noopener">GitHub</a></li><li><a></a></li></ul>';
+    $('.poste-texte', s).prepend(a);
+    $('.appli-fermer', a).addEventListener('click', e => fermerApp(type, !e.detail)); $('.appli-grand', a).addEventListener('click', () => agrandir(agrandi === type ? null : type));
+  }
+  setTimeout(() => $('#ecrans').classList.add('prets'), 1200);
+  let la = null, minute = heure(langue);
+  // À chaque image : l'écran de l'appareil de face suit sa dalle au pixel près. La valeur rendue dit quelle dalle percer.
+  scene.etat.surFace = (type, r) => {
+    if (type !== la) { la = type; for (const k in ecrans) { ecrans[k].el.classList.toggle('la', k === type); ecrans[k].el.inert = k !== type; } }
+    if (!type) return null;
+    ecrans[type].caler(r); const v = parId.get(vise);
+    return v?.appareil === type && !ecrans[type].devant ? null : type;
+  };
+  setInterval(() => { const h = heure(langue); if (h === minute || document.hidden) return; minute = h; for (const k in ecrans) ecrans[k].actualiser(); scene?.dessinerVeilles(TEXTES[langue], h, ['tel', 'pc']); }, 1000);
+}
+addEventListener('keydown', e => { if (e.key !== 'Escape' || ouvert || !scene) return; if (agrandi) return agrandir(null); const type = Object.keys(ecrans).find(t => devantNous(t) && ecrans[t].devant); if (type) fermerApp(type, true); });
+
+/* ---------- Repères : chaque appareil se choisit dès la vue d'ensemble ---------- */
+const reperes = new Map($$('#reperes a').map(a => [a.dataset.repere, a]));
+let pointe = null;
+function pointer(type) { if (type !== pointe) { reperes.get(pointe)?.classList.remove('vise'); pointe = type; reperes.get(type)?.classList.add('vise'); } }
+function placerReperes() {
+  const vu = !ouvert && scrollY < innerHeight * .4; $('#reperes').classList.toggle('visible', vu); if (!vu) return;
+  // Sur un téléphone, l'iPhone et la borne sont hors champ : leur repère reste au bord.
+  const bord = etroit() ? 50 : 70;
+  for (const {type, x, y} of scene.reperes()) reperes.get(type).style.transform = `translate(${Math.min(innerWidth - bord, Math.max(bord, x)).toFixed(1)}px, ${Math.max(112, y - 8).toFixed(1)}px) translate(-50%, -100%)`;
+}
 
 /* ---------- Défilement ---------- */
 const postes = $$('.poste'), catalogue = $('#catalogue'), contact = $('#contact'), barre = $('.barre');
@@ -230,10 +276,11 @@ function tracer() {
   scene.etat.chemin = chemin; suivre();
 }
 function suivre() {
+  if (agrandi && Math.abs(scrollY - agrandir.y) > 50) agrandir(null);
   const y = scrollY, H = innerHeight;
   for (const s of postes) { const h = s.offsetHeight - H, d = y - s.offsetTop; s.classList.toggle('arrive', d > h * .16 && d < h * .98); }
   const c = catalogue.getBoundingClientRect();
-  barre.classList.toggle('claire', c.top < 40 && c.bottom > 40);
+  barre.classList.toggle('claire', c.top < 40 && c.bottom > 40); racine.classList.toggle('au-catalogue', c.top < innerHeight * .6 && c.bottom > innerHeight * .5);
   const id = contact.getBoundingClientRect().top < H / 2 ? 'contact' : c.top < H / 2 ? 'catalogue' : postes.filter(s => s.getBoundingClientRect().top < H / 2).pop()?.id;
   for (const a of $$('nav a', barre)) a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
   if (scene) { scene.activer(!!ouvert || !(c.top <= 0 && c.bottom >= H)); scene.defiler(y); }
@@ -262,9 +309,10 @@ const lire = k => { try { return sessionStorage.getItem(k); } catch { return nul
 async function demarrer() {
   traduire(choisirLangue());
   const p = new URLSearchParams(location.search);
-  window.ATELIER = {scene, ouvrir, fermer};
+  window.ATELIER = {scene, ouvrir, fermer, ecrans, agrandir, fermerApp};
   suivre();
-  if (p.get('projet')) ouvrir(p.get('projet'), null, true);
+  const large = !etroit() && innerWidth / innerHeight >= .85, voulu = parId.has(p.get('projet')) && p.get('projet'), attendre3d = large && !p.has('sans3d') && location.protocol !== 'file:';
+  if (voulu && !attendre3d) ouvrir(voulu, null, true);
   else if (location.hash.length > 1) $(`a[href="${CSS.escape(location.hash).replace('\\#', '#')}"]`)?.click();
   try {
     if (location.protocol === 'file:' || p.has('sans3d')) throw new Error('3D désactivée');
@@ -272,34 +320,41 @@ async function demarrer() {
     await Promise.all([planche.decode(), document.fonts.load('900 40px Anybody'), document.fonts.load('600 20px "Instrument Sans"')]);
     // La carte graphique peut mettre plusieurs secondes à préparer les matières : la page simple sert en attendant.
     const prete = creerScene({canvas: $('#scene'), projets, planche, cases: id => parId.get(id).case, reduit, mobile: etroit(), definition: +lire('definition'), surDefinition: d => { try { sessionStorage.setItem('definition', d); } catch {} }});
-    const parlee = langue; prete.dessinerVeilles(TEXTES[langue]); prete.ecrireTitre('JE-TU-IL');
+    const parlee = langue; prete.dessinerVeilles(TEXTES[langue], heure(langue)); prete.ecrireTitre('JE-TU-IL');
     await prete.preparer();
     while (ouvert) await new Promise(r => setTimeout(r, 300));
     const la = [$('#haut'), ...postes, catalogue, contact].filter(s => s.getBoundingClientRect().top < innerHeight / 2).pop() ?? $('#haut'), ecart = scrollY - la.offsetTop;
-    scene = prete; if (langue !== parlee) scene.dessinerVeilles(TEXTES[langue]);
+    scene = prete; if (langue !== parlee) scene.dessinerVeilles(TEXTES[langue], heure(langue));
+    poserEcrans(); montrerGravite();
     racine.classList.add('en-3d');
     if (scrollY > 40) scrollTo({top: la.offsetTop + (la.classList.contains('poste') ? (la.offsetHeight - innerHeight) * .75 : ecart), behavior: 'instant'});
     tracer(); scene.etat.y = scrollY; if (scrollY < innerHeight / 2) scene.saluer();
+    if (voulu && attendre3d) ouvrir(voulu, null, true);
     let l = innerWidth;
-    addEventListener('resize', () => { if (etroit() && innerWidth === l) return; l = innerWidth; tracer(); if (ouvert) { const r = installer(ouvert); scene.recadrer(r); } });
+    addEventListener('resize', () => { if (etroit() && innerWidth === l) return; l = innerWidth; if (agrandi) agrandir(null); tracer(); if (ouvert) { const r = installer(ouvert); scene.recadrer(r); } });
     new ResizeObserver(() => tracer()).observe(catalogue);
     if (matchMedia('(hover: hover)').matches) {
       let x = -1, y = -1, cible = null, dernier = 0, surPiece = false;
-      const libre = () => cible === document.body || cible?.closest?.('main') && !cible.closest('button, a, .nomenclature, .contact li');
+      const couche = $('#ecrans'), dansEcran = () => cible?.closest?.('#ecrans') && cible.tagName !== 'IFRAME';
+      const libre = () => cible === document.body || cible === racine || cible?.closest?.('main') && !cible.closest('button, a, .nomenclature, .contact li');
       const regarder = () => {
         if (ouvert || cible?.closest?.('.tiroir')) return;
-        const id = libre() ? scene.viser(x, y) : null;
+        // Une pièce qui flotte devant l'écran passe avant l'icône qu'elle cache.
+        const id = !agrandi && (libre() || scene.etat.grave && dansEcran()) ? scene.viser(x, y) : null; couche.classList.toggle('traverse', !!id);
+        const objet = !id && !agrandi && libre() ? scene.fouiller(x, y) : null; pointer(objet?.type);
         if (id || surPiece) designer(id);
-        surPiece = !!id; racine.style.cursor = id || libre() && scene.fouiller(x, y) ? 'pointer' : '';
+        surPiece = !!id; racine.style.cursor = id || objet ? 'pointer' : '';
       };
       addEventListener('pointermove', e => { if (ouvert) return; x = e.clientX; y = e.clientY; cible = e.target; scene.pointer(x / innerWidth * 2 - 1, y / innerHeight * 2 - 1); regarder(); }, {passive: true});
       // Quand la scène bouge sous une souris immobile, la visée suit.
-      scene.etat.apresImage = t => { if (ouvert) return; if (x >= 0 && t - dernier > 90) { dernier = t; cible = document.elementFromPoint(x, y); regarder(); } placerEtiquette(); };
+      scene.etat.apresImage = t => { if (ouvert) return; if (x >= 0 && t - dernier > 90) { dernier = t; cible = document.elementFromPoint(x, y); regarder(); } placerEtiquette(); placerReperes(); };
       document.documentElement.addEventListener('pointerleave', () => { x = -1; designer(null); });
     }
-    addEventListener('click', e => { if (ouvert || e.target.closest?.('a, button, input, dialog, .nomenclature')) return; const id = scene.viser(e.clientX, e.clientY); if (id) return ouvrir(id, $(`.tiroir [data-projet="${id}"]`)); const s = scene.fouiller(e.clientX, e.clientY); if (s) surprise(s); });
-    $('#scene').addEventListener('webglcontextlost', () => { racine.classList.remove('en-3d'); racine.classList.add('sans-3d'); scene = null; });
+    else scene.etat.apresImage = placerReperes;
+    addEventListener('click', e => { if (ouvert || agrandi || e.target.closest?.('#ecrans') || e.target.closest?.('a, button, input, dialog, .nomenclature')) return; const id = scene.viser(e.clientX, e.clientY); if (id) return ouvrir(id, $(`.tiroir [data-projet="${id}"]`)); const s = scene.fouiller(e.clientX, e.clientY); if (s?.nom === 'appareil') $(`nav a[href="#${poste(s.type).id}"]`).click(); else if (s) surprise(s); });
+    $('#scene').addEventListener('webglcontextlost', () => { racine.classList.remove('en-3d'); racine.classList.add('sans-3d'); scene = null; montrerGravite(); });
   } catch (e) {
+    if (voulu && attendre3d && !ouvert) ouvrir(voulu, null, true);
     scene = null; racine.classList.remove('en-3d'); racine.classList.add('sans-3d');
     if (!/désactivée/.test(e.message)) console.warn('Affichage sans 3D :', e.message);
   }

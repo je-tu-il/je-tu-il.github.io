@@ -41,7 +41,7 @@ export function creerBorne() {
 
   const pupitre = new THREE.Group(); pupitre.position.set(0, 16.4, 7); pupitre.rotation.x = .3;
   maille(boite(W, .7, 6.4, .2), creme, 0, 0, 0, pupitre);
-  const manche = new THREE.Group(); manche.position.set(-5.6, .4, 0); maille(cylindre(1.2, .25), noir, 0, 0, 0, manche); maille(cylindre(.22, 2.6, 16), acier, 0, 1.3, 0, manche); maille(new THREE.SphereGeometry(.95, 32, 20), rouge, 0, 3, 0, manche); pupitre.add(manche);
+  const manche = new THREE.Group(); manche.position.set(-5.6, .4, 0); maille(cylindre(1.2, .25), noir, 0, 0, 0, manche); maille(cylindre(.22, 1.3, 16), acier, 0, .7, 0, manche); maille(new THREE.SphereGeometry(.95, 32, 20), rouge, 0, 1.7, 0, manche); pupitre.add(manche);
   [[0, -.9, rouge], [2.7, -1.3, jaune], [5.4, -.9, rouge], [0, 1.6, jaune], [2.7, 1.2, rouge], [5.4, 1.6, jaune]].forEach(([x, z, m]) => { maille(cylindre(1.02, .3), noir, x, .4, z, pupitre); maille(cylindre(.78, .5), m, x, .6, z, pupitre); });
   a.piece(pupitre, [0, -.6, 9.4], .1);
 

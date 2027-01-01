@@ -21,7 +21,7 @@ THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fra
     + texture2DCompare( shadowMap, shadowCoord.xy + e2 * .85, shadowCoord.z ) + texture2DCompare( shadowMap, shadowCoord.xy - e2 * .5, shadowCoord.z ) ) * .2;`);
 
 export function creerScene({canvas, projets, planche, cases, reduit, mobile, definition, surDefinition}) {
-  const rendu = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
+  const rendu = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true, powerPreference: 'high-performance'});
   rendu.setPixelRatio(Math.min(devicePixelRatio, 1.5, definition || 9));
   rendu.debug.checkShaderErrors = false;
   rendu.toneMapping = THREE.ACESFilmicToneMapping;
@@ -139,6 +139,14 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
   const appareils = {tel: creerTelephone(), pc: creerPC(), web: creerBorne()};
   for (const [k, a] of Object.entries(appareils)) { a.groupe.position.copy(POSTES[k]); scene.add(a.groupe); }
   appareils.web.groupe.rotation.y = -.12; appareils.pc.groupe.position.x -= 4;
+  // Le téléphone tient debout sur un socle imprimé.
+  appareils.tel.groupe.position.set(POSTES.tel.x - 2, 9.6, POSTES.tel.z + 1); appareils.tel.groupe.rotation.set(-.1, -.38, 0, 'YXZ');
+  const socle = new THREE.Group(); maille(boite(7.4, 1, 6.4, .3), pla[1], 0, .5, 0, socle); maille(boite(5.6, 1.4, 2.6, .3), pla[1], 0, 1.3, .2, socle); maille(boite(5.6, 1.5, .5, .2), pla[1], 0, 1.75, 1.25, socle);
+  socle.position.set(POSTES.tel.x - 2, 0, POSTES.tel.z + 1.4); socle.rotation.y = -.38; scene.add(fusionner(socle));
+  // Une dalle « percée » laisse voir la page placée derrière l'image : c'est elle qui vit quand l'appareil est de face.
+  const percee = new THREE.MeshBasicMaterial({color: 0, transparent: true, opacity: 0, blending: THREE.NoBlending, toneMapped: false, fog: false}); let trou = null;
+  for (const a of Object.values(appareils)) { a.dalle = a.ecran.material; a.pose = {p: a.groupe.position.clone(), r: a.groupe.rotation.clone()}; }
+  function percer(type) { if (type === trou) return; if (trou) appareils[trou].ecran.material = appareils[trou].dalle; trou = type; if (type) appareils[type].ecran.material = percee; }
 
   // Un projet = une pièce sur un présentoir incliné face à la caméra : tuile d'app, disquette ou cartouche.
   const atlas = new THREE.Texture(planche); atlas.colorSpace = THREE.SRGBColorSpace; atlas.anisotropy = 4; atlas.needsUpdate = true;
@@ -181,7 +189,7 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
   let horloge = 0;
   function placer(p) {
     const k = doux(p.leve), v = doux(p.vol), ap = p.grave;
-    let s = 1 + k * .13;
+    let s = 1 + k * .2;
     haut.copy(p.home); haut.z += k * 1.1;
     e1.set(0, 0, 0);
     // Sans gravité : chaque pièce dérive près de sa case, et se redresse quand on la désigne.
@@ -198,11 +206,11 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     p.corps.instanceMatrix.needsUpdate = p.faces.instanceMatrix.needsUpdate = true;
   }
   // Où va la pièce choisie : l'écran du téléphone, la façade de la tour, le monnayeur de la borne.
-  const fente = {tel: V(0, 0, 1), pc: V(19, 16, 6), web: V(0, 8, 8)};
+  const fente = {tel: V(0, 0, 1), pc: V(22, 16, 6), web: V(0, 8, 8)};
 
   // Écrans : une veille dessinée, ou la capture du projet survolé.
   const chargeur = new THREE.ImageBitmapLoader().setOptions({imageOrientation: 'flipY', premultiplyAlpha: 'none'}), veilles = {}, captures = new Map();
-  function poser(type, texture) { const m = appareils[type].ecran.material; if (!m.map) m.needsUpdate = true; m.map = texture; demander(); }
+  function poser(type, texture) { const m = appareils[type].dalle; if (!m.map) m.needsUpdate = true; m.map = texture; demander(); }
   function montrer(type, url) {
     appareils[type].voulu = url;
     if (!url) return poser(type, veilles[type]);
@@ -220,27 +228,29 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     });
   }
   const cellule = (c, p, x, y, t) => { const s = planche.width / N; const n = cases(p.id); c.drawImage(planche, n % N * s, Math.floor(n / N) * s, s, s, x, y, t, t); };
-  function dessinerVeilles(txt) {
-    const de = t => projets.filter(p => p.appareil === t);
-    for (const v of Object.values(veilles)) v.dispose();
-    veilles.tel = toile(780, 1690, (c, l, h) => {
+  const de = t => projets.filter(p => p.appareil === t);
+  function dessinerVeilles(txt, heure, types = ORDRE) {
+    for (const t of types) { const vieille = veilles[t]; veilles[t] = peindre[t](txt, heure); vieille?.dispose(); if (!appareils[t].voulu) poser(t, veilles[t]); }
+  }
+  const peindre = {
+    tel: (txt, heure) => toile(780, 1690, (c, l, h) => {
       c.fillStyle = '#ffd23e'; c.fillRect(0, 0, l, h); c.fillStyle = '#ff6a1f'; c.beginPath(); c.arc(l * .78, h * .87, 520, 0, 7); c.fill(); c.fillStyle = '#0f6a54'; c.beginPath(); c.arc(l * .1, h * 1.02, 420, 0, 7); c.fill();
-      c.fillStyle = '#17231f'; c.font = '700 40px "Instrument Sans", sans-serif'; c.fillText('9:41', 90, 92);
+      c.fillStyle = '#17231f'; c.font = '700 40px "Instrument Sans", sans-serif'; c.fillText(heure, 90, 92);
       de('tel').forEach((p, i) => { const x = 62 + i % 4 * 174, y = 200 + Math.floor(i / 4) * 236; c.save(); c.beginPath(); c.roundRect(x, y, 134, 134, 32); c.clip(); cellule(c, p, x, y, 134); c.restore(); c.textAlign = 'center'; c.font = '600 23px "Instrument Sans", sans-serif'; c.fillStyle = '#17231f'; c.fillText(p.nom.slice(0, 13), x + 67, y + 172); c.textAlign = 'left'; });
-    });
-    veilles.pc = toile(1600, 1000, (c, l, h) => {
+    }),
+    pc: (txt, heure) => toile(1600, 1000, (c, l, h) => {
       c.fillStyle = '#2b6f8f'; c.fillRect(0, 0, l, h); c.fillStyle = '#ffd23e'; c.beginPath(); c.arc(l * .72, h * .95, 380, 0, 7); c.fill(); c.fillStyle = '#ff6a1f'; c.fillRect(0, h * .78, l, h * .22);
       de('pc').forEach((p, i) => { const x = 40 + Math.floor(i / 5) * 160, y = 34 + i % 5 * 178; cellule(c, p, x + 20, y, 100); c.textAlign = 'center'; c.font = '600 21px "Instrument Sans", sans-serif'; c.fillStyle = '#fff'; c.fillText(p.nom, x + 70, y + 130, 150); });
       c.fillStyle = '#f1f4f2'; c.fillRect(0, h - 62, l, 62); c.fillStyle = '#2b6f8f'; for (const [x, y] of [[0, 0], [17, 0], [0, 17], [17, 17]]) c.fillRect(l / 2 - 16 + x, h - 47 + y, 15, 15);
-    });
-    veilles.web = toile(1200, 832, (c, l, h) => {
+      c.fillStyle = '#17231f'; c.font = '500 18px "Instrument Sans", sans-serif'; c.textAlign = 'right'; c.fillText(heure, l - 24, h - 36); c.fillText(new Date().toLocaleDateString(document.documentElement.lang), l - 24, h - 13);
+    }),
+    web: txt => toile(1200, 832, (c, l, h) => {
       c.fillStyle = '#0b2a24'; c.fillRect(0, 0, l, h); c.textAlign = 'center';
       c.fillStyle = '#ffd23e'; c.font = '900 150px Anybody, sans-serif'; c.fillText(de('web').length, l / 2, 250); c.fillStyle = '#fffdf2'; c.font = '800 74px Anybody, sans-serif'; c.fillText(txt.projetsWeb, l / 2, 350);
       de('web').forEach((p, i) => cellule(c, p, 76 + i % 10 * 106, 440 + Math.floor(i / 10) * 106, 96));
       c.fillStyle = '#00000030'; for (let y = 0; y < h; y += 6) c.fillRect(0, y, l, 2);
-    });
-    for (const t of Object.keys(veilles)) if (!appareils[t].voulu) poser(t, veilles[t]);
-  }
+    }),
+  };
 
   // Plans de caméra. dx, dy : décalage de l'image en fraction de fenêtre, pour laisser la place au texte.
   let portrait = false, larg = 1, haute = 1;
@@ -287,13 +297,8 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
   }
 
   // Le plan de travail de chaque poste : l'appareil refermé, de face, aussi grand que possible, et son présentoir centré dessous.
-  function poserTel(L) {
-    const tel = appareils.tel.groupe;
-    tel.position.set(POSTES.tel.x - 2, melange(.62, 9.6, L), POSTES.tel.z + 1);
-    tel.rotation.set(melange(-Math.PI / 2, -.1, L), melange(0, -.38, L), melange(.22, 0, L), 'YXZ');
-  }
   function plansDeFace() {
-    poserTel(1);
+    flotter(0, 0);
     for (const type of ORDRE) {
       appareils[type].eclater(0); appareils[type].groupe.updateMatrixWorld(true);
       const [lE, hE] = appareils[type].ecran.userData.taille, r = lE / hE, {g, L, H, pas, col} = groupes[type], pos = POSTES[type];
@@ -303,9 +308,9 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
         R = {left: larg > haute ? larg * .72 - l / 2 : (larg - l) / 2, top: larg > haute ? 64 : y, width: l, height: h};
       } else {
         // Une case mesure une fraction de la hauteur ; le présentoir ne dépasse jamais la largeur de la fenêtre.
-        c = Math.min(haute * (type === 'tel' ? .072 : .078) * (type === 'web' ? .8 : 1), larg * .9 / (L / pas[0]), 84);
-        const bas = H / pas[0] * c + 20, haut = type === 'web' ? 104 : type === 'pc' ? 80 : 64, marge = Math.max(18, larg * .034), texte = Math.max(190, Math.min(290, larg * .215));
-        const libre = haute - haut - bas - (type === 'tel' ? 26 : 34), droite = larg - marge * .7, gauche = marge + texte + (type === 'tel' ? 0 : 22);
+        c = Math.min(haute * (type === 'pc' ? .108 : .098), larg * .95 / (L / pas[0]), 140);
+        const bas = H / pas[0] * c + 20, haut = type === 'web' ? 92 : type === 'pc' ? 80 : 64, marge = Math.max(18, larg * .034), texte = Math.max(190, Math.min(290, larg * .215));
+        const libre = haute - haut - bas - (type === 'tel' ? 26 : 34), droite = larg - Math.max(marge * .7, 58), gauche = marge + texte + (type === 'tel' ? 0 : 22);
         const h = Math.min(libre, (droite - gauche) / r), l = h * r, x = type === 'tel' ? Math.max(gauche, (larg - l) / 2) : Math.min(Math.max(gauche, (larg - l) / 2), droite - l);
         R = {left: x, top: haut + (libre - h) / 2, width: l, height: h};
       }
@@ -321,14 +326,29 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
   const montee = V(0, 0, 0);
   /** Le présentoir va de l'établi (0) au premier plan (1) ; il descend hors du cadre quand une démo s'ouvre. */
   function tendre(type, k, sortie) {
-    const {g} = groupes[type], {sol, face, cle} = g.userData, n = k.toFixed(4) + sortie.toFixed(4) + (face?.s ?? 0); if (!face || n === cle) return false;
+    const {g} = groupes[type], {sol, face, cle} = g.userData, n = k.toFixed(4) + sortie.toFixed(4) + (face?.s ?? 0); const fl = etat.grave * (1 - k); if (!face || n === cle && !fl) return false;
     g.userData.cle = n; g.position.lerpVectors(sol.p, face.p, k); g.position.y += Math.sin(k * Math.PI) * 4; g.quaternion.slerpQuaternions(sol.q, face.q, k); g.scale.setScalar(melange(sol.s, face.s, k));
     if (sortie) g.position.addScaledVector(montee.set(0, 1, 0).applyQuaternion(g.quaternion), -sortie * face.H * 1.5);
-    g.updateMatrixWorld(true); return true;
+    if (fl) { const d = horloge / 1000, i = ORDRE.indexOf(type) * 2 + 1; g.position.y += doux(fl) * (7 + Math.sin(d * .5 + i) * 1.6); g.rotateZ(doux(fl) * (.1 * Math.sin(i * 2) + .05 * Math.sin(d * .4 + i))); g.rotateX(doux(fl) * .07 * Math.sin(d * .45 + i * 2)); }
+    g.updateMatrixWorld(true); return n !== cle;
+  }
+  /** Sans gravité, tout l'atelier décolle ; l'appareil regardé redescend se mettre de face. */
+  const volants = [[tournevis, 20], [pince, 16], [bobine, 15], [coupelle, 11], [vis, 17]].map(([o, h], i) => ({o, h, i: i + 3.3, p: o.position.clone(), r: o.rotation.clone()}));
+  function flotter(ap, d) {
+    ORDRE.forEach((type, i) => {
+      const {groupe: o, pose} = appareils[type], a = ap * (1 - borne(etat.demonte[type] + etat.face[type] + (etat.focus?.type === type ? doux(etat.foc) : 0))), n = i * 2.3 + 1;
+      o.position.copy(pose.p); o.rotation.copy(pose.r); if (!a) return;
+      o.position.y += a * ([9, 7, 8][i] + 1.8 * Math.sin(d * .5 + n)); o.position.x += a * 1.4 * Math.sin(d * .34 + n * 2);
+      o.rotation.x += a * (.1 * Math.sin(n * 3) + .05 * Math.sin(d * .42 + n)); o.rotation.y += a * .12 * Math.sin(d * .3 + n); o.rotation.z += a * (.11 * Math.cos(n * 2) + .05 * Math.sin(d * .37 + n * 3));
+    });
+    for (const {o, h, i, p, r} of volants) {
+      o.position.copy(p); o.rotation.copy(r); if (!ap) continue;
+      o.position.y += ap * (h + 2.4 * Math.sin(d * .55 + i * 2)); o.position.z += ap * 3 * Math.sin(d * .3 + i); o.rotation.x += ap * (.7 * Math.sin(i) + .2 * Math.sin(d * .4 + i)); o.rotation.y += ap * 1.3 * Math.sin(d * .16 + i); o.rotation.z += ap * .5 * Math.sin(d * .35 + i * 3);
+    }
   }
 
   // État piloté de l'extérieur.
-  const etat = {chemin: [{plan: 'ouverture', y: 0}], y: 0, yCible: 0, demonte: {tel: 0, pc: 0, web: 0}, face: {tel: 0, pc: 0, web: 0}, leve: 0, entree: 1, focus: null, foc: 0, focCible: 0, souris: [0, 0], s: [0, 0], survole: null, actif: true, nuit: 0, nuitCible: 0, grave: 0, graveCible: 0};
+  const etat = {chemin: [{plan: 'ouverture', y: 0}], y: 0, yCible: 0, demonte: {tel: 0, pc: 0, web: 0}, face: {tel: 0, pc: 0, web: 0}, entree: 1, focus: null, foc: 0, focCible: 0, souris: [0, 0], s: [0, 0], survole: null, actif: true, sortis: new Set(), nuit: 0, nuitCible: 0, grave: 0, graveCible: 0};
   let enMarche = false, dernier = 0, eveil = 0;
   function demander(duree = 900) { eveil = Math.max(eveil, performance.now() + duree); if (!enMarche && etat.actif) { enMarche = true; dernier = performance.now(); requestAnimationFrame(image); } }
 
@@ -365,27 +385,22 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     k = doux(k);
     entre(P[A.plan], P[B.plan], k, courant);
     for (const type of ['tel', 'pc', 'web']) { etat.demonte[type] = melange(A.ouvert === type ? 1 : 0, B.ouvert === type ? 1 : 0, k); etat.face[type] = melange(A.face === type ? 1 : 0, B.face === type ? 1 : 0, k); }
-    const lev = n => n === 'telFerme' ? .35 : n === 'tel' || n === 'telFace' ? 1 : n === 'pcFerme' ? .5 : 0;
-    etat.leve = melange(lev(A.plan), lev(B.plan), k);
-
     const f = doux(etat.foc), type = etat.focus?.type;
-    poserTel(Math.max(doux(etat.leve), type === 'tel' ? f : 0));
     let change = false;
     for (const t2 of ['tel', 'pc', 'web']) change = appareils[t2].eclater(etat.demonte[t2] * (type === t2 ? 1 - f : 1)) || change;
     if (!reduit) for (const h of appareils.pc.helices) h.rotation.z -= dt * 7 * etat.demonte.pc * 1.4;
     const morse = Math.floor(t / 240);
     appareils.pc.leds.forEach((l, j) => l.material.emissiveIntensity = reduit ? 1.4 : (morse + j) % 3 ? .1 : 2.6);
 
-    // Une fois coupée, la gravité ne revient qu'en rechargeant la page.
-    horloge = t; const vole = etat.grave !== etat.graveCible; if (vole) { etat.grave = borne(etat.grave + dt / 1.6); change = true; }
-    const ap = doux(etat.grave);
+    horloge = reduit ? 0 : t; const vole = etat.grave !== etat.graveCible; if (vole) { etat.grave = reduit ? etat.graveCible : borne(etat.grave + Math.sign(etat.graveCible - etat.grave) * dt / 1.6); change = true; }
+    const ap = doux(etat.grave); if (ap || vole) flotter(ap, horloge / 1000);
     if (!portrait) for (const p of pieces) {
       p.cible = etat.survole === p.projet.id && !etat.focus ? 1 : 0;
-      const vol = etat.focus?.id === p.projet.id && !reduit ? borne(etat.foc * 1.7) : 0;
+      const but2 = etat.sortis.has(p.projet.id) ? 1 : 0, vol = reduit ? but2 : p.vol === but2 ? but2 : borne(p.vol + Math.sign(but2 - p.vol) * dt * 2.1);
       if (ap && p.leve === p.cible && p.vol === vol && p.grave === ap) { if (etat.face[p.type] > .01 || etat.y < haute) placer(p); } else if (p.leve !== p.cible || p.vol !== vol || p.grave !== ap) { p.leve = reduit ? p.cible : borne(p.leve + Math.sign(p.cible - p.leve) * dt * 8); p.vol = vol; p.grave = ap; placer(p); demander(300); change = true; }
     }
     if (!portrait) for (const t2 of ORDRE) change = tendre(t2, doux(type === t2 ? Math.max(etat.face[t2], f) : etat.face[t2]), t2 === type ? borne(f * 2.4 - 1.1) : 0) || change;
-    const vif = decor.animer(t, dt, etat.nuit, reduit) || ap > 0;
+    const vif = decor.animer(t, dt, etat.nuit, reduit, ap) || ap > 0;
     if (etat.nuit !== etat.nuitCible) { etat.nuit = reduit ? etat.nuitCible : borne(etat.nuit + Math.sign(etat.nuitCible - etat.nuit) * dt * 3.5); demander(200); }
     lampe.intensity = 3.3 * (1 - .9 * etat.nuit); ciel.intensity = 1.1 - .6 * etat.nuit; for (const m of metaux) m.color.copy(m.userData.jour).multiplyScalar(1 - .72 * etat.nuit); scene.fog.color.copy(teinteJour).lerp(teinteNuit, etat.nuit); scene.background.copy(scene.fog.color);
     // Entrée : les lettres tombent et se posent, une à une.
@@ -393,25 +408,29 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
       change ||= etat.entree < 1 || sauts.size > 0 || vole || !ap; nomSale = etat.entree < 1 || sauts.size > 0;
       for (const rang of nomActif.children) for (const m of rang.children) {
         const e = borne((etat.entree * 1.7 - m.userData.retard) / .7), z = 1 - e, j = sauts.has(m) ? borne((t - sauts.get(m)) / 800) : 0; if (j >= 1) sauts.delete(m);
-        const d = t / 1000, w = m.position.x; m.position.z = z * z * 46 + Math.sin(j * Math.PI) * (reduit ? 0 : 16) + ap * (11 + 7 * Math.sin(w) + 1.6 * Math.sin(d * .8 + w)); m.rotation.x = z * z * .5 + ap * (.45 * Math.sin(w * 3) + .12 * Math.sin(d * .6 + w)); m.rotation.y = ap * .16 * Math.sin(d * .5 + w * 2);
+        const d = horloge / 1000, w = m.position.x; m.position.z = z * z * 46 + Math.sin(j * Math.PI) * (reduit ? 0 : 16) + ap * (19 + 11 * Math.sin(w) + 2.4 * Math.sin(d * .8 + w)); m.rotation.x = z * z * .5 + ap * (.5 * Math.sin(w * 3) + .16 * Math.sin(d * .6 + w)); m.rotation.y = ap * .34 * Math.sin(d * .5 + w * 2);
       }
     }
 
     if (f && etat.focus) { scene.updateMatrixWorld(); entre(courant, planFace(type, etat.focus.rect), f, courant); }
+    for (const t2 of ORDRE) if (appareils[t2].verre) appareils[t2].verre.material.opacity = .13 * (1 - Math.max(etat.face[t2], type === t2 ? f : 0));
     camera.fov = courant.fov; camera.aspect = larg / haute;
     camera.position.copy(courant.p);
-    const pa = (1 - f) * (reduit ? 0 : 1 - .9 * Math.max(...Object.values(etat.demonte), ...Object.values(etat.face))), dist = courant.p.distanceTo(courant.l);
+    const pa = (1 - f) * (reduit ? 0 : 1 - Math.max(.9 * Math.max(...Object.values(etat.demonte)), ...Object.values(etat.face))), dist = courant.p.distanceTo(courant.l);
     camera.position.x += etat.s[0] * dist * .035 * pa; camera.position.y -= etat.s[1] * dist * .022 * pa;
     camera.up.set(0, 1, 0); camera.lookAt(courant.l);
     if (f > .999) camera.quaternion.copy(q0);
     camera.setViewOffset(larg, haute, -courant.dx * larg, courant.dy * haute, larg, haute);
+    const deFace = ORDRE.find(t2 => etat.face[t2] === 1 && (!portrait || larg >= 600 || t2 === 'tel')) || null;
+    percer(etat.surFace?.(deFace, deFace && cadreEcran(deFace)) ?? null);
     lampe.target.position.copy(courant.c ?? courant.l); lampe.target.position.y = 4;
     const rayonLampe = melange(courant.rayon ?? 60, type === 'tel' ? 34 : 46, etat.focus ? f : 0), haut2 = rayonLampe * 2.6 + 40;
     lampe.position.copy(lampe.target.position).add(V(-haut2 * .42, haut2, haut2 * .34));
     lampe.angle = Math.atan(rayonLampe * 1.25 / (haut2 * 1.13));
     // Les ombres ne sont recalculées que si quelque chose a bougé, une image sur deux pendant un mouvement.
     const depl = Math.abs(lampe.target.position.x - ombre.x) + Math.abs(lampe.target.position.z - ombre.z) + Math.abs(rayonLampe - ombre.y);
-    sale = sale || change || depl > .02;
+    // Une dérive lente se contente d'ombres rafraîchies dix fois par seconde.
+    sale = sale || change || depl > .02; if (ap && ++lent % 3 === 0) rendu.shadowMap.needsUpdate = true;
     if (sale && (++pair % 2 || !enMarche)) { rendu.shadowMap.needsUpdate = true; ombre.set(lampe.target.position.x, rayonLampe, lampe.target.position.z); sale = change; }
     rendu.render(scene, camera);
     etat.apresImage?.(t);
@@ -422,7 +441,7 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     if (bouge || vif || t < eveil) requestAnimationFrame(image); else enMarche = false;
   }
 
-  let nomActif, nomSale = true, sale = true, pair = 0;
+  let nomActif, nomSale = true, sale = true, pair = 0, lent = 0;
   const sauts = new Map(), ombre = V(0, 0, 0), teinteJour = new THREE.Color(FOND), teinteNuit = new THREE.Color('#050d16');
   function dimensionner() {
     larg = innerWidth; haute = canvas.clientHeight || innerHeight; portrait = larg / haute < .85 || larg <= 820;
@@ -431,11 +450,19 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
     nomActif = composer(portrait ? 'etroit' : 'large'); nomActif.visible = true;
     // Le nom et les trois appareils tiennent dans la largeur, quel que soit le format.
     if (!portrait) for (const n in P) P[n].fov = borne(P[n].fov * Math.max(1, 1.6 / (larg / haute)), 30, 52);
-    plansDeFace();
+    plansDeFace(); zones();
     for (const {g} of Object.values(groupes)) { g.visible = !portrait; g.userData.cle = ''; }
     decor.cadrer(portrait);
     sale = nomSale = true;
     demander();
+  }
+
+  /** Le rectangle de la dalle à l'écran, quand l'appareil est exactement de face. */
+  const coinA = V(0, 0, 0), coinB = V(0, 0, 0);
+  function cadreEcran(type) {
+    const e = appareils[type].ecran, [l, h] = e.userData.taille; e.updateWorldMatrix(true, false); camera.updateMatrixWorld();
+    coinA.set(-l / 2, h / 2, 0).applyMatrix4(e.matrixWorld).project(camera); coinB.set(l / 2, -h / 2, 0).applyMatrix4(e.matrixWorld).project(camera);
+    return {left: (coinA.x + 1) / 2 * larg, top: (1 - coinA.y) / 2 * haute, width: (coinB.x - coinA.x) / 2 * larg, height: (coinA.y - coinB.y) / 2 * haute};
   }
 
   // Ce qui est visé. Les cases du présentoir sont fixes et jointives ; la pièce déjà levée est testée d'abord, à sa taille réelle.
@@ -443,38 +470,54 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
   function lancerRayon(x, y) { pt.set(x / larg * 2 - 1, 1 - y / haute * 2); camera.updateMatrixWorld(); rayon.setFromCamera(pt, camera); }
   function toucher(type, z) { const {g} = groupes[type]; rL.copy(rayon.ray).applyMatrix4(inv.copy(g.matrixWorld).invert()); plat.constant = -z; return rL.intersectPlane(plat, coup); }
   function viser(x, y) {
-    if (portrait) return null;
+    const type = !portrait && ORDRE.find(t => etat.face[t] > .5); if (!type) return null;
     lancerRayon(x, y);
     const a = etat.survole && parId.get(etat.survole);
     if (etat.grave) {
       // Les pièces flottent : on vise leur place du moment, la plus proche d'abord, avec un peu de marge.
       let mieux = null, loin = 1e9;
       for (const p of pieces) {
+        if (p.type !== type || p.vol > .3) continue;
         p.corps.getMatrixAt(p.i, M4); inv.multiplyMatrices(p.groupe.matrixWorld, M4); const ech = inv.getMaxScaleOnAxis(); rL.copy(rayon.ray).applyMatrix4(inv.invert()); plat.constant = -p.f.avant;
         if (!rL.intersectPlane(plat, coup) || Math.abs(coup.x) > p.f.t[0] * .56 || Math.abs(coup.y) > p.f.t[1] * .56) continue;
         const d = coup.distanceTo(rL.origin) * ech * (p === a ? .8 : 1); if (d < loin) { loin = d; mieux = p; }
       }
       return mieux?.projet.id ?? null;
     }
-    if (a && toucher(a.type, a.home.z + 1.1 + a.f.avant) && Math.abs(coup.x - a.home.x) < a.f.t[0] * .565 && Math.abs(coup.y - a.home.y) < a.f.t[1] * .565) return a.projet.id;
-    for (const [type, {H, pas, col, liste}] of Object.entries(groupes)) {
-      if (!toucher(type, .4)) continue;
+    if (a && a.type === type && !etat.sortis.has(a.projet.id) && toucher(type, a.home.z + 1.1 + a.f.avant) && Math.abs(coup.x - a.home.x) < a.f.t[0] * .6 && Math.abs(coup.y - a.home.y) < a.f.t[1] * .6) return a.projet.id;
+    {
+      const {H, pas, col, liste} = groupes[type]; if (!toucher(type, .4)) return null;
       const c = Math.floor(coup.x / pas[0] + col / 2), r = Math.floor((H - .45 - coup.y) / pas[1]), i = r * col + c;
-      if (c >= 0 && c < col && r >= 0 && i < liste.length) return liste[i].id;
+      if (c >= 0 && c < col && r >= 0 && i < liste.length && !etat.sortis.has(liste[i].id)) return liste[i].id;
     }
     return null;
   }
-  /** Les surprises : un objet du décor ou une lettre du nom. */
+  // Vus de loin, un appareil et son présentoir ne font qu'une cible : elle mène à sa section.
+  const cibles = [];
+  function zones() {
+    cibles.length = 0;
+    for (const type of ORDRE) for (const o of [appareils[type].groupe, groupes[type].g]) {
+      if (portrait && o === groupes[type].g) continue;
+      const b = new THREE.Box3(); if (o === groupes[type].g) { const {L, H, g} = groupes[type], {sol} = g.userData; b.set(V(-L / 2, 0, -1), V(L / 2, H, 1)).applyMatrix4(new THREE.Matrix4().compose(sol.p, sol.q, V(sol.s, sol.s, sol.s))); } else b.setFromObject(o);
+      const t = b.getSize(V(0, 0, 0)), m = new THREE.Mesh(new THREE.BoxGeometry(t.x, t.y, t.z)); b.getCenter(m.position); m.updateMatrixWorld(); m.userData = {nom: 'appareil', type, haut: V(m.position.x, b.max.y, m.position.z), premier: o === appareils[type].groupe}; cibles.push(m);
+    }
+  }
+  const deLoin = () => ORDRE.every(t => etat.face[t] < .01 && etat.demonte[t] < .01);
+  /** Où poser l'étiquette de chaque appareil dans la vue d'ensemble. */
+  function reperes() {
+    return cibles.filter(m => m.userData.premier).map(({userData: {type, haut: h}}) => { const v = coinA.copy(h); v.y += appareils[type].groupe.position.y - appareils[type].pose.p.y; v.project(camera); return {type, x: (v.x + 1) / 2 * larg, y: (1 - v.y) / 2 * haute}; });
+  }
+  /** Les surprises : un objet du décor ou une lettre du nom ; et, de loin, les appareils. */
   function fouiller(x, y) {
     lancerRayon(x, y);
     const l = nomActif && rayon.intersectObject(nomActif, true)[0]; if (l) return {nom: 'lettres', objet: l.object};
-    const [z] = rayon.intersectObjects(decor.zones, false); return z ? {nom: z.object.userData.nom} : null;
+    const [z] = rayon.intersectObjects(deLoin() ? [...decor.zones, ...cibles] : decor.zones, false); return z ? {nom: z.object.userData.nom, type: z.object.userData.type} : null;
   }
   /** Une vague sur les lettres, à l'arrivée de la 3D. */
   function saluer() { if (reduit) return; let i = 0; const t = performance.now() + 250; for (const rang of nomActif.children) for (const m of rang.children) sauts.set(m, t + i++ * 55); demander(1800); }
   function jouer({nom, objet}) {
     const t = performance.now();
-    if (nom === 'lettres') sauts.set(objet, t); else if (nom === 'lampe' || nom === 'neon') etat.nuitCible = etat.nuitCible ? 0 : 1; else if (nom === 'code') etat.graveCible = reduit ? 0 : 1; else decor.jouer(nom, t);
+    if (nom === 'lettres') sauts.set(objet, t); else if (nom === 'lampe' || nom === 'neon') etat.nuitCible = etat.nuitCible ? 0 : 1; else if (nom === 'code') etat.graveCible = objet ?? 1; else decor.jouer(nom, t);
     demander(nom === 'imprimante' ? 4600 : 1700);
   }
   /** Cadre à l'écran de la pièce : haut, bas et milieu. */
@@ -498,12 +541,13 @@ export function creerScene({canvas, projets, planche, cases, reduit, mobile, def
   }
 
   return {
-    preparer, etat, demander, dimensionner, viser, montrer, dessinerVeilles, appareils, rendu, camera, scene, fouiller, jouer, saluer, cadreDe, pieces,
+    preparer, etat, demander, dimensionner, viser, montrer, dessinerVeilles, reperes, deLoin, appareils, rendu, camera, scene, fouiller, jouer, saluer, cadreDe, pieces,
     ecrireTitre: t => { appareils.web.ecrireTitre(t); demander(); },
     survoler(id) { if (etat.survole !== id) { etat.survole = id; demander(700); } },
     defiler(y, sec) { etat.yCible = y; if (sec) etat.y = y; demander(); },
     pointer(x, y) { etat.souris = [x, y]; demander(400); },
-    plonger(type, id, rect, fin) { etat.focus = {type, id, rect}; etat.focCible = 1; etat.finFocus = () => { etat.finFocus = null; fin?.(); }; demander(1500); },
+    sortir(ids) { etat.sortis = new Set(ids); demander(); },
+    plonger(type, rect, fin) { etat.focus = {type, rect}; etat.focCible = 1; etat.finFocus = () => { etat.finFocus = null; fin?.(); }; demander(1500); },
     recadrer(rect) { if (etat.focus) { etat.focus.rect = rect; demander(); } },
     remonter(fin) { etat.focCible = 0; etat.finFocus = () => { etat.finFocus = null; etat.focus = null; fin?.(); }; demander(1500); },
     activer(v) { if (etat.actif !== v) { etat.actif = v; if (v) demander(); } },

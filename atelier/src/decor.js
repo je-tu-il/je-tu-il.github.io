@@ -19,7 +19,7 @@ class Cuisson {
     if (ombre) { // Ombre portée peinte sur le mur, décalée vers le bas à droite.
       const o = g.clone(), p = o.attributes.position;
       for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + ombre * .55, p.getY(i) - ombre * .8, MUR + .12);
-      this.peindre(o, '#0b2a2c', true); this.g.push(o);
+      this.peindre(o, '#0b2a2c', true); (this.mur || this).g.push(o);
     }
     this.peindre(g, couleur); this.g.push(g);
     return this;
@@ -46,7 +46,12 @@ const ROUGE = '#d8402c', ORANGE = '#ff6a1f', JAUNE = '#ffd23e', CREME = '#ece7d8
 
 export function creerDecor({scene, anisotropie}) {
   const peint = new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide}), groupe = new THREE.Group(); scene.add(groupe);
-  const k = new Cuisson();
+  let k = new Cuisson(); const fond = k, volants = [];
+  /** Un objet à part, pour qu'il puisse s'envoler : même lumière cuite, son ombre reste au mur. */
+  const libre = (dessiner, haut) => {
+    k = new Cuisson(); k.mur = fond; dessiner(); const m = k.fin(peint); k = fond; m.geometry.computeBoundingBox();
+    const c = m.geometry.boundingBox.getCenter(new THREE.Vector3()); m.geometry.translate(-c.x, -c.y, -c.z); m.position.copy(c); groupe.add(m); volants.push({m, c, haut, i: volants.length * 1.7 + 1});
+  };
 
   /* ---------- Le mur : panneau perforé ---------- */
   const trous = toile(128, 128, (c, l) => { c.fillStyle = '#fff'; c.fillRect(0, 0, l, l); c.fillStyle = '#12333a'; c.beginPath(); c.arc(64, 64, 13, 0, 7); c.fill(); c.strokeStyle = '#ffffff'; c.lineWidth = 4; });
@@ -64,24 +69,24 @@ export function creerDecor({scene, anisotropie}) {
   const bobine = (x, y, c, z = MUR + 10, r = 8) => { for (const s of [-1, 1]) k.tube(r, .5, x + s * 2.6, y + r, z, NOIR, Z90, 0, r, 28); k.tube(r * .86, 4.8, x, y + r, z, c, Z90, 0, r * .86, 28); };
   [[-205, '#e8e4d6'], [-198, ORANGE], [-191, BLEU], [-184, JAUNE], [-177, VERT], [-170, ROUGE]].forEach(([x, c]) => bobine(x, 50.7, c));
   // Livres, un peu de travers au bout.
-  let x = -106; [[3.4, 14, ROUGE], [2.6, 15.5, CREME], [4, 13, BLEU], [2.2, 16, JAUNE], [3, 14.6, '#235548'], [3.6, 12.6, ORANGE], [2.4, 15, CREME]].forEach(([l, h, c], i) => { k.boite(l, h, 11, x + l / 2, 40.7 + h / 2, MUR + 8, c); k.boite(l + .05, 1, 11.1, x + l / 2, 40.7 + h * .78, MUR + 8, i % 2 ? NOIR : CREME); x += l + .15; });
+  let x = -106; [[3.4, 14, ROUGE], [2.6, 15.5, CREME], [4, 13, BLEU], [2.2, 16, JAUNE], [3, 14.6, '#235548'], [3.6, 12.6, ORANGE], [2.4, 15, CREME]].forEach(([l, h, c], i) => { const u = x; x += l + .15; libre(() => { k.boite(l, h, 11, u + l / 2, 40.7 + h / 2, MUR + 8, c); k.boite(l + .05, 1, 11.1, u + l / 2, 40.7 + h * .78, MUR + 8, i % 2 ? NOIR : CREME); }, 4 + i % 3 * 3); });
   k.boite(2.6, 15, 11, x + 2.6, 47.6, MUR + 8, VERT, [0, 0, .22]);
   // Cactus.
-  k.tube(4, 6, -68, 43.8, MUR + 9, '#c96a3c', undefined, 0, 3); k.boule(3.6, -68, 51, MUR + 9, '#3f9a5c', [1, 1.5, 1]); k.boule(1.7, -64.2, 52, MUR + 9, '#3f9a5c', [1, 1.5, 1]); k.boule(.9, -68, 56.6, MUR + 9.4, '#ff8fa0');
+  libre(() => { k.tube(4, 6, -68, 43.8, MUR + 9, '#c96a3c', undefined, 0, 3); k.boule(3.6, -68, 51, MUR + 9, '#3f9a5c', [1, 1.5, 1]); k.boule(1.7, -64.2, 52, MUR + 9, '#3f9a5c', [1, 1.5, 1]); k.boule(.9, -68, 56.6, MUR + 9.4, '#ff8fa0'); }, 7);
   // Casiers à vis.
   for (let i = 0; i < 12; i++) { const a = i % 4, b = i / 4 | 0; k.boite(7, 4.6, 12, 82 + a * 7.6, 49.4 + b * 5.2, MUR + 9, NOIR); k.boite(6.2, 3.8, .6, 82 + a * 7.6, 49.4 + b * 5.2, MUR + 15.2, [ORANGE, JAUNE, CREME, BLEU, CREME, ORANGE, CREME, JAUNE, BLEU, CREME, ORANGE, CREME][i]); k.boite(2, .6, .8, 82 + a * 7.6, 48.6 + b * 5.2, MUR + 15.8, NOIR); }
 
   /* ---------- Outils au mur ---------- */
   const cle = (x, y, t) => { k.boite(t * .16, t, .9, x, y, MUR + 1.4, ACIER, undefined, 1.6); k.anneau(t * .15, t * .07, x, y - t / 2, MUR + 1.4, ACIER, undefined, 1.6); k.anneau(t * .17, t * .075, x, y + t / 2 + t * .1, MUR + 1.4, ACIER, [0, 0, Math.PI * .72], 1.6, Math.PI * 1.56); };
-  [18, 16, 14, 12, 10.4, 9].forEach((t, i) => cle(-38 + i * 6, 42 - t / 2 + 9, t));
+  [18, 16, 14, 12, 10.4, 9].forEach((t, i) => libre(() => cle(-38 + i * 6, 42 - t / 2 + 9, t), 4));
   // Marteau, tournevis, pince, scie.
-  k.boite(2, 23, 1.6, 145, 36, MUR + 2, BOIS, undefined, 2); k.boite(11, 4, 3.6, 144.4, 48.6, MUR + 2.4, NOIR, undefined, 2);
-  [[156, ROUGE, 9], [161, JAUNE, 11], [166, ORANGE, 8], [171, BLEU, 12]].forEach(([a, c, t]) => { k.tube(1.5, 8, a, 47, MUR + 2.4, c, undefined, 1.8, 1.2, 8); k.tube(.42, t, a, 43 - t / 2, MUR + 2.4, ACIER, undefined, 1.8, .42, 8); });
-  k.forme([[0, 0], [30, 2], [30, 9], [0, 12]], .3, 30, 62, MUR + 1, ACIER, [0, 0, -.04], 1.6); k.boite(10, 13, 2, 26, 68, MUR + 1.6, BOIS, [0, 0, .16], 1.6); k.boite(4.6, 6, 2.2, 26, 68, MUR + 1.7, '#22555c', [0, 0, .16]);
+  libre(() => { k.boite(2, 23, 1.6, 145, 36, MUR + 2, BOIS, undefined, 2); k.boite(11, 4, 3.6, 144.4, 48.6, MUR + 2.4, NOIR, undefined, 2); }, 5);
+  [[156, ROUGE, 9], [161, JAUNE, 11], [166, ORANGE, 8], [171, BLEU, 12]].forEach(([a, c, t]) => libre(() => { k.tube(1.5, 8, a, 47, MUR + 2.4, c, undefined, 1.8, 1.2, 8); k.tube(.42, t, a, 43 - t / 2, MUR + 2.4, ACIER, undefined, 1.8, .42, 8); }, 5));
+  libre(() => { k.forme([[0, 0], [30, 2], [30, 9], [0, 12]], .3, 30, 62, MUR + 1, ACIER, [0, 0, -.04], 1.6); k.boite(10, 13, 2, 26, 68, MUR + 1.6, BOIS, [0, 0, .16], 1.6); k.boite(4.6, 6, 2.2, 26, 68, MUR + 1.7, '#22555c', [0, 0, .16]); }, 3);
   // Règle, rouleau d'adhésif, casque.
   k.boite(60, 3.4, .4, -10, 60, MUR + .9, JAUNE, undefined, 1.2); for (let i = 0; i < 30; i++) k.boite(.24, i % 5 ? 1 : 1.9, .1, -39 + i * 2, 61.2 - (i % 5 ? 0 : .4), MUR + 1.16, NOIR);
-  k.anneau(4.4, 1.4, 50, 46, MUR + 2.4, '#3a8fb0', undefined, 2); k.anneau(4, 1.2, 62, 47, MUR + 2.4, NOIR, undefined, 2);
-  k.anneau(8, .8, 54, 30, MUR + 3, NOIR, undefined, 2, Math.PI); for (const s of [-1, 1]) k.tube(3.4, 3, 54 + s * 8, 28, MUR + 3, ORANGE, Z90, 2);
+  libre(() => { k.anneau(4.4, 1.4, 50, 46, MUR + 2.4, '#3a8fb0', undefined, 2); }, 6); libre(() => { k.anneau(4, 1.2, 62, 47, MUR + 2.4, NOIR, undefined, 2); }, 3);
+  libre(() => { k.anneau(8, .8, 54, 30, MUR + 3, NOIR, undefined, 2, Math.PI); for (const s of [-1, 1]) k.tube(3.4, 3, 54 + s * 8, 28, MUR + 3, ORANGE, Z90, 2); }, 5);
 
   /* ---------- Posés au fond de l'établi ---------- */
   // Oscilloscope.
@@ -92,11 +97,11 @@ export function creerDecor({scene, anisotropie}) {
   k.boite(14, 10, 13, 34, 5.5, -84, BLEU); k.boite(8, 3.4, .5, 33, 7.4, -77.4, '#0a1a1c'); k.tube(1.6, 1, 38, 2.9, -77.2, NOIR, X90, 0, 1.6, 16);
   k.boite(9, 1, 7, 48, .5, -80, NOIR); for (let i = 0; i < 7; i++) k.anneau(1.9 + i * .08, .2, 48, 4 + i * 1.1, -80 + i * .55, ACIER, [Math.PI / 2 - .46, 0, 0]); k.tube(.95, 9, 48, 15, -74.8, ORANGE, [.46, 0, 0], 0, .7, 12); k.boite(4, 1.3, 3, 50, 1.4, -76, JAUNE);
   // Mug, crayons, pile de boîtes.
-  k.tube(4, 9, 64, 4.5, -72, ROUGE, undefined, 0, 3.7, 28); k.tube(3.5, .2, 64, 9, -72, '#3a2014', undefined, 0, 3.5, 28); k.anneau(2.5, .6, 68.6, 4.8, -72, ROUGE);
-  k.tube(3.6, 9, -24, 4.5, -76, '#235548', undefined, 0, 3.6, 20); [[-25, .12, JAUNE], [-23, -.1, ORANGE], [-24, .02, CREME], [-22.6, -.2, BLEU]].forEach(([a, r, c]) => k.tube(.45, 15, a, 11, -76, c, [r * .6, 0, r], 0, .45, 6));
-  k.boite(26, 14, 17, 128, 7, -80, '#b98a57'); k.boite(3, 14.1, 17.1, 128, 7, -80, '#d9c08f'); k.boite(20, 11, 15, 127, 19.5, -81, '#a87845', [0, .18, 0]);
+  libre(() => { k.tube(4, 9, 64, 4.5, -72, ROUGE, undefined, 0, 3.7, 28); k.tube(3.5, .2, 64, 9, -72, '#3a2014', undefined, 0, 3.5, 28); k.anneau(2.5, .6, 68.6, 4.8, -72, ROUGE); }, 15);
+  libre(() => { k.tube(3.6, 9, -24, 4.5, -76, '#235548', undefined, 0, 3.6, 20); [[-25, .12, JAUNE], [-23, -.1, ORANGE], [-24, .02, CREME], [-22.6, -.2, BLEU]].forEach(([a, r, c]) => k.tube(.45, 15, a, 11, -76, c, [r * .6, 0, r], 0, .45, 6)); }, 17);
+  libre(() => { k.boite(26, 14, 17, 128, 7, -80, '#b98a57'); k.boite(3, 14.1, 17.1, 128, 7, -80, '#d9c08f'); }, 8); libre(() => { k.boite(20, 11, 15, 127, 19.5, -81, '#a87845', [0, .18, 0]); }, 18);
   // Cailloux de briques, à gauche.
-  [[-92, -76, ROUGE], [-88, -72, JAUNE], [-95, -70, BLEU]].forEach(([a, z, c], i) => { const r = [0, i * .7, 0]; k.boite(6.4, 3.8, 3.2, a, 1.9, z, c, r); for (let j = 0; j < 4; j++) { const u = -2.4 + j * 1.6; k.tube(.5, .5, a + u * Math.cos(r[1]), 4, z - u * Math.sin(r[1]), c, undefined, 0, .5, 10); } });
+  [[-92, -76, ROUGE], [-88, -72, JAUNE], [-95, -70, BLEU]].forEach(([a, z, c], i) => libre(() => { const r = [0, i * .7, 0]; k.boite(6.4, 3.8, 3.2, a, 1.9, z, c, r); for (let j = 0; j < 4; j++) { const u = -2.4 + j * 1.6; k.tube(.5, .5, a + u * Math.cos(r[1]), 4, z - u * Math.sin(r[1]), c, undefined, 0, .5, 10); } }, 10 + i * 5));
 
   /* ---------- Imprimante 3D ---------- */
   const PX = -130, PZ = -74;
@@ -165,7 +170,7 @@ export function creerDecor({scene, anisotropie}) {
   const zones = [zone('canard', 11, 13, 14, 66, 6, -4), zone('cube', 10, 9, 10, -37, 4, 14), zone('lampe', 28, 24, 18, LX - 6, 50, LZ), zone('lampe', 14, 46, 8, LX + 3, 22, LZ), zone('imprimante', 46, 58, 38, PX, 29, PZ), zone('neon', 26, 20, 6, 17, 44, MUR + 3)];
 
   const nuitMat = [peint, mur.material, plan.material], base = nuitMat.map(m => m.color.clone()), NUIT = new THREE.Color('#31405f'), c0 = new THREE.Color();
-  let posee = .42, cible = .42, debut = {};
+  let envol = 0, posee = .42, cible = .42, debut = {};
   const anim = (nom, t, duree) => { const d = debut[nom]; if (d == null) return -1; const v = (t - d) / duree; if (v >= 1) { delete debut[nom]; return -1; } return Math.max(0, v); };
   return {
     groupe, zones, lampe: [LX - 10, 49, LZ],
@@ -173,8 +178,13 @@ export function creerDecor({scene, anisotropie}) {
     cadrer(portrait) { canard.position.x = zones[0].position.x = portrait ? 19 : 66; canard.position.z = zones[0].position.z = portrait ? 2 : -4; cube.position.x = zones[1].position.x = portrait ? -19 : -37; cube.position.z = zones[1].position.z = portrait ? 4 : 14; for (const z of zones) z.updateMatrixWorld(); },
     jouer(nom, t) { debut[nom] = t; if (nom === 'imprimante') { posee = 0; cible = 1; } },
     /** Retourne vrai tant qu'un objet bouge. */
-    animer(t, dt, nuit, reduit) {
-      let vif = false;
+    animer(t, dt, nuit, reduit, ap = 0) {
+      let vif = false; const s = reduit ? 0 : t / 1000;
+      if (ap || envol) for (const {m, c, haut, i} of volants) {
+        m.position.set(c.x + ap * 2.4 * Math.sin(s * .31 + i * 2), c.y + ap * (haut + 1.8 * Math.sin(s * .5 + i)), c.z + ap * (7 + 5 * Math.sin(i * 3) + 1.5 * Math.sin(s * .4 + i)));
+        m.rotation.set(ap * (.35 * Math.sin(i * 5) + .14 * Math.sin(s * .43 + i)), ap * (.5 * Math.sin(i * 2) + .2 * Math.sin(s * .33 + i * 2)), ap * (.6 * Math.cos(i * 4) + .16 * Math.sin(s * .38 + i * 3)));
+      }
+      envol = ap;
       nuitMat.forEach((m, i) => m.color.copy(base[i]).lerp(c0.copy(base[i]).multiply(NUIT), nuit));
       ampoule.material.color.set('#fff0c0').multiplyScalar(1 - .8 * nuit);
       neon.material.color.set('#54b892').lerp(c0.set('#c8ffe9'), nuit); halNeon.material.color.set('#0f4a38').lerp(c0.set('#39e0a8'), nuit);
@@ -182,6 +192,8 @@ export function creerDecor({scene, anisotropie}) {
       if (!reduit) onde.offset.x = t / 2600 % 1;
       const c = anim('canard', t, 900); if (c >= 0) { vif = true; canard.position.y = reduit ? 0 : Math.abs(Math.sin(c * Math.PI * 2)) * 11 * (1 - c); canard.rotation.y = -.35 + (reduit ? 0 : c * c * (3 - 2 * c) * Math.PI * 2); canard.scale.y = 1 + (reduit ? 0 : Math.sin(c * Math.PI * 6) * .14 * (1 - c)); } else { canard.position.y = 0; canard.rotation.y = -.35; canard.scale.y = 1; }
       const q = anim('cube', t, 1500); if (q >= 0) { vif = true; const s = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); }; etages[2].rotation.y = s(q * 3) * Math.PI / 2; etages[0].rotation.y = -s(q * 3 - 1) * Math.PI / 2; cube.rotation.y = .5 + s(q * 3 - 1.8) * Math.PI / 2; cube.position.y = 3.4 + Math.sin(q * Math.PI) * 5; } else { etages[0].rotation.y = etages[2].rotation.y = 0; cube.rotation.y = .5; cube.position.y = 3.4; }
+      if (ap) { canard.position.y += ap * (19 + 2.5 * Math.sin(s * .6)); canard.rotation.y += ap * 1.4 * Math.sin(s * .21); canard.rotation.z = ap * .4 * Math.sin(s * .5); cube.position.y += ap * (17 + 2.5 * Math.sin(s * .5 + 2)); cube.rotation.y += ap * 1.5 * Math.sin(s * .17); } else canard.rotation.z = 0;
+      cube.rotation.x = ap * .6 * Math.sin(s * .4 + 1);
       if (posee < cible) { vif = true; posee = reduit ? cible : Math.min(cible, posee + dt / 4.2); }
       const y = 9.4 + 17 * posee; vaseG.setDrawRange(0, Math.round(COUCHES * posee) * COTES * 6); chariot.position.y = tete.position.y = y + .2;
       tete.position.x = PX + (vif && posee < cible ? Math.sin(t / 55) * 5 : posee >= 1 ? 15 : 3); tete.position.z = PZ + (vif && posee < cible ? Math.cos(t / 90) * 3 : 0);

@@ -9,7 +9,7 @@ export function creerTelephone() {
   const verre = new THREE.Mesh(plaque(L - .12, H - .12, 1.12, .09, null, .03),
     new THREE.MeshLambertMaterial({color: '#dfeef0', transparent: true, opacity: .13, depthWrite: false}));
   verre.position.z = .43;
-  a.piece(verre, [0, 0, 5.4]);
+  a.piece(verre, [0, 0, 5.4]); a.verre = verre;
 
   const dalleG = new THREE.Group(); dalleG.position.z = .34;
   maille(plaque(L - .16, H - .16, 1.1, .1, null, .03), noir, 0, 0, 0, dalleG);

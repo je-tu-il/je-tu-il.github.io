@@ -49,7 +49,7 @@ export function creerPC() {
   a.piece(clavier, [0, 0, 2.6]);
 
   // Tour ouverte, côté vitré vers la caméra.
-  const X = 19, W = 21, HT = 22, P = 9;
+  const X = 22.6, W = 21, HT = 22, P = 9;
   const caisse = new THREE.Group(); caisse.position.set(X, HT / 2 + .5, 0);
   const tole = matiere('#e7e4da', .5, .1);
   maille(boite(W, HT, .4, .12), tole, 0, 0, -P / 2, caisse); maille(boite(W, .4, P, .12), tole, 0, HT / 2, 0, caisse); maille(boite(W, .4, P, .12), tole, 0, -HT / 2, 0, caisse);

@@ -4,14 +4,15 @@ Le site publié sur [je-tu-il.github.io](https://je-tu-il.github.io) : 71 projet
 
 ![Le plan de travail en 3D](og-image.png)
 
-Un plan de travail en 3D porte trois appareils qui se démontent au défilement : un iPhone, un PC et une borne d'arcade. Chaque projet est une pièce rangée sur le présentoir de son appareil. Un clic fait plonger la caméra dans l'écran, où la démo s'ouvre et se manipule.
+Un plan de travail en 3D porte trois appareils qui se démontent au défilement : un iPhone, un PC et une borne d'arcade. Chaque projet est une pièce rangée sur le présentoir de son appareil. Un clic lance la démo dans l'appareil lui-même, sans changer de page.
 
 | Téléphone | Ordinateur | Borne |
 |---|---|---|
 | ![](assets/atelier/vue-tel.webp) | ![](assets/atelier/vue-pc.webp) | ![](assets/atelier/vue-web.webp) |
 
 - Français et anglais, selon la langue du navigateur ou `?lang=fr` / `?lang=en`.
-- Six surprises cachées dans l'atelier.
+- Les appareils vivent : le téléphone est à l'heure, ses icônes se lancent, le PC ouvre plusieurs fenêtres à la fois.
+- Six surprises cachées dans l'atelier ; la dernière débloque un interrupteur de gravité.
 - Recherche (`/` ou `Ctrl+K`) et filtres par catégorie.
 - Lien direct vers une démo : `?projet=<identifiant>`.
 - Sans WebGL, la page simple garde toutes les démos. `?sans3d` force cet affichage.

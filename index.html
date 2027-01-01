@@ -15,16 +15,17 @@
   <meta property="og:image" content="https://je-tu-il.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/atelier/atelier.css?v=3">
+  <link rel="stylesheet" href="assets/atelier/atelier.css?v=4">
   <script>document.documentElement.classList.add('js');</script>
   <script defer src="data/projects.js?v=20270102"></script>
-  <script defer src="data/vitrine.js?v=3"></script>
-  <script defer src="data/planche.js?v=3"></script>
+  <script defer src="data/vitrine.js?v=4"></script>
+  <script defer src="data/planche.js?v=4"></script>
   <script defer src="main.js?v=atelier-10"></script>
-  <script defer src="assets/atelier/app.js?v=3"></script>
+  <script defer src="assets/atelier/app.js?v=4"></script>
 </head>
 <body>
   <a class="evitement" href="#catalogue" data-t="evitement">Aller à la liste des projets</a>
+  <div id="ecrans"></div>
   <canvas id="scene" aria-hidden="true"></canvas>
 
   <header class="barre">
@@ -41,7 +42,7 @@
 
   <main>
     <section class="ouverture" id="haut" data-plan="ouverture">
-      <picture class="affiche"><source media="(max-aspect-ratio: 17/20)" srcset="assets/atelier/ouverture-haute.webp?v=3"><img src="assets/atelier/ouverture.webp?v=3" width="1600" height="1000" alt="" fetchpriority="high"></picture>
+      <picture class="affiche"><source media="(max-aspect-ratio: 17/20)" srcset="assets/atelier/ouverture-haute.webp?v=4"><img src="assets/atelier/ouverture.webp?v=4" width="1600" height="1000" alt="" fetchpriority="high"></picture>
       <h1><span>Jules</span> <span>Reymond</span></h1>
       <div class="ouverture-texte">
         <p data-t="intro">Je développe des applications, je façonne des objets en 3D et je démonte des systèmes pour comprendre comment ils fonctionnent.</p>
@@ -109,6 +110,14 @@
     </section>
   </main>
 
+  <div id="reperes">
+    <a href="#telephone" data-repere="tel" data-t="repTel">iPhone</a>
+    <a href="#ordinateur" data-repere="pc" data-t="repPc">PC</a>
+    <a href="#borne" data-repere="web" data-t="repWeb">Borne</a>
+  </div>
+  <button id="gravite" type="button" role="switch" aria-checked="true" data-t-aria="graviteAide" hidden>
+    <i></i><span data-t="gravite">Gravité</span>
+  </button>
   <div id="etiquette" aria-hidden="true"><b></b><span></span></div>
   <div id="surprise" role="status"><b></b><span></span></div>
 
@@ -123,7 +132,7 @@
         <p id="demoPhrase"></p>
         <p id="demoTechno" class="demo-techno"></p>
         <ul class="demo-liens">
-          <li><a id="demoPlein" target="_blank" rel="noopener" data-t="plein">Ouvrir en grand</a></li>
+          <li><a id="demoPlein" target="_blank" rel="noopener" data-t="plein">Ouvrir dans un onglet</a></li>
           <li><a id="demoFiche" data-t="fiche">Lire la fiche</a></li>
           <li><a id="demoGithub" rel="noopener">GitHub</a></li>
           <li><a id="demoZip" data-t="zip">Télécharger le code</a></li>
