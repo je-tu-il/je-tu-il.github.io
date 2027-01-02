@@ -378,7 +378,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Prompting/archive/refs/heads/main.zip"
   },
@@ -699,7 +699,7 @@ window.PROJECTS_DATA = [
       "Score professionnel qualité : 100/100"
     ],
     "highlights": "60/100",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/Torrent-Studio/archive/refs/heads/main.zip"
   },
@@ -1019,80 +1019,6 @@ window.PROJECTS_DATA = [
     "folder": "07_FINIT",
     "pro_score": 100,
     "downloadUrl": "https://github.com/je-tu-il/YggDex/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "agenttube-studio",
-    "title": "AgentTube Studio",
-    "tagline": "Plateforme Multi-Agents YouTube, Optimisation CTR & Chronologie 85 SFX",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/agenttube-studio/index.html",
-    "githubUrl": "https://github.com/je-tu-il/AgentTube_Studio",
-    "techStack": [
-      "Python 3.11",
-      "Gemini 2.5 Flash",
-      "HTML5/ES6",
-      "Remotion Timeline",
-      "Docker"
-    ],
-    "icon": "🏢",
-    "description": "Système agentique complet pour créateurs YouTube : génération de scripts rétention 100%, scoring de titres & miniatures par IA, générateur de timeline Remotion et catalogue de 85 bruitages professionnels.",
-    "features": [
-      [
-        "Automatisation de chaîne YouTube",
-        "Optimisation rétention et CTR",
-        "Export timeline de montage"
-      ],
-      [
-        "Gain de 15h par vidéo",
-        "Titres scorés par IA prédictive",
-        "Workflow autonome"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/AgentTube_Studio/archive/refs/heads/main.zip"
-  },
-  {
-    "id": "instagrowth-agentskill",
-    "title": "InstaGrowth AgentSkill",
-    "tagline": "Suite de 13 Compétences Agentiques Instagram, Carrousels & Outreach Marques",
-    "category": "games",
-    "categoryLabel": "Web, Jeux & Démos",
-    "status": "Production",
-    "isRunnable": false,
-    "runnableUrl": "projects/instagrowth-agentskill/index.html",
-    "githubUrl": "https://github.com/je-tu-il/InstaGrowth_AgentSkill",
-    "techStack": [
-      "Python 3.11",
-      "Gemini AI",
-      "Canva API Bridge",
-      "Fast REST API",
-      "Docker"
-    ],
-    "icon": "🏢",
-    "description": "Boîte à outils stratégique pour créateurs et marques Instagram : 13 skills IA spécialisés (carrousels Canva JSON, hooks Reels ultra-rétention, audit de bio, plan 10 jours et prospection UGC marque).",
-    "features": [
-      [
-        "Croissance organique Instagram",
-        "Génération de carrousels prêts pour Canva",
-        "Prospection marques B2B"
-      ],
-      [
-        "13 modules IA métier",
-        "Exports JSON direct Canva",
-        "Scripts d'outreach à haute conversion"
-      ],
-      "Score professionnel qualité : 100/100"
-    ],
-    "highlights": "Codebase audité et packagé avec tests automatisés.",
-    "folder": "03_WEB_ET_JEUX",
-    "pro_score": 100,
-    "downloadUrl": "https://github.com/je-tu-il/InstaGrowth_AgentSkill/archive/refs/heads/main.zip"
   },
   {
     "id": "memepod-automator",
@@ -1510,7 +1436,7 @@ window.PROJECTS_DATA = [
     ],
     "icon": "🎹",
     "description": "Outil créatif captant la hauteur de la voix au micro pour piloter en temps réel un synthétiseur polyphonique dans le navigateur.",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "07_FINIT",
     "jacket": "assets/project-jackets/vochlea-like-demo.webp"
   },
   {
@@ -1616,7 +1542,7 @@ window.PROJECTS_DATA = [
     ],
     "icon": "🧱",
     "description": "Toute la collection reste dans le téléphone : catalogue, pièces manquantes et livrets de montage. Une photo de la page papier ouvre la bonne étape. En option, les téléphones d'une famille s'échangent leurs sets directement, par un QR code.",
-    "folder": "03_WEB_ET_JEUX",
+    "folder": "02_APPLICATIONS_MOBILES",
     "downloadUrl": "https://github.com/je-tu-il/lego-inventory/archive/refs/heads/main.zip",
     "jacket": "assets/project-jackets/brickvault.webp"
   },
